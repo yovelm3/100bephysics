@@ -88,6 +88,23 @@ export const PartSchema = z
     /** The final answer as printed in the source answer key (for comparison), or null if the key has none. */
     keyAnswer: z.string().trim().nullable().default(null),
     animation: z.record(z.string(), z.unknown()).nullable().optional(),
+    /** Bridging text printed before this part in the original exam (a new condition or point of view). Shown to the student. */
+    intro: text.optional(),
+    /** Conditional yes/no part (docs/integration-notes.md). Holds the correct branch: server side only, never sent to the browser. */
+    interaction: z
+      .object({
+        kind: z.literal("yesno"),
+        correct: z.enum(["yes", "no"]),
+        ifYes: z.object({ input: z.enum(["number", "text"]), unit: z.string().optional() }).strict(),
+        ifNo: z.object({ input: z.enum(["number", "text"]), unit: z.string().optional() }).strict(),
+        maxWrong: z.number().int().min(1).max(5),
+        afterMaxWrong: text,
+        hint: text,
+      })
+      .strict()
+      .optional(),
+    /** Key points a full explanation must contain, for an external AI grader. Server side only. */
+    rubric: z.array(text).min(1).optional(),
   })
   .strict();
 

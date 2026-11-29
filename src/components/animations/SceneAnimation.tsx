@@ -43,7 +43,8 @@ export function SceneAnimation({ spec, part }: { spec: AnimSpec; part: number })
     // the key moment being shown: a ring around the place and its label
     const h = holds.find((k, i) => holding === i || Math.abs(t - k.at) < 1e-9);
     if (h) {
-      if (h.where) painter.circle(h.where[0], h.where[1], 22, { fill: "none", tone: "runner", w: 3, dash: "5 4" });
+      if (h.where && h.mark) painter.mono(h.where[0], h.where[1], h.mark, { tone: "runner", size: 16, dyPx: -24, anchor: "middle", weight: 700 });
+      else if (h.where) painter.circle(h.where[0], h.where[1], 22, { fill: "none", tone: "runner", w: 3, dash: "5 4" });
       // the label sits in a banner at the top, so it never covers the bodies or their labels
       painter.textPx(view.w / 2, 24, h.label, { tone: "runner", size: 15, heb: true, weight: 700 });
       const svg = svgRef.current, txt = svg.lastElementChild as SVGTextElement | null;

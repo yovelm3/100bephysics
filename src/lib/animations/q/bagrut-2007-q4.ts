@@ -4,17 +4,24 @@ import { arc, askLabel, joinSpecs, seg, trackMotion } from "../kits";
  * 2007 q4: 0.2 kg released at A, 1.2 m above C, the bottom of a loop of r = 0.4 m (C bottom, D and F ends of the
  * horizontal diameter, E the top). Part ה: released at B, 0.9 m above C: it comes off before E, so that window ends at D.
  */
-const r = 0.4, th = (35 * Math.PI) / 180;
+const r = 0.4, hA = 1.2;
+// the track before the loop is the curve of the question's drawing (not a straight ramp): a smooth bend from A down to C
+const xA = -1.6, xc = -0.7;
+const curveAt = (u: number): [number, number] => [(1 - u) * (1 - u) * xA + 2 * u * (1 - u) * xc, (1 - u) * (1 - u) * hA];
+/** The track from height h (on the same curve) down to C: the first point, then 120 points ending at C. */
 const start = (h: number): [number, number][] => {
-  const A: [number, number] = [-h / Math.tan(th), h];
-  return [A, ...seg(A, [0, 0], 120)];
+  const u0 = 1 - Math.sqrt(h / hA);
+  return [curveAt(u0), ...Array.from({ length: 120 }, (_, i) => curveAt(u0 + ((1 - u0) * (i + 1)) / 120))];
 };
+const curvePts = (h: number) => start(h);
 const loop = arc(0, r, r, 0, 2 * Math.PI, 800).slice(1);
 const draw0 = (P: Parameters<NonNullable<Parameters<typeof trackMotion>[0]["extra"]>>[0]) => {
   P.ground(0, -2.0, 1.2);
-  P.line(-1.2 / Math.tan(th), 1.2, 0, 0, { tone: "line", w: 2.4 });
+  P.poly(curvePts(hA), { tone: "line", fill: "none", w: 2.4, close: false });
   P.ring(0, r, r, { tone: "line", w: 2.4 });
-  P.line(0, 0, 1.1, 0, { tone: "line", w: 2.4 });
+  // after the loop the track rises to G, as in the drawing
+  P.poly(Array.from({ length: 41 }, (_, i) => { const u = i / 40; return [2 * u * (1 - u) * 0.8 + u * u * 1.15, u * u * 0.85] as [number, number]; }), { tone: "line", fill: "none", w: 2.4, close: false });
+  P.mono(1.15, 0.85, "G", { tone: "data", size: 12, dxPx: 10 });
   for (const [lab, x, y] of [["C", 0, 0], ["D", r, r], ["E", 0, 2 * r], ["F", -r, r]] as const) P.mono(x * 1.25, y === 0 ? 0 : (y - r) * 1.25 + r, lab, { tone: "data", size: 12, dyPx: y === 0 ? 16 : 4 });
 };
 const main = trackMotion({
@@ -36,13 +43,13 @@ const main = trackMotion({
   ],
   extra: (P, m, t, part) => {
     draw0(P);
-    P.mono(-1.2 / Math.tan(th), 1.2, "A", { tone: "data", size: 12, dyPx: -10 });
+    P.mono(xA, hA, "A", { tone: "data", size: 12, dxPx: -10, dyPx: -6 });
     const b = m.state(t).b;
     // data where it acts: the height of A above C, the loop's radius, the mass
-    if (part === 0 || part === 3) { P.dim(-1.95, 0, -1.95, 1.2, "1.2 m", { offPx: 0 }); P.mono(0, r, "r = 0.4 m", { tone: "data", size: 11, dyPx: 4 }); }
+    if (part === 0 || part === 3) { P.dim(-1.95, 0, -1.95, 1.2, "1.2 m", { offPx: 0 }); P.line(0, r, r * 0.7071, r - r * 0.7071, { tone: "data", w: 1.2 }); P.mono(0, r, "r = 0.4 m", { tone: "data", size: 11, dyPx: 18 }); }
     if (t < 0.3) P.mono(b.x, b.y, "0.2 kg", { tone: "data", size: 11, dyPx: -14 });
     P.circle(b.x, b.y, 7, { fill: "body" });
-    if (Math.hypot(b.vx, b.vy) > 0.05) P.arrowPx(b.x, b.y, b.vx * 9, -b.vy * 9, { tone: "vel", label: "v" });
+    if (Math.hypot(b.vx, b.vy) > 0.05) P.arrowPx(b.x, b.y, b.vx * 9, -b.vy * 9, { tone: "vel", label: "V" });
     const inLoop = t >= m.events.C;
     const toC = inLoop ? [(0 - b.x), (r - b.y)] : [0, 1];
     const n = Math.hypot(toC[0], toC[1]) || 1;
@@ -52,11 +59,11 @@ const main = trackMotion({
       // the part of the weight along the motion (against it on the way up)
       const v = Math.hypot(b.vx, b.vy) || 1, comp = -10 * (b.vy / v);
       P.arrowPx(b.x, b.y, (b.vx / v) * comp * 3, (-b.vy / v) * comp * 3, { tone: "ask", w: 2 });
-      askLabel(P, b.x, b.y, "v ↓ ?", 16, -14);
+      askLabel(P, b.x, b.y, "V ↓ ?", 22, -18);
     }
-    if (part === 0 && t >= m.events.E - 1e-9) { P.arrowPx(0, 2 * r, 0, 30, { tone: "force", label: "mg" }); P.arrowPx(0.06, 2 * r, 0, 30, { tone: "ask", label: "N ?" }); askLabel(P, 0, 2 * r, "N = ?", 30, -24); }
+    if (part === 0 && t >= m.events.E - 1e-9) { P.arrowPx(-0.1, 2 * r, 0, 34, { tone: "force", label: "mg" }); P.arrowPx(0.1, 2 * r, 0, 34, { tone: "ask", label: "N ?" }); askLabel(P, 0, 2 * r, "N = ?", 40, -26); }
     if (part === 1) askLabel(P, 0.8, 1.1, "E = const ?", 0, 0);
-    if (part === 3 && t >= m.events.F - 1e-9) { P.arrowPx(-r, r, 34, 0, { tone: "ask", label: "?" }); askLabel(P, -r, r, "F = ?", -60, 0); }
+    if (part === 3 && t >= m.events.F - 1e-9) { P.arrowPx(-r, r, 30, 0, { tone: "ask" }); askLabel(P, -r, r, "N' = ?", -70, -18); }
   },
 });
 const fromB = trackMotion({
@@ -68,7 +75,7 @@ const fromB = trackMotion({
     holds: (m) => [{ at: m.events.end, label: "מה קורה לגוף כאן?", secs: 1.8 }] }],
   extra: (P, m, t) => {
     draw0(P);
-    P.mono(-0.9 / Math.tan(th), 0.9, "B", { tone: "data", size: 12, dyPx: -10 });
+    P.mono(start(0.9)[0][0], 0.9, "B", { tone: "data", size: 12, dxPx: -12, dyPx: -4 });
     P.dim(-1.75, 0, -1.75, 0.9, "0.9 m", { offPx: 0 });
     const b = m.state(t).b;
     P.circle(b.x, b.y, 7, { fill: "body" });

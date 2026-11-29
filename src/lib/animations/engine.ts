@@ -252,7 +252,8 @@ export type PartAnim = {
    */
   holds?: (m: Model) => Hold[];
 };
-export type Hold = { at: number; label: string; where?: [number, number]; secs?: number };
+/** A key-moment pause. `where`: a dashed ring there, or, with `mark`, that short text there instead of the ring (e.g. "Ya = Yb"). */
+export type Hold = { at: number; label: string; where?: [number, number]; mark?: string; secs?: number };
 
 export type AnimSpec = {
   id: string;

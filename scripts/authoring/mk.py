@@ -103,11 +103,24 @@ def choice(choices, correct):
 OPEN = {"type": "open"}
 
 
-def P(label, question, answer, skills, sol, final, key=None):
+def P(label, question, answer, skills, sol, final, key=None, intro=None, interaction=None, rubric=None):
+    """intro: bridging text printed before the part in the exam. interaction: yesno(...). rubric: key points of a full explanation."""
     for s in skills:
         assert s in SKILLS, s
     assert sol and any("what" in r for r in sol) or answer["type"] != "number", f"part {label}: needs solution rows"
-    return {"label": label, "question": question, "answer": answer, "skills": skills, "solution": sol, "finalAnswer": final, "keyAnswer": key}
+    p = {"label": label, "question": question, "answer": answer, "skills": skills, "solution": sol, "finalAnswer": final, "keyAnswer": key}
+    if intro: p["intro"] = intro
+    if interaction: p["interaction"] = interaction
+    if rubric: p["rubric"] = list(rubric)
+    return p
+
+
+def yesno(correct, hint, after_max_wrong, yes_input="number", unit=None, max_wrong=2):
+    """A conditional yes/no part (docs/integration-notes.md): yes opens a number box, no opens a reason box."""
+    assert correct in ("yes", "no")
+    ifyes = {"input": yes_input}
+    if unit: ifyes["unit"] = unit
+    return {"kind": "yesno", "correct": correct, "ifYes": ifyes, "ifNo": {"input": "text"}, "maxWrong": max_wrong, "afterMaxWrong": after_max_wrong, "hint": hint}
 
 
 def _clean(v):

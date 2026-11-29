@@ -24,7 +24,7 @@ export const spec = storySpec({
     { to: (m) => m.events.land, pace: 1.5, caption: "הגוש נזרק אופקית מגובה 5 m. באיזה מרחק מהבניין הוא פוגע בקרונית? שימו לב לשני רכיבי המהירות.",
       holds: (m) => [{ at: m.events.land, label: "פוגע בקרונית", where: [8, 0.5] }] },
     { to: (m) => m.events.land, pace: 1.5, caption: "מה גודל המהירות של הגוש רגע לפני הפגיעה, ומה הזווית שלה עם האופק?",
-      holds: (m) => [{ at: m.events.land, label: "רגע לפני הפגיעה", where: [8, 0.5] }] },
+      holds: (m) => [{ at: m.events.land, label: "רגע הפגיעה: לאן מכוון וקטור המהירות?", secs: 2 }] },
     { from: (m) => m.events.land - 0.25, to: (m) => m.events.land + 0.3, pace: 3, caption: "הגוש נדבק לקרונית. מה המהירות המשותפת מיד אחרי ההתנגשות? רק הרכיב האופקי ממשיך.",
       holds: (m) => [{ at: m.events.land, label: "הגוש נדבק לקרונית", where: [8, 0.5] }] },
     { from: (m) => m.events.land, to: (m) => m.events.stop + 0.2, pace: 1.5, caption: "החיכוך עם המשטח (μ = 0.2) מאט את הקרונית עם הגוש. איזה מרחק היא עוברת עד שהיא נעצרת?",
@@ -43,12 +43,31 @@ export const spec = storySpec({
     P.circle(s.p.x, landed ? 0.55 : s.p.y + 0.1, 6, { fill: "runner" });
     if (!landed) {
       // the two parts of the velocity: horizontal stays, vertical grows
-      if (part <= 1) { P.arrowPx(s.p.x, s.p.y + 0.1, s.p.vx * 5, 0, { tone: "vel", label: "vx" }); P.arrowPx(s.p.x, s.p.y + 0.1, 0, -s.p.vy * 5, { tone: "vel", label: "vy" }); }
-      else P.arrowPx(s.p.x, s.p.y + 0.1, s.p.vx * 5, -s.p.vy * 5, { tone: "vel", label: "v" });
-    } else if (s.c.vx > 0.02) P.arrowPx(s.c.x, 1.2, s.c.vx * 18, 0, { tone: "vel", label: "V" });
-    if (part === 3 && s.c.vx > 0.02) P.arrowPx(s.c.x - 0.6, 0.35, -30, 0, { tone: "force", label: "f" });
+      if (part <= 1) {
+        P.arrowPx(s.p.x, s.p.y + 0.1, s.p.vx * 5, 0, { tone: "vel", label: "Vx" });
+        P.arrowPx(s.p.x, s.p.y + 0.1, 0, -s.p.vy * 5, { tone: "vel", label: "Vy" });
+        // part ב: the resultant velocity grows with Vy, and its direction tilts down
+        if (part === 1) {
+          P.path([[P.sx(s.p.x) + s.p.vx * 5, P.sy(s.p.y + 0.1)], [P.sx(s.p.x) + s.p.vx * 5, P.sy(s.p.y + 0.1) - s.p.vy * 5]], { tone: "idle", w: 1, dash: "3 3" });
+          P.arrowPx(s.p.x, s.p.y + 0.1, s.p.vx * 5, -s.p.vy * 5, { tone: "ask", w: 3, label: "V" });
+        }
+      }
+      else P.arrowPx(s.p.x, s.p.y + 0.1, s.p.vx * 5, -s.p.vy * 5, { tone: "vel", label: "V" });
+    } else if (s.c.vx > 0.02 && part !== 1) P.arrowPx(s.c.x, 1.2, s.c.vx * 18, 0, { tone: "vel", label: "V" });
+    if (part === 3 && s.c.vx > 0.02) { P.arrowPx(s.c.x - 0.6, 0.35, -30, 0, { tone: "force", label: "fk" }); P.mono(s.c.x - 0.6, 0.35, "W(fk) < 0", { tone: "force", size: 11, dxPx: -18, dyPx: -14, anchor: "middle" }); }
     if (part === 0 && landed) askWidth(P, 0, 8, 0, "d = ?", 40);
-    if (part === 1 && landed) askLabel(P, s.p.x, 0.6, "v = ?, θ = ?", -100, -30);
+    if (part === 1 && landed) askLabel(P, s.p.x, 0.6, "V = ?, θ = ?", -150, -60);
+    if (part === 1 && Math.abs(t - m.events.land) < 0.02) {
+      // the direction at the moment of impact: the angle with the horizontal (no value)
+      const st = m.state(m.events.land - 1e-6).p, x0 = P.sx(st.x), y0 = P.sy(0.55);
+      // the velocity arriving at the cart: the arrow ends at the lump, with the horizontal for the angle
+      const k = 6, tx = x0 - st.vx * k, ty = y0 + st.vy * k;
+      P.path([[tx - 10, y0], [x0 + 30, y0]], { tone: "idle", w: 1.2, dash: "4 3" });
+      P.path([[tx, ty], [tx, y0]], { tone: "idle", w: 1, dash: "3 3" });
+      P.arrowScreen(tx, ty, x0, y0, { tone: "ask", w: 4 });
+      P.textPx((tx + x0) / 2 - 12, (ty + y0) / 2 - 6, "V", { tone: "ask", size: 14, weight: 700 });
+      P.textPx(x0 - 34, y0 - 6, "θ", { tone: "ask", size: 14, weight: 700 });
+    }
     if (part === 2 && landed) askLabel(P, s.c.x, 1.2, "V = ?", 20, -20);
     if (part === 3 && t >= m.events.stop - 1e-9) askWidth(P, 8, s.c.x, 0, "d = ?", 40);
   },
