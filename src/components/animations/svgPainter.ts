@@ -15,6 +15,12 @@ export const TONES: Record<Tone, string> = {
   runner: "#2563eb",
 };
 const FILL_SOFT = "#e8f4ef";
+/** Blend two #rrggbb colors (f = share of the second). */
+function mix(a: string, b: string, f: number) {
+  const p = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * f).toString(16).padStart(2, "0")).join("");
+}
 const NS = "http://www.w3.org/2000/svg";
 type Attrs = Record<string, string | number>;
 
@@ -39,15 +45,24 @@ export function svgPainter(svg: SVGSVGElement, view: { x0: number; x1: number; y
     return e;
   };
   const defs = el("defs");
+  const add = (parent: Element, tag: string, attrs: Attrs) => { const e = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(attrs)) e.setAttribute(a, String(v)); parent.appendChild(e); return e; };
   for (const tone of Object.keys(TONES) as Tone[]) {
-    const mk = document.createElementNS(NS, "marker");
-    Object.entries({ id: `${uid}-${tone}`, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }).forEach(([a, v]) => mk.setAttribute(a, String(v)));
-    const p = document.createElementNS(NS, "path");
-    p.setAttribute("d", "M0,0 L10,5 L0,10 z");
-    p.setAttribute("fill", TONES[tone]);
-    mk.appendChild(p);
-    defs.appendChild(mk);
+    // a modern arrowhead: slightly swept back, rounded
+    const mk = add(defs, "marker", { id: `${uid}-${tone}`, viewBox: "0 0 12 12", refX: 9, refY: 6, markerWidth: 5.2, markerHeight: 5.2, orient: "auto-start-reverse" });
+    add(mk, "path", { d: "M1,1.2 L11,6 L1,10.8 L3.6,6 z", fill: TONES[tone], stroke: TONES[tone], "stroke-width": 1.2, "stroke-linejoin": "round" });
+    // bodies: a soft light-to-dark shading
+    const gr = add(defs, "radialGradient", { id: `${uid}-g-${tone}`, cx: "35%", cy: "30%", r: "75%" });
+    add(gr, "stop", { offset: "0%", "stop-color": mix(TONES[tone], "#ffffff", 0.45) });
+    add(gr, "stop", { offset: "100%", "stop-color": TONES[tone] });
   }
+  const bg = add(defs, "linearGradient", { id: `${uid}-bg`, x1: 0, y1: 0, x2: 0, y2: 1 });
+  add(bg, "stop", { offset: "0%", "stop-color": "#f4fbf8" });
+  add(bg, "stop", { offset: "100%", "stop-color": "#ffffff" });
+  const sh = add(defs, "filter", { id: `${uid}-sh`, x: "-30%", y: "-30%", width: "160%", height: "160%" });
+  add(sh, "feDropShadow", { dx: 0, dy: 1.6, stdDeviation: 1.6, "flood-color": "#133328", "flood-opacity": 0.22 });
+  el("rect", { x: 0, y: 0, width: view.w, height: view.h, fill: `url(#${uid}-bg)` });
+  const shade = (t: Tone) => `url(#${uid}-g-${t})`;
+  const shadow = `url(#${uid}-sh)`;
   const font = { mono: "var(--font-mono), ui-monospace, monospace", heb: "var(--font-hebrew), Arial, sans-serif" };
   const textPx = (x: number, y: number, text: string, o: { tone?: Tone; size?: number; anchor?: "start" | "middle" | "end"; heb?: boolean; weight?: number } = {}) => {
     const attrs: Attrs = { x, y, fill: col(o.tone, "text"), "font-size": Math.round((o.size ?? 13) * 1.2), "text-anchor": o.anchor ?? "middle", "font-family": o.heb ? font.heb : font.mono, "font-weight": o.weight ?? (o.heb ? 700 : 600) };
@@ -57,40 +72,45 @@ export function svgPainter(svg: SVGSVGElement, view: { x0: number; x1: number; y
   };
   const arrowScreen = (x1: number, y1: number, x2: number, y2: number, o: { tone?: Tone; w?: number; both?: boolean } = {}) => {
     const tone = o.tone ?? "force";
-    el("line", { x1, y1, x2, y2, stroke: TONES[tone], "stroke-width": o.w ?? 2.6, "marker-end": `url(#${uid}-${tone})`, ...(o.both ? { "marker-start": `url(#${uid}-${tone})` } : {}) });
+    el("line", { x1, y1, x2, y2, stroke: TONES[tone], "stroke-width": o.w ?? 3, "stroke-linecap": "round", "marker-end": `url(#${uid}-${tone})`, ...(o.both ? { "marker-start": `url(#${uid}-${tone})` } : {}) });
   };
 
   const P: Painter = {
     sx,
     sy,
-    line: (x1, y1, x2, y2, o = {}) => { el("line", { x1: sx(x1), y1: sy(y1), x2: sx(x2), y2: sy(y2), stroke: col(o.tone), "stroke-width": o.w ?? 2, ...(o.dash ? { "stroke-dasharray": o.dash } : {}) }); },
+    line: (x1, y1, x2, y2, o = {}) => { el("line", { x1: sx(x1), y1: sy(y1), x2: sx(x2), y2: sy(y2), stroke: col(o.tone), "stroke-width": o.w ?? 2, "stroke-linecap": "round", ...(o.dash ? { "stroke-dasharray": o.dash } : {}) }); },
     poly: (pts, o = {}) => {
       const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${sx(x)},${sy(y)}`).join(" ") + (o.close === false ? "" : " Z");
-      el("path", { d, fill: o.fill === undefined ? FILL_SOFT : col(o.fill), stroke: col(o.tone), "stroke-width": o.w ?? 1.8, ...(o.dash ? { "stroke-dasharray": o.dash } : {}) });
+      el("path", { d, fill: o.fill === undefined ? FILL_SOFT : col(o.fill), stroke: col(o.tone), "stroke-width": o.w ?? 1.8, "stroke-linejoin": "round", "stroke-linecap": "round", ...(o.dash ? { "stroke-dasharray": o.dash } : {}) });
     },
-    circle: (x, y, r, o = {}) => { el("circle", { cx: sx(x), cy: sy(y), r, fill: o.fill === undefined ? TONES.body : col(o.fill), stroke: o.tone ? TONES[o.tone] : "none", "stroke-width": o.w ?? 1.6, ...(o.dash ? { "stroke-dasharray": o.dash } : {}) }); },
+    circle: (x, y, r, o = {}) => {
+      const solid = o.fill === undefined || (o.fill !== "none" && !o.dash && !o.tone);
+      const fill = o.fill === undefined ? shade("body") : o.fill === "none" ? "none" : solid ? shade(o.fill) : col(o.fill);
+      el("circle", { cx: sx(x), cy: sy(y), r, fill, stroke: o.tone ? TONES[o.tone] : "none", "stroke-width": o.w ?? 1.6, ...(solid ? { filter: shadow } : {}), ...(o.dash ? { "stroke-dasharray": o.dash } : {}) });
+    },
     ring: (x, y, r, o = {}) => { el("circle", { cx: sx(x), cy: sy(y), r: r * k, fill: "none", stroke: col(o.tone), "stroke-width": o.w ?? 2, ...(o.dash ? { "stroke-dasharray": o.dash } : {}) }); },
     ground: (y, x1, x2) => {
-      el("line", { x1: sx(x1), y1: sy(y), x2: sx(x2), y2: sy(y), stroke: TONES.line, "stroke-width": 2 });
-      for (let x = sx(x1) + 10; x < sx(x2); x += 12) el("line", { x1: x, y1: sy(y), x2: x - 7, y2: sy(y) + 7, stroke: TONES.soft, "stroke-width": 1.2 });
+      // a soft floor band under a clean line
+      el("rect", { x: sx(x1), y: sy(y), width: sx(x2) - sx(x1), height: 9, rx: 3, fill: "#e2f2ea" });
+      el("line", { x1: sx(x1), y1: sy(y), x2: sx(x2), y2: sy(y), stroke: TONES.line, "stroke-width": 2.4, "stroke-linecap": "round" });
     },
     wall: (x, y1, y2, side) => {
-      el("line", { x1: sx(x), y1: sy(y1), x2: sx(x), y2: sy(y2), stroke: TONES.line, "stroke-width": 2.4 });
       const s = side === "left" ? -1 : 1;
-      for (let y = sy(y2) + 6; y < sy(y1); y += 10) el("line", { x1: sx(x), y1: y, x2: sx(x) + 7 * s, y2: y + 6, stroke: TONES.soft, "stroke-width": 1.2 });
+      el("rect", { x: s > 0 ? sx(x) : sx(x) - 8, y: sy(y2), width: 8, height: sy(y1) - sy(y2), rx: 2, fill: "#e2f2ea" });
+      el("line", { x1: sx(x), y1: sy(y1), x2: sx(x), y2: sy(y2), stroke: TONES.line, "stroke-width": 2.6, "stroke-linecap": "round" });
     },
     ball: (x, y, o = {}) => {
       const r = o.rPx ?? 7;
-      el("circle", { cx: sx(x), cy: sy(y) - r, r, fill: TONES[o.tone ?? "body"] });
+      el("circle", { cx: sx(x), cy: sy(y) - r, r, fill: shade(o.tone ?? "body"), filter: shadow });
       if (o.label) textPx(sx(x), sy(y) - 2 * r - 6, o.label, { tone: o.tone ?? "body", size: 12 });
     },
     block: (x, y, o = {}) => {
       const w = o.wPx ?? 30, h = o.hPx ?? 22, a = o.angle ?? 0;
       // (x, y) is the middle of the base when base is set, otherwise the center
       const cx = sx(x), cy = sy(y) - (o.base === false ? 0 : h / 2);
-      const g = el("g", { transform: `rotate(${(-a * 180) / Math.PI} ${sx(x)} ${sy(y)})` });
+      const g = el("g", { transform: `rotate(${(-a * 180) / Math.PI} ${sx(x)} ${sy(y)})`, filter: shadow });
       const r = document.createElementNS(NS, "rect");
-      Object.entries({ x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 3, fill: TONES[o.tone ?? "body"] }).forEach(([q, v]) => r.setAttribute(q, String(v)));
+      Object.entries({ x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 5, fill: shade(o.tone ?? "body") }).forEach(([q, v]) => r.setAttribute(q, String(v)));
       g.appendChild(r);
       if (o.label) {
         const tx = document.createElementNS(NS, "text");
@@ -101,17 +121,17 @@ export function svgPainter(svg: SVGSVGElement, view: { x0: number; x1: number; y
     },
     cart: (x, y, o = {}) => {
       const w = o.wPx ?? 44, cx = sx(x), b = sy(y);
-      el("rect", { x: cx - w / 2, y: b - 22, width: w, height: 15, rx: 3, fill: TONES[o.tone ?? "body"] });
-      for (const dx of [-w / 3, w / 3]) el("circle", { cx: cx + dx, cy: b - 4, r: 4, fill: "#ffffff", stroke: TONES.line, "stroke-width": 1.6 });
+      el("rect", { x: cx - w / 2, y: b - 22, width: w, height: 15, rx: 6, fill: shade(o.tone ?? "body"), filter: shadow });
+      for (const dx of [-w / 3, w / 3]) { el("circle", { cx: cx + dx, cy: b - 4, r: 4.5, fill: "#2a3b35" }); el("circle", { cx: cx + dx, cy: b - 4, r: 1.6, fill: "#ffffff" }); }
       if (o.label) textPx(cx, b - 11, o.label, { tone: "text", size: 11 });
     },
     person: (x, y, t, o = {}) => {
       const c = TONES[o.tone ?? "runner"], px = sx(x), b = sy(y), sw = o.moving ? Math.sin(t * 40) * 7 : 0;
-      el("circle", { cx: px, cy: b - 34, r: 6, fill: "none", stroke: c, "stroke-width": 2.2 });
-      el("line", { x1: px, y1: b - 28, x2: px, y2: b - 12, stroke: c, "stroke-width": 2.2 });
-      el("line", { x1: px, y1: b - 12, x2: px - 6 - sw, y2: b, stroke: c, "stroke-width": 2.2 });
-      el("line", { x1: px, y1: b - 12, x2: px + 6 + sw, y2: b, stroke: c, "stroke-width": 2.2 });
-      el("line", { x1: px - 8, y1: b - 22 + sw * 0.4, x2: px + 8, y2: b - 22 - sw * 0.4, stroke: c, "stroke-width": 2.2 });
+      el("circle", { cx: px, cy: b - 34, r: 6, fill: c });
+      el("line", { x1: px, y1: b - 28, x2: px, y2: b - 12, stroke: c, "stroke-width": 2.6, "stroke-linecap": "round" });
+      el("line", { x1: px, y1: b - 12, x2: px - 6 - sw, y2: b, stroke: c, "stroke-width": 2.6, "stroke-linecap": "round" });
+      el("line", { x1: px, y1: b - 12, x2: px + 6 + sw, y2: b, stroke: c, "stroke-width": 2.6, "stroke-linecap": "round" });
+      el("line", { x1: px - 8, y1: b - 22 + sw * 0.4, x2: px + 8, y2: b - 22 - sw * 0.4, stroke: c, "stroke-width": 2.6, "stroke-linecap": "round" });
     },
     spring: (x1, y1, x2, y2, o = {}) => {
       const a = [sx(x1), sy(y1)], b = [sx(x2), sy(y2)];
@@ -166,7 +186,7 @@ export function svgPainter(svg: SVGSVGElement, view: { x0: number; x1: number; y
       textPx(o.xPx + 4, o.yPx - 10, o.yLabel, { tone: "line", size: 11, anchor: "start" });
       return { gx, gy };
     },
-    path: (pts, o = {}) => { el("path", { d: pts.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" "), fill: "none", stroke: col(o.tone, "body"), "stroke-width": o.w ?? 2.2, ...(o.dash ? { "stroke-dasharray": o.dash } : {}) }); },
+    path: (pts, o = {}) => { el("path", { d: pts.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" "), fill: "none", stroke: col(o.tone, "body"), "stroke-width": o.w ?? 2.2, "stroke-linecap": "round", "stroke-linejoin": "round", ...(o.dash ? { "stroke-dasharray": o.dash } : {}) }); },
     textPx,
     arrowScreen,
   };
