@@ -5,13 +5,15 @@ import { disk } from "./_space";
 /**
  * 1991 q5: two satellites around the same star, at V and 2V. The ratios of the radii and of the periods are what is
  * asked, so the two orbits are never drawn next to each other (their sizes or lap times would give the answers).
- * One orbit shows the relation that holds for each satellite. In part ג a meteorite doubles the speed, and the
+ * Both orbits are shown schematically (labelled not to scale). In part ג a meteorite doubles the speed, and the
  * picture stops at the hit: the path after it is what is asked.
  */
 const gm = 1, r = 8;
 const T = 2 * Math.PI * Math.sqrt(r ** 3 / gm);
 const HIT = 0.25; // laps
 const pace = 8 / T;
+// the second orbit is drawn SCHEMATICALLY (not to scale): its radius and speed are not the real ratios
+const r2 = 5.2, T2 = 0.7 * T;
 
 export const spec = spinMotion({
   id: "bagrut-1991-q5",
@@ -31,6 +33,11 @@ export const spec = spinMotion({
   draw: (P: Painter, c, _m, t, part) => {
     disk(P, 0, 0, 1);
     P.ring(0, 0, r, { tone: "idle", w: 1, dash: "5 5" });
+    // the second satellite's orbit, schematic: both orbits stay visible
+    P.ring(0, 0, r2, { tone: "idle", w: 1, dash: "5 5" });
+    const a2 = (2 * Math.PI * t) / T2;
+    P.circle(r2 * Math.cos(a2), r2 * Math.sin(a2), 5, { fill: "runner" });
+    P.heb(-21, 4.4, "השרטוט אינו בקנה מידה", { tone: "text", size: 12, anchor: "end" });
     const hit = part === 2 && t >= HIT * T - 1e-6;
     const sx = P.sx(c.x), sy = P.sy(c.z);
     const speed = Math.hypot(c.vx, c.vz);
@@ -49,12 +56,11 @@ export const spec = spinMotion({
     const ax = sx - ux * 20, ay = sy - uy * 20;
     P.arrowScreen(ax, ay, ax + ix * 34, ay + iy * 34, { tone: "text", w: 1.5 });
     P.textPx(ax + ix * 34 - ux * 12, ay + iy * 34 - uy * 12 + 5, "+", { tone: "text", size: 14, weight: 700 });
-    P.heb(-21, -7.6, "הציר הרדיאלי חיובי:", { tone: "text", size: 12, anchor: "end" });
-    P.heb(-21, -9.4, "תמיד לכיוון מרכז המעגל", { tone: "text", size: 12, anchor: "end" });
+    P.heb(-21, -7.2, "הציר הרדיאלי חיובי:", { tone: "text", size: 12, anchor: "end" });
+    P.heb(-21, -8.6, "תמיד לכיוון מרכז המעגל", { tone: "text", size: 12, anchor: "end" });
     // the data
-    P.heb(-21, 8.6, part === 2 ? "לוויין 1 בלבד" : "לוויין 1: מהירות V", { tone: "text", size: 13, anchor: "end" });
+    P.heb(-21, 8.6, part === 2 ? "לוויין 1: המטאוריט פוגע בו" : "לוויין 1: מהירות V", { tone: "text", size: 13, anchor: "end" });
     if (part < 2) P.heb(-21, 6.6, "לוויין 2: מהירות 2V", { tone: "text", size: 13, anchor: "end" });
-    if (part < 2) P.heb(-21, 3.8, "(מוצג מסלול של לוויין אחד)", { tone: "text", size: 11, anchor: "end" });
     // what is asked, in one free spot on the right
     const ask = (text: string, row = 0) => P.textPx(P.sx(11.5), P.sy(4) + row * 24, text, { tone: "ask", size: 15, anchor: "start", weight: 700 });
     if (part === 0) ask("r1 / r2 = ?");
