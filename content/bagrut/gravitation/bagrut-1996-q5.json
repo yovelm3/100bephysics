@@ -68,12 +68,12 @@
         {
           "what": "התאוצה הפוכה לריבוע המרחק",
           "why": "המרחק מהמרכז הוא הרדיוס ועוד הגובה מהסעיף הקודם",
-          "tex": "g_h = g\\left(\\frac{R}{R + h}\\right)^2 = 9.8\\left(\\frac{6.4 \\times 10^6}{7.3 \\times 10^6}\\right)^2 \\approx 7.5\\,\\text{m/s}^2",
+          "tex": "g_h = g\\left(\\frac{R}{R + h}\\right)^2 = 9.8\\left(\\frac{6.4 \\times 10^6}{7.3 \\times 10^6}\\right)^2 \\approx 7.53\\,\\text{m/s}^2",
           "eq": "g^* = \\frac{GM}{r^2}"
         }
       ],
-      "finalAnswer": "$\\approx 7.5\\,\\text{m/s}^2$",
-      "keyAnswer": "7.51 m/s^2"
+      "finalAnswer": "$\\approx 7.53\\,\\text{m/s}^2$",
+      "keyAnswer": "7.53 m/s^2"
     },
     {
       "label": "ג",
@@ -104,16 +104,16 @@
         {
           "what": "פותרים",
           "why": "מכפלת הקבוע במסה שווה לתאוצת הכובד על הפנים כפול ריבוע הרדיוס",
-          "tex": "GM = 9.8 \\cdot (6.4 \\times 10^6)^2 \\approx 4.01 \\times 10^{14},\\qquad r_2 \\approx 1.09 \\times 10^7\\,\\text{m}"
+          "tex": "GM = 9.8 \\cdot (6.4 \\times 10^6)^2 \\approx 4.01 \\times 10^{14},\\qquad r_2 \\approx 1.085 \\times 10^7\\,\\text{m}"
         },
         {
           "what": "הגובה",
           "why": "מהמרחק מהמרכז מחסירים את הרדיוס",
-          "tex": "H = r_2 - R \\approx 4.47 \\times 10^6\\,\\text{m}"
+          "tex": "H = r_2 - R \\approx 4.45 \\times 10^6\\,\\text{m}"
         }
       ],
-      "finalAnswer": "$\\approx 4.47 \\times 10^6\\,\\text{m}$",
-      "keyAnswer": "4.47×10^6 m"
+      "finalAnswer": "$\\approx 4.45 \\times 10^6\\,\\text{m}$",
+      "keyAnswer": "4.45×10^6 m"
     },
     {
       "label": "ד1",
@@ -142,7 +142,7 @@
         {
           "what": "פותרים",
           "why": "מציבים את התאוצה של הטיל ואת תאוצת הכבידה מהסעיף השני",
-          "tex": "F_{sp} = 2\\,(20 + 7.5) = 55\\,\\text{N}"
+          "tex": "F_{sp} = 2\\,(20 + 7.53) = 55\\,\\text{N}"
         }
       ],
       "finalAnswer": "$\\approx 55\\,\\text{N}$",
