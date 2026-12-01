@@ -23,18 +23,23 @@ export const spec = storySpec({
   answers: { landB: [5, 1e-9], landA: [4, 1e-9] },
   parts: [
     { to: (m) => m.events.landB, pace: 0.8, caption: "הגרף מתאר את המהירות של אחד הכדורים (הכיוון החיובי כלפי מטה). של איזה כדור?" },
-    { to: (m) => m.events.landB, pace: 0.8, caption: "לפי הגרף: מה גובה המגדל?" },
-    { to: () => 2, pace: 0.8, caption: "מה המרחק האנכי בין כדור A לכדור B ברגע t = 2 s?" },
-    { to: (m) => m.events.landB, pace: 0.8, caption: "מוסיפים את הגרפים של שני הכדורים האחרים. מה המשמעות של כל אחד מהערכים המסומנים?" },
-    { to: (m) => m.events.landB, pace: 0.8, caption: "עכשיו פועל על כל כדור חיכוך קבוע עם האוויר. האם כדור A פוגע בקרקע מהר יותר מכדור B?" },
+    { to: (m) => m.events.landB, holds: (m) => [{ at: m.events.landB, label: "כדור B פוגע בקרקע: מכאן נמדד הגובה" }], pace: 0.8, caption: "לפי הגרף: מה גובה המגדל?" },
+    { to: () => 2, holds: (m) => [{ at: m.events.t2, label: "t = 2 s: מודדים את המרחק ברגע הזה" }], pace: 0.8, caption: "מה המרחק האנכי בין כדור A לכדור B ברגע t = 2 s?" },
+    { to: (m) => m.events.landB, holds: (m) => [{ at: m.events.landB, label: "שלושת הכדורים על הקרקע" }], pace: 0.8, caption: "מוסיפים את הגרפים של שני הכדורים האחרים. מה המשמעות של כל אחד מהערכים המסומנים?" },
+    { to: (m) => m.events.landB, holds: (m) => [{ at: m.events.landA, label: "כדור A פגע בקרקע, כדור B עדיין באוויר" }], pace: 0.8, caption: "עכשיו פועל על כל כדור חיכוך קבוע עם האוויר. האם כדור A פוגע בקרקע מהר יותר מכדור B?" },
   ],
   draw: (P, m, t, part) => {
     // the question's graph: B's velocity, down positive
-    const G = P.graph({ xPx: 60, yPx: 40, wPx: 300, hPx: 240, tMax: 5.5, vMin: -10, vMax: 50, xLabel: "t (s)", yLabel: "v (m/s)" });
+    const G = P.graph({ xPx: 60, yPx: 40, wPx: 300, hPx: 240, tMax: 5.5, vMin: -10, vMax: 60, xLabel: "t (s)", yLabel: "V (m/s)" });
     P.path([[G.gx(0), G.gy(-5)], [G.gx(5), G.gy(45)]], { tone: "body", w: 2.4 });
     for (const tt of [1, 2, 3, 4, 5]) P.textPx(G.gx(tt), G.gy(0) + 13, String(tt), { tone: "data", size: 10 });
     for (const vv of [-10, 10, 20, 30, 40, 50]) P.textPx(56, G.gy(vv) + 4, String(vv), { tone: "data", size: 10, anchor: "end" });
     if (part === 0) askLabel(P, -100, 80, "A? B? C?", 0, 0);
+    if (part >= 3) {
+      // the two other balls' graphs, added to the same axes (no areas or values marked)
+      P.path([[G.gx(0), G.gy(5)], [G.gx(5), G.gy(55)]], { tone: "soft", w: 2 });
+      P.path([[G.gx(0), G.gy(0)], [G.gx(5), G.gy(50)]], { tone: "soft", w: 2 });
+    }
     // the tower and the balls
     P.ground(0, -20, 55);
     P.poly([[16, 0], [40, 0], [40, H], [16, H]]);
@@ -47,8 +52,8 @@ export const spec = storySpec({
       if (part === 4 && Math.abs(q.vy) > 0.3) P.arrowPx(q.x + 3, q.y + 2, 0, Math.sign(q.vy) * 18, { tone: "ask" });
     }
     if (part === 1) askSpan(P, 46, 0, H, "H = ?", 8);
-    if (part === 2 && t >= 2 - 1e-9) askSpan(P, -16, s.a.y, s.b.y, "Δy = ?", -14);
-    if (part === 3) askLabel(P, -100, 80, "(1) (2) (3) ?", 0, 0);
-    if (part === 4 && t >= m.events.landB - 1e-9) askLabel(P, 0, 0, "vA ? vB", 0, -40);
+    if (part === 2 && t >= 2 - 1e-9) askSpan(P, -40, s.a.y, s.b.y, "Δy = ?", -14);
+    if (part === 3) askLabel(P, -120, 14, "(1) (2) (3) ?", 0, 0);
+    if (part === 4 && t >= m.events.landB - 1e-9) askLabel(P, 0, 0, "VA ? VB", 0, -40);
   },
 });

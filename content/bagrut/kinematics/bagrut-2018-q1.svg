@@ -43,7 +43,7 @@
 <line x1="76" y1="40" x2="84" y2="40" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
 <text class="dim" x="72" y="44" text-anchor="end">50</text>
 <text class="label" x="496" y="205" text-anchor="end">t (s)</text>
-<text class="label" x="90" y="34" text-anchor="start">v (m/s)</text>
+<text class="label" x="90" y="34" text-anchor="start">V (m/s)</text>
 <polyline points="80,232.5 443.6,57.5" fill="none" stroke="var(--d-body)" stroke-width="2.6" stroke-linejoin="round"/>
 <circle cx="80" cy="232.5" r="3" fill="var(--d-label)" stroke="none" stroke-width="2"/>
 <circle cx="152.7" cy="197.5" r="3" fill="var(--d-label)" stroke="none" stroke-width="2"/>
