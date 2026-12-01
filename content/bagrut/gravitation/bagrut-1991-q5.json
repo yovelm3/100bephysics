@@ -13,7 +13,7 @@
   "status": "published",
   "needsReview": false,
   "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nמה לבדוק: רק לאשר.",
-  "stem": "לוויין אחד נע סביב כוכב במסלול מעגלי במהירות $v$. לוויין שני נע סביב אותו כוכב במסלול מעגלי במהירות $2v$.",
+  "stem": "לוויין אחד נע סביב כוכב במסלול מעגלי במהירות $V$. לוויין שני נע סביב אותו כוכב במסלול מעגלי במהירות $2V$.",
   "figure": null,
   "authorNote": null,
   "concepts": [
@@ -38,15 +38,37 @@
       ],
       "solution": [
         {
+          "explain": "לכל לוויין תנועה מעגלית קצובה. מערכת צירים בתנועה מעגלית: הציר הרדיאלי חיובי תמיד לכיוון מרכז המעגל. את משוואת הכוחות כותבים ללוויין שמהירותו $u$ ורדיוס מסלולו $r$, והיא נכונה לכל אחד משני הלוויינים."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על לוויין במסלול מעגלי: כוח הכבידה בלבד, לכיוון מרכז המעגל, שנמצא משמאל ללוויין. הכיוון החיובי של הציר הרדיאלי לכיוון המרכז\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"102\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"84\" y=\"156\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"86\" y1=\"242\" x2=\"46\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"34\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">ציר רדיאלי: תמיד לכיוון מרכז המעגל</text>\n</svg>\n",
+          "caption": "תרשים כוחות על לוויין (המרכז משמאלו)"
+        },
+        {
           "what": "משוואת כוחות בכיוון המרכז",
-          "why": "כוח הכבידה נותן את התאוצה אל המרכז. המסה של הלוויין מצטמצמת",
-          "tex": "\\frac{GMm}{r^2} = m\\frac{v^2}{r} \\;\\Rightarrow\\; r = \\frac{GM}{v^2}",
-          "eq": "F = \\frac{GMm}{r^2},\\qquad a_R = \\frac{v^2}{r}"
+          "why": "החוק השני של ניוטון: הכיוון של המהירות משתנה, ולכן יש תאוצה אל המרכז. בכיוון החיובי פועל כוח הכבידה. נגד הכיוון החיובי לא פועל כוח, ולכן מחסרים אפס",
+          "tex": "F_G - 0 = m a_R \\;\\Rightarrow\\; \\frac{GMm}{r^2} = m\\frac{u^2}{r}",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "מסת הלוויין מופיעה בשני האגפים, ולכן היא מצטמצמת והתוצאה לא תלויה בה",
+          "tex": "\\frac{GM}{r^2} = \\frac{u^2}{r}"
+        },
+        {
+          "what": "מבודדים את הרדיוס",
+          "why": "כופלים בריבוע הרדיוס ומחלקים בריבוע המהירות. הכוכב אותו כוכב, ולכן המונה זהה לשני הלוויינים",
+          "tex": "r = \\frac{GM}{u^2}"
+        },
+        {
+          "what": "מציבים לכל לוויין",
+          "why": "לראשון המהירות הנתונה, ולשני מהירות כפולה",
+          "tex": "r_1 = \\frac{GM}{V^2} \\qquad r_2 = \\frac{GM}{(2V)^2} = \\frac{GM}{4V^2}"
         },
         {
           "what": "היחס",
           "why": "הרדיוס הפוך לריבוע המהירות. לראשון מהירות קטנה יותר",
-          "tex": "\\frac{r_1}{r_2} = \\left(\\frac{2v}{v}\\right)^2 = 4"
+          "tex": "\\frac{r_1}{r_2} = \\left(\\frac{2V}{V}\\right)^2 = 4"
         }
       ],
       "finalAnswer": "ללוויין הראשון, פי $4$",
@@ -67,14 +89,14 @@
       "solution": [
         {
           "what": "זמן המחזור",
-          "why": "היקף המסלול חלקי המהירות",
-          "tex": "T = \\frac{2\\pi r}{v}",
+          "why": "בזמן מחזור אחד הלוויין עובר את היקף המסלול במהירות שגודלה קבוע",
+          "tex": "T = \\frac{2\\pi r}{u}",
           "eq": "v = \\frac{2\\pi r}{T}"
         },
         {
           "what": "היחס",
-          "why": "לראשון רדיוס גדול פי ארבעה ומהירות קטנה פי שניים",
-          "tex": "\\frac{T_1}{T_2} = \\frac{r_1}{r_2} \\cdot \\frac{v_2}{v_1} = 4 \\cdot 2 = 8"
+          "why": "לפי הסעיף הראשון, לראשון רדיוס גדול פי ארבעה. המהירות שלו קטנה פי שניים",
+          "tex": "\\frac{T_1}{T_2} = \\frac{r_1}{r_2} \\cdot \\frac{2V}{V} = 4 \\cdot 2 = 8"
         },
         {
           "what": "בדיקה: החוק השלישי של קפלר",
@@ -103,19 +125,39 @@
       ],
       "solution": [
         {
+          "explain": "מיד אחרי הפגיעה הלוויין עדיין באותו מרחק מהכוכב, ופועל עליו רק כוח הכבידה. לפי החוק השני של ניוטון יש לו תאוצה. השאלה אם ישתחרר נבדקת באנרגיה, כשאפס האנרגיה הפוטנציאלית באינסוף."
+        },
+        {
           "what": "מהירות המילוט במרחק הזה",
-          "why": "במהירות המילוט האנרגיה הכוללת אפס. מציבים את הקשר מהסעיף הראשון",
-          "tex": "\\tfrac{1}{2}m v_e^2 - \\frac{GMm}{r_1} = 0 \\;\\Rightarrow\\; v_e = \\sqrt{\\frac{2GM}{r_1}} = \\sqrt{2}\\,v",
+          "why": "זו המהירות הקטנה ביותר שמאפשרת להגיע לאינסוף, ולכן בה האנרגיה הכוללת אפס. מסת הלוויין מצטמצמת",
+          "tex": "\\tfrac{1}{2}m V_e^2 - \\frac{GMm}{r_1} = 0 \\;\\Rightarrow\\; V_e = \\sqrt{\\frac{2GM}{r_1}}",
           "eq": "U = -\\frac{GMm}{r}"
+        },
+        {
+          "what": "מציבים את הקשר מהסעיף הראשון",
+          "why": "לפני הפגיעה המסלול מעגלי, ולכן הקשר בין הרדיוס למהירות מתקיים",
+          "tex": "GM = V^2 r_1 \\;\\Rightarrow\\; V_e = \\sqrt{2}\\,V"
         },
         {
           "what": "משווים",
           "why": "המהירות החדשה גדולה ממהירות המילוט",
-          "tex": "2v > \\sqrt{2}\\,v"
+          "tex": "2V > \\sqrt{2}\\,V"
+        },
+        {
+          "what": "בדיקה באנרגיה הכוללת",
+          "why": "אנרגיה כוללת חיובית אומרת שהלוויין מגיע לאינסוף ועדיין נשארת לו מהירות. הוא נע בכיוון המשיק, ולכן לא מתקרב לכוכב",
+          "tex": "E = \\tfrac{1}{2}m(2V)^2 - mV^2 = mV^2 > 0 \\;\\checkmark",
+          "check": true
         }
       ],
-      "finalAnswer": "כן: $2v$ גדולה ממהירות המילוט, $\\sqrt{2}v$",
-      "keyAnswer": "כן"
+      "finalAnswer": "כן: $2V$ גדולה ממהירות המילוט, $\\sqrt{2}\\,V$",
+      "keyAnswer": "כן",
+      "rubric": [
+        "אחרי הפגיעה המרחק מהכוכב עדיין רדיוס המסלול, והמהירות כפולה ובכיוון המשיק",
+        "מהירות המילוט במרחק הזה נמצאת מאנרגיה כוללת אפס, והיא שורש שתיים כפול המהירות המקורית",
+        "המהירות החדשה גדולה ממהירות המילוט, כלומר האנרגיה הכוללת חיובית",
+        "המסקנה: הלוויין ישתחרר ולא יחזור"
+      ]
     }
   ]
 }
