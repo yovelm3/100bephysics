@@ -20,11 +20,11 @@ export const spec = storySpec({
   order: ["throw2", "pass", "land1", "land2"],
   answers: { pass: [29 / 28, 1e-9], land1: [2, 1e-9], land2: [2.9, 1e-9] },
   parts: [
-    { to: (m) => m.events.land1, pace: 1.5, caption: "אבן 1 נזרקת כלפי מעלה ברגע t = 0. איפה היא נמצאת בכל רגע?" },
-    { to: (m) => m.events.land2, pace: 1.5, caption: "אבן 2 נזרקת מאותה נקודה אחרי זמן T. איפה היא נמצאת בכל רגע מהרגע הזה?" },
-    { to: (m) => m.events.pass, pace: 1.5, hideClock: true, caption: "אבן 2 מהירה יותר ומשיגה את אבן 1. מתי היא חולפת על פניה?" },
-    { to: (m) => m.events.land2, pace: 1.5, hideClock: true, caption: "שתי האבנים חוזרות לקרקע. כמה זמן אחרי הראשונה נוחתת השנייה?" },
-    { to: (m) => m.events.land2, pace: 1.5, caption: "איך נראים גרפי המקום של שתי האבנים, באותה מערכת צירים?" },
+    { to: (m) => m.events.land1, pace: 1.5, caption: "אבן 1 נזרקת כלפי מעלה ברגע t = 0. איפה היא נמצאת בכל רגע?", holds: () => [{ at: T, label: "אבן 2 עוד על הקרקע, לא נזרקה" }] },
+    { to: (m) => m.events.land2, pace: 1.5, caption: "אבן 2 נזרקת מאותה נקודה אחרי זמן T. איפה היא נמצאת בכל רגע מהרגע הזה?", holds: () => [{ at: T, label: "רגע הזריקה של אבן 2: מכאן הזמן שלה מתחיל" }] },
+    { to: (m) => m.events.pass, pace: 1.5, hideClock: true, caption: "אבן 2 מהירה יותר ומשיגה את אבן 1. מתי היא חולפת על פניה?", holds: (m) => [{ at: m.events.pass, label: "שתי האבנים באותו גובה ברגע הזה" }] },
+    { to: (m) => m.events.land2, pace: 1.5, hideClock: true, caption: "שתי האבנים חוזרות לקרקע. כמה זמן אחרי הראשונה נוחתת השנייה?", holds: (m) => [{ at: m.events.land1, label: "אבן 1 על הקרקע, אבן 2 עוד באוויר" }] },
+    { to: (m) => m.events.land2, pace: 1.5, caption: "איך נראים גרפי המקום של שתי האבנים, באותה מערכת צירים?", holds: (m) => [{ at: m.events.pass, label: "שתי הפרבולות נחתכות ברגע הזה" }] },
   ],
   draw: (P, m, t, part) => {
     P.ground(0, -5.5, 7.5);
@@ -32,10 +32,10 @@ export const spec = storySpec({
     const s = m.state(t);
     P.ball(s.a.x, s.a.y, { label: "1" });
     if (t >= T - 1e-9 || part !== 0) P.ball(s.b.x, s.b.y, { tone: "b2", label: "2" });
-    if (part === 0) askLabel(P, -3, s.a.y, "y₁(t) = ?", -90, 4);
-    if (part === 1 && t >= T) askLabel(P, -3, s.b.y, "y₂(t) = ?", -90, 4);
+    if (part === 0) askLabel(P, -3, s.a.y, "y₁(t) = ?", -120, -22);
+    if (part === 1 && t >= T) askLabel(P, -3, s.b.y, "y₂(t) = ?", -120, -22);
     if (part === 2 && t >= m.events.pass - 1e-9) askLabel(P, 0.6, s.b.y, "t = ?", 16, 0);
-    if (part === 3 && t >= m.events.land2 - 1e-9) askLabel(P, 0, 0, "Δt = ?", 30, -16);
+    if (part === 3 && t >= m.events.land2 - 1e-9) askLabel(P, 2.6, 0, "Δt = ?", 0, -34);
     if (part === 4) askLabel(P, 2, 6, "y₁(t), y₂(t) ?", 0, 0);
   },
 });
