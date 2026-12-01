@@ -125,25 +125,25 @@ export const spec: AnimSpec = {
   parts: [
     { to: (mm) => mm.events.F, pace: 1, caption: "הגוף יוצא מ-A ונע עד F. אילו סוגי אנרגיה יש לו בכל נקודה? שימו לב לגובה, למהירות ולקפיץ בכל אחת.",
       holds: (mm) => [
-        { at: mm.events.B, label: "B: הנקודה הנמוכה, על המישור MN", where: [Bx, 0] },
-        { at: mm.events.C1, label: "C: בגובה h, ועדיין בתנועה", where: [0, hC] },
-        { at: mm.events.D, label: "D: מגיע לקפיץ הרפוי", where: [X(L), hC] },
-        { at: mm.events.F, label: "F: עצירה רגעית, הקפיץ מכווץ ביותר", where: [X(L + 0.1), hC] },
+        { at: mm.events.B, label: "B: הנקודה הנמוכה, על המישור MN" },
+        { at: mm.events.C1, label: "C: בגובה h, ועדיין בתנועה" },
+        { at: mm.events.D, label: "D: מגיע לקפיץ הרפוי" },
+        { at: mm.events.F, label: "F: עצירה רגעית, הקפיץ מכווץ ביותר" },
       ] },
     { to: (mm) => mm.events.C1, pace: 1, caption: "מ-A ל-C בלי חיכוך: אנרגיית הגובה הופכת לאנרגיה קינטית ובחזרה. מה המהירות ב-C?",
-      holds: (mm) => [{ at: mm.events.B, label: "B: כל אנרגיית הגובה הפכה לקינטית", where: [Bx, 0] }, { at: mm.events.C1, label: "הגוף בנקודה C", where: [0, hC] }] },
+      holds: (mm) => [{ at: mm.events.B, label: "B: כל אנרגיית הגובה הפכה לקינטית" }, { at: mm.events.C1, label: "הגוף בנקודה C" }] },
     { to: (mm) => mm.events.D, pace: 1, caption: "על הקטע CD פועל חיכוך (μ = 0.3) נגד התנועה, ולוקח אנרגיה. מה המהירות בנקודה D?",
-      holds: (mm) => [{ at: mm.events.C1, label: "מתחיל הקטע המחוספס", where: [0, hC] }, { at: mm.events.D, label: "סוף הקטע המחוספס", where: [X(L), hC] }] },
+      holds: (mm) => [{ at: mm.events.C1, label: "מתחיל הקטע המחוספס" }, { at: mm.events.D, label: "סוף הקטע המחוספס" }] },
     { from: (mm) => mm.events.D - 0.05, to: (mm) => mm.events.F + 0.05, pace: 6, caption: "הקפיץ דוחף יותר ויותר ככל שהוא מתכווץ, עד שהגוף נעצר ב-F. מה קבוע הקפיץ?",
-      holds: (mm) => [{ at: mm.events.F, label: "עצירה רגעית: המהירות אפס", where: [X(L + 0.1), hC] }] },
+      holds: (mm) => [{ at: mm.events.F, label: "עצירה רגעית: המהירות אפס" }] },
     { from: (mm) => mm.events.F, to: (mm) => mm.events.top + 0.05, pace: 1, caption: "הגוף חוזר: החיכוך על CD שוב נגד התנועה. אחר כך הוא עולה במסילה החלקה. לאיזה גובה הוא מגיע?",
       holds: (mm) => [
-        { at: mm.events.out, label: "עוזב את הקפיץ", where: [X(L), hC] },
-        { at: mm.events.C, label: "חוזר לחלק החלק", where: [0, hC] },
-        { at: mm.events.top, label: "עצירה רגעית: הגובה המרבי", where: [mm.state(mm.events.top).b.x, mm.state(mm.events.top).b.y] },
+        { at: mm.events.out, label: "עוזב את הקפיץ" },
+        { at: mm.events.C, label: "חוזר לחלק החלק" },
+        { at: mm.events.top, label: "עצירה רגעית: הגובה המרבי" },
       ] },
     { from: (mm) => mm.events.D - 0.05, to: (mm) => mm.events.F + 0.05, pace: 6, caption: "קפיץ קשה יותר, באותו אורך. מה משתנה בכיווץ, ומה קורה לגובה שאליו הגוף יעלה?",
-      holds: (mm) => [{ at: mm.events.F, label: "הכיווץ המרבי", where: [X(L + 0.1), hC] }] },
+      holds: (mm) => [{ at: mm.events.F, label: "הכיווץ המרבי" }] },
   ],
   draw: (P, mm, t, part) => {
     P.poly(pts.filter((_, i) => i % 10 === 0 || i === N), { close: false, fill: "none", tone: "line", w: 2.4 });
@@ -155,16 +155,21 @@ export const spec: AnimSpec = {
     const springStart = Math.max(X(L), bx) + 0.06;
     P.spring(springStart, hC + 0.16, wallX, hC + 0.16, { coils: 9, ampPx: 9 });
     P.block(bx, by, { wPx: 20, hPx: 18 });
-    for (const [l, lx, ly, dy] of [["A", Ax, H, -12], ["B", Bx, 0, 16], ["C", 0, hC, 16], ["D", X(L), hC, 16], ["F", X(L + 0.1), hC, 30]] as const) P.mono(lx, ly, l, { tone: "data", size: 12, dyPx: dy });
+    // point letters sit where the block never covers them: A beside the start, the others under the track
+    for (const [l, lx, ly, dx, dy] of [["A", Ax, H, -18, 0], ["B", Bx, 0, 0, 16], ["C", 0, hC, 0, 16], ["D", X(L), hC, 0, 16], ["F", X(L + 0.1), hC, 0, 30]] as const) P.mono(lx, ly, l, { tone: "data", size: 12, dxPx: dx, dyPx: dy });
     P.line(-2.9, 0, wallX, 0, { tone: "idle", w: 1, dash: "4 4" }); P.mono(-2.9, 0, "MN", { tone: "data", size: 10, dyPx: 14, anchor: "start" });
     // data where it acts
-    if (part <= 1) { P.dim(Ax - 0.25, 0, Ax - 0.25, H, "H = 3 m", { offPx: 0 }); P.dim(-0.15, 0, -0.15, hC, "h = 1 m", { offPx: 0 }); }
+    if (part <= 1) { P.dim(Ax - 0.25, 0, Ax - 0.25, H, "H = 3 m", { offPx: 0 }); P.dim(0.25, 0, 0.25, hC, "h = 1 m", { offPx: 0 }); }
     if (part === 2 || part === 4) { P.mono(L / 2, hC, "μ = 0.3", { tone: "data", size: 11, dyPx: 18 }); P.mono(L / 2, hC, "1 m", { tone: "data", size: 10, dyPx: 32 }); }
-    if (part === 3 || part === 5) { P.dim(X(L), hC - 0.5, X(L + 0.1), hC - 0.5, "DF = 0.1 m", { offPx: 0 }); P.mono(1.6, hC, "1.5 kg", { tone: "data", size: 10, dyPx: -40 }); }
+    if (part === 3 || part === 5) { P.dim(X(L), hC - 0.72, X(L + 0.1), hC - 0.72, "DF = 0.1 m", { offPx: 0 }); P.mono(2.2, hC, "1.5 kg", { tone: "data", size: 10, dyPx: 18 }); }
     if (Math.abs(v) > 0.05) { const sp = Math.hypot(b.vx, b.vy) || 1; P.arrowPx(bx, by + 0.35, (b.vx / sp) * Math.abs(v) * 6, (-b.vy / sp) * Math.abs(v) * 6, { tone: "vel", label: "V" }); }
     // friction against the motion on CD, and the spring's push beyond D
     if ((part === 2 || part === 4) && x >= 0 && x < L && Math.abs(v) > 0.05) P.arrowPx(bx, hC + 0.12, -Math.sign(v) * 26, 0, { tone: "force", label: "fk" });
-    if ((part === 3 || part === 5) && x > L) P.arrowPx(bx + 0.08, hC + 0.12, -(10 + 400 * (x - L)), 0, { tone: "force", label: "F" });
+    if ((part === 3 || part === 5) && x > L) {
+      const len = 10 + 400 * (x - L);
+      P.arrowPx(bx + 0.08, hC + 0.12, -len, 0, { tone: "force" });
+      P.mono(bx + 0.08, hC + 0.12, "Fsp", { tone: "force", size: 13, dxPx: -len - 7, dyPx: 5, anchor: "end", weight: 700 });
+    }
     // where the energy goes (parts ב and ד): bars, no numbers
     if (part === 1 || part === 2 || part === 4) {
       const ev = mm.events;
@@ -172,10 +177,10 @@ export const spec: AnimSpec = {
       bars(P, s, v, lost);
     }
     if (part === 0) askLabel(P, -1.2, 3.0, "Ek, UG, Usp ?", 0, 0);
-    if (part === 1 && t >= mm.events.C1 - 1e-9) askLabel(P, 0, hC, "VC = ?", 0, -40);
-    if (part === 2 && t >= mm.events.D - 1e-9) askLabel(P, X(L), hC, "VD = ?", 0, -40);
+    if (part === 1 && t >= mm.events.C1 - 1e-9) askLabel(P, 0, hC, "VC = ?", -20, -56);
+    if (part === 2 && t >= mm.events.D - 1e-9) askLabel(P, X(L), hC, "VD = ?", -20, -56);
     if (part === 3 && t >= mm.events.F - 1e-9) askLabel(P, X(L + 0.1), hC, "K = ?", 0, -50);
-    if (part === 4 && t >= mm.events.top - 1e-9) askLabel(P, bx, by, "h max = ?", -40, -30);
+    if (part === 4 && t >= mm.events.top - 1e-9) askLabel(P, bx, by, "h max = ?", 24, -8);
     if (part === 5) askLabel(P, X(1.3), hC + 0.16, "K ↑ : h ?", 0, -40);
   },
 };
