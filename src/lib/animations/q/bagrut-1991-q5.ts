@@ -59,7 +59,7 @@ export const spec = spinMotion({
     P.heb(-21, -7.2, "הציר הרדיאלי חיובי:", { tone: "text", size: 12, anchor: "end" });
     P.heb(-21, -8.6, "תמיד לכיוון מרכז המעגל", { tone: "text", size: 12, anchor: "end" });
     // the data
-    P.heb(-21, 8.6, part === 2 ? "לוויין 1: המטאוריט פוגע בו" : "לוויין 1: מהירות V", { tone: "text", size: 13, anchor: "end" });
+    P.heb(-21, part === 2 ? 10.8 : 8.6, part === 2 ? "לוויין 1: המטאוריט פוגע בו" : "לוויין 1: מהירות V", { tone: "text", size: 13, anchor: "end" });
     if (part < 2) P.heb(-21, 6.6, "לוויין 2: מהירות 2V", { tone: "text", size: 13, anchor: "end" });
     // what is asked, in one free spot on the right
     const ask = (text: string, row = 0) => P.textPx(P.sx(11.5), P.sy(4) + row * 24, text, { tone: "ask", size: 15, anchor: "start", weight: 700 });
