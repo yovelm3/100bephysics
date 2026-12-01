@@ -29,7 +29,15 @@ const racket = storySpec({
   draw: (P, mm, t, part) => {
     P.ground(0, -1.4, 13.4);
     const b = mm.state(t).b, after = t >= mm.events.hit - 1e-9;
-    if (!after) P.poly([[-0.9, b.y - 0.3], [-0.5, b.y - 0.3], [-0.5, b.y + 0.3], [-0.9, b.y + 0.3]], { tone: "runner", fill: "none" });
+    // the racket: rests behind the ball, swings in, strikes at the hit, then follows through
+    const hitB = mm.state(mm.events.hit).b;
+    if (t <= mm.events.hit + 0.12) {
+      const gap = t < mm.events.hit ? Math.min(0.6, ((mm.events.hit - t) / 0.3) * 0.6) : (t - mm.events.hit) * 2;
+      const hx = hitB.x - 1.1 - gap, hy = hitB.y;
+      P.ring(hx, hy, 0.9, { tone: "text", w: 2.2 });
+      P.poly([[hx, hy - 0.9], [hx - 0.45, hy - 2.1]], { close: false, fill: "none", tone: "text", w: 3 });
+    }
+    if (t >= mm.events.hit - 1e-9 && t < mm.events.hit + 0.4) flash(P, t, mm.events.hit, hitB.x, hitB.y + 1.4, "חבטה!", 0.3, "body");
     P.circle(b.x, b.y, 6, { fill: "runner" });
     P.arrowPx(b.x, b.y, Math.min(b.vx * 2.4, 90), -b.vy * 2.4, { tone: "vel", label: "v" });
     if (part === 1) askLabel(P, 2, 6, "Δp = ?", 0, 0);
