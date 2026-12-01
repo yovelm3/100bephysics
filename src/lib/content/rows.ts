@@ -42,7 +42,8 @@ export function exerciseRows(e: Exercise, svg: string | null = null) {
     position: i + 1,
     label: p.label,
     slot,
-    question: p.question,
+    // bridging text (rule 19) has no column of its own: it is saved as the opening of the part's question
+    question: p.intro ? `${p.intro} ${p.question}` : p.question,
     answer_type: p.answer.type === "multi" ? "number" : p.answer.type,
     unit,
     choices: p.answer.type === "choice" ? p.answer.choices : null,
