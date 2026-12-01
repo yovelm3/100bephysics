@@ -1,4 +1,4 @@
-import { arc, askLabel, joinSpecs, seg, trackMotion } from "../kits";
+import { arc, askLabel, joinSpecs, trackMotion } from "../kits";
 
 /**
  * 2007 q4: 0.2 kg released at A, 1.2 m above C, the bottom of a loop of r = 0.4 m (C bottom, D and F ends of the
