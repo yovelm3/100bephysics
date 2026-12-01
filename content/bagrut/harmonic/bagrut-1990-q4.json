@@ -44,15 +44,18 @@
       ],
       "solution": [
         {
+          "explain": "בנקודה המשקולת במנוחה, ולכן לפי החוק הראשון של ניוטון כוח הקפיץ שווה לכוח הכובד. זו נקודת שיווי המשקל, והמשקולת מתנודדת סביבה."
+        },
+        {
           "what": "המהירות הזוויתית",
-          "why": "משקולת על קפיץ אנכי מתנודדת סביב נקודת שיווי המשקל",
+          "why": "משקולת על קפיץ אנכי מתנודדת סביב נקודת שיווי המשקל. התדירות נקבעת מהקפיץ ומהמסה",
           "tex": "\\omega = \\sqrt{\\frac{50}{0.5}} = 10\\,\\text{rad/s}",
           "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}},\\qquad \\omega = \\frac{2\\pi}{T}"
         },
         {
           "what": "רבע מחזור",
           "why": "מהקצה עד נקודת שיווי המשקל",
-          "tex": "t = \\frac{T}{4} = \\frac{\\pi}{20} \\approx 0.157\\,\\text{s}"
+          "tex": "t = \\frac{T}{4} = \\frac{2\\pi}{4 \\cdot 10} = \\frac{\\pi}{20} \\approx 0.157\\,\\text{s}"
         }
       ],
       "finalAnswer": "$\\approx 0.157\\,\\text{s}$",
@@ -75,20 +78,37 @@
       ],
       "solution": [
         {
-          "explain": "איקס הוא ההעתק מהנקודה שבה המשקולת במנוחה. הכיוון החיובי כלפי מעלה."
+          "explain": "כיוון חיובי: כלפי מעלה. השאלה לא קבעה כיוון, ובחרנו אותו. איקס הוא ההעתק מנקודת שיווי המשקל, ודלתא אל אפס היא ההתארכות של הקפיץ בנקודה זו."
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המשקולת מעל נקודת שיווי המשקל: כוח הקפיץ כלפי מעלה, קטן מכוח הכובד כלפי מטה. הכיוון החיובי כלפי מעלה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"84\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"72\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">sp</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>\n",
           "caption": "תרשים הכוחות על המשקולת מעל נקודת שיווי המשקל"
         },
         {
-          "what": "כוח מחזיר",
-          "why": "מעל נקודת שיווי המשקל הקפיץ מתוח פחות, ולכן הוא מושך פחות מהמשקל. השקול תמיד אל נקודת שיווי המשקל, בלי קשר לכיוון התנועה",
+          "what": "שיווי המשקל",
+          "why": "בנקודה זו המשקולת במנוחה, ולכן לפי החוק הראשון של ניוטון השקול אפס",
+          "tex": "K\\,\\Delta L_0 - mg = 0",
+          "eq": "\\Sigma\\vec F = 0"
+        },
+        {
+          "what": "בודקים שהקפיץ עדיין מתוח",
+          "why": "ההתארכות בשיווי משקל גדולה מהמרחק עד הנקודה העליונה, ולכן בכל הקטע הקפיץ מושך כלפי מעלה",
+          "tex": "\\Delta L_0 = \\frac{0.5 \\cdot 10}{50} = 0.1\\,\\text{m} > 0.08\\,\\text{m}"
+        },
+        {
+          "what": "משוואת כוחות מעל הנקודה",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי פועל כוח הקפיץ, ונגדו כוח הכובד. הקפיץ מתוח פחות מאשר בשיווי המשקל",
+          "tex": "K(\\Delta L_0 - x) - mg = ma",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מציבים את שיווי המשקל",
+          "why": "כוח הכובד מתבטל מול החלק הקבוע של כוח הקפיץ, ונשאר כוח מחזיר",
           "tex": "\\Sigma F = -Kx"
         },
         {
-          "what": "מעל הנקודה",
-          "why": "ההעתק חיובי, ולכן הכוח השקול שלילי, כלומר כלפי מטה",
+          "what": "הסימן",
+          "why": "ההעתק חיובי, ולכן הכוח השקול שלילי, כלומר כלפי מטה. זה לא תלוי בכיוון התנועה: המשקולת עולה ומאטה",
           "tex": "x > 0 \\;\\Rightarrow\\; \\Sigma F < 0"
         }
       ],
@@ -111,21 +131,51 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כלפי מעלה (בכל הזריקות, אלא אם נאמר אחרת). ראשית הציר ברצפה."
+        },
+        {
           "what": "המהירות בנקודה O",
-          "why": "בנקודת שיווי המשקל המהירות מרבית. היא כלפי מטה",
-          "tex": "v_0 = 0.08 \\cdot 10 = 0.8\\,\\text{m/s}",
+          "why": "בנקודת שיווי המשקל גודל המהירות מרבי. המשקולת נעה כלפי מטה, ולכן המהירות שלילית",
+          "tex": "V_0 = -0.08 \\cdot 10 = -0.8\\,\\text{m/s}",
           "eq": "v_{\\max} = A\\omega"
         },
         {
-          "what": "זריקה אנכית כלפי מטה",
-          "why": "אחרי הניתוק רק הכובד פועל. עכשיו בוחרים כלפי מטה כחיובי",
-          "tex": "2 = 0 + 0.8\\,t + \\tfrac{1}{2} \\cdot 10\\,t^2",
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המשקולת אחרי הניתוק: כוח הכובד בלבד, כלפי מטה. הכיוון החיובי כלפי מעלה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על המשקולת אחרי הניתוק"
+        },
+        {
+          "what": "משוואת כוחות אחרי הניתוק",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי לא פועל כוח, ולכן כתוב אפס. נגדו פועל כוח הכובד",
+          "tex": "0 - mg = ma",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה מופיעה בשני האגפים ולכן מצטמצמת. התאוצה שלילית, כלומר כלפי מטה",
+          "tex": "a = -g = -10\\,\\text{m/s}^2"
+        },
+        {
+          "what": "משוואת המקום",
+          "why": "המשקולת מתחילה בגובה הנתון, עם מהירות כלפי מטה, ומגיעה לרצפה כשהגובה אפס",
+          "tex": "0 = 2 - 0.8\\,t - \\tfrac{1}{2} \\cdot 10\\,t^2",
           "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
         },
         {
+          "what": "מסדרים",
+          "why": "מעבירים את כל האיברים לאגף אחד",
+          "tex": "5t^2 + 0.8\\,t - 2 = 0"
+        },
+        {
           "what": "פותרים",
-          "why": "לוקחים את הפתרון החיובי",
-          "tex": "t = \\frac{-0.8 + \\sqrt{0.64 + 40}}{10} \\approx 0.56\\,\\text{s}"
+          "why": "זמן לא יכול להיות שלילי, ולכן לוקחים את הפתרון החיובי",
+          "tex": "t = \\frac{-0.8 + \\sqrt{0.8^2 + 4 \\cdot 5 \\cdot 2}}{2 \\cdot 5} \\approx 0.56\\,\\text{s}"
+        },
+        {
+          "what": "בדיקה בעזרת מהירות הפגיעה",
+          "why": "משוואה בלי זמן נותנת את מהירות הפגיעה, והמהירות הממוצעת כפול הזמן שווה למרחק",
+          "tex": "V = -\\sqrt{0.8^2 + 2 \\cdot 10 \\cdot 2} \\approx -6.37 \\;\\Rightarrow\\; \\frac{0.8 + 6.37}{2} \\cdot 0.557 \\approx 2\\,\\text{m} \\;\\checkmark",
+          "eq": "v^2 = v_0^2 + 2a\\,\\Delta x",
+          "check": true
         }
       ],
       "finalAnswer": "$\\approx 0.56\\,\\text{s}$",

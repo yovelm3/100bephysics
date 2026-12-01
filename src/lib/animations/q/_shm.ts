@@ -14,6 +14,8 @@ export function shmSpec(o: {
   fromEq?: boolean;
   /** Vertical, with the springs below the body (a board on springs). */
   below?: boolean;
+  /** The letter beside the velocity arrow. */
+  velLabel?: string;
   parts: Ask[]; answers?: AnimSpec["answers"]; extra?: (P: Painter, x: number, t: number, part: number) => void; size?: number;
 }): AnimSpec {
   const w = Math.sqrt(o.k / o.m), T = (2 * Math.PI) / w, n = Math.round((o.periods ?? 1.5) * 4);
@@ -74,7 +76,7 @@ export function shmSpec(o: {
         else { P.line(-L0 * 0.5, top, L0 * 0.5, top, { tone: "line", w: 3 }); P.spring(0, top, 0, y + 0.06 * L0, { coils: 10, ampPx: 8 }); }
         if (!o.below) P.block(0, y, { wPx: 34 * S, hPx: 30 * S, base: false });
         P.line(-L0 * 0.4, -L0, -L0 * 0.25, -L0, { tone: "idle", w: 1, dash: "3 3" }); P.mono(-L0 * 0.42, -L0, "O", { tone: "data", size: 11, anchor: "end" });
-        if (Math.abs(m.state(t).b.vx) > 1e-6) P.arrowPx(L0 * 0.3, y, 0, -Math.sign(m.state(t).b.vx) * Math.min(50, 8 + 42 * Math.abs(m.state(t).b.vx) / (Math.abs(o.A) * w)), { tone: "vel", label: "v" });
+        if (Math.abs(m.state(t).b.vx) > 1e-6) P.arrowPx(L0 * 0.3, y, 0, -Math.sign(m.state(t).b.vx) * Math.min(50, 8 + 42 * Math.abs(m.state(t).b.vx) / (Math.abs(o.A) * w)), { tone: "vel", label: o.velLabel ?? "v" });
         o.extra?.(P, y, t, part);
         const a = o.parts[part]; if (a?.ask) askLabel(P, a.at === "eq" ? 0 : 0, a.at === "eq" ? -L0 : y, a.ask, 30, a.at === "eq" ? 0 : -10);
       } else {
