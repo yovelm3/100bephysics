@@ -68,6 +68,10 @@
   "values": [
    [
     "choice",
+    "$\\cos\\alpha = \\frac{g}{4\\pi^2\\ell f^2}$"
+   ],
+   [
+    "choice",
     "אינו משתנה"
    ],
    [
@@ -83,6 +87,10 @@
   "values": [
    [
     "choice",
+    "$r = \\frac{K\\ell}{K - 4\\pi^2 f^2 m}$"
+   ],
+   [
+    "choice",
     "לא"
    ],
    0.711762543417177
@@ -93,6 +101,18 @@
   "label": "1993 שאלה 4",
   "topic": "circular",
   "values": [
+   [
+    "choice",
+    "$\\sqrt{2g(R - r)}$, כלפי מעלה"
+   ],
+   [
+    "choice",
+    "$2g\\left(\\frac{R}{r} - 1\\right)$, אופקית אל $O'$"
+   ],
+   [
+    "choice",
+    "$g$, כלפי מטה"
+   ],
    2.5
   ],
   "stem_numbers": []
@@ -118,6 +138,10 @@
   "values": [
    [
     "choice",
+    "$v = \\sqrt{gL(1 - \\cos\\alpha)}$"
+   ],
+   [
+    "choice",
     "פרבולה"
    ]
   ],
@@ -129,6 +153,14 @@
   "label": "1997 שאלה 2",
   "topic": "circular",
   "values": [
+   [
+    "choice",
+    "$T = \\frac{Mg}{\\cos\\alpha}$"
+   ],
+   [
+    "choice",
+    "$a = g\\tan\\alpha$"
+   ],
    [
     "choice",
     "גדול מ-$mg$"
@@ -156,13 +188,26 @@
  "bagrut-2000-q2": {
   "label": "2000 שאלה 2",
   "topic": "circular",
-  "values": [],
+  "values": [
+   [
+    "choice",
+    "$v_{\\max} = \\sqrt{\\mu_s g R}$"
+   ],
+   [
+    "choice",
+    "$v = \\sqrt{gR\\tan\\alpha}$"
+   ]
+  ],
   "stem_numbers": []
  },
  "bagrut-2000-q4": {
   "label": "2000 שאלה 4",
   "topic": "circular",
   "values": [
+   [
+    "choice",
+    "$9mg$"
+   ],
    [
     "choice",
     "בפלג הגוף התחתון"
@@ -199,6 +244,14 @@
    [
     "choice",
     "לא"
+   ],
+   [
+    "choice",
+    "$T = mg\\cos\\alpha_0$"
+   ],
+   [
+    "choice",
+    "$T = mg(3 - 2\\cos\\alpha_0)$"
    ]
   ],
   "stem_numbers": []
@@ -210,6 +263,10 @@
    [
     "choice",
     "לא, הוא כלפי מרכז המעגל"
+   ],
+   [
+    "choice",
+    "$r = \\frac{g\\tan\\alpha}{\\omega^2}$"
    ],
    45.0
   ],
@@ -273,6 +330,7 @@
   "stem_numbers": [
    "0.2",
    "0.4",
+   "0.9",
    "1.2"
   ]
  },
@@ -280,6 +338,10 @@
   "label": "2009 שאלה 3",
   "topic": "circular",
   "values": [
+   [
+    "choice",
+    "$\\cos\\alpha = \\frac{g}{4\\pi^2 L} \\cdot \\frac{1}{f^2}$"
+   ],
    1.4845513269215742,
    0.4130689235496236
   ],
@@ -289,6 +351,14 @@
   "label": "2010 שאלה 2",
   "topic": "circular",
   "values": [
+   [
+    "choice",
+    "$N\\cos\\alpha = m a_R$, $N\\sin\\alpha = mg$"
+   ],
+   [
+    "choice",
+    "$H = \\frac{v^2}{g}$"
+   ],
    1.4142135623730951,
    0.5130199320647455
   ],
@@ -332,6 +402,10 @@
    ],
    [
     "choice",
+    "$\\frac{2mgh}{L}$"
+   ],
+   [
+    "choice",
     "שווה"
    ],
    1.4142135623730951
@@ -346,6 +420,18 @@
   "label": "2016 שאלה 3",
   "topic": "circular",
   "values": [
+   [
+    "choice",
+    "$v_B = \\sqrt{2gR\\sin\\theta}$"
+   ],
+   [
+    "choice",
+    "$a_R = 2g\\sin\\theta$"
+   ],
+   [
+    "choice",
+    "$a_T = g\\cos\\theta$"
+   ],
    0.5,
    [
     "choice",
@@ -383,6 +469,10 @@
   "label": "2019 שאלה 3",
   "topic": "circular",
   "values": [
+   [
+    "choice",
+    "$f_s - mg = 0$, $N = m\\omega^2 r$"
+   ],
    2.3570226039551585,
    [
     "choice",
@@ -557,11 +647,19 @@
   "values": [
    [
     "choice",
+    "$T_b = Mg$"
+   ],
+   [
+    "choice",
+    "$T_c = 2Mg$"
+   ],
+   [
+    "choice",
     "שווה"
    ],
    [
     "choice",
-    "שוות-מהירות"
+    "מהירות קבועה"
    ]
   ],
   "stem_numbers": []
@@ -573,6 +671,10 @@
    [
     "choice",
     "על M"
+   ],
+   [
+    "choice",
+    "$a = \\frac{F}{M + m}$, $T = \\frac{MF}{M + m}$"
    ],
    [
     "choice",
@@ -727,7 +829,11 @@
   "topic": "dynamics",
   "values": [
    -4.0,
-   -1.0
+   -1.0,
+   [
+    "choice",
+    "$a_\\uparrow = -g(\\sin\\alpha + \\mu\\cos\\alpha)$, $a_\\downarrow = -g(\\sin\\alpha - \\mu\\cos\\alpha)$"
+   ]
   ],
   "stem_numbers": []
  },
@@ -878,6 +984,10 @@
   "label": "2010 שאלה 1",
   "topic": "dynamics",
   "values": [
+   [
+    "choice",
+    "$a = \\frac{F_g}{M_0 + m_0 + 6m_1}$, לינארית"
+   ],
    0.5043966109457292
   ],
   "stem_numbers": [
@@ -915,6 +1025,14 @@
   "values": [
    [
     "choice",
+    "$\\frac{v_0^2}{4g\\sin\\theta}$"
+   ],
+   [
+    "choice",
+    "$v = \\frac{F}{m}t$"
+   ],
+   [
+    "choice",
     "כן"
    ]
   ],
@@ -936,6 +1054,10 @@
   "label": "2015 שאלה 2",
   "topic": "dynamics",
   "values": [
+   [
+    "choice",
+    "$a = g\\sin\\alpha - \\mu g\\cos\\alpha$"
+   ],
    19.948443588802686
   ],
   "stem_numbers": []
@@ -963,7 +1085,15 @@
   "values": [
    [
     "choice",
+    "$a = \\frac{2h}{t^2}$"
+   ],
+   [
+    "choice",
     "כן"
+   ],
+   [
+    "choice",
+    "$a = \\frac{g}{m_A + m_B}(m_A - m_B)$"
    ],
    1.017441860465116
   ],
@@ -991,6 +1121,10 @@
   "label": "2018 שאלה 2",
   "topic": "dynamics",
   "values": [
+   [
+    "choice",
+    "$a = \\frac{F}{m_1 + m_2} + \\frac{m_1\\sin\\alpha - m_2}{m_1 + m_2}g$"
+   ],
    2.1645021645021645,
    7.965367965367965
   ],
@@ -1056,7 +1190,7 @@
   "values": [
    [
     "choice",
-    "זמן העלייה קטן מזמן הנפילה"
+    "זמן העלייה קטן מזמן הירידה"
    ]
   ],
   "stem_numbers": []
@@ -1105,6 +1239,10 @@
   "label": "2000 שאלה 3",
   "topic": "energy",
   "values": [
+   [
+    "choice",
+    "$E_k = E - (mg\\tan\\alpha)\\,x$"
+   ],
    320.0,
    [
     "choice",
@@ -1121,7 +1259,7 @@
    45.0,
    2400.0,
    26.0,
-   2.4334672055841673
+   4.41
   ],
   "stem_numbers": [
    "2",
@@ -1221,6 +1359,10 @@
   "label": "2013 שאלה 3",
   "topic": "energy",
   "values": [
+   [
+    "choice",
+    "$v_0^2 = 2a\\ell$"
+   ],
    4.0,
    1.5,
    168750.0,
@@ -1316,7 +1458,24 @@
  "bagrut-1984-q3": {
   "label": "1984 שאלה 3",
   "topic": "gravitation",
-  "values": [],
+  "values": [
+   [
+    "choice",
+    "$\\frac{\\rho_A R_A}{\\rho_B R_B}$"
+   ],
+   [
+    "choice",
+    "$\\sqrt{\\frac{\\rho_B}{\\rho_A}}$"
+   ],
+   [
+    "choice",
+    "$\\frac{\\rho_A R_A^2}{\\rho_B R_B^2}$"
+   ],
+   [
+    "choice",
+    "$\\frac{R_A}{R_B}\\sqrt{\\frac{\\rho_A}{\\rho_B}}$"
+   ]
+  ],
   "stem_numbers": []
  },
  "bagrut-1986c-q30": {
@@ -1333,7 +1492,20 @@
  "bagrut-1987-q5": {
   "label": "1987 שאלה 5",
   "topic": "gravitation",
-  "values": [],
+  "values": [
+   [
+    "choice",
+    "$v_0 = \\sqrt{\\frac{1.6\\,GM}{R}}$"
+   ],
+   [
+    "choice",
+    "אנכית, לגובה $4R$"
+   ],
+   [
+    "choice",
+    "$v_{\\min} = \\sqrt{\\frac{2GM}{R}}$"
+   ]
+  ],
   "stem_numbers": [
    "0",
    "0.25",
@@ -1350,6 +1522,10 @@
   "label": "1988 שאלה 5",
   "topic": "gravitation",
   "values": [
+   [
+    "choice",
+    "$mgR\\left(1 - \\frac{R}{2r}\\right)$"
+   ],
    36226.12937450368
   ],
   "stem_numbers": []
@@ -1357,7 +1533,16 @@
  "bagrut-1989-q5": {
   "label": "1989 שאלה 5",
   "topic": "gravitation",
-  "values": [],
+  "values": [
+   [
+    "choice",
+    "$54R$"
+   ],
+   [
+    "choice",
+    "$E \\approx 0.9796\\,mgR$"
+   ]
+  ],
   "stem_numbers": [
    "1",
    "2",
@@ -1371,11 +1556,15 @@
   "values": [
    [
     "choice",
-    "אחרת"
+    "$v = \\sqrt{\\frac{2gRh}{R + h}}$"
    ],
    [
     "choice",
-    "שוות תאוצה"
+    "תנועה אחרת"
+   ],
+   [
+    "choice",
+    "בתאוצה קבועה"
    ]
   ],
   "stem_numbers": []
@@ -1444,7 +1633,15 @@
   "label": "1995 שאלה 5",
   "topic": "gravitation",
   "values": [
+   [
+    "choice",
+    "$M = \\frac{gR^2}{G}$"
+   ],
    6.018110944527737e+24,
+   [
+    "choice",
+    "$M = \\frac{4\\pi^2 r^3}{GT^2}$"
+   ],
    6.023858986803462e+24
   ],
   "stem_numbers": [
@@ -1485,7 +1682,7 @@
    44.76011066253677,
    [
     "choice",
-    "ירחף בחללית"
+    "ירחף במקום"
    ]
   ],
   "stem_numbers": [
@@ -1501,7 +1698,11 @@
    0.20417595232580255,
    [
     "choice",
-    "לא (בדרך כלל)"
+    "$M = \\frac{4\\pi^2 r^3}{GT^2}$"
+   ],
+   [
+    "choice",
+    "לא, בדרך כלל לא"
    ]
   ],
   "stem_numbers": []
@@ -1537,7 +1738,11 @@
   "topic": "gravitation",
   "values": [
    3.44e-19,
-   1.7205823369285168e+30
+   1.7205823369285168e+30,
+   [
+    "choice",
+    "$\\frac{GM_S}{(r - x)^2} - \\frac{GM_E}{x^2} = \\omega^2 (r - x)$"
+   ]
   ],
   "stem_numbers": [
    "10",
@@ -1720,7 +1925,11 @@
    54.0,
    [
     "choice",
-    "התיאור אינו נכון כולו"
+    "$E \\approx 0.98\\,mgR$"
+   ],
+   [
+    "choice",
+    "התיאור לא נכון כולו"
    ]
   ],
   "stem_numbers": [
@@ -1781,6 +1990,10 @@
    ],
    [
     "choice",
+    "$\\frac{GM_E m}{r_E^2} - \\frac{GM_M m}{r_M^2}$"
+   ],
+   [
+    "choice",
     "2"
    ]
   ],
@@ -1823,7 +2036,24 @@
  "bagrut-1983-q3": {
   "label": "1983 שאלה 3",
   "topic": "harmonic",
-  "values": [],
+  "values": [
+   [
+    "choice",
+    "$\\frac{d}{3}$"
+   ],
+   [
+    "choice",
+    "$T = 2\\pi\\sqrt{\\frac{2d}{3g}}$"
+   ],
+   [
+    "choice",
+    "$\\sqrt{\\frac{dg}{6}}$"
+   ],
+   [
+    "choice",
+    "$mg$"
+   ]
+  ],
   "stem_numbers": [
    "2"
   ]
@@ -1881,7 +2111,11 @@
   "values": [
    [
     "choice",
-    "תנועה בתאוצה משתנה"
+    "בתאוצה משתנה"
+   ],
+   [
+    "choice",
+    "$T = 2\\pi\\sqrt{\\frac{R}{g}}$"
    ],
    6.204032394013997
   ],
@@ -1893,7 +2127,7 @@
   "values": [
    [
     "choice",
-    "הרמונית פשוטה"
+    "הרמונית"
    ],
    0.15707963267948966,
    2.0,
@@ -1992,11 +2226,11 @@
    0.6,
    [
     "choice",
-    "שווה לאפס"
+    "אפס"
    ],
    [
     "choice",
-    "שונה מאפס"
+    "לא אפס"
    ]
   ],
   "stem_numbers": [
@@ -2053,12 +2287,12 @@
   "values": [
    [
     "choice",
-    "לא שוות-תאוצה"
+    "בתאוצה שמשתנה"
    ],
    0.3141592653589793,
    [
     "choice",
-    "מהירות לעבר $O$, תאוצה לעבר $O$"
+    "המהירות אל $O$, והתאוצה אל $O$"
    ],
    0.5,
    [
@@ -2106,6 +2340,10 @@
   "label": "2019 שאלה 5",
   "topic": "harmonic",
   "values": [
+   [
+    "choice",
+    "$m_B = \\frac{K}{4\\pi^2}T^2 - m_A$"
+   ],
    39.47841760435743,
    [
     "choice",
@@ -2132,7 +2370,9 @@
   "label": "1980 חורף שאלה 2",
   "topic": "kinematics",
   "values": [
-   4000.0
+   0.0,
+   4000.0,
+   0.0
   ],
   "stem_numbers": [
    "20"
@@ -2374,6 +2614,14 @@
   "label": "2001 שאלה 1",
   "topic": "kinematics",
   "values": [
+   [
+    "choice",
+    "$y_A = 5t^2$"
+   ],
+   [
+    "choice",
+    "$y_B = 14(t - 1) + 5(t - 1)^2$"
+   ],
    2.25,
    10.0,
    [
@@ -2393,7 +2641,8 @@
   "values": [
    10.246950765959598,
    66.29107867173897,
-   11.6234753829798
+   0.0,
+   11.623475382979798
   ],
   "stem_numbers": [
    "4",
@@ -2405,6 +2654,14 @@
   "label": "2002 שאלה 1",
   "topic": "kinematics",
   "values": [
+   [
+    "choice",
+    "$x_m = 2t^2$"
+   ],
+   [
+    "choice",
+    "$x_c = 87.5 + 30t$"
+   ],
    17.5
   ],
   "stem_numbers": [
@@ -2419,6 +2676,14 @@
   "label": "2003 שאלה 1",
   "topic": "kinematics",
   "values": [
+   [
+    "choice",
+    "$y_1(t) = v_1 t - \\tfrac{1}{2} g t^2$"
+   ],
+   [
+    "choice",
+    "$y_2(t) = v_2 (t - T) - \\tfrac{1}{2} g (t - T)^2$"
+   ],
    1.0357142857142858,
    0.8999999999999999
   ],
@@ -2491,6 +2756,12 @@
   "values": [
    4.499999999999999,
    2.1999999999999997,
+   3.4,
+   4.1,
+   4.499999999999999,
+   4.800000000000001,
+   5.05,
+   5.249999999999999,
    5.349999999999999,
    [
     "choice",
@@ -2639,6 +2910,7 @@
   "label": "2015 שאלה 1",
   "topic": "kinematics",
   "values": [
+   60.0,
    16.666666666666668,
    [
     "choice",
@@ -2771,7 +3043,11 @@
   "label": "1983 שאלה 1",
   "topic": "momentum",
   "values": [
-   1.0
+   1.0,
+   [
+    "choice",
+    "$\\frac{\\sin\\alpha + \\mu\\cos\\alpha}{\\sin\\alpha - \\mu\\cos\\alpha}$"
+   ]
   ],
   "stem_numbers": [
    "90"
@@ -2816,11 +3092,11 @@
    -1.7142857142857142,
    [
     "choice",
-    "תקטן, והגובה לא משפיע"
+    "קטנה, והגובה לא משפיע"
    ],
    [
     "choice",
-    "לא תשתנה"
+    "לא משתנה"
    ]
   ],
   "stem_numbers": [
@@ -2853,7 +3129,7 @@
    1.0,
    [
     "choice",
-    "אינה משתנה"
+    "לא משתנה"
    ],
    0.28284271247461906,
    2.0
@@ -2924,7 +3200,24 @@
  "bagrut-1995-q4": {
   "label": "1995 שאלה 4",
   "topic": "momentum",
-  "values": [],
+  "values": [
+   [
+    "choice",
+    "$-v$: אותו גודל, בכיוון ההפוך"
+   ],
+   [
+    "choice",
+    "$-2mv$"
+   ],
+   [
+    "choice",
+    "$v$"
+   ],
+   [
+    "choice",
+    "$-2mv\\sin\\alpha$"
+   ]
+  ],
   "stem_numbers": [
    "1",
    "2"
@@ -2933,7 +3226,16 @@
  "bagrut-1996-q4": {
   "label": "1996 שאלה 4",
   "topic": "momentum",
-  "values": [],
+  "values": [
+   [
+    "choice",
+    "$d = \\frac{Mg}{K}$"
+   ],
+   [
+    "choice",
+    "$v - u = \\frac{A}{m}\\sqrt{MK}$"
+   ]
+  ],
   "stem_numbers": []
  },
  "bagrut-1997-q3": {
@@ -2995,6 +3297,10 @@
   "label": "2002 שאלה 3",
   "topic": "momentum",
   "values": [
+   [
+    "choice",
+    "$u = \\frac{M\\sqrt{2gh}}{4m}$"
+   ],
    11.17142857142857
   ],
   "stem_numbers": [
@@ -3009,7 +3315,7 @@
    0.9,
    [
     "choice",
-    "בתוך הארובה"
+    "לתוך הארובה"
    ],
    [
     "choice",
@@ -3055,6 +3361,7 @@
    2.0,
    5.0,
    10.198039027185569,
+   78.69006752597979,
    1.5
   ],
   "stem_numbers": [
@@ -3068,6 +3375,10 @@
   "label": "2008 שאלה 4",
   "topic": "momentum",
   "values": [
+   [
+    "choice",
+    "אופקית במהירות קבועה, אנכית בתאוצה קבועה"
+   ],
    1.2,
    0.8,
    0.6,
@@ -3090,6 +3401,10 @@
    0.2,
    [
     "choice",
+    "$u_2 = \\frac{2m_1}{m_1 + m_2}v$"
+   ],
+   [
+    "choice",
     "B"
    ],
    [
@@ -3110,6 +3425,10 @@
    0.3,
    0.6,
    0.12,
+   [
+    "choice",
+    "את המתקף"
+   ],
    3.0,
    0.15,
    [
@@ -3126,6 +3445,10 @@
   "label": "2012 שאלה 4",
   "topic": "momentum",
   "values": [
+   [
+    "choice",
+    "המתקף שקרונית 1 הפעילה על קרונית 2"
+   ],
    4.0,
    [
     "choice",
@@ -3196,6 +3519,14 @@
   "label": "2018 שאלה 4",
   "topic": "momentum",
   "values": [
+   [
+    "choice",
+    "התנע נשמר, והאנרגיה המכנית לא נשמרת"
+   ],
+   [
+    "choice",
+    "התנע לא נשמר, והאנרגיה המכנית נשמרת"
+   ],
    0.6555719779858293,
    170.6942657353367,
    217.86842068395723
