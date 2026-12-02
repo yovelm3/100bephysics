@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-05",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 2017,
     "label": "2017 שאלה 2"
@@ -50,7 +54,7 @@
         },
         {
           "what": "משוואת כוחות לתיבה במנוחה",
-          "why": "בכיוון החיובי מתיחות החבל, ונגדה החיכוך הסטטי",
+          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. בכיוון החיובי מתיחות החבל, ונגדה החיכוך הסטטי",
           "tex": "T - f_s = 0",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -61,7 +65,12 @@
         }
       ],
       "finalAnswer": "בלי משיכה אין חיכוך סטטי",
-      "keyAnswer": "כאשר W=0 אין כוח מושך ולכן אין חיכוך"
+      "keyAnswer": "כאשר W=0 אין כוח מושך ולכן אין חיכוך",
+      "rubric": [
+        "כשמשקל הסלסלה אפס, החבל לא מושך את התיבה",
+        "על התיבה פועלים רק כוחות אנכיים, ולכן אין לה נטייה לזוז",
+        "לכן אין חיכוך, והגרף עובר בראשית"
+      ]
     },
     {
       "label": "ב",
@@ -87,12 +96,15 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: לעבר הגלגלת (כמו בסעיף א)."
+        },
+        {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על התיבה: מתיחות החבל לעבר הגלגלת, חיכוך סטטי מרבי בכיוון ההפוך, הכוח הנורמלי כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי לעבר הגלגלת\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<text class=\"label\" x=\"178.9\" y=\"124.9\" text-anchor=\"middle\">M</text>\n<line x1=\"210\" y1=\"150\" x2=\"290\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"308\" y=\"156\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"130\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"112\" y=\"156\" text-anchor=\"middle\">fₛ</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"56\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"44\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">Mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">על סף תנועה</text>\n</svg>\n",
           "caption": "תרשים הכוחות על התיבה, רגע לפני שהיא זזה"
         },
         {
           "what": "משוואת כוחות בציר האנכי",
-          "why": "התיבה לא זזה בציר הזה, ולכן הכוח הנורמלי שווה לכובד",
+          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. התיבה לא זזה בציר הזה, ולכן הכוח הנורמלי שווה לכובד",
           "tex": "N - Mg = 0 \\;\\Rightarrow\\; N = 0.8 \\cdot 10 = 8\\,\\text{N}",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -154,7 +166,7 @@
         },
         {
           "what": "משוואות הכוחות",
-          "why": "לתיבה: המתיחות פחות החיכוך הקינטי. לסלסלה: המשקל פחות המתיחות",
+          "why": "החוק השני של ניוטון: יש תאוצה. לתיבה: המתיחות פחות החיכוך הקינטי. לסלסלה: המשקל פחות המתיחות",
           "tex": "T - f_k = M a \\qquad W - T = m\\,a",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -185,8 +197,11 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: לתיבה לעבר הגלגלת, ולסלסלה כלפי מטה (כמו בסעיף ג)."
+        },
+        {
           "what": "במנוחה",
-          "why": "משוואת הכוחות לסלסלה בלי תאוצה: החבל מחזיק את כל המשקל",
+          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. משוואת הכוחות לסלסלה בלי תאוצה: החבל מחזיק את כל המשקל",
           "tex": "W - T = 0 \\;\\Rightarrow\\; T = W",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -197,7 +212,12 @@
         }
       ],
       "finalAnswer": "קטנה",
-      "keyAnswer": "המתיחות קטנה"
+      "keyAnswer": "המתיחות קטנה",
+      "rubric": [
+        "במנוחה המתיחות שווה למשקל הסלסלה",
+        "בתנועה הסלסלה מאיצה כלפי מטה, ולפי החוק השני של ניוטון המתיחות קטנה מהמשקל",
+        "לכן המתיחות קטנה"
+      ]
     }
   ]
 }

@@ -52,11 +52,13 @@ const MATH = {
   ok: { text: "תקין: התשובות השמורות נכונות", cls: "ok" },
   "key-error": { text: "נמצאה טעות בדף התשובות ותוקנה", cls: "err" },
   "key-rounding": { text: "עיגול בדף התשובות", cls: "warn" },
+  "saved-fix": { text: "תוקנה תשובה שמורה", cls: "err" },
+  "owner-decision": { text: "הבדל: לפי החלטת הבעלים", cls: "warn" },
 };
-const KIND = { "key-error": "תיקון מתמטי", structure: "מבנה הפתרון" };
+const KIND = { "key-error": "תיקון מתמטי", structure: "מבנה הפתרון", owner: "החלטת הבעלים" };
 
 const allQ = data.batches.flatMap((b) => b.questions.map((q) => ({ ...q, batch: b })));
-const nErr = new Set(allQ.filter((q) => q.math === "key-error").map((q) => q.id)).size;
+const nErr = new Set(allQ.filter((q) => q.math === "key-error" || q.math === "saved-fix").map((q) => q.id)).size;
 const verifiedBatches = data.batches.filter((b) => b.verifies);
 const nVerified = new Set(verifiedBatches.flatMap((b) => b.questions.map((q) => q.id))).size;
 const lastDate = data.batches.map((b) => b.date).sort().at(-1);
@@ -154,7 +156,7 @@ tr { break-inside: avoid; }
   <div class="stats">
     <div class="stat"><b>${ltr(allQ.length)}</b>רשומות בטבלה</div>
     <div class="stat"><b>${ltr(nVerified)}</b>שאלות שנפתרו מחדש מאפס ואומתו (${esc(verifiedBatches.length)} סבבים)</div>
-    <div class="stat"><b>${ltr(nErr)}</b>טעויות בדף התשובות שתוקנו</div>
+    <div class="stat"><b>${ltr(nErr)}</b>טעויות שתוקנו (בדף התשובות או בתשובה שמורה)</div>
   </div>
   <h2>טבלת סיכום</h2>
   <table>
@@ -184,7 +186,7 @@ const md = [
   "",
   `- רשומות בטבלה: ${allQ.length}`,
   `- שאלות שנפתרו מחדש מאפס ואומתו: ${nVerified} (${verifiedBatches.length} סבבים)`,
-  `- טעויות בדף התשובות שתוקנו: ${nErr}`,
+  `- טעויות שתוקנו (בדף התשובות או בתשובה שמורה): ${nErr}`,
   "",
   "> קובץ זה נוצר אוטומטית מ-`docs/changelog-data.json` (הפקודה: `node scripts/generate-changelog-pdf.mjs`). גרסת הדפסה: `docs/changelog-he.pdf`.",
   "",
