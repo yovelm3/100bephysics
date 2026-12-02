@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-03",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 2014,
     "label": "2014 שאלה 1"
@@ -52,16 +56,20 @@
         {
           "what": "עד בערך שלוש-עשרה שניות",
           "why": "המהירות גדלה, אבל השיפוע, כלומר התאוצה, הולך וקטן",
-          "tex": "v\\ \\uparrow,\\qquad a\\ \\downarrow"
+          "tex": "V\\ \\uparrow,\\qquad a\\ \\downarrow"
         },
         {
           "what": "משלוש-עשרה עד עשרים שניות",
           "why": "הגרף אופקי: מהירות קבועה, בלי תאוצה",
-          "tex": "v = 50\\,\\text{m/s},\\qquad a = 0"
+          "tex": "V = 50\\,\\text{m/s},\\qquad a = 0"
         }
       ],
       "finalAnswer": "המהירות גדלה בתאוצה שהולכת וקטנה, עד מהירות קבועה של $50\\,\\text{m/s}$",
-      "keyAnswer": "תיאור"
+      "keyAnswer": "תיאור",
+      "rubric": [
+        "בהתחלה גודל המהירות גדל, והגרף מתמתן: התאוצה קטנה בהדרגה",
+        "מרגע מסוים, בערך שלוש-עשרה שניות, המהירות קבועה והתאוצה אפס"
+      ]
     },
     {
       "label": "ב",
@@ -74,13 +82,20 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כלפי מטה, לפי הגרף (הגרף מתאר את גודל המהירות של צנחן שנופל, ולכן הכיוון החיובי הוא כיוון התנועה)."
+        },
+        {
           "what": "מה קרה אחרי עשרים שניות",
           "why": "הצנחן פתח את המצנח. התנגדות האוויר גדלה מאוד בבת אחת, ונעשתה גדולה מהכובד. לכן הכוח השקול כלפי מעלה, והצנחן מאט",
           "tex": "f > mg \\;\\Rightarrow\\; \\Sigma F < 0"
         }
       ],
       "finalAnswer": "פתיחת המצנח",
-      "keyAnswer": "פתיחת המצנח"
+      "keyAnswer": "פתיחת המצנח",
+      "rubric": [
+        "בפרק הזמן הזה הצנחן פתח את המצנח",
+        "התנגדות האוויר גדלה מאוד בבת אחת, ולכן הצנחן מאט בחדות"
+      ]
     },
     {
       "label": "ג",
@@ -93,13 +108,20 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כלפי מטה, לפי הגרף (הגרף מתאר את גודל המהירות של צנחן שנופל, ולכן הכיוון החיובי הוא כיוון התנועה)."
+        },
+        {
           "what": "השטח מתחת לגרף",
           "why": "ההעתק הוא השטח שמתחת לגרף מהירות-זמן. הגרף עקום, ולכן סופרים משבצות, או מחלקים את השטח לרצועות צרות ומחברים",
-          "tex": "\\Delta y \\approx \\Sigma\\, v_i\\,\\Delta t"
+          "tex": "\\Delta y \\approx \\Sigma\\, V_i\\,\\Delta t"
         }
       ],
       "finalAnswer": "השטח מתחת לגרף מ-$0$ עד $20\\,\\text{s}$",
-      "keyAnswer": "שטח מתחת לגרף"
+      "keyAnswer": "שטח מתחת לגרף",
+      "rubric": [
+        "המרחק האנכי הוא השטח שמתחת לגרף מהירות-זמן",
+        "מחשבים את השטח מרגע אפס עד רגע פתיחת המצנח, למשל בספירת משבצות"
+      ]
     },
     {
       "label": "ד",
@@ -113,6 +135,9 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כלפי מטה, לפי הגרף (הגרף מתאר את גודל המהירות של צנחן שנופל, ולכן הכיוון החיובי הוא כיוון התנועה)."
+        },
+        {
           "what": "בשנייה הראשונה",
           "why": "המהירות עוד קטנה, ולכן התנגדות האוויר זניחה, ופועל כמעט רק הכובד. התאוצה היא בערך תאוצת הכובד",
           "tex": "f \\approx 0 \\;\\Rightarrow\\; a \\approx g"
@@ -125,7 +150,12 @@
         }
       ],
       "finalAnswer": "בשנייה הראשונה המהירות גדלה בערך ב-$10\\,\\text{m/s}$",
-      "keyAnswer": "a≈10 m/s^2"
+      "keyAnswer": "a≈10 m/s^2",
+      "rubric": [
+        "ברגע הקפיצה המהירות אפס, ולכן אין התנגדות אוויר ופועל רק הכובד",
+        "לכן התאוצה בהתחלה היא תאוצת הנפילה החופשית",
+        "השיפוע של המשיק לגרף ברגע אפס יוצא בערך עשרה מטר לשנייה בריבוע"
+      ]
     },
     {
       "label": "ה",
@@ -139,6 +169,9 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כלפי מטה, לפי הגרף (הגרף מתאר את גודל המהירות של צנחן שנופל, ולכן הכיוון החיובי הוא כיוון התנועה)."
+        },
+        {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הצנחן: כוח הכובד mg כלפי מטה, וכוח התנגדות האוויר f כלפי מעלה. התנגדות קטנה. הכיוון החיובי כלפי מטה, כיוון התנועה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"251\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"275\" text-anchor=\"middle\">mg</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"98\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"86\" text-anchor=\"middle\">f</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">התנגדות קטנה</text>\n</svg>\n",
           "caption": "תרשים הכוחות בתחילת הנפילה"
         },
@@ -149,7 +182,7 @@
         },
         {
           "what": "משוואת כוחות",
-          "why": "כלפי מטה חיובי. בכיוון החיובי פועל הכובד, ונגדו פועלת התנגדות האוויר",
+          "why": "החוק השני של ניוטון: הצנחן מאיץ. כלפי מטה חיובי. בכיוון החיובי פועל הכובד, ונגדו פועלת התנגדות האוויר",
           "tex": "mg - f = ma",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -169,7 +202,12 @@
         }
       ],
       "finalAnswer": "הכובד קבוע. התנגדות האוויר גדלה, ואחר כך קבועה ושווה לכובד",
-      "keyAnswer": null
+      "keyAnswer": null,
+      "rubric": [
+        "כוח הכובד קבוע, כי המסה ותאוצת הכובד לא משתנות",
+        "התנגדות האוויר גדלה עם המהירות",
+        "כשהמהירות קבועה התנגדות האוויר שווה לכובד"
+      ]
     },
     {
       "label": "ו",
@@ -183,11 +221,11 @@
       ],
       "solution": [
         {
-          "explain": "לפי החוק השני של ניוטון, הכוח השקול שווה למסה כפול התאוצה, והתאוצה היא השיפוע של הגרף. מחפשים את השיפוע הכי תלול ואת השיפוע הכי מתון."
+          "explain": "כיוון חיובי: כלפי מטה, לפי הגרף (הגרף מתאר את גודל המהירות של צנחן שנופל, ולכן הכיוון החיובי הוא כיוון התנועה). לפי החוק השני של ניוטון, הכוח השקול שווה למסה כפול התאוצה, והתאוצה היא השיפוע של הגרף. מחפשים את השיפוע הכי תלול ואת השיפוע הכי מתון."
         },
         {
           "what": "הכוח המזערי",
-          "why": "בקטעים האופקיים השיפוע אפס, ולכן גם הכוח השקול אפס",
+          "why": "החוק הראשון של ניוטון: מהירות קבועה. בקטעים האופקיים השיפוע אפס, ולכן גם הכוח השקול אפס",
           "tex": "\\Sigma F_{\\min} = m \\cdot 0 = 0",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -208,7 +246,12 @@
         }
       ],
       "finalAnswer": "מזערי: $0$ (מהירות קבועה). מרבי: ברגע פתיחת המצנח, בערך $2.7 \\times 10^{3}\\,\\text{N}$ כלפי מעלה",
-      "keyAnswer": null
+      "keyAnswer": null,
+      "rubric": [
+        "לפי החוק השני של ניוטון הכוח השקול שווה למסה כפול התאוצה",
+        "הכוח השקול המרבי הוא ברגע שהשיפוע הכי גדול, בפתיחת המצנח",
+        "הכוח השקול המזערי אפס, בקטעים שבהם המהירות קבועה"
+      ]
     }
   ]
 }

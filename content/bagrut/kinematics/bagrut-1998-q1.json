@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-02",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 1998,
     "label": "1998 שאלה 1"
