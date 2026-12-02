@@ -1,6 +1,7 @@
 /**
- * Hebrew change log (strict RTL) -> docs/changelog-he.pdf
+ * Hebrew change log (strict RTL) -> docs/changelog-he.pdf and docs/changelog-he.md
  *   node scripts/generate-changelog-pdf.mjs [data.json] [out.pdf]
+ * The Markdown file (next to the PDF, same name) renders directly on GitHub: math as $`...`$.
  *
  * Source: docs/changelog-data.json (one entry per changed question, grouped by batch).
  * Text is Hebrew with inline math as $...$ (rendered with KaTeX). Every formula, number, unit and Latin
@@ -55,8 +56,10 @@ const MATH = {
 const KIND = { "key-error": "תיקון מתמטי", structure: "מבנה הפתרון" };
 
 const allQ = data.batches.flatMap((b) => b.questions.map((q) => ({ ...q, batch: b })));
-const nErr = allQ.filter((q) => q.math === "key-error").length;
-const batch1 = data.batches.find((b) => b.verifies);
+const nErr = new Set(allQ.filter((q) => q.math === "key-error").map((q) => q.id)).size;
+const verifiedBatches = data.batches.filter((b) => b.verifies);
+const nVerified = new Set(verifiedBatches.flatMap((b) => b.questions.map((q) => q.id))).size;
+const lastDate = data.batches.map((b) => b.date).sort().at(-1);
 
 const summaryRows = allQ
   .map(
@@ -147,10 +150,10 @@ tr { break-inside: avoid; }
 </head>
 <body>
   <h1>יומן שינויים במאגר השאלות</h1>
-  <p class="sub">100 בפיזיקה · מכניקה לבגרות · עודכן ${ltr(batch1 ? batch1.date : "")}</p>
+  <p class="sub">100 בפיזיקה · מכניקה לבגרות · עודכן ${ltr(lastDate)}</p>
   <div class="stats">
     <div class="stat"><b>${ltr(allQ.length)}</b>רשומות בטבלה</div>
-    <div class="stat"><b>${ltr(batch1 ? batch1.questions.length : 0)}</b>שאלות שנפתרו מחדש מאפס בסבב 1</div>
+    <div class="stat"><b>${ltr(nVerified)}</b>שאלות שנפתרו מחדש מאפס ואומתו (${esc(verifiedBatches.length)} סבבים)</div>
     <div class="stat"><b>${ltr(nErr)}</b>טעויות בדף התשובות שתוקנו</div>
   </div>
   <h2>טבלת סיכום</h2>
@@ -161,6 +164,59 @@ tr { break-inside: avoid; }
   ${sections}
 </body>
 </html>`;
+
+// ---------- Markdown (GitHub): same content, math as $`...`$, pipes escaped inside tables ----------
+const mdText = (t) =>
+  String(t)
+    .split(/(\$[^$]+\$)/g)
+    .map((seg) =>
+      seg.startsWith("$") && seg.endsWith("$") && seg.length > 2
+        ? "$`" + seg.slice(1, -1).replace(/\|/g, "\\vert ") + "`$"
+        : seg.replace(/\|/g, "\\|").replace(/\n/g, " "),
+    )
+    .join("");
+const md = [
+  '<div dir="rtl">',
+  "",
+  "# יומן שינויים במאגר השאלות",
+  "",
+  `100 בפיזיקה · מכניקה לבגרות · עודכן ${lastDate}`,
+  "",
+  `- רשומות בטבלה: ${allQ.length}`,
+  `- שאלות שנפתרו מחדש מאפס ואומתו: ${nVerified} (${verifiedBatches.length} סבבים)`,
+  `- טעויות בדף התשובות שתוקנו: ${nErr}`,
+  "",
+  "> קובץ זה נוצר אוטומטית מ-`docs/changelog-data.json` (הפקודה: `node scripts/generate-changelog-pdf.mjs`). גרסת הדפסה: `docs/changelog-he.pdf`.",
+  "",
+  "## טבלת סיכום",
+  "",
+  "| # | שאלה | נושא | סבב | בדיקה מתמטית | שינויים |",
+  "|---|---|---|---|---|---|",
+  ...allQ.map((q, i) => `| ${i + 1} | ${mdText(q.label)} | ${q.topic} | ${mdText(q.batch.title)} | ${MATH[q.math].text} | ${q.changes.length} |`),
+  "",
+  ...data.batches.flatMap((b) => [
+    `## ${b.title} (${b.date})`,
+    "",
+    mdText(b.summary),
+    "",
+    ...b.questions.flatMap((q) => [
+      `### ${mdText(q.label)} · ${q.topic}`,
+      "",
+      `מזהה: \`${q.id}\` · **${MATH[q.math].text}**`,
+      "",
+      ...(q.verify ? [`**פתרון עצמאי מאפס:** ${mdText(q.verify)}`, ""] : []),
+      "| סעיף | סוג | מה היה במקור | מה השתנה | למה |",
+      "|---|---|---|---|---|",
+      ...q.changes.map((c) => `| ${mdText(c.part)} | ${KIND[c.kind] || c.kind} | ${mdText(c.before)} | ${mdText(c.after)} | ${mdText(c.why)} |`),
+      "",
+    ]),
+  ]),
+  "</div>",
+  "",
+].join("\n");
+const mdFile = outFile.replace(/\.pdf$/, ".md");
+writeFileSync(mdFile, md);
+console.log(`wrote ${path.relative(ROOT, mdFile)}`);
 
 const dir = mkdtempSync(path.join(tmpdir(), "changelog-"));
 const htmlFile = path.join(dir, "changelog.html");
