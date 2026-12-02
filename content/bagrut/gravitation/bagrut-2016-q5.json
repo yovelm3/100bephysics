@@ -2,6 +2,10 @@
   "id": "bagrut-2016-q5",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
   "source": {
     "year": 2016,
     "label": "2016 שאלה 5"

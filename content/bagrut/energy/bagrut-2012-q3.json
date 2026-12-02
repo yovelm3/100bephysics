@@ -2,6 +2,10 @@
   "id": "bagrut-2012-q3",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
   "source": {
     "year": 2012,
     "label": "2012 שאלה 3"

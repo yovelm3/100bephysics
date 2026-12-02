@@ -2,6 +2,10 @@
   "id": "bagrut-1990-q3",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
   "source": {
     "year": 1990,
     "label": "1990 שאלה 3"

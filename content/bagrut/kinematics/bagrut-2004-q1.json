@@ -2,6 +2,10 @@
   "id": "bagrut-2004-q1",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
   "source": {
     "year": 2004,
     "label": "2004 שאלה 1"

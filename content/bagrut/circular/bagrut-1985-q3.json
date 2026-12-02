@@ -2,6 +2,10 @@
   "id": "bagrut-1985-q3",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
   "source": {
     "year": 1985,
     "label": "1985 שאלה 3"

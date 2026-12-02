@@ -113,6 +113,21 @@ export const ExerciseSchema = z
     id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id: lowercase letters, digits and dashes"),
     pool: z.enum(["bagrut", "mechina"]),
     openToHighschool: z.boolean().default(false),
+    /**
+     * Portable audience fields (for export to other platforms, docs/project-summary.md "סכמה ניידת").
+     * level mirrors pool (bagrut -> "high-school", mechina -> "mechina"); highSchoolChallenge mirrors openToHighschool.
+     * Access: high school sees every "high-school" question plus "mechina" questions with highSchoolChallenge; mechina sees all.
+     */
+    level: z.enum(["high-school", "mechina"]),
+    highSchoolChallenge: z.boolean().default(false),
+    /** A future 3D explanatory video for the whole question. null until one exists. */
+    media3dUrl: z.string().url().nullable().default(null),
+    /** Set when the question passed a blind-solve verification batch (docs/changelog-data.json). */
+    verification: z
+      .object({ status: z.literal("verified"), batch: text, date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })
+      .strict()
+      .nullable()
+      .default(null),
     source: z.object({ year: z.number().int().min(1950).max(2100).nullable(), label: z.string().trim().nullable() }).strict(),
     topic: text,
     subtopic: text,
@@ -135,6 +150,8 @@ export const ExerciseSchema = z
   })
   .strict()
   .superRefine((e, ctx) => {
+    if (e.level !== (e.pool === "bagrut" ? "high-school" : "mechina")) ctx.addIssue({ code: "custom", message: "level must match pool (bagrut = high-school, mechina = mechina)" });
+    if (e.highSchoolChallenge !== e.openToHighschool) ctx.addIssue({ code: "custom", message: "highSchoolChallenge must match openToHighschool" });
     if (e.pool === "bagrut" && e.openToHighschool) ctx.addIssue({ code: "custom", message: "only mechina exercises can be open to high school" });
     if (e.openToHighschool && e.difficulty < 4) ctx.addIssue({ code: "custom", message: "mechina exercises open to high school must be difficulty 4 or 5" });
     if (e.pool === "bagrut" && !e.source.label) ctx.addIssue({ code: "custom", message: "bagrut exercises need a source label like '1987 שאלה 1'" });
