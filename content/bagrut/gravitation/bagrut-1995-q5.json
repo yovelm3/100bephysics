@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
   "source": {
     "year": 1995,
     "label": "1995 שאלה 5"
@@ -96,10 +100,19 @@
       ],
       "solution": [
         {
-          "what": "משוואת כוחות בכיוון המרכז",
-          "why": "כוח הכבידה נותן ללוויין את התאוצה אל המרכז. מציבים את המהירות לפי זמן המחזור, ומבודדים את המסה",
-          "tex": "\\frac{GMm}{r^2} = m\\,\\frac{4\\pi^2}{T^2}\\,r \\;\\Rightarrow\\; M = \\frac{4\\pi^2 r^3}{GT^2}",
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הלוויין: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על הלוויין"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועל רק כוח הכבידה, ואין כוח נגדו. את התאוצה הרדיאלית כותבים בעזרת זמן המחזור",
+          "tex": "\\frac{GMm}{r^2} - 0 = m\\,\\frac{4\\pi^2}{T^2}\\,r",
           "eq": "F = \\frac{GMm}{r^2},\\qquad a_R = \\omega^2 r"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה של הלוויין מופיעה בשני האגפים ומצטמצמת. מבודדים את מסת הכוכב",
+          "tex": "\\frac{GM}{r^2} = \\frac{4\\pi^2}{T^2}\\,r \\;\\Rightarrow\\; M = \\frac{4\\pi^2 r^3}{GT^2}"
         }
       ],
       "finalAnswer": "$M = \\frac{4\\pi^2 r^3}{GT^2}$",
@@ -145,9 +158,13 @@
       ],
       "solution": [
         {
-          "what": "משוואת כוחות בכיוון המרכז",
-          "why": "כוח הכבידה נותן את התאוצה אל המרכז. כופלים את שני האגפים ברדיוס",
-          "tex": "\\frac{GMm}{r^2} = \\frac{mv^2}{r} \\;\\Rightarrow\\; mv^2 = \\frac{GMm}{r}",
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הלוויין: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על הלוויין"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועל רק כוח הכבידה, ואין כוח נגדו. כופלים את שני האגפים ברדיוס",
+          "tex": "\\frac{GMm}{r^2} - 0 = \\frac{mv^2}{r} \\;\\Rightarrow\\; mv^2 = \\frac{GMm}{r}",
           "eq": "F = \\frac{GMm}{r^2},\\qquad a_R = \\frac{v^2}{r}"
         },
         {
@@ -158,7 +175,12 @@
         }
       ],
       "finalAnswer": "ממשוואת הכוחות $\\frac{GMm}{r^2} = \\frac{mv^2}{r}$, מחלקים בשתיים",
-      "keyAnswer": null
+      "keyAnswer": null,
+      "rubric": [
+        "כותבים את החוק השני של ניוטון בציר הרדיאלי: כוח הכבידה הוא הכוח היחיד, והוא נותן את התאוצה אל המרכז",
+        "כופלים את שני האגפים ברדיוס, ומקבלים את המסה כפול ריבוע המהירות",
+        "מחלקים בשתיים, ומקבלים שהאנרגיה הקינטית שווה לביטוי שבדף הנוסחאות"
+      ]
     }
   ]
 }

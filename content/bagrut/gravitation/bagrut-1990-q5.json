@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
   "source": {
     "year": 1990,
     "label": "1990 שאלה 5"
@@ -30,14 +34,14 @@
   "parts": [
     {
       "label": "א",
-      "question": "מצאו ביטוי למהירות $v$ שבה הגוף פוגע בפני הכוכב, בעזרת $R$, $h$ ותאוצת הנפילה החופשית $g$ על פני הכוכב.",
+      "question": "מצאו ביטוי למהירות $V$ שבה הגוף פוגע בפני הכוכב, בעזרת $R$, $h$ ותאוצת הנפילה החופשית $g$ על פני הכוכב.",
       "answer": {
         "type": "choice",
         "choices": [
-          "$v = \\sqrt{\\frac{2gRh}{R + h}}$",
-          "$v = \\sqrt{2gh}$",
-          "$v = \\sqrt{\\frac{2gR^2}{R + h}}$",
-          "$v = \\sqrt{\\frac{gRh}{R + h}}$"
+          "$V = \\sqrt{\\frac{2gRh}{R + h}}$",
+          "$V = \\sqrt{2gh}$",
+          "$V = \\sqrt{\\frac{2gR^2}{R + h}}$",
+          "$V = \\sqrt{\\frac{gRh}{R + h}}$"
         ],
         "correct": 0
       },
@@ -48,23 +52,23 @@
       "solution": [
         {
           "what": "שימור אנרגיה בשדה כבידה",
-          "why": "הגוף מתחיל ממנוחה במרחק הרדיוס ועוד הגובה מהמרכז. המסה של הגוף מצטמצמת",
-          "tex": "0 - \\frac{GMm}{R + h} = \\tfrac{1}{2}m\\,v^2 - \\frac{GMm}{R} \\;\\Rightarrow\\; \\tfrac{1}{2}v^2 = \\frac{GMh}{R(R + h)}",
-          "eq": "U = -\\frac{GMm}{r}"
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). האנרגיה המכנית נשמרת: אין אטמוספרה, והכבידה, שהיא כוח משמר, היא הכוח היחיד. הגוף מתחיל ממנוחה במרחק הרדיוס ועוד הגובה מהמרכז. המסה של הגוף מצטמצמת",
+          "tex": "0 - \\frac{GMm}{R + h} = \\tfrac{1}{2}m\\,V^2 - \\frac{GMm}{R} \\;\\Rightarrow\\; \\tfrac{1}{2}V^2 = \\frac{GMh}{R(R + h)}",
+          "eq": "U_G = -\\frac{GMm}{r}"
         },
         {
           "what": "מציבים",
           "why": "מכפלת הקבוע במסה שווה לתאוצת הכובד כפול ריבוע הרדיוס",
-          "tex": "GM = gR^2 \\;\\Rightarrow\\; v = \\sqrt{\\frac{2gRh}{R + h}}",
+          "tex": "GM = gR^2 \\;\\Rightarrow\\; V = \\sqrt{\\frac{2gRh}{R + h}}",
           "eq": "g^* = \\frac{GM}{r^2}"
         }
       ],
-      "finalAnswer": "$v = \\sqrt{\\frac{2gRh}{R + h}}$",
+      "finalAnswer": "$V = \\sqrt{\\frac{2gRh}{R + h}}$",
       "keyAnswer": "√(2gRh/(R+h))"
     },
     {
       "label": "ב",
-      "question": "הראו שכאשר $h$ קטן מאוד לעומת $R$, אפשר לכתוב את הביטוי מסעיף א בקירוב כ-$v = \\sqrt{2gh}$.",
+      "question": "הראו שכאשר $h$ קטן מאוד לעומת $R$, אפשר לכתוב את הביטוי מסעיף א בקירוב כ-$V = \\sqrt{2gh}$.",
       "answer": {
         "type": "open"
       },
@@ -75,11 +79,16 @@
         {
           "what": "קירוב",
           "why": "הגובה זניח לעומת הרדיוס, ולכן אפשר להזניח אותו בסכום שבמכנה",
-          "tex": "R + h \\approx R \\;\\Rightarrow\\; v \\approx \\sqrt{\\frac{2gRh}{R}} = \\sqrt{2gh}"
+          "tex": "R + h \\approx R \\;\\Rightarrow\\; V \\approx \\sqrt{\\frac{2gRh}{R}} = \\sqrt{2gh}"
         }
       ],
-      "finalAnswer": "$R + h \\approx R$, ולכן $v \\approx \\sqrt{2gh}$",
-      "keyAnswer": null
+      "finalAnswer": "$R + h \\approx R$, ולכן $V \\approx \\sqrt{2gh}$",
+      "keyAnswer": null,
+      "rubric": [
+        "כשהגובה קטן מאוד לעומת הרדיוס, אפשר להזניח אותו בסכום שבמכנה",
+        "הרדיוס מצטמצם, ונשאר שורש של פעמיים תאוצת הכובד כפול הגובה",
+        "זה הביטוי לנפילה בתאוצה קבועה, כי ליד הפנים תאוצת הכובד כמעט לא משתנה"
+      ]
     },
     {
       "label": "ג1",
@@ -105,7 +114,12 @@
         }
       ],
       "finalAnswer": "תנועה אחרת: התאוצה גדלה ככל שהגוף מתקרב",
-      "keyAnswer": null
+      "keyAnswer": null,
+      "rubric": [
+        "התאוצה של הגוף היא תאוצת הכבידה, שהפוכה לריבוע המרחק מהמרכז",
+        "כשהגובה גדול, המרחק מהמרכז משתנה הרבה בזמן הנפילה",
+        "לכן התאוצה גדלה בזמן הנפילה, והתנועה היא לא במהירות קבועה ולא בתאוצה קבועה"
+      ]
     },
     {
       "label": "ג2",
@@ -131,7 +145,12 @@
         }
       ],
       "finalAnswer": "בתאוצה קבועה, בקירוב",
-      "keyAnswer": null
+      "keyAnswer": null,
+      "rubric": [
+        "כשהגובה קטן, המרחק מהמרכז כמעט שווה לרדיוס בכל הנפילה",
+        "לכן תאוצת הכבידה כמעט קבועה ושווה לתאוצה על הפנים",
+        "התנועה היא בתאוצה קבועה, בקירוב"
+      ]
     }
   ]
 }

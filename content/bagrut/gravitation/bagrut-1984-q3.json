@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
   "source": {
     "year": 1984,
     "label": "1984 שאלה 3"
@@ -121,9 +125,9 @@
       "solution": [
         {
           "what": "האנרגיה הכוללת",
-          "why": "לוויין במסלול מעגלי. מציבים את המסה של הכוכב",
+          "why": "האנרגיה הפוטנציאלית אפס באינסוף, כמו שנאמר בשאלה. לוויין במסלול מעגלי. מציבים את המסה של הכוכב",
           "tex": "E = -\\frac{GMm}{2R} = -\\frac{G m}{2R} \\cdot \\rho\\,\\tfrac{4}{3}\\pi R^3 \\;\\propto\\; \\rho R^2",
-          "eq": "U = -\\frac{GMm}{r}"
+          "eq": "E = -\\frac{GMm}{2r}"
         },
         {
           "what": "היחס",
@@ -154,19 +158,19 @@
       "solution": [
         {
           "what": "מהירות מילוט",
-          "why": "במהירות המזערית הטיל מגיע לאינסוף בלי מהירות, ולכן האנרגיה הכוללת שלו אפס",
-          "tex": "\\tfrac{1}{2}mv^2 - \\frac{GMm}{R} = 0 \\;\\Rightarrow\\; v = \\sqrt{\\frac{2GM}{R}}",
-          "eq": "U = -\\frac{GMm}{r}"
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). האנרגיה המכנית נשמרת: הכבידה היא כוח משמר, והיא הכוח היחיד שעושה עבודה. במהירות המזערית הטיל מגיע לאינסוף בלי מהירות, ולכן האנרגיה הכוללת שלו אפס",
+          "tex": "\\tfrac{1}{2}mv^2 - \\frac{GMm}{R} = 0 \\;\\Rightarrow\\; V = \\sqrt{\\frac{2GM}{R}}",
+          "eq": "U_G = -\\frac{GMm}{r}"
         },
         {
           "what": "מציבים את המסה",
           "why": "המסה פרופורציונית לצפיפות כפול הרדיוס בחזקה שלישית",
-          "tex": "v \\propto \\sqrt{\\frac{\\rho R^3}{R}} = R\\sqrt{\\rho}"
+          "tex": "V \\propto \\sqrt{\\frac{\\rho R^3}{R}} = R\\sqrt{\\rho}"
         },
         {
           "what": "היחס",
           "why": "מחלקים",
-          "tex": "\\frac{v_A}{v_B} = \\frac{R_A}{R_B}\\sqrt{\\frac{\\rho_A}{\\rho_B}}"
+          "tex": "\\frac{V_A}{V_B} = \\frac{R_A}{R_B}\\sqrt{\\frac{\\rho_A}{\\rho_B}}"
         }
       ],
       "finalAnswer": "$\\frac{R_A}{R_B}\\sqrt{\\frac{\\rho_A}{\\rho_B}}$",

@@ -331,3 +331,10 @@ def fbd(forces, alt, positive=None, body="block", tilt=0, surface=None, w=420, h
     if note:  # bottom-right corner, away from the arrows
         g.heb(w - 12, h - 10, note, anchor="end")
     return g
+
+
+def orbit_fbd(who, label="F_G"):
+    """A body in a circular orbit: gravity is the only force, toward the centre (drawn below). Positive radial axis: always toward the centre."""
+    return lambda: fbd([(label, -90, 1.0)],
+                       f"תרשים כוחות על {who}: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל",
+                       positive=-90, body="ball", note="המרכז מתחת")

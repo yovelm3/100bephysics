@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
   "source": {
     "year": 1988,
     "label": "1988 שאלה 5"
@@ -48,18 +52,19 @@
       "solution": [
         {
           "what": "על כן השיגור",
-          "why": "החללית עומדת, ולכן יש לה רק אנרגיה פוטנציאלית",
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). החללית עומדת, ולכן יש לה רק אנרגיה פוטנציאלית",
           "tex": "E_0 = -\\frac{GMm}{R}",
-          "eq": "U = -\\frac{GMm}{r}"
+          "eq": "U_G = -\\frac{GMm}{r}"
         },
         {
           "what": "במסלול",
           "why": "במסלול מעגלי האנרגיה הקינטית היא חצי מגודל האנרגיה הפוטנציאלית",
-          "tex": "E_1 = \\frac{GMm}{2r} - \\frac{GMm}{r} = -\\frac{GMm}{2r}"
+          "tex": "E_1 = \\frac{GMm}{2r} - \\frac{GMm}{r} = -\\frac{GMm}{2r}",
+          "eq": "E_k = \\frac{GMm}{2r},\\qquad E = -\\frac{GMm}{2r}"
         },
         {
           "what": "ההפרש",
-          "why": "מכפלת הקבוע במסת כדור הארץ שווה לתאוצת הכובד כפול ריבוע הרדיוס",
+          "why": "האנרגיה שצריך היא השינוי באנרגיה המכנית. מכפלת הקבוע במסת כדור הארץ שווה לתאוצת הכובד כפול ריבוע הרדיוס",
           "tex": "\\Delta E = E_1 - E_0 = mgR^2\\left(\\frac{1}{R} - \\frac{1}{2r}\\right) = mgR\\left(1 - \\frac{R}{2r}\\right)",
           "eq": "g^* = \\frac{GM}{r^2}"
         }
