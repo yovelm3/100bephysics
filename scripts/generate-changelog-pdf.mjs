@@ -54,11 +54,12 @@ const MATH = {
   "key-rounding": { text: "עיגול בדף התשובות", cls: "warn" },
   "saved-fix": { text: "תוקנה תשובה שמורה", cls: "err" },
   "owner-decision": { text: "הבדל: לפי החלטת הבעלים", cls: "warn" },
+  "data-fix": { text: "תוקן נתון חסר בשאלה", cls: "err" },
 };
-const KIND = { "key-error": "תיקון מתמטי", structure: "מבנה הפתרון", owner: "החלטת הבעלים" };
+const KIND = { "key-error": "תיקון מתמטי", structure: "מבנה הפתרון", owner: "החלטת הבעלים", answer: "בדיקת התשובה", data: "נתון בשאלה" };
 
 const allQ = data.batches.flatMap((b) => b.questions.map((q) => ({ ...q, batch: b })));
-const nErr = new Set(allQ.filter((q) => q.math === "key-error" || q.math === "saved-fix").map((q) => q.id)).size;
+const nErr = new Set(allQ.filter((q) => q.math === "key-error" || q.math === "saved-fix" || q.math === "data-fix").map((q) => q.id)).size;
 const verifiedBatches = data.batches.filter((b) => b.verifies);
 const nVerified = new Set(verifiedBatches.flatMap((b) => b.questions.map((q) => q.id))).size;
 const lastDate = data.batches.map((b) => b.date).sort().at(-1);

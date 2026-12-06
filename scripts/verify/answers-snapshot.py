@@ -17,7 +17,7 @@ def collect(topic=None):
             if a["type"] == "number": vals.append(a["value"])
             elif a["type"] == "multi": vals += [i["value"] for i in a["items"]]
             elif a["type"] == "choice": vals.append(("choice", a["choices"][a["correct"]]))
-        out[e["id"]] = {"label": e["source"]["label"], "topic": f.split(os.sep)[-2], "values": vals, "stem_numbers": sorted(set(__import__("re").findall(r"\d+(?:\.\d+)?", e["stem"])))}
+        out[e["id"]] = {"label": e["source"]["label"], "topic": f.split(os.sep)[-2], "values": vals, "stem_numbers": sorted(set(__import__("re").findall(r"\d+(?:\.\d+)?", e["stem"] + " " + " ".join(p.get("intro") or "" for p in e["parts"]))))}  # data moved into bridging text (intro) still counts
     return out
 
 if sys.argv[1] == "save":
