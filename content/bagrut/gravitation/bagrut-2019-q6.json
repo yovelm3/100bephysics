@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-12",
+    "date": "2026-12-06"
+  },
   "source": {
     "year": 2019,
     "label": "2019 שאלה 6"
@@ -49,18 +53,27 @@
       ],
       "solution": [
         {
-          "what": "משוואת כוחות בכיוון המרכז",
-          "why": "כוח הכבידה נותן את התאוצה אל המרכז. רדיוס המסלול הוא הרדיוס ועוד הגובה",
-          "tex": "r = R + h = 6.56 \\times 10^6\\,\\text{m},\\qquad v = \\sqrt{\\frac{GM}{r}} = \\sqrt{\\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24}}{6.56 \\times 10^6}} \\approx 7.8 \\times 10^3\\,\\text{m/s}",
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על החללית: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על החללית"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועל רק כוח הכבידה, ואין כוח נגדו.",
+          "tex": "\\frac{GMm}{r^2} - 0 = m\\frac{V^2}{r}",
           "eq": "F = \\frac{GMm}{r^2},\\qquad a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה של החללית מצטמצמת. מבודדים את המהירות. רדיוס המסלול הוא הרדיוס ועוד הגובה",
+          "tex": "r = R + h = 6.56 \\times 10^6\\,\\text{m},\\qquad V = \\sqrt{\\frac{GM}{r}} = \\sqrt{\\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24}}{6.56 \\times 10^6}} \\approx 7.80 \\times 10^3\\,\\text{m/s}"
         }
       ],
-      "finalAnswer": "$v \\approx 7.8 \\times 10^3\\,\\text{m/s}$",
-      "keyAnswer": "v=7788 m/s"
+      "finalAnswer": "$V \\approx 7.80 \\times 10^3\\,\\text{m/s}$",
+      "keyAnswer": "V=7788 m/s"
     },
     {
       "label": "ב",
-      "question": "תלמידה טוענת שלפי החוק הראשון של ניוטון החללית במסלול הביניים נמצאת בשיווי משקל, כי היא נעה במהירות שגודלה קבוע. האם היא צודקת? נמקו.",
+      "question": "תלמידה טוענת שלפי החוק הראשון של ניוטון החללית במסלול הביניים נמצאת במצב התמדה, כי היא נעה במהירות שגודלה קבוע. האם היא צודקת? נמקו.",
       "answer": {
         "type": "choice",
         "choices": [
@@ -76,16 +89,21 @@
         {
           "what": "המהירות היא וקטור",
           "why": "הגודל שלה קבוע, אבל הכיוון משתנה כל הזמן, ולכן יש תאוצה אל המרכז",
-          "tex": "a_R = \\frac{v^2}{r} \\ne 0"
+          "tex": "a_R = \\frac{V^2}{r} \\ne 0"
         },
         {
           "what": "החוק הראשון",
-          "why": "שיווי משקל יש רק כשהמהירות קבועה גם בגודל וגם בכיוון. כאן הכבידה היא כוח שקול שלא אפס",
+          "why": "מצב התמדה יש רק כשהמהירות קבועה גם בגודל וגם בכיוון. כאן הכבידה היא כוח שקול שלא אפס",
           "tex": "\\Sigma F = \\frac{GMm}{r^2} \\ne 0"
         }
       ],
       "finalAnswer": "לא צודקת: הכיוון של המהירות משתנה, ולכן יש כוח שקול",
-      "keyAnswer": "velocity is a vector"
+      "keyAnswer": "velocity is a vector",
+      "rubric": [
+        "המהירות היא וקטור: הגודל שלה קבוע, אבל הכיוון משתנה כל הזמן",
+        "לכן יש תאוצה אל מרכז המסלול, וכוח שקול שאינו אפס, הכבידה",
+        "מצב התמדה לפי החוק הראשון הוא רק מהירות קבועה בגודל ובכיוון, ולכן התלמידה לא צודקת"
+      ]
     },
     {
       "label": "ג1",
@@ -105,12 +123,17 @@
       "solution": [
         {
           "what": "המסה מצטמצמת",
-          "why": "ממשוואת הכוחות, המהירות תלויה רק במסת כדור הארץ וברדיוס",
-          "tex": "v = \\sqrt{\\frac{GM_E}{R_E + h}}"
+          "why": "ממשוואת הכוחות בציר הרדיאלי, אחרי חלוקה במסה, המהירות תלויה רק במסת כדור הארץ וברדיוס",
+          "tex": "V = \\sqrt{\\frac{GM_E}{R_E + h}}"
         }
       ],
       "finalAnswer": "לא משתנה",
-      "keyAnswer": "v=√(GME/(RE+h))"
+      "keyAnswer": "V=√(GME/(RE+h))",
+      "rubric": [
+        "במשוואת הכוחות בציר הרדיאלי המסה של החללית מופיעה בשני האגפים ומצטמצמת",
+        "המהירות תלויה רק במסת כדור הארץ וברדיוס המסלול",
+        "לכן גודל המהירות לא משתנה"
+      ]
     },
     {
       "label": "ג2",
@@ -131,9 +154,9 @@
       "solution": [
         {
           "what": "האנרגיה הכוללת במסלול",
-          "why": "היא שלילית, ופרופורציונית למסה",
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). לכן האנרגיה הכוללת במסלול שלילית, ופרופורציונית למסה",
           "tex": "E = -\\frac{GMm}{2r}",
-          "eq": "U = -\\frac{GMm}{r}"
+          "eq": "E_k = \\frac{GMm}{2r},\\qquad E = -\\frac{GMm}{2r}"
         },
         {
           "what": "מסה גדולה יותר",
@@ -142,11 +165,16 @@
         }
       ],
       "finalAnswer": "קטנה, כלומר נעשית שלילית יותר",
-      "keyAnswer": "E=−GMm/2r"
+      "keyAnswer": "E=−GMm/2r",
+      "rubric": [
+        "כשהאנרגיה הפוטנציאלית אפס באינסוף, האנרגיה הכוללת במסלול מעגלי שלילית ופרופורציונית למסה",
+        "מסה גדולה יותר נותנת מספר שלילי גדול יותר בגודלו",
+        "לכן האנרגיה הכוללת קטנה, כלומר נעשית שלילית יותר"
+      ]
     },
     {
       "label": "ד",
-      "question": "החללית המשיכה ממסלול הביניים למסלול סביב הירח, לאורך הקו שמחבר את מרכז כדור הארץ למרכז הירח. הנקודה $D$ נמצאת על הקו הזה (ראו תרשים). בסעיפים ד ו-ה רק כדור הארץ והירח משפיעים על החללית. מה השקול של כוחות הכבידה על החללית בנקודה $D$, $\\Sigma F_G$, בעזרת $M_E$, $M_M$, $r_E$, $r_M$, $G$ ו-$m$? הכיוון החיובי הוא לכיוון כדור הארץ.",
+      "question": "מה השקול של כוחות הכבידה על החללית בנקודה $D$, $\\Sigma F_G$, בעזרת $M_E$, $M_M$, $r_E$, $r_M$, $G$ ו-$m$? הכיוון החיובי הוא לכיוון כדור הארץ.",
       "answer": {
         "type": "choice",
         "choices": [
@@ -170,7 +198,8 @@
         }
       ],
       "finalAnswer": "$\\Sigma F_G = \\frac{GM_E m}{r_E^2} - \\frac{GM_M m}{r_M^2}$",
-      "keyAnswer": "ΣFG = GMEm/rE² − GMMm/rM²"
+      "keyAnswer": "ΣFG = GMEm/rE² − GMMm/rM²",
+      "intro": "החללית המשיכה ממסלול הביניים למסלול סביב הירח, לאורך הקו שמחבר את מרכז כדור הארץ למרכז הירח. הנקודה $D$ נמצאת על הקו הזה (ראו תרשים). בסעיפים ד ו-ה רק כדור הארץ והירח משפיעים על החללית."
     },
     {
       "label": "ה",
