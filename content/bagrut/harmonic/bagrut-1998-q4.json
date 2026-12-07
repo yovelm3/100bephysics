@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-13",
+    "date": "2026-12-07"
+  },
   "source": {
     "year": 1998,
     "label": "1998 שאלה 4"
@@ -145,7 +149,12 @@
         }
       ],
       "finalAnswer": "$1\\,\\text{s}$",
-      "keyAnswer": "period is 1 s"
+      "keyAnswer": "period is 1 s",
+      "rubric": [
+        "המשקולת בגובה הגדול ביותר בשני הקצוות של התנודה, ובנקודה הנמוכה באמצע",
+        "בכל מחזור של המטוטלת היא עוברת פעמיים בנקודה הנמוכה ומגיעה פעמיים לגובה המרבי",
+        "לכן הגובה חוזר על עצמו פעמיים בכל מחזור, וזמן המחזור שלו חצי, שנייה אחת"
+      ]
     }
   ]
 }
