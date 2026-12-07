@@ -1,0 +1,202 @@
+{
+  "id": "bagrut-2005-q5",
+  "topic": "energy",
+  "subtopic": "en-conservation",
+  "position": 8,
+  "source": {
+    "year": 2005,
+    "label": "2005 שאלה 5",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 4,
+  "verification": {
+    "batch": "batch-13",
+    "date": "2026-12-07"
+  },
+  "summary": "קפיצת באנג'י עם קפיץ: האורך הרפוי משימור אנרגיה, הכוח בתחתית, נקודת שיווי המשקל, וזמן העלייה כחצי מחזור.",
+  "concepts": [
+    "אנרגיה אלסטית",
+    "שימור אנרגיה",
+    "שיווי משקל",
+    "תנודה הרמונית"
+  ],
+  "authorNote": null,
+  "stem": "יצחק, קופץ באנג'י מנוסה, עומד לקפוץ מקורה שגבוהה $77\\,\\text{m}$ מעל הקרקע. המותניים שלו קשורים לקפיץ, והקצה השני של הקפיץ מחובר לקורה. בהתחלה הקפיץ רפוי. המסה של יצחק $60\\,\\text{kg}$.",
+  "figure": {
+    "file": "bagrut-2005-q5.svg",
+    "alt": "יצחק קשור לקפיץ מיוחד שמחובר לקצה קורה בגובה 77 מטר מעל הקרקע, ועומד על הקורה בתחילת הקפיצה"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "קבוע הקפיץ $K = 100\\,\\text{N/m}$. מה המשמעות של הנתון הזה?",
+      "skills": [
+        "understanding"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "צריך כוח של $100\\,\\text{N}$ כדי לשנות את אורך הקפיץ במטר אחד",
+      "solution": [
+        {
+          "what": "חוק הוק",
+          "why": "קבוע הקפיץ הוא הכוח שצריך לכל מטר של שינוי באורך",
+          "tex": "F_{sp} = K\\Delta\\ell \\;\\Rightarrow\\; K = \\frac{F_{sp}}{\\Delta\\ell}",
+          "eq": "F_{sp} = K\\Delta\\ell"
+        }
+      ],
+      "rubric": [
+        "לפי חוק הוק, הכוח של הקפיץ שווה לקבוע כפול השינוי באורך",
+        "לכן הקבוע הוא הכוח שצריך לכל מטר של שינוי באורך",
+        "כדי למתוח את הקפיץ במטר אחד צריך כוח של מאה ניוטון"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": "יצחק נופל מקצה הקורה בנפילה חופשית אנכית כלפי מטה. מנקודה מסוימת הקפיץ מתחיל להימתח, וכשיצחק מגיע לגובה $2\\,\\text{m}$ מעל הקרקע הקפיץ מחזיר אותו כלפי מעלה. מזניחים את הגודל של יצחק ושל הקורה, את מסת הקפיץ ואת החיכוך.",
+      "prompt": "מה האורך של הקפיץ הרפוי, לפני שהוא מתחיל להימתח?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 45,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$45\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "נסמן באות אל את האורך של הקפיץ הרפוי. גובה אפס (מישור הייחוס): הנקודה הנמוכה, שנמצאת שני מטרים מעל הקרקע. האנרגיה המכנית של יצחק והקפיץ נשמרת: מזניחים חיכוך והתנגדות אוויר, ופועלים רק הכובד והקפיץ, שניהם כוחות משמרים."
+        },
+        {
+          "what": "שימור אנרגיה מהקורה לנקודה הנמוכה",
+          "why": "אין חיכוך. בשתי הנקודות המהירות אפס. יצחק יורד שבעים וחמישה מטרים, והקפיץ מתוח בהפרש שבין הירידה לאורך הרפוי",
+          "tex": "60 \\cdot 10 \\cdot 75 = \\tfrac{1}{2} \\cdot 100\\,(75 - L)^2",
+          "eq": "U_G = mgh,\\quad U_{sp} = \\tfrac{1}{2}K(\\Delta\\ell)^2"
+        },
+        {
+          "what": "פותרים",
+          "why": "מחלקים ומוציאים שורש. הפתרון השני נותן אורך גדול מהירידה, ולכן לא מתאים",
+          "tex": "(75 - L)^2 = 900 \\;\\Rightarrow\\; 75 - L = 30 \\;\\Rightarrow\\; L = 45\\,\\text{m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "מה הכוח השקול (גודל וכיוון) שפועל על יצחק כשהוא בגובה $2\\,\\text{m}$ מעל הקרקע?",
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 2400,
+        "unit": "N",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$2400\\,\\text{N}$ כלפי מעלה",
+      "solution": [
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על יצחק בנקודה הנמוכה: כוח הקפיץ כלפי מעלה, גדול בהרבה מכוח הכובד כלפי מטה. הכיוון החיובי כלפי מעלה\">\n<defs>\n<pattern id=\"bagrut-2005-q5-d1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2005-q5-d1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2005-q5-d1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2005-q5-d1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2005-q5-d1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2005-q5-d1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"56\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2005-q5-d1-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"44\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">sp</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"195\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2005-q5-d1-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"219\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2005-q5-d1-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>",
+          "caption": "תרשים הכוחות על יצחק בנקודה הנמוכה"
+        },
+        {
+          "what": "כוח הקפיץ",
+          "why": "בנקודה הנמוכה הקפיץ מתוח שלושים מטר, מהסעיף הקודם",
+          "tex": "F_{sp} = 100 \\cdot 30 = 3000\\,\\text{N}",
+          "eq": "F_{sp} = K\\Delta\\ell"
+        },
+        {
+          "what": "הכוח השקול",
+          "why": "הכיוון החיובי כלפי מעלה. בכיוון הזה כוח הקפיץ, ונגדו הכובד. הכוח השקול לא אפס, ולכן לפי החוק השני של ניוטון יש ליצחק תאוצה כלפי מעלה",
+          "tex": "\\Sigma F = F_{sp} - mg = 3000 - 600 = 2400\\,\\text{N}",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "באיזה גובה מעל הקרקע נמצא יצחק כשהכוח השקול עליו אפס?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 26,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$26\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה. גובה נמדד מהקרקע."
+        },
+        {
+          "what": "שיווי משקל",
+          "why": "החוק הראשון של ניוטון: הכוח השקול אפס כשכוח הקפיץ שווה לכובד",
+          "tex": "F_{sp} - mg = 0 \\;\\Rightarrow\\; 100\\,\\Delta\\ell = 600 \\;\\Rightarrow\\; \\Delta\\ell = 6\\,\\text{m}",
+          "eq": "F_{sp} = K\\Delta\\ell"
+        },
+        {
+          "what": "הגובה",
+          "why": "מגובה הקורה מחסירים את האורך הרפוי ואת ההתארכות",
+          "tex": "h = 77 - 45 - 6 = 26\\,\\text{m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "כמה זמן לוקח ליצחק לעלות מהנקודה הנמוכה ביותר בתנועה שלו לנקודה הגבוהה ביותר?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 2.4334672055841673,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\approx 2.43\\,\\text{s}$",
+      "solution": [
+        {
+          "explain": "ציר אנכי. בחרנו כיוון חיובי כלפי מעלה. ראשית הציר בנקודת שיווי המשקל מסעיף ד, שבה הקפיץ מתוח שישה מטרים. הנקודה הנמוכה עשרים וארבעה מטרים מתחתיה, וזו המשרעת."
+        },
+        {
+          "what": "תנודה הרמונית",
+          "why": "בשאלה המקורית כתוב קפיץ, עם קבוע קפיץ, ולא חבל גומי. קפיץ פועל גם כשהוא מתקצר, ולכן כל התנועה מהנקודה הנמוכה עד הגבוהה היא תנודה הרמונית סביב נקודת שיווי המשקל. זמן המחזור של מסה על קפיץ",
+          "tex": "T = 2\\pi\\sqrt{\\frac{60}{100}} \\approx 4.87\\,\\text{s}",
+          "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}}"
+        },
+        {
+          "what": "חצי מחזור",
+          "why": "מהנקודה הנמוכה לגבוהה זה חצי מחזור",
+          "tex": "t = \\frac{T}{2} \\approx 2.43\\,\\text{s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

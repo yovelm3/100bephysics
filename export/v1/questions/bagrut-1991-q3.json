@@ -1,0 +1,226 @@
+{
+  "id": "bagrut-1991-q3",
+  "topic": "momentum",
+  "subtopic": "mom-collisions",
+  "position": 8,
+  "source": {
+    "year": 1991,
+    "label": "1991 שאלה 3",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-08",
+    "date": "2026-12-02"
+  },
+  "summary": "כדור שנזרק מקרונית נוסעת אל קיר וחוזר: לכדור ולקרונית אותו רכיב מהירות לאורך המסילה, ולכן הם נפגשים.",
+  "concepts": [
+    "מהירות יחסית",
+    "שימור תנע ברכיבים",
+    "התנגשות אלסטית בקיר",
+    "תנועה במישור"
+  ],
+  "authorNote": null,
+  "stem": "מבט מלמעלה: קרונית $K$ נוסעת על מסילה חלקה $EF$, שמונחת על רצפה אופקית, במהירות $V_1 = 0.2\\,\\text{m/s}$. קיר חלק $CD$ מקביל למסילה, במרחק $1\\,\\text{m}$ ממנה. כשהקרונית עוברת מול הנקודה $M$ שעל הקיר, זורקים ממנה כדור לכיוון הקיר, בניצב למסילה, במהירות $V_2 = 0.2\\,\\text{m/s}$ ביחס לקרונית. הכדור מתגלגל על הרצפה החלקה ומתנגש בקיר התנגשות אלסטית. הקרונית ממשיכה לנסוע לאורך המסילה. מזניחים את רוחב הקרונית ואת המרחק בינה לבין המסילה.",
+  "figure": {
+    "file": "bagrut-1991-q3.svg",
+    "alt": "מבט מלמעלה: קרונית K נעה על מסילה חלקה EF במהירות 0.2 מטר לשנייה. קיר חלק CD מקביל למסילה, במרחק 1 מטר. כשהקרונית חולפת מול הנקודה M על הקיר, נזרק ממנה כדור לכיוון הקיר"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "סרטטו את המסלול של הכדור עד שהוא פוגע בקיר. מה צורת המסלול: קו ישר, פרבולה, היפרבולה או צורה אחרת? הסבירו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "קו ישר",
+          "פרבולה",
+          "היפרבולה",
+          "צורה אחרת"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "קו ישר, בזווית $45^\\circ$ למסילה",
+      "solution": [
+        {
+          "explain": "ציר x לאורך המסילה, בכיוון הנסיעה. ציר y לכיוון הקיר."
+        },
+        {
+          "what": "מהירות הכדור ביחס לרצפה",
+          "why": "לכדור יש את מהירות הקרונית, ועוד המהירות שבה נזרק ממנה",
+          "tex": "\\vec V = (0.2,\\ 0.2)\\,\\text{m/s}"
+        },
+        {
+          "what": "אין כוח בכיוון אופקי",
+          "why": "הרצפה חלקה, ולכן המהירות לא משתנה. מהירות קבועה פירושה קו ישר. שני הרכיבים שווים, ולכן הזווית עם המסילה היא ארבעים וחמש מעלות",
+          "tex": "\\Delta\\vec V = 0,\\qquad \\tan\\theta = \\frac{0.2}{0.2} = 1 \\;\\Rightarrow\\; \\theta = 45^\\circ"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-47 0 494 380\" direction=\"ltr\" role=\"img\" aria-label=\"מבט מלמעלה: הכדור נע בקו ישר בזווית 45 מעלות מהמסילה אל הקיר, ניתר וחוזר בקו ישר אל המסילה. הקרונית נעה לאורך המסילה ופוגשת את הכדור\">\n<defs>\n<pattern id=\"bagrut-1991-q3-d1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1991-q3-d1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1991-q3-d1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1991-q3-d1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1991-q3-d1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1991-q3-d1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"100\" y1=\"20\" x2=\"100\" y2=\"350\" stroke=\"var(--d-line)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"80\" y=\"30\" text-anchor=\"end\">F</text>\n<text class=\"label\" x=\"80\" y=\"350\" text-anchor=\"end\">E</text>\n<rect x=\"240\" y=\"20\" width=\"12\" height=\"330\" rx=\"0\" fill=\"url(#bagrut-1991-q3-d1-f-hatch)\" stroke=\"none\" stroke-width=\"0\"/>\n<line x1=\"240\" y1=\"20\" x2=\"240\" y2=\"350\" stroke=\"var(--d-line)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"264\" y=\"30\" text-anchor=\"start\">D</text>\n<text class=\"label\" x=\"264\" y=\"350\" text-anchor=\"start\">C</text>\n<circle cx=\"240\" cy=\"320\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"262\" y=\"324\" text-anchor=\"start\">M</text>\n<line x1=\"100\" y1=\"320\" x2=\"240\" y2=\"180\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-dasharray=\"7 4\" marker-end=\"url(#bagrut-1991-q3-d1-f-arr)\" stroke-linecap=\"round\"/>\n<line x1=\"240\" y1=\"180\" x2=\"100\" y2=\"40\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-dasharray=\"7 4\" marker-end=\"url(#bagrut-1991-q3-d1-f-arr)\" stroke-linecap=\"round\"/>\n<rect x=\"88\" y=\"300\" width=\"24\" height=\"40\" rx=\"0\" fill=\"var(--d-fill)\" stroke=\"var(--d-line)\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"80\" y=\"314\" text-anchor=\"end\">K</text>\n<polygon points=\"88,20 112,20 112,60 88,60\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"4 3\"/>\n<text class=\"label\" x=\"106\" y=\"284\" text-anchor=\"start\">45°</text>\n</svg>",
+          "caption": "המסלול של הכדור"
+        }
+      ],
+      "rubric": [
+        "ביחס לקרקע, לכדור יש מהירות לאורך המסילה, כמו לקרונית, ומהירות בניצב לה",
+        "שני הרכיבים קבועים, כי הרצפה חלקה ואין כוח אופקי",
+        "לכן המסלול הוא קו ישר"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "באיזה מרחק מהנקודה $M$ פוגע הכדור בקיר? הסבירו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 1,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$1\\,\\text{m}$ מהנקודה $M$, בכיוון הנסיעה",
+      "solution": [
+        {
+          "explain": "ציר x לאורך המסילה, בכיוון הנסיעה. ציר y לכיוון הקיר (כמו בסעיף א)."
+        },
+        {
+          "what": "הזמן עד הקיר",
+          "why": "רכיב המהירות לכיוון הקיר קבוע",
+          "tex": "1 = 0.2\\,t \\;\\Rightarrow\\; t = 5\\,\\text{s}",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "ההתקדמות לאורך הקיר",
+          "why": "רכיב המהירות לאורך המסילה הוא כמו של הקרונית",
+          "tex": "\\Delta x = 0.2 \\cdot 5 = 1\\,\\text{m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "האם מהירות הקרונית אחרי הזריקה קטנה, גדלה או לא משתנה? הסבירו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "קטנה",
+          "גדלה",
+          "לא משתנה"
+        ],
+        "correct": 2
+      },
+      "finalAnswer": "לא משתנה",
+      "solution": [
+        {
+          "explain": "ציר x לאורך המסילה, בכיוון הנסיעה. ציר y לכיוון הקיר (כמו בסעיף א)."
+        },
+        {
+          "what": "שימור תנע לאורך המסילה",
+          "why": "שימור תנע לאורך המסילה: המסילה חלקה, ולאורכה אין כוח חיצוני. הכדור נזרק בניצב למסילה, ולכן הוא ממשיך באותו רכיב מהירות לאורך המסילה כמו הקרונית. הדחיפה הניצבת שהקרונית מקבלת נבלמת על ידי המסילה",
+          "tex": "(m_K + m)\\,V_1 = m_K u_K + m\\,V_1 \\;\\Rightarrow\\; u_K = V_1",
+          "eq": "m_A\\vec v_A + m_B\\vec v_B = m_A\\vec u_A + m_B\\vec u_B"
+        }
+      ],
+      "rubric": [
+        "הכדור נזרק בניצב למסילה, ולאורך המסילה אין כוח חיצוני",
+        "לכן לאורך המסילה התנע של המערכת נשמר, והכדור שומר את רכיב המהירות של הקרונית",
+        "מהירות הקרונית לאורך המסילה לא משתנה"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "באיזו מהירות (גודל וכיוון) חוזר הכדור מהקיר? הוכיחו בעזרת חוקי שימור.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.28284271247461906,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\approx 0.28\\,\\text{m/s}$, בזווית $45^\\circ$ לקיר, ממשיך בכיוון הנסיעה וחוזר אל המסילה",
+      "solution": [
+        {
+          "explain": "ציר x לאורך המסילה, בכיוון הנסיעה. ציר y לכיוון הקיר (כמו בסעיף א)."
+        },
+        {
+          "what": "הכוח מהקיר",
+          "why": "הקיר חלק, ולכן הוא דוחף רק בניצב אליו. הרכיב לאורך הקיר לא משתנה",
+          "tex": "V_x = 0.2\\,\\text{m/s}"
+        },
+        {
+          "what": "ההתנגשות אלסטית",
+          "why": "האנרגיה הקינטית נשמרת, ולכן גודל המהירות לא משתנה. לכן גם הרכיב הניצב שומר על גודלו, והכיוון שלו מתהפך",
+          "tex": "(0.2,\\ 0.2) \\to (0.2,\\ -0.2)",
+          "eq": "E_k = \\tfrac{1}{2}mv^2"
+        },
+        {
+          "what": "הגודל",
+          "why": "לפי משפט פיתגורס",
+          "tex": "V = \\sqrt{0.2^2 + 0.2^2} = 0.2\\sqrt{2} \\approx 0.28\\,\\text{m/s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "האם הכדור והקרונית ייפגשו? אם כן, היכן? אם לא, למה?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 2,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "כן, אחרי שהקרונית עוברת $2\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "ציר x לאורך המסילה, בכיוון הנסיעה. ציר y לכיוון הקיר (כמו בסעיף א)."
+        },
+        {
+          "what": "הזמן עד שהכדור חוזר למסילה",
+          "why": "עוד חמש שניות בחזרה, באותו רכיב מהירות",
+          "tex": "t = 5 + 5 = 10\\,\\text{s}"
+        },
+        {
+          "what": "המקום לאורך המסילה",
+          "why": "לכדור ולקרונית אותו רכיב מהירות לאורך המסילה כל הזמן, ולכן הם תמיד באותו מקום לאורכה",
+          "tex": "x_b = x_K = 0.2 \\cdot 10 = 2\\,\\text{m}"
+        }
+      ],
+      "rubric": [
+        "אחרי ההתנגשות האלסטית הרכיב לאורך המסילה לא משתנה, והרכיב בניצב מתהפך",
+        "הכדור חוזר למסילה אחרי אותו זמן שלקח לו להגיע לקיר",
+        "בזמן הזה הכדור והקרונית עוברים אותו מרחק לאורך המסילה, ולכן הם נפגשים"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "bagrut-1981-q2",
+  "topic": "gravitation",
+  "subtopic": "grav-orbits",
+  "position": 2,
+  "source": {
+    "year": 1981,
+    "label": "1981 שאלה 2",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 4,
+  "verification": {
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
+  "summary": "לוויין ומטאוריט שעוצרים זה את זה: המהירויות לפני הפגיעה, החום שנוצר, ומהירות הפגיעה בקרקע מאנרגיה בשדה כבידה.",
+  "concepts": [
+    "מהירות במסלול מעגלי",
+    "התנגשות פלסטית",
+    "אנרגיה בשדה כבידה",
+    "מציאת GM מתאוצת הכובד"
+  ],
+  "authorNote": null,
+  "stem": "לוויין שמסתו $m_1 = 500\\,\\text{kg}$ נע במסלול מעגלי סביב כדור הארץ, בגובה $h = 3r$ מעל פני כדור הארץ. $r$ הוא רדיוס כדור הארץ, $6400\\,\\text{km}$. כשהלוויין נמצא מעל הנקודה $A$ שעל פני כדור הארץ, פוגע בו מטאוריט שמסתו $m_2 = 100\\,\\text{kg}$. בעקבות הפגיעה הלוויין והמטאוריט נעצרים לרגע, ואז מתחילים ליפול יחד אנכית כלפי מטה. על פני כדור הארץ $g = 10\\,\\text{m/s}^2$.",
+  "figure": {
+    "file": "bagrut-1981-q2.svg",
+    "alt": "כדור הארץ ברדיוס r, ולוויין m1 במסלול מעגלי בגובה h = 3r מעל פני כדור הארץ. בנקודה A מתנגש בו מטאוריט m2"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "מה הייתה מהירות הלוויין לפני שהמטאוריט פגע בו?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 4000,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$4 \\times 10^3\\,\\text{m/s}$",
+      "solution": [
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הלוויין: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"bagrut-1981-q2-d1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1981-q2-d1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1981-q2-d1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1981-q2-d1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1981-q2-d1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1981-q2-d1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1981-q2-d1-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1981-q2-d1-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>",
+          "caption": "תרשים הכוחות על הלוויין"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועל רק כוח הכבידה, ואין כוח נגדו. המרחק מהמרכז הוא רדיוס כדור הארץ ועוד הגובה, כלומר פי ארבעה מהרדיוס",
+          "tex": "\\frac{GMm_1}{(4r)^2} - 0 = m_1\\frac{V^2}{4r}",
+          "eq": "F = \\frac{GMm}{r^2},\\qquad a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה של הלוויין מופיעה בשני האגפים ומצטמצמת. מבודדים את המהירות",
+          "tex": "\\frac{GM}{(4r)^2} = \\frac{V^2}{4r} \\;\\Rightarrow\\; V = \\sqrt{\\frac{GM}{4r}}"
+        },
+        {
+          "what": "מציבים",
+          "why": "מכפלת הקבוע במסת כדור הארץ שווה לתאוצת הכובד כפול ריבוע הרדיוס",
+          "tex": "GM = g r^2 \\;\\Rightarrow\\; V = \\sqrt{\\frac{g r}{4}} = \\sqrt{\\frac{10 \\cdot 6.4 \\times 10^6}{4}} = 4 \\times 10^3\\,\\text{m/s}",
+          "eq": "g^* = \\frac{GM}{r^2}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "מה הייתה מהירות המטאוריט ברגע הפגיעה?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 20000,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$2 \\times 10^4\\,\\text{m/s}$, נגד הכיוון של הלוויין",
+      "solution": [
+        {
+          "what": "שימור תנע",
+          "why": "ההתנגשות קצרה מאוד, ולכן בזמן הזה כוח הכבידה כמעט לא משנה את התנע, והתנע של המערכת נשמר. אחרי ההתנגשות שניהם עומדים לרגע, ולכן התנע הכולל אפס. בחרנו כיוון חיובי: כיוון התנועה של הלוויין",
+          "tex": "500 \\cdot 4000 + 100\\,V_m = 0",
+          "eq": "m_A\\vec v_A + m_B\\vec v_B = m_A\\vec u_A + m_B\\vec u_B"
+        },
+        {
+          "what": "פותרים",
+          "why": "המהירות שלילית, כלומר נגד כיוון הלוויין",
+          "tex": "V_m = -2 \\times 10^4\\,\\text{m/s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "כמה חום, בג'אול, נוצר בהתנגשות?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 24000000000,
+        "unit": "J",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$2.4 \\times 10^{10}\\,\\text{J}$",
+      "solution": [
+        {
+          "what": "כל האנרגיה הקינטית",
+          "why": "אחרי ההתנגשות שניהם עומדים, ולכן כל האנרגיה הקינטית של שניהם הפכה לחום",
+          "tex": "Q = \\tfrac{1}{2} \\cdot 500 \\cdot (4 \\times 10^3)^2 + \\tfrac{1}{2} \\cdot 100 \\cdot (2 \\times 10^4)^2 = 2.4 \\times 10^{10}\\,\\text{J}",
+          "eq": "E_k = \\tfrac{1}{2}mv^2"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "באיזו מהירות הלוויין והמטאוריט היו פוגעים בנקודה $A$, אם בזמן הנפילה לא היו פועלים עליהם כוחות חיכוך, כמו התנגדות האוויר?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 9797.958971132713,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\approx 9.8 \\times 10^3\\,\\text{m/s}$",
+      "solution": [
+        {
+          "what": "שימור אנרגיה בשדה הכבידה",
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). האנרגיה המכנית נשמרת: הכבידה היא כוח משמר, והיא הכוח היחיד שעושה עבודה. הם מתחילים ממנוחה במרחק של ארבעה רדיוסים מהמרכז, ונופלים עד פני כדור הארץ. גובה הנפילה גדול, ולכן משתמשים באנרגיה של שדה כבידה ולא בכובד קבוע. המסה מצטמצמת",
+          "tex": "0 - \\frac{GMm}{4r} = \\tfrac{1}{2}m\\,V^2 - \\frac{GMm}{r} \\;\\Rightarrow\\; V^2 = \\frac{3GM}{2r}",
+          "eq": "U_G = -\\frac{GMm}{r}"
+        },
+        {
+          "what": "מציבים",
+          "why": "מכפלת הקבוע במסה שווה לתאוצת הכובד כפול ריבוע הרדיוס",
+          "tex": "V = \\sqrt{\\frac{3 g r}{2}} = \\sqrt{9.6 \\times 10^7} \\approx 9.8 \\times 10^3\\,\\text{m/s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

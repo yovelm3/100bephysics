@@ -1,0 +1,221 @@
+{
+  "id": "bagrut-2011-q4",
+  "topic": "energy",
+  "subtopic": "en-friction",
+  "position": 12,
+  "source": {
+    "year": 2011,
+    "label": "2011 שאלה 4",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 4,
+  "verification": {
+    "batch": "batch-10",
+    "date": "2026-12-06"
+  },
+  "summary": "גוף על מסילה עם קטע מחוספס: הגרף של ריבוע המהירות מול גובה השחרור הוא קו ישר, ומהחיתוך שלו מוצאים את הגובה המזערי ואת עבודת החיכוך.",
+  "concepts": [
+    "משפט העבודה והאנרגיה",
+    "עבודת חיכוך",
+    "לינאריזציה",
+    "חיתוך עם ציר"
+  ],
+  "authorNote": null,
+  "stem": "תלמידה עורכת ניסוי: גוף שמסתו $M$ נע על מסילה $ABCD$, שבנויה משלושה קטעים: קטע משופע $AB$, קטע אופקי $BC$ וקטע עקום $CD$. הקטעים $AB$ ו-$CD$ חלקים, ובקטע $BC$ יש חיכוך. משחררים את הגוף ממנוחה בנקודה $A$, בגובה $H_A$ מעל הקרקע. התלמידה משנה את הגובה $H_A$, ובכל פעם מוצאת את גודל המהירות של הגוף בנקודה $D$, $V_D$.",
+  "figure": {
+    "file": "bagrut-2011-q4.svg",
+    "alt": "מסילה ABCD: קטע משופע AB מנקודה A בגובה HA, קטע אופקי מחוספס BC, וקטע עקום CD שעולה לנקודה D. וטבלה של HA ומהירות הגוף בנקודה D"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א1",
+      "intro": null,
+      "prompt": "הסבירו למה שינוי של הגובה $H_A$ משנה את המהירות $V_D$.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "ככל שהגובה ההתחלתי גדול יותר יש לגוף יותר אנרגיה, והחיכוך לוקח את אותה כמות",
+      "solution": [
+        {
+          "what": "משפט העבודה והאנרגיה",
+          "why": "גובה אפס (מישור הייחוס): הקרקע. החיכוך הוא כוח לא משמר, והעבודה שלו שווה לשינוי באנרגיה המכנית. העבודה של החיכוך בקטע האופקי לא תלויה בגובה ההתחלתי, אבל אנרגיית הגובה ההתחלתית כן. נסמן את גובה הנקודה הסופית באות הא עם הציון די",
+          "tex": "\\tfrac{1}{2}MV_D^2 = Mg\\,(H_A - h_D) + W_f",
+          "eq": "W_{\\text{nc}} = \\Delta E"
+        }
+      ],
+      "rubric": [
+        "לפי משפט העבודה והאנרגיה, האנרגיה בנקודה D היא האנרגיה ההתחלתית ועוד העבודה של החיכוך",
+        "העבודה של החיכוך לא תלויה בגובה ההתחלתי, אבל אנרגיית הגובה ההתחלתית כן",
+        "לכן גובה התחלתי גדול יותר נותן מהירות גדולה יותר בנקודה D"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "א2",
+      "intro": null,
+      "prompt": "משחררים את הגוף מגובה $H_A$ ששווה לגובה של הנקודה $D$. האם הגוף יגיע ל-$D$? נמקו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן",
+          "לא"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "לא: החיכוך לוקח חלק מהאנרגיה",
+      "solution": [
+        {
+          "what": "אותו גובה",
+          "why": "גובה אפס בקרקע. החיכוך הוא כוח לא משמר ולוקח אנרגיה, ולכן לגוף אין מספיק אנרגיה כדי לחזור לאותו גובה",
+          "tex": "\\tfrac{1}{2}MV_D^2 = 0 + W_f < 0"
+        }
+      ],
+      "rubric": [
+        "החיכוך בקטע האופקי עושה עבודה שלילית ומקטין את האנרגיה המכנית",
+        "כדי להגיע לגובה ההתחלתי צריך את כל האנרגיה ההתחלתית",
+        "לכן הגוף לא יגיע לנקודה D"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": "בטבלה מוצגות תוצאות הניסוי של התלמידה.",
+      "prompt": "העתיקו את הטבלה למחברת, חשבו את ריבועי המהירויות $V_D^2$, ושרטטו גרף של $V_D^2$ כפונקציה של $H_A$.",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "קו ישר עולה",
+      "solution": [
+        {
+          "what": "ריבועי המהירויות",
+          "why": "מעלים בריבוע כל מהירות בטבלה",
+          "tex": "2.1,\\quad 4.0,\\quad 6.25,\\quad 7.8,\\quad 14.1\\,\\text{m}^2/\\text{s}^2"
+        },
+        {
+          "caption": "הטבלה עם ריבועי המהירויות",
+          "head": [
+            "$H_A\\,(\\text{m})$",
+            "$V_D\\,(\\text{m/s})$",
+            "$V_D^2\\,(\\text{m}^2/\\text{s}^2)$"
+          ],
+          "rows": [
+            [
+              "0.6",
+              "1.45",
+              "2.10"
+            ],
+            [
+              "0.7",
+              "2.00",
+              "4.00"
+            ],
+            [
+              "0.8",
+              "2.50",
+              "6.25"
+            ],
+            [
+              "0.9",
+              "2.80",
+              "7.84"
+            ],
+            [
+              "1.2",
+              "3.75",
+              "14.06"
+            ]
+          ]
+        },
+        {
+          "what": "צורת הגרף",
+          "why": "לפי הביטוי מסעיף א, ריבוע המהירות תלוי בגובה ההתחלתי בקו ישר, בשיפוע של פעמיים תאוצת הכובד",
+          "tex": "V_D^2 = 2g\\,H_A - \\left(2g\\,h_D - \\frac{2W_f}{M}\\right)"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 0 480 290\" direction=\"ltr\" role=\"img\" aria-label=\"גרף ריבוע המהירות בנקודה D כפונקציה של גובה השחרור: חמש נקודות על קו ישר עולה, שחותך את ציר הגובה בערך בחצי מטר\">\n<defs>\n<pattern id=\"bagrut-2011-q4-d1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2011-q4-d1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2011-q4-d1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2011-q4-d1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2011-q4-d1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2011-q4-d1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"118.9\" y1=\"250\" x2=\"118.9\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"167.8\" y1=\"250\" x2=\"167.8\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"216.7\" y1=\"250\" x2=\"216.7\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"265.6\" y1=\"250\" x2=\"265.6\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"314.4\" y1=\"250\" x2=\"314.4\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"363.3\" y1=\"250\" x2=\"363.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"222\" x2=\"400\" y2=\"222\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"194\" x2=\"400\" y2=\"194\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"166\" x2=\"400\" y2=\"166\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"138\" x2=\"400\" y2=\"138\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"110\" x2=\"400\" y2=\"110\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"82\" x2=\"400\" y2=\"82\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"54\" x2=\"400\" y2=\"54\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"250\" x2=\"418\" y2=\"250\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2011-q4-d1-f-axis)\"/>\n<line x1=\"70\" y1=\"250\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2011-q4-d1-f-axis)\"/>\n<line x1=\"118.9\" y1=\"246\" x2=\"118.9\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"118.9\" y=\"268\" text-anchor=\"middle\">0.2</text>\n<line x1=\"167.8\" y1=\"246\" x2=\"167.8\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"167.8\" y=\"268\" text-anchor=\"middle\">0.4</text>\n<line x1=\"216.7\" y1=\"246\" x2=\"216.7\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"216.7\" y=\"268\" text-anchor=\"middle\">0.6</text>\n<line x1=\"265.6\" y1=\"246\" x2=\"265.6\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"265.6\" y=\"268\" text-anchor=\"middle\">0.8</text>\n<line x1=\"314.4\" y1=\"246\" x2=\"314.4\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"314.4\" y=\"268\" text-anchor=\"middle\">1</text>\n<line x1=\"363.3\" y1=\"246\" x2=\"363.3\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"363.3\" y=\"268\" text-anchor=\"middle\">1.2</text>\n<line x1=\"66\" y1=\"222\" x2=\"74\" y2=\"222\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"226\" text-anchor=\"end\">2</text>\n<line x1=\"66\" y1=\"194\" x2=\"74\" y2=\"194\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"198\" text-anchor=\"end\">4</text>\n<line x1=\"66\" y1=\"166\" x2=\"74\" y2=\"166\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"170\" text-anchor=\"end\">6</text>\n<line x1=\"66\" y1=\"138\" x2=\"74\" y2=\"138\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"142\" text-anchor=\"end\">8</text>\n<line x1=\"66\" y1=\"110\" x2=\"74\" y2=\"110\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"114\" text-anchor=\"end\">10</text>\n<line x1=\"66\" y1=\"82\" x2=\"74\" y2=\"82\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"86\" text-anchor=\"end\">12</text>\n<line x1=\"66\" y1=\"54\" x2=\"74\" y2=\"54\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"58\" text-anchor=\"end\">14</text>\n<text class=\"label\" x=\"416\" y=\"240\" text-anchor=\"end\">Hₐ (m)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">v_D² (m²/s²)</text>\n<polyline points=\"191.2,250 387.8,25.9\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<circle cx=\"216.7\" cy=\"220.6\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"241.1\" cy=\"194\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"265.6\" cy=\"162.5\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"290\" cy=\"140.2\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"363.3\" cy=\"53.1\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>",
+          "caption": "הגרף"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": "בסעיפים ג ו-ד היעזרו בגרף שסרטטתם בסעיף ב.",
+      "prompt": "מה הגובה המזערי שממנו צריך לשחרר את הגוף כדי שיגיע ל-$D$? הסבירו.",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.49568783633217184,
+        "unit": "m",
+        "tolerancePct": 5
+      },
+      "finalAnswer": "$\\approx 0.5\\,\\text{m}$",
+      "solution": [
+        {
+          "what": "החיתוך עם ציר הגובה",
+          "why": "בגובה המזערי הגוף מגיע לנקודה בדיוק, במהירות אפס. זו נקודת החיתוך של הקו עם ציר הגובה",
+          "tex": "V_D^2 = 0 \\;\\Rightarrow\\; H_A \\approx 0.5\\,\\text{m}"
+        }
+      ],
+      "rubric": [
+        "בגובה המזערי הגוף מגיע לנקודה D בדיוק, במהירות אפס",
+        "זו נקודת החיתוך של הקו עם ציר הגובה",
+        "מהגרף הגובה הזה הוא בערך חצי מטר"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "כשמשחררים את הגוף מגובה $H_A = 1.1\\,\\text{m}$, הוא מגיע לנקודה $D$, שגבוהה $0.3\\,\\text{m}$ מעל הקרקע. מה העבודה של כוח החיכוך על הגוף בתנועה שלו על המסילה, אם מסת הגוף $M = 0.2\\,\\text{kg}$?",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": -0.4,
+        "unit": "J",
+        "tolerancePct": 5
+      },
+      "finalAnswer": "$-0.4\\,\\text{J}$",
+      "solution": [
+        {
+          "what": "מהגרף",
+          "why": "קוראים את ריבוע המהירות על הקו, בגובה הזה",
+          "tex": "V_D^2(1.1) \\approx 20\\,(1.1 - 0.5) = 12\\,\\text{m}^2/\\text{s}^2"
+        },
+        {
+          "what": "העבודה של החיכוך",
+          "why": "גובה אפס בקרקע. העבודה של כוח לא משמר שווה לשינוי באנרגיה המכנית. מחשבים את האנרגיה בסוף פחות האנרגיה בהתחלה",
+          "tex": "E_D = \\tfrac{1}{2} \\cdot 0.2 \\cdot 12 + 0.2 \\cdot 10 \\cdot 0.3 = 1.8\\,\\text{J},\\qquad E_A = 0.2 \\cdot 10 \\cdot 1.1 = 2.2\\,\\text{J},\\qquad W_f = 1.8 - 2.2 = -0.4\\,\\text{J}",
+          "eq": "W_{\\text{nc}} = \\Delta E"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

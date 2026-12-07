@@ -1,0 +1,62 @@
+{
+  "id": "bagrut-1990c-q1",
+  "topic": "gravitation",
+  "subtopic": "grav-law",
+  "position": 11,
+  "source": {
+    "year": 1990,
+    "label": "1990 שאלה 1 (שאלון השלמה)",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 2,
+  "verification": {
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
+  "summary": "כוכב שהרדיוס שלו קטן פי מאה אלף: תאוצת הנפילה על פניו גדלה פי עשרה מיליארד.",
+  "concepts": [
+    "חוק הכבידה",
+    "תאוצת נפילה על פני כוכב"
+  ],
+  "authorNote": null,
+  "stem": "כוכב שהרדיוס שלו שווה לרדיוס השמש מתכווץ, בלי לאבד מסה, לכדור שהרדיוס שלו $7\\,\\text{km}$. כוכב כזה נקרא כוכב נייטרונים. רדיוס השמש $7 \\times 10^5\\,\\text{km}$.",
+  "figure": null,
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "פי כמה גדלה תאוצת הנפילה החופשית על פני הכוכב?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 10000000000,
+        "unit": "",
+        "tolerancePct": null
+      },
+      "finalAnswer": "פי $10^{10}$",
+      "solution": [
+        {
+          "what": "התאוצה על פני הכוכב",
+          "why": "המסה לא משתנה, ולכן התאוצה הפוכה לריבוע הרדיוס",
+          "tex": "g = \\frac{GM}{R^2} \\;\\propto\\; \\frac{1}{R^2}",
+          "eq": "g^* = \\frac{GM}{r^2}"
+        },
+        {
+          "what": "היחס",
+          "why": "הרדיוס הישן חלקי החדש, בריבוע",
+          "tex": "\\frac{g'}{g} = \\left(\\frac{7 \\times 10^5}{7}\\right)^2 = (10^5)^2 = 10^{10}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "id": "bagrut-2003-q4",
+  "topic": "harmonic",
+  "subtopic": "harm-spring",
+  "position": 16,
+  "source": {
+    "year": 2003,
+    "label": "2003 שאלה 4",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-13",
+    "date": "2026-12-07"
+  },
+  "summary": "שלוש תנועות מחזוריות, כדור שרץ, קופץ ומתנודד: זיהוי הגרף, זמן המחזור, המהירות המרבית, ומתי המהירות אפס והתאוצה לא.",
+  "concepts": [
+    "גרפי מקום-זמן",
+    "תנועה מחזורית מול הרמונית",
+    "מהירות מרבית"
+  ],
+  "authorNote": null,
+  "stem": "בשלושה ניסויים בדקו תנועה בקו ישר של כדור. ניסוי 1, כדור שרץ: הכדור נע במהירות קבועה על הרצפה בין שני קירות, והכיוון שלו מתהפך בכל פגיעה בקיר. ניסוי 2, כדור שקופץ: הכדור קופץ אנכית על הרצפה. ניסוי 3, כדור שמתנודד: הכדור תלוי על קפיץ ומתנודד. בכל הניסויים האנרגיה המכנית נשמרת. שלושת הגרפים מראים את מקום הכדור כפונקציה של הזמן בשלושת הניסויים.",
+  "figure": {
+    "file": "bagrut-2003-q4.svg",
+    "alt": "שלושה גרפים של מקום x כפונקציה של זמן t. גרף I: קשתות פרבוליות מ-20 מטר ב-t אפס, יורד לאפס ב-2 שניות, עולה ל-20 ב-4, וכן הלאה עד 10 שניות. גרף II: קוסינוס בין 0.1 למינוס 0.1 מטר, זמן מחזור 2 שניות. גרף III: קווים ישרים בין 0 ל-2 מטר: מתחיל ב-1, מגיע ל-2 ב-1 שנייה, ל-0 ב-3, ל-2 ב-5 וכן הלאה"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א1",
+      "intro": null,
+      "prompt": "איזה גרף מתאר את ניסוי 1, הכדור שרץ? נמקו.",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גרף I",
+          "גרף II",
+          "גרף III"
+        ],
+        "correct": 2
+      },
+      "finalAnswer": "גרף III",
+      "solution": [
+        {
+          "what": "מהירות קבועה",
+          "why": "גרף של מהירות קבועה הוא קו ישר. בכל פגיעה בקיר השיפוע מתהפך",
+          "tex": "x = x_0 \\pm V t",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        }
+      ],
+      "rubric": [
+        "במהירות קבועה המקום משתנה באופן קווי, ולכן הגרף בנוי מקטעים ישרים",
+        "בכל פגיעה בקיר כיוון התנועה מתהפך, ולכן השיפוע מתהפך",
+        "זה גרף III"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "א2",
+      "intro": null,
+      "prompt": "איזה גרף מתאר את ניסוי 2, הכדור שקופץ? נמקו.",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גרף I",
+          "גרף II",
+          "גרף III"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "גרף I",
+      "solution": [
+        {
+          "what": "תאוצה קבועה בין הקפיצות",
+          "why": "באוויר הכדור בתאוצת הכובד, ולכן הגרף בנוי מקשתות של פרבולה. הכדור לא יורד מתחת לרצפה",
+          "tex": "x = h - \\tfrac{1}{2}g t^2",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        }
+      ],
+      "rubric": [
+        "באוויר פועל על הכדור רק הכובד, ולכן התאוצה קבועה והגרף בנוי מקשתות של פרבולה",
+        "הכדור לא יורד מתחת לרצפה, והגרף חוזר לאפס בכל פגיעה",
+        "זה גרף I"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "א3",
+      "intro": null,
+      "prompt": "איזה גרף מתאר את ניסוי 3, הכדור שמתנודד? נמקו.",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גרף I",
+          "גרף II",
+          "גרף III"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "גרף II",
+      "solution": [
+        {
+          "what": "תנועה הרמונית",
+          "why": "הגרף הוא גל של סינוס סביב נקודת שיווי המשקל",
+          "tex": "x = A\\sin(\\omega t + \\varphi_0)"
+        }
+      ],
+      "rubric": [
+        "כדור על קפיץ מתנודד בתנועה הרמונית סביב נקודת שיווי המשקל",
+        "בתנועה הרמונית המקום משתנה כמו סינוס של הזמן, בין משרעת חיובית לשלילית",
+        "זה גרף II"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב1",
+      "intro": null,
+      "prompt": "מה זמן המחזור בניסוי 1?",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$4\\,\\text{s}$",
+      "solution": [
+        {
+          "what": "מהגרף",
+          "why": "הזמן בין שני שיאים סמוכים",
+          "tex": "T_1 = 5 - 1 = 4\\,\\text{s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב2",
+      "intro": null,
+      "prompt": "מה זמן המחזור בניסוי 2?",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$4\\,\\text{s}$",
+      "solution": [
+        {
+          "what": "מהגרף",
+          "why": "הזמן בין שני שיאים סמוכים",
+          "tex": "T_2 = 4 - 0 = 4\\,\\text{s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב3",
+      "intro": null,
+      "prompt": "מה זמן המחזור בניסוי 3?",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 2,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$2\\,\\text{s}$",
+      "solution": [
+        {
+          "what": "מהגרף",
+          "why": "הזמן בין שני שיאים סמוכים",
+          "tex": "T_3 = 2 - 0 = 2\\,\\text{s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג1",
+      "intro": null,
+      "prompt": "מה הגודל המרבי של מהירות הכדור בניסוי 1?",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 1,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$1\\,\\text{m/s}$",
+      "solution": [
+        {
+          "what": "השיפוע של הקו",
+          "why": "בוחרים קטע ישר אחד בגרף, וקוראים בו את השינוי במקום ואת הזמן",
+          "tex": "V = \\frac{2 - 0}{3 - 1} = 1\\,\\text{m/s}",
+          "eq": "\\bar v = \\frac{\\Delta x}{\\Delta t}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג2",
+      "intro": null,
+      "prompt": "מה הגודל המרבי של מהירות הכדור בניסוי 2?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 20,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$20\\,\\text{m/s}$",
+      "solution": [
+        {
+          "what": "נפילה חופשית",
+          "why": "בחרנו כיוון חיובי כלפי מעלה, כמו בכל זריקה. מהשיא לרצפה הכדור נופל ממנוחה במשך שתי שניות, חצי מזמן המחזור. רק הכובד פועל עליו, ולכן התאוצה היא תאוצת הכובד, כלפי מטה. הסימן השלילי: המהירות כלפי מטה",
+          "tex": "V = 0 - 10 \\cdot 2 = -20\\,\\text{m/s}",
+          "eq": "v = v_0 + at"
+        },
+        {
+          "what": "בדיקה באנרגיה",
+          "why": "גובה אפס (מישור הייחוס): הרצפה. האנרגיה המכנית נשמרת, כך כתוב בשאלה. הגובה מהגרף הוא עשרים מטר. אנרגיית הגובה הופכת לקינטית",
+          "tex": "V = \\sqrt{2 \\cdot 10 \\cdot 20} = 20\\,\\text{m/s}",
+          "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג3",
+      "intro": null,
+      "prompt": "מה הגודל המרבי של מהירות הכדור בניסוי 3?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.3141592653589793,
+        "unit": "m/s",
+        "tolerancePct": 1
+      },
+      "finalAnswer": "$\\approx 0.314\\,\\text{m/s}$",
+      "solution": [
+        {
+          "what": "המהירות המרבית בתנועה הרמונית",
+          "why": "המשרעת וזמן המחזור מהגרף",
+          "tex": "V_{\\max} = A\\omega = 0.1 \\cdot \\frac{2\\pi}{2} \\approx 0.314\\,\\text{m/s}",
+          "eq": "v_{\\max} = A\\omega,\\qquad \\omega = \\frac{2\\pi}{T}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "לפעמים בזמן התנועה המהירות של הכדור אפס, אבל התאוצה לא אפס. תנו דוגמאות למצבים כאלה משני גרפים שונים, והסבירו.",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "בשיא של גרף I, שם $a = g$, ובקצוות של גרף II",
+      "solution": [
+        {
+          "what": "בגרף הראשון, בשיא",
+          "why": "בשיא הכדור עוצר לרגע, אבל הכובד ממשיך לפעול עליו",
+          "tex": "V = 0,\\qquad a = g"
+        },
+        {
+          "what": "בגרף השני, בקצוות",
+          "why": "בקצה התנודה הכדור עוצר לרגע, והכוח המחזיר שם הגדול ביותר",
+          "tex": "V = 0,\\qquad |a| = \\omega^2 A",
+          "eq": "a = -\\omega^2 x"
+        }
+      ],
+      "rubric": [
+        "בכדור שקופץ, בשיא, הכדור עוצר לרגע, אבל הכובד ממשיך לפעול, ולכן התאוצה היא תאוצת הכובד",
+        "בכדור שמתנודד, בקצוות התנודה, הכדור עוצר לרגע, אבל הכוח המחזיר שם הגדול ביותר, ולכן גם התאוצה",
+        "בשני המקרים המהירות אפס רק לרגע, והתאוצה משנה את המהירות ומחזירה את הכדור"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

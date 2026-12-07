@@ -1,0 +1,271 @@
+{
+  "id": "bagrut-1995-q3",
+  "topic": "dynamics",
+  "subtopic": "dyn-newton",
+  "position": 13,
+  "source": {
+    "year": 1995,
+    "label": "1995 שאלה 3",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-04",
+    "date": "2026-12-02"
+  },
+  "summary": "כוח קבוע בכיוון $x$ בלי כובד: מהירות התחלתית לאורך הכוח נותנת קו ישר, ובניצב לו פרבולה.",
+  "concepts": [
+    "החוק השני של ניוטון",
+    "כוח קבוע",
+    "תנועה בקו ישר ובפרבולה",
+    "תאוצה מול מהירות"
+  ],
+  "authorNote": null,
+  "stem": "בתרשים מתואר מישור מיוחד: בכל נקודה במישור, על גוף שנמצא בה פועל כוח יחיד $\\vec F$, קבוע בגודלו, בכיוון החיובי של ציר $x$. (שימו לב: זה הכוח היחיד. כוחות אחרים, כמו כוח הכובד, לא פועלים על הגוף.) מציבים גוף בראשית הצירים, וברגע $t = 0$ נותנים לו מהירות התחלתית בכיוון השלילי של ציר $x$.",
+  "figure": {
+    "file": "bagrut-1995-q3.svg",
+    "alt": "מערכת צירים x ו-y. בכל מקום במישור פועל על גוף כוח יחיד F, קבוע בגודלו ובכיוון החיובי של ציר x"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "מה צורת המסלול של הגוף: קו ישר, פרבולה, היפרבולה, או אחרת?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "קו ישר",
+          "פרבולה",
+          "היפרבולה",
+          "מעגל"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "קו ישר (לאורך ציר $x$)",
+      "solution": [
+        {
+          "explain": "הכיוון החיובי נקבע בשאלה: הכיוון החיובי של ציר x, שהוא גם כיוון הכוח."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף: רק הכוח F, בכיוון החיובי של ציר x. אין כובד\">\n<defs>\n<pattern id=\"bagrut-1995-q3-d1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1995-q3-d1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1995-q3-d1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1995-q3-d1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1995-q3-d1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1995-q3-d1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"311\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1995-q3-d1-f-force)\"/>\n<text class=\"force\" x=\"329\" y=\"156\" text-anchor=\"middle\">F</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1995-q3-d1-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">כוח יחיד</text>\n</svg>",
+          "caption": "תרשים הכוחות על הגוף"
+        },
+        {
+          "what": "כיוון הכוח וכיוון המהירות",
+          "why": "שניהם על ציר x. כוח שבכיוון המהירות או נגדה משנה רק את גודל המהירות, לא את הכיוון של הקו",
+          "tex": "\\vec F \\parallel \\vec V_0"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "מה הכיוון של התאוצה בזמן התנועה? נמקו.",
+      "skills": [
+        "principle",
+        "signs"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "בכיוון החיובי של ציר x",
+          "בכיוון השלילי של ציר x",
+          "משתנה"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "בכיוון החיובי של ציר $x$, כל הזמן",
+      "solution": [
+        {
+          "what": "משוואת כוחות",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי פועל הכוח היחיד, ונגדו אין כוח",
+          "tex": "F - 0 = ma",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "התאוצה חיובית תמיד, בכיוון הכוח, בלי קשר לכיוון התנועה",
+          "tex": "a = \\frac{F}{m} > 0"
+        }
+      ],
+      "rubric": [
+        "הכוח הוא הכוח היחיד שפועל על הגוף, ולכן לפי החוק השני של ניוטון התאוצה בכיוון שלו",
+        "הכוח בכיוון החיובי של ציר x, ולכן גם התאוצה"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "האם גודל המהירות גדל, קטן או לא משתנה עם הזמן? נמקו, והתייחסו לשלבים שונים בתנועה אם צריך.",
+      "skills": [
+        "principle",
+        "signs"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "קטן עד שהגוף נעצר, ואחר כך גדל (בכיוון ההפוך)",
+      "solution": [
+        {
+          "what": "בהתחלה",
+          "why": "המהירות שלילית והתאוצה חיובית: הן בכיוונים הפוכים, ולכן הגוף מאט",
+          "tex": "V < 0,\\ a > 0 \\;\\Rightarrow\\; |V|\\ \\downarrow"
+        },
+        {
+          "what": "רגע העצירה",
+          "why": "המהירות מתאפסת לרגע",
+          "tex": "V = 0"
+        },
+        {
+          "what": "אחר כך",
+          "why": "הגוף נע בכיוון החיובי, יחד עם התאוצה, ולכן מאיץ",
+          "tex": "V > 0,\\ a > 0 \\;\\Rightarrow\\; |V|\\ \\uparrow"
+        }
+      ],
+      "rubric": [
+        "בהתחלה המהירות נגד כיוון הכוח, ולכן גודל המהירות קטן",
+        "הגוף נעצר לרגע",
+        "אחר כך המהירות בכיוון הכוח, וגודלה גדל"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "מציבים גוף שני בראשית הצירים, וברגע $t = 0$ נותנים לו מהירות התחלתית בכיוון החיובי של ציר $y$. ענו על סעיף א לגבי הגוף השני.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "קו ישר",
+          "פרבולה",
+          "היפרבולה",
+          "מעגל"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "פרבולה",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: הכיוון החיובי של ציר x ושל ציר y, נקבע בשאלה."
+        },
+        {
+          "what": "מהירות התחלתית ניצבת לכוח",
+          "why": "כמו בזריקה אופקית: בציר y מהירות קבועה, ובציר x תאוצה קבועה מאפס",
+          "tex": "y = V_0 t,\\qquad x = \\tfrac{1}{2}a t^2",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "מבודדים את הזמן ומציבים",
+          "why": "המרחק בציר x פרופורציוני לריבוע המרחק בציר y, וזו פרבולה",
+          "tex": "x = \\frac{a}{2V_0^2}\\,y^2"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "ענו על סעיף ג לגבי הגוף השני.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גדל",
+          "קטן",
+          "אינו משתנה",
+          "קטן ואחר כך גדל"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "גדל כל הזמן",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: הכיוון החיובי של ציר x ושל ציר y, נקבע בשאלה."
+        },
+        {
+          "what": "רכיבי המהירות",
+          "why": "הרכיב בציר y קבוע, והרכיב בציר x גדל כל הזמן מאפס",
+          "tex": "|V| = \\sqrt{V_0^2 + (at)^2}\\ \\uparrow",
+          "eq": "v = v_0 + at"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ו",
+      "intro": null,
+      "prompt": "גודל המהירות ההתחלתית של הגוף השני הוא $24\\,\\text{m/s}$, גודל הכוח $\\vec F$ הוא $1.6\\,\\text{N}$, ומסת הגוף $0.2\\,\\text{kg}$. איפה הגוף ברגע $t = 4\\,\\text{s}$? מה הקואורדינטות שלו?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "קואורדינטת x",
+            "value": 64,
+            "unit": "m",
+            "tolerancePct": null
+          },
+          {
+            "label": "קואורדינטת y",
+            "value": 96,
+            "unit": "m",
+            "tolerancePct": null
+          }
+        ]
+      },
+      "finalAnswer": "$(x, y) = (64, 96)\\,\\text{m}$",
+      "solution": [
+        {
+          "what": "משוואת כוחות בציר x",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי פועל רק הכוח",
+          "tex": "F - 0 = ma",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "התאוצה בציר x",
+          "tex": "a = \\frac{1.6}{0.2} = 8\\,\\text{m/s}^2"
+        },
+        {
+          "what": "קואורדינטת x",
+          "why": "בציר x הגוף יוצא בלי מהירות",
+          "tex": "x = 0 + 0 \\cdot 4 + \\tfrac{1}{2} \\cdot 8 \\cdot 4^2 = 64\\,\\text{m}",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "קואורדינטת y",
+          "why": "בציר y אין כוח, ולכן המהירות קבועה",
+          "tex": "y = 0 + 24 \\cdot 4 = 96\\,\\text{m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "id": "bagrut-1984-q1",
+  "topic": "kinematics",
+  "subtopic": "kin-graphs",
+  "position": 4,
+  "source": {
+    "year": 1984,
+    "label": "1984 שאלה 1",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-01",
+    "date": "2026-12-02"
+  },
+  "summary": "רקטה עם מנוע, ואחר כך בנפילה חופשית ובירידה מבוקרת: קריאת גרף, גובה וזמן, ומה מראה דינמומטר בכל שלב.",
+  "concepts": [
+    "גרף מהירות-זמן",
+    "שטח כהעתק",
+    "נפילה חופשית",
+    "חוסר משקל",
+    "דינמומטר בגוף מאיץ"
+  ],
+  "authorNote": "דינמומטר מראה את הכוח שהוא מפעיל, לא את המשקל. בנפילה חופשית הוא מראה אפס.",
+  "stem": "רקטה לחקר מזג האוויר שוגרה אנכית כלפי מעלה. הגרף מתאר את מהירות הרקטה כפונקציה של הזמן. אפשר להזניח את התנגדות האוויר.",
+  "figure": {
+    "file": "bagrut-1984-q1.svg",
+    "alt": "גרף מהירות-זמן של רקטה: עלייה קווית ל-200 מטר לשנייה ב-10 שניות, ירידה קווית לאפס ב-30 שניות, ואחר כך ירידה איטית לערכים שליליים קטנים"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "כעבור כמה שניות נגמר הדלק במנועי הרקטה? נמקו.",
+      "skills": [
+        "graph",
+        "understanding"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 10,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$10\\,\\text{s}$",
+      "solution": [
+        {
+          "explain": "הכיוון החיובי נקבע לפי הגרף: בהתחלה הרקטה עולה והמהירות חיובית, ולכן כלפי מעלה חיובי. כל עוד המנוע דוחף, המהירות כלפי מעלה גדלה. ברגע שהדלק נגמר נשאר רק כוח הכובד, והמהירות מתחילה לקטון."
+        },
+        {
+          "what": "מחפשים את הנקודה שבה השיפוע מתהפך",
+          "why": "השיפוע הוא התאוצה. עד עשר שניות הוא חיובי והמנוע דוחף, ואחר כך הוא שלילי ופועל רק כוח הכובד",
+          "tex": "t = 10\\,\\text{s}"
+        },
+        {
+          "what": "בדיקה: התאוצה אחרי הכיבוי",
+          "why": "בלי מנוע ובלי התנגדות אוויר, התאוצה צריכה להיות תאוצת הנפילה החופשית, כלפי מטה",
+          "tex": "a = \\frac{0 - 200}{30 - 10} = -10\\,\\text{m/s}^2 = -g \\;\\checkmark",
+          "eq": "\\bar a = \\frac{\\Delta v}{\\Delta t}",
+          "check": true
+        }
+      ],
+      "rubric": [
+        "השיפוע של גרף מהירות-זמן הוא התאוצה",
+        "עד עשר שניות השיפוע חיובי: המנוע דוחף והרקטה מאיצה כלפי מעלה",
+        "אחרי עשר שניות השיפוע שלילי ושווה לתאוצת הנפילה החופשית: פועל רק כוח הכובד, כלומר הדלק נגמר"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "כעבור כמה שניות הגיעה הרקטה לגובה המרבי? נמקו.",
+      "skills": [
+        "graph",
+        "understanding"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$30\\,\\text{s}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה, לפי הגרף (כמו בסעיף א). בגובה המרבי הרקטה מפסיקה לעלות. זה הרגע שבו המהירות מתאפסת ומחליפה כיוון."
+        },
+        {
+          "what": "מחפשים בגרף את הרגע שבו המהירות אפס",
+          "why": "לפני הרגע הזה המהירות חיובית והרקטה עולה, ואחריו המהירות שלילית והיא יורדת",
+          "tex": "V(t) = 0 \\;\\Rightarrow\\; t = 30\\,\\text{s}"
+        }
+      ],
+      "rubric": [
+        "כל עוד המהירות חיובית הרקטה עולה",
+        "בגובה המרבי המהירות מתאפסת ומשנה סימן",
+        "בגרף זה קורה ברגע שלושים שניות, ולא ברגע כיבוי המנוע"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "לאיזה גובה עלתה הרקטה? נמקו.",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 3000,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$3000\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה, לפי הגרף (כמו בסעיף א). הגובה הוא השטח שמתחת לגרף מהירות-זמן, מתחילת התנועה עד רגע השיא."
+        },
+        {
+          "what": "שטח המשולש",
+          "why": "בסיס המשולש הוא שלושים שניות, והגובה שלו הוא המהירות המרבית",
+          "tex": "H = \\tfrac{1}{2} \\cdot 30 \\cdot 200 = 3000\\,\\text{m}"
+        },
+        {
+          "what": "בדיקה בדרך אחרת: שני חלקים בנפרד",
+          "why": "משולש עד הכיבוי ועוד משולש מהכיבוי עד השיא",
+          "tex": "\\tfrac{1}{2} \\cdot 10 \\cdot 200 + \\tfrac{1}{2} \\cdot 20 \\cdot 200 = 1000 + 2000 = 3000\\,\\text{m} \\;\\checkmark",
+          "check": true
+        }
+      ],
+      "rubric": [
+        "ההעתק הוא השטח שמתחת לגרף מהירות-זמן",
+        "סופרים את השטח עד רגע השיא, שבו המהירות אפס",
+        "שטח המשולש: חצי כפול שלושים שניות כפול מאתיים מטר לשנייה, כלומר שלושת אלפים מטר"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "בגובה המרבי הופעל מנוע עזר, והרקטה ירדה ממנו בתאוצה קבועה של $0.05\\,\\text{m/s}^2$. כעבור כמה שניות מהשיגור חזרה הרקטה לקרקע?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 376.41,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\approx 376.4\\,\\text{s}$",
+      "solution": [
+        {
+          "explain": "מהשיא הרקטה יוצאת ממנוחה ויורדת שלושת אלפים מטר בתאוצה קבועה וקטנה. מוצאים את זמן הירידה, ומוסיפים את שלושים השניות עד השיא. כיוון חיובי: כלפי מעלה, כמו בכל השאלה (לפי הגרף). ראשית הציר בקרקע."
+        },
+        {
+          "what": "משוואת המקום לירידה",
+          "why": "הירידה מתחילה בשיא, בגובה שלושת אלפים מטר, במהירות אפס, ומסתיימת בקרקע, בגובה אפס. התאוצה כלפי מטה, נגד הכיוון החיובי, ולכן שלילית",
+          "tex": "0 = 3000 + 0 \\cdot t_2 + \\tfrac{1}{2} \\cdot (-0.05)\\,t_2^2",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "מעבירים אגף",
+          "why": "מעבירים את האיבר עם הזמן לאגף שמאל",
+          "tex": "0.025\\,t_2^2 = 3000"
+        },
+        {
+          "what": "מבודדים את ריבוע הזמן",
+          "why": "מחלקים בחצי התאוצה",
+          "tex": "t_2^2 = \\frac{3000}{0.025} = 120000"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "זמן הוא חיובי",
+          "tex": "t_2 = \\sqrt{120000} \\approx 346.4\\,\\text{s}"
+        },
+        {
+          "what": "מוסיפים את זמן העלייה",
+          "why": "השאלה שואלת כמה זמן מהשיגור, ולא מהשיא",
+          "tex": "t = 30 + 346.4 = 376.4\\,\\text{s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "בתוך הרקטה תלוי על מאזני קפיץ (דינמומטר) גוף שמסתו $0.5\\,\\text{kg}$. מה מראה הדינמומטר: בעשר השניות הראשונות, בעשרים השניות שאחרי שהדלק נגמר, ובזמן הירידה עם מנוע העזר?",
+      "skills": [
+        "fbd",
+        "signs",
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "בעשר השניות הראשונות",
+            "value": 15,
+            "unit": "N",
+            "tolerancePct": null
+          },
+          {
+            "label": "בעשרים השניות שאחרי שהדלק נגמר",
+            "value": 0,
+            "unit": "N",
+            "tolerancePct": null
+          },
+          {
+            "label": "בזמן הירידה עם מנוע העזר",
+            "value": 4.975,
+            "unit": "N",
+            "tolerancePct": null
+          }
+        ]
+      },
+      "finalAnswer": "$15\\,\\text{N}$, אחר כך $0$ (חוסר משקל), ובירידה $4.975\\,\\text{N}$",
+      "solution": [
+        {
+          "explain": "הגוף נע יחד עם הרקטה, ולכן יש לו אותה תאוצה. על הגוף פועלים שני כוחות: הכובד כלפי מטה, והדינמומטר כלפי מעלה. הדינמומטר מראה את הכוח שהוא מפעיל. בכל שלב בונים משוואת כוחות לגוף. כיוון חיובי: כלפי מעלה בכל שלושת השלבים, לפי הגרף. הגוף בתאוצה בכל השלבים, ולכן משתמשים בחוק השני של ניוטון."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף התלוי: כוח הדינמומטר T כלפי מעלה וכוח הכובד mg כלפי מטה. תאוצה כלפי מעלה\">\n<defs>\n<pattern id=\"bagrut-1984-q1-d1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1984-q1-d1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1984-q1-d1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1984-q1-d1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1984-q1-d1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1984-q1-d1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"28\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1984-q1-d1-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"16\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1984-q1-d1-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1984-q1-d1-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">תאוצה כלפי מעלה</text>\n</svg>",
+          "caption": "שלב ראשון: תרשים הכוחות על הגוף (התאוצה כלפי מעלה)"
+        },
+        {
+          "what": "התאוצה בשלב הראשון",
+          "why": "השיפוע של הקטע הראשון בגרף. הוא חיובי, כלומר התאוצה כלפי מעלה",
+          "tex": "a_1 = \\frac{200 - 0}{10} = 20\\,\\text{m/s}^2",
+          "eq": "\\bar a = \\frac{\\Delta v}{\\Delta t}"
+        },
+        {
+          "what": "משוואת כוחות, כלפי מעלה חיובי",
+          "why": "החוק השני של ניוטון: הגוף מאיץ כלפי מעלה. בכיוון החיובי פועל כוח הדינמומטר, ונגדו פועל הכובד",
+          "tex": "T_1 - mg = m a_1",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מבודדים את הכוח",
+          "why": "מעבירים את הכובד לאגף השני ומוציאים את המסה כגורם משותף",
+          "tex": "T_1 = mg + ma_1 = m(g + a_1) = 0.5 \\cdot (10 + 20) = 15\\,\\text{N}"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף בנפילה חופשית: רק כוח הכובד כלפי מטה. הכיוון החיובי כלפי מעלה\">\n<defs>\n<pattern id=\"bagrut-1984-q1-d2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1984-q1-d2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1984-q1-d2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1984-q1-d2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1984-q1-d2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1984-q1-d2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1984-q1-d2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1984-q1-d2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">הדינמומטר לא מושך</text>\n</svg>",
+          "caption": "שלב שני: תרשים הכוחות על הגוף (נפילה חופשית)"
+        },
+        {
+          "what": "התאוצה בשלב השני",
+          "why": "השיפוע מעשר עד שלושים שניות. הרקטה עדיין עולה, אבל מאטה",
+          "tex": "a_2 = \\frac{0 - 200}{30 - 10} = -10\\,\\text{m/s}^2 = -g"
+        },
+        {
+          "what": "משוואת כוחות, כלפי מעלה חיובי",
+          "why": "החוק השני של ניוטון, אותה משוואה כמו בשלב הראשון. התאוצה שלילית כי היא נגד הכיוון החיובי",
+          "tex": "T_2 - mg = m a_2 \\;\\Rightarrow\\; T_2 = m(g + a_2) = 0.5 \\cdot (10 - 10) = 0",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף התלוי: כוח הדינמומטר T כלפי מעלה וכוח הכובד mg כלפי מטה. תאוצה קטנה כלפי מטה\">\n<defs>\n<pattern id=\"bagrut-1984-q1-d3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1984-q1-d3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1984-q1-d3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1984-q1-d3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1984-q1-d3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1984-q1-d3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1984-q1-d3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1984-q1-d3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1984-q1-d3-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">תאוצה קטנה כלפי מטה</text>\n</svg>",
+          "caption": "שלב שלישי: תרשים הכוחות על הגוף (התאוצה כלפי מטה)"
+        },
+        {
+          "what": "התאוצה בשלב השלישי",
+          "why": "הרקטה יורדת ומאיצה כלפי מטה, נגד הכיוון החיובי, ולכן התאוצה שלילית",
+          "tex": "a_3 = -0.05\\,\\text{m/s}^2"
+        },
+        {
+          "what": "משוואת כוחות, כלפי מעלה חיובי",
+          "why": "החוק השני של ניוטון, אותה משוואה כמו בשלבים הקודמים",
+          "tex": "T_3 - mg = m a_3",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מבודדים ומציבים",
+          "why": "מעבירים את הכובד לאגף השני, מוציאים את המסה כגורם משותף ומציבים את התאוצה עם הסימן שלה",
+          "tex": "T_3 = m(g + a_3) = 0.5 \\cdot (10 - 0.05) = 4.975\\,\\text{N}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

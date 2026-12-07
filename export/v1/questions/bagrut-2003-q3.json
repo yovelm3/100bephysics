@@ -1,0 +1,198 @@
+{
+  "id": "bagrut-2003-q3",
+  "topic": "circular",
+  "subtopic": "circ-vertical",
+  "position": 15,
+  "source": {
+    "year": 2003,
+    "label": "2003 שאלה 3",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-07",
+    "date": "2026-12-02"
+  },
+  "summary": "מטוטלת: למה $T$ ו-$mg$ אינם זוג פעולה-תגובה, ומה המתיחות בקיצון ובתחתית.",
+  "concepts": [
+    "מטוטלת",
+    "החוק השלישי של ניוטון",
+    "מתיחות בקיצון ובתחתית",
+    "שימור אנרגיה"
+  ],
+  "authorNote": null,
+  "stem": "משקולת שמסתה $m$ תלויה במנוחה על חוט באורך $\\ell$, שמחובר לתקרה (תרשים א). הקוטר של המשקולת זניח לעומת אורך החוט. תלמיד סימן את הכוחות שפועלים על המשקולת (תרשים ב).",
+  "figure": {
+    "file": "bagrut-2003-q3.svg",
+    "alt": "תרשים א: משקולת m תלויה במנוחה על חוט באורך ℓ מהתקרה. תרשים ב: הכוחות על המשקולת: T כלפי מעלה ו-mg כלפי מטה"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "מי מפעיל על המשקולת את הכוח $T$, ומי מפעיל עליה את הכוח $mg$?",
+      "skills": [
+        "fbd"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "$T$: החוט. $mg$: כדור הארץ",
+      "solution": [
+        {
+          "explain": "ציר רדיאלי: חיובי תמיד לכיוון מרכז המעגל. ציר אנכי: כלפי מעלה."
+        },
+        {
+          "what": "הכוחות",
+          "why": "T הוא כוח המתיחות שהחוט מפעיל. mg הוא כוח הכובד שכדור הארץ מפעיל",
+          "tex": "T,\\qquad mg"
+        }
+      ],
+      "rubric": [
+        "את הכוח T מפעיל החוט",
+        "את הכוח mg מפעיל כדור הארץ"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "התלמיד טען ש-$T$ ו-$mg$ הם זוג כוחות של פעולה ותגובה, לפי החוק השלישי של ניוטון. האם הוא צודק? נמקו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן",
+          "לא"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "לא: שני הכוחות פועלים על אותו גוף",
+      "solution": [
+        {
+          "explain": "ציר רדיאלי: חיובי תמיד לכיוון מרכז המעגל. ציר אנכי: כלפי מעלה."
+        },
+        {
+          "what": "זוג פעולה ותגובה",
+          "why": "שני הכוחות פועלים על שני גופים שונים, והם מאותו סוג",
+          "tex": "\\vec F_{1,2} = -\\vec F_{2,1}",
+          "eq": "\\vec F_{1,2} = -\\vec F_{2,1}"
+        },
+        {
+          "what": "כאן",
+          "why": "שני הכוחות פועלים על אותו גוף, המשקולת, ואחד הוא כבידה והשני מתיחות. התגובה לכוח הכובד היא הכוח שהמשקולת מושכת בו את כדור הארץ",
+          "tex": "\\vec F_{\\text{mE}} = -\\vec F_{\\text{Em}}"
+        }
+      ],
+      "rubric": [
+        "כוחות של פעולה ותגובה פועלים על גופים שונים",
+        "שני הכוחות כאן פועלים על אותו גוף, המשקולת",
+        "השווי ביניהם נובע מהחוק הראשון של ניוטון, כי המשקולת במנוחה, ולא מהחוק השלישי",
+        "התגובה לכוח הכובד היא הכוח שהמשקולת מפעילה על כדור הארץ"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "התלמיד הסיט את המשקולת בזווית $\\alpha_0$ מהאנך ועזב אותה, והיא התחילה להתנודד כמטוטלת ($\\alpha_0$ לא בהכרח קטנה). מה המתיחות בחוט, בעזרת $m$, $g$ ו-$\\alpha_0$, ברגע שהמשקולת בנקודות הקיצון ($\\alpha = \\pm\\alpha_0$)?",
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$T = mg\\cos\\alpha_0$",
+          "$T = mg$",
+          "$T = \\frac{mg}{\\cos\\alpha_0}$",
+          "$T = mg\\sin\\alpha_0$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "$T = mg\\cos\\alpha_0$",
+      "solution": [
+        {
+          "explain": "בוחרים כחיובי את הכיוון לאורך החוט, אל נקודת התלייה, שהיא מרכז המעגל."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המשקולת בנקודת הקיצון: מתיחות החוט לאורך החוט, אל נקודת התלייה, וכוח הכובד כלפי מטה. הכיוון החיובי לאורך החוט אל נקודת התלייה\">\n<defs>\n<pattern id=\"bagrut-2003-q3-d1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2003-q3-d1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2003-q3-d1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2003-q3-d1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2003-q3-d1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2003-q3-d1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"168.3\" y2=\"77.7\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2003-q3-d1-f-force)\"/>\n<text class=\"force\" x=\"159.3\" y=\"68.1\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2003-q3-d1-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"76\" y1=\"259.3\" x2=\"56\" y2=\"224.7\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2003-q3-d1-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"50\" y=\"208.3\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המשקולת עוצרת לרגע</text>\n</svg>",
+          "caption": "תרשים הכוחות על המשקולת בנקודת הקיצון"
+        },
+        {
+          "what": "בנקודת הקיצון",
+          "why": "המשקולת עוצרת לרגע, ולכן אין תאוצה רדיאלית",
+          "tex": "V = 0 \\;\\Rightarrow\\; a_R = \\frac{V^2}{\\ell} = 0",
+          "eq": "a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "משוואת כוחות לאורך החוט",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל). בכיוון החיובי המתיחות, ונגדה רכיב הכובד שלאורך החוט",
+          "tex": "T - mg\\cos\\alpha_0 = 0 \\;\\Rightarrow\\; T = mg\\cos\\alpha_0",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "מה המתיחות בחוט, בעזרת $m$, $g$ ו-$\\alpha_0$, ברגע שהמשקולת בנקודה הנמוכה ביותר?",
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$T = mg(3 - 2\\cos\\alpha_0)$",
+          "$T = mg(1 - 2\\cos\\alpha_0)$",
+          "$T = mg(3 - \\cos\\alpha_0)$",
+          "$T = 2mg(1 - \\cos\\alpha_0)$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "$T = mg(3 - 2\\cos\\alpha_0)$",
+      "solution": [
+        {
+          "explain": "בנקודה הנמוכה מרכז המעגל מעל המשקולת. בוחרים כלפי מעלה כחיובי."
+        },
+        {
+          "what": "המהירות בנקודה הנמוכה",
+          "why": "שימור אנרגיה. המשקולת יורדת את אורך החוט כפול אחד פחות הקוסינוס",
+          "tex": "mg\\,\\ell(1 - \\cos\\alpha_0) = \\tfrac{1}{2}m V^2 \\;\\Rightarrow\\; V^2 = 2g\\ell(1 - \\cos\\alpha_0)",
+          "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המשקולת בנקודה הנמוכה: מתיחות החוט כלפי מעלה, גדולה מהמשקל, וכוח הכובד כלפי מטה. הכיוון החיובי כלפי מעלה, אל המרכז\">\n<defs>\n<pattern id=\"bagrut-2003-q3-d2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2003-q3-d2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2003-q3-d2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2003-q3-d2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2003-q3-d2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2003-q3-d2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"35\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2003-q3-d2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"23\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"230\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2003-q3-d2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"254\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2003-q3-d2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מעל</text>\n</svg>",
+          "caption": "תרשים הכוחות על המשקולת בנקודה הנמוכה"
+        },
+        {
+          "what": "משוואת כוחות בכיוון המרכז",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי המתיחות, ונגדה הכובד",
+          "tex": "T - mg = m\\,\\frac{V^2}{\\ell} = 2mg(1 - \\cos\\alpha_0)",
+          "eq": "a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "מבודדים את המתיחות",
+          "why": "מוציאים את המשקל כגורם משותף",
+          "tex": "T = mg + 2mg - 2mg\\cos\\alpha_0 = mg(3 - 2\\cos\\alpha_0)"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

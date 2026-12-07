@@ -1,0 +1,235 @@
+{
+  "id": "bagrut-1991-q1",
+  "topic": "dynamics",
+  "subtopic": "dyn-systems",
+  "position": 9,
+  "source": {
+    "year": 1991,
+    "label": "1991 שאלה 1",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 4,
+  "verification": {
+    "batch": "batch-04",
+    "date": "2026-12-02"
+  },
+  "summary": "שני גופים על מדרון משני צדי גלגלת: תאוצה ומתיחות, ומה קורה אחרי שהחוט נקרע.",
+  "concepts": [
+    "מערכת גופים",
+    "גלגלת",
+    "מישור משופע חלק",
+    "חוט שנקרע",
+    "משוואה בלי זמן"
+  ],
+  "authorNote": null,
+  "stem": "גוף שמסתו $M_1 = 3\\,\\text{kg}$ קשור בחוט, שעובר סביב גלגלת $P$, לגוף שמסתו $M_2 = 2\\,\\text{kg}$. משחררים את שני הגופים ממנוחה על לוח מלבני חלק $ABCD$, שנטוי בזווית $\\alpha = 30^\\circ$ ביחס למישור האופקי. ברגע השחרור שני הגופים באותו מרחק מהצלע $AD$. הגלגלת והחוטים מקבילים לצלע $AB$ של הלוח, ומסת הגלגלת זניחה.",
+  "figure": {
+    "file": "bagrut-1991-q1.svg",
+    "alt": "לוח משופע חלק ABCD בזווית 30 מעלות. גלגלת P בצלע העליונה BC. חוט שעובר על הגלגלת קשור לגוף M1 במסה 3 קילוגרם ולגוף M2 במסה 2 קילוגרם, ושניהם על הלוח"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "מה התאוצה של הגוף $M_2$?",
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 1,
+        "unit": "m/s^2",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$1\\,\\text{m/s}^2$ במעלה הלוח",
+      "solution": [
+        {
+          "explain": "שני הגופים על אותו לוח, משני צדי הגלגלת. הגוף הכבד יורד ומושך את הקל במעלה הלוח. השאלה לא קבעה כיוון. בוחרים לכל גוף את כיוון התנועה שלו כחיובי: לגוף הכבד במורד הלוח, ולגוף הקל במעלה הלוח. כך לשניהם אותה תאוצה, עם אותו סימן. הלוח חלק, ולכן אין חיכוך."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף M₁ במבט מהצד: כוח הכובד כלפי מטה, הכוח הנורמלי ניצב ללוח, ומתיחות החוט במעלה הלוח. הכיוון החיובי במורד הלוח\">\n<defs>\n<pattern id=\"bagrut-1991-q1-d1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1991-q1-d1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1991-q1-d1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1991-q1-d1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1991-q1-d1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1991-q1-d1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"91.1\" y1=\"244.1\" x2=\"350.9\" y2=\"94.1\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"99.8\" y1=\"239.1\" x2=\"98.2\" y2=\"250.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"117.1\" y1=\"229.1\" x2=\"115.5\" y2=\"240.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"134.4\" y1=\"219.1\" x2=\"132.8\" y2=\"230.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"151.7\" y1=\"209.1\" x2=\"150.2\" y2=\"220.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"169\" y1=\"199.1\" x2=\"167.5\" y2=\"210.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"186.4\" y1=\"189.1\" x2=\"184.8\" y2=\"200.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"203.7\" y1=\"179.1\" x2=\"202.1\" y2=\"190.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"221\" y1=\"169.1\" x2=\"219.4\" y2=\"180.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"238.3\" y1=\"159.1\" x2=\"236.8\" y2=\"170.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"255.6\" y1=\"149.1\" x2=\"254.1\" y2=\"160.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"273\" y1=\"139.1\" x2=\"271.4\" y2=\"150.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290.3\" y1=\"129.1\" x2=\"288.7\" y2=\"140.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"307.6\" y1=\"119.1\" x2=\"306\" y2=\"130.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"324.9\" y1=\"109.1\" x2=\"323.4\" y2=\"120.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"342.2\" y1=\"99.1\" x2=\"340.7\" y2=\"110.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"176.3,147.5 224.7,119.5 243.7,152.5 195.3,180.5\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<text class=\"label\" x=\"166.4\" y=\"161.7\" text-anchor=\"middle\">M₁</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"251\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1991-q1-d1-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"275\" text-anchor=\"middle\">M₁g</text>\n<line x1=\"210\" y1=\"150\" x2=\"164.8\" y2=\"71.6\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1991-q1-d1-f-force)\"/>\n<text class=\"force\" x=\"155.8\" y=\"62\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"276.3\" y2=\"111.8\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1991-q1-d1-f-force)\"/>\n<text class=\"force\" x=\"291.8\" y=\"108.8\" text-anchor=\"middle\">T</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"83.3\" y1=\"232\" x2=\"48.7\" y2=\"252\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1991-q1-d1-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"38.3\" y=\"252\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">יורד</text>\n</svg>",
+          "caption": "תרשים הכוחות על הגוף M₁"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף M₂ במבט מהצד: כוח הכובד כלפי מטה, הכוח הנורמלי ניצב ללוח, ומתיחות החוט במעלה הלוח. הכיוון החיובי במעלה הלוח\">\n<defs>\n<pattern id=\"bagrut-1991-q1-d2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1991-q1-d2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1991-q1-d2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1991-q1-d2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1991-q1-d2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1991-q1-d2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"91.1\" y1=\"244.1\" x2=\"350.9\" y2=\"94.1\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"99.8\" y1=\"239.1\" x2=\"98.2\" y2=\"250.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"117.1\" y1=\"229.1\" x2=\"115.5\" y2=\"240.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"134.4\" y1=\"219.1\" x2=\"132.8\" y2=\"230.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"151.7\" y1=\"209.1\" x2=\"150.2\" y2=\"220.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"169\" y1=\"199.1\" x2=\"167.5\" y2=\"210.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"186.4\" y1=\"189.1\" x2=\"184.8\" y2=\"200.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"203.7\" y1=\"179.1\" x2=\"202.1\" y2=\"190.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"221\" y1=\"169.1\" x2=\"219.4\" y2=\"180.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"238.3\" y1=\"159.1\" x2=\"236.8\" y2=\"170.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"255.6\" y1=\"149.1\" x2=\"254.1\" y2=\"160.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"273\" y1=\"139.1\" x2=\"271.4\" y2=\"150.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290.3\" y1=\"129.1\" x2=\"288.7\" y2=\"140.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"307.6\" y1=\"119.1\" x2=\"306\" y2=\"130.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"324.9\" y1=\"109.1\" x2=\"323.4\" y2=\"120.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"342.2\" y1=\"99.1\" x2=\"340.7\" y2=\"110.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"176.3,147.5 224.7,119.5 243.7,152.5 195.3,180.5\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<text class=\"label\" x=\"166.4\" y=\"161.7\" text-anchor=\"middle\">M₂</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"251\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1991-q1-d2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"275\" text-anchor=\"middle\">M₂g</text>\n<line x1=\"210\" y1=\"150\" x2=\"164.8\" y2=\"71.6\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1991-q1-d2-f-force)\"/>\n<text class=\"force\" x=\"155.8\" y=\"62\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"276.3\" y2=\"111.8\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1991-q1-d2-f-force)\"/>\n<text class=\"force\" x=\"291.8\" y=\"108.8\" text-anchor=\"middle\">T</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"48.7\" y1=\"252\" x2=\"83.3\" y2=\"232\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1991-q1-d2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"93.7\" y=\"220\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">עולה</text>\n</svg>",
+          "caption": "תרשים הכוחות על הגוף M₂"
+        },
+        {
+          "what": "משוואת כוחות לגוף M₁, לאורך הלוח",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי פועל רכיב הכובד שלאורך הלוח. נגדו פועלת המתיחות",
+          "tex": "M_1 g\\sin\\alpha - T = M_1 a",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "משוואת כוחות לגוף M₂, לאורך הלוח",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי פועלת המתיחות. נגדה פועל רכיב הכובד שלאורך הלוח",
+          "tex": "T - M_2 g\\sin\\alpha = M_2 a"
+        },
+        {
+          "what": "מחברים את שתי המשוואות",
+          "why": "המתיחות מתבטלת",
+          "tex": "(M_1 - M_2)\\,g\\sin\\alpha = (M_1 + M_2)\\,a"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "מחלקים במסה הכוללת. הסינוס של שלושים מעלות הוא חצי",
+          "tex": "a = \\frac{(3 - 2) \\cdot 10 \\cdot 0.5}{3 + 2} = 1\\,\\text{m/s}^2"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "מה המתיחות בחוט שמחבר את הגופים?",
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "N",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$12\\,\\text{N}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי לכל גוף: כיוון התנועה שלו (הגוף הכבד במורד הלוח, הקל במעלה), כמו בסעיף א."
+        },
+        {
+          "what": "משוואת הכוחות של הגוף M₂",
+          "why": "החוק השני של ניוטון: יש תאוצה. מסעיף א",
+          "tex": "T - M_2 g\\sin\\alpha = M_2 a",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מבודדים את המתיחות ומציבים",
+          "why": "מעבירים את רכיב הכובד לאגף השני",
+          "tex": "T = M_2 g\\sin\\alpha + M_2 a = 2 \\cdot 5 + 2 \\cdot 1 = 12\\,\\text{N}"
+        },
+        {
+          "what": "בדיקה במשוואה של הגוף M₁",
+          "why": "מציבים את המתיחות, וצריכה לצאת אותה תאוצה",
+          "tex": "3 \\cdot 5 - 12 = 3 = 3 \\cdot 1 \\;\\checkmark",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג1",
+      "intro": null,
+      "prompt": "שנייה אחת אחרי השחרור החוט נקרע. תארו את התנועה של הגוף $M_2$ ושל הגוף $M_1$ אחרי שהחוט נקרע: מה כיוון התנועה ומה סוג התנועה.",
+      "skills": [
+        "principle",
+        "understanding"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "לשניהם תאוצה של $5\\,\\text{m/s}^2$ במורד: $M_1$ מאיץ במורד, ו-$M_2$ מאט, נעצר וחוזר במורד",
+      "solution": [
+        {
+          "explain": "כיוון חיובי אחרי הקריעה: במורד הלוח, לשני הגופים."
+        },
+        {
+          "what": "המהירויות ברגע הקריעה",
+          "why": "שנייה אחת בתאוצה מסעיף א, מאפס",
+          "tex": "V = 0 + 1 \\cdot 1 = 1\\,\\text{m/s}",
+          "eq": "v = v_0 + at"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף M במבט מהצד: כוח הכובד כלפי מטה, הכוח הנורמלי ניצב ללוח. אין מתיחות, כי החוט נקרע. הכיוון החיובי במורד הלוח\">\n<defs>\n<pattern id=\"bagrut-1991-q1-d3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1991-q1-d3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1991-q1-d3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1991-q1-d3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1991-q1-d3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1991-q1-d3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"91.1\" y1=\"244.1\" x2=\"350.9\" y2=\"94.1\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"99.8\" y1=\"239.1\" x2=\"98.2\" y2=\"250.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"117.1\" y1=\"229.1\" x2=\"115.5\" y2=\"240.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"134.4\" y1=\"219.1\" x2=\"132.8\" y2=\"230.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"151.7\" y1=\"209.1\" x2=\"150.2\" y2=\"220.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"169\" y1=\"199.1\" x2=\"167.5\" y2=\"210.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"186.4\" y1=\"189.1\" x2=\"184.8\" y2=\"200.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"203.7\" y1=\"179.1\" x2=\"202.1\" y2=\"190.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"221\" y1=\"169.1\" x2=\"219.4\" y2=\"180.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"238.3\" y1=\"159.1\" x2=\"236.8\" y2=\"170.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"255.6\" y1=\"149.1\" x2=\"254.1\" y2=\"160.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"273\" y1=\"139.1\" x2=\"271.4\" y2=\"150.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290.3\" y1=\"129.1\" x2=\"288.7\" y2=\"140.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"307.6\" y1=\"119.1\" x2=\"306\" y2=\"130.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"324.9\" y1=\"109.1\" x2=\"323.4\" y2=\"120.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"342.2\" y1=\"99.1\" x2=\"340.7\" y2=\"110.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"176.3,147.5 224.7,119.5 243.7,152.5 195.3,180.5\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<text class=\"label\" x=\"236.8\" y=\"121.1\" text-anchor=\"middle\">M</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"251\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1991-q1-d3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"275\" text-anchor=\"middle\">Mg</text>\n<line x1=\"210\" y1=\"150\" x2=\"164.8\" y2=\"71.6\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1991-q1-d3-f-force)\"/>\n<text class=\"force\" x=\"155.8\" y=\"62\" text-anchor=\"middle\">N</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"83.3\" y1=\"232\" x2=\"48.7\" y2=\"252\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1991-q1-d3-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"38.3\" y=\"252\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">אין מתיחות</text>\n</svg>",
+          "caption": "אחרי הקריעה: תרשים הכוחות על כל גוף"
+        },
+        {
+          "what": "משוואת כוחות אחרי הקריעה",
+          "why": "החוק השני של ניוטון: יש תאוצה. עכשיו בוחרים לשני הגופים במורד הלוח כחיובי. בכיוון הזה פועל רק רכיב הכובד",
+          "tex": "Mg\\sin\\alpha - 0 = Ma",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "לשני הגופים אותה תאוצה, במורד הלוח",
+          "tex": "a = g\\sin\\alpha = 5\\,\\text{m/s}^2"
+        },
+        {
+          "what": "הגוף M₁",
+          "why": "הוא כבר נע במורד הלוח, בכיוון התאוצה, ולכן ממשיך במורד ומאיץ",
+          "tex": "V_1 = 1 + 5t"
+        },
+        {
+          "what": "הגוף M₂",
+          "why": "הוא נע במעלה הלוח, נגד התאוצה. לכן הוא מאט, נעצר לרגע, ואחר כך מאיץ במורד",
+          "tex": "V_2 = -1 + 5t"
+        }
+      ],
+      "rubric": [
+        "אחרי הקריעה על כל גוף פועלים רק הכובד והכוח הנורמלי, ולכן לשניהם תאוצה במורד הלוח, חמישה מטר לשנייה בריבוע",
+        "הגוף הכבד ממשיך במורד ומאיץ",
+        "הגוף הקל ממשיך קודם במעלה הלוח ומאט, נעצר, ואז יורד ומאיץ"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג2",
+      "intro": null,
+      "prompt": "האם המהירות של הגוף $M_2$ כשהוא מגיע לתחתית הלוח $AD$ גדולה מהמהירות של הגוף $M_1$ כשהוא מגיע לתחתית הלוח, שווה לה או קטנה ממנה? נמקו.",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גדולה",
+          "שווה",
+          "קטנה"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "גדולה: $M_2$ רחוק יותר מהתחתית, ולשניהם אותו גודל מהירות ואותה תאוצה",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: במורד הלוח, לשני הגופים."
+        },
+        {
+          "what": "המקומות ברגע הקריעה",
+          "why": "בשנייה הראשונה כל גוף עבר חצי מטר. נסמן את המרחק ההתחלתי מהתחתית באות d. הגוף הכבד התקרב לתחתית, והקל התרחק ממנה",
+          "tex": "x = 0 + 0 \\cdot 1 + \\tfrac{1}{2} \\cdot 1 \\cdot 1^2 = 0.5\\,\\text{m} \\;\\Rightarrow\\; d_1 = d - 0.5,\\quad d_2 = d + 0.5",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "המהירות בתחתית, משוואה בלי זמן",
+          "why": "במורד הלוח חיובי. לשני הגופים אותה תאוצה ואותו גודל מהירות ברגע הקריעה. הסימן של המהירות ההתחלתית לא משנה, כי היא בריבוע",
+          "tex": "V_i^2 = 1^2 + 2 \\cdot 5 \\cdot d_i",
+          "eq": "v^2 = v_0^2 + 2a(x - x_0)"
+        },
+        {
+          "what": "משווים",
+          "why": "מחסירים את שתי המשוואות",
+          "tex": "V_2^2 - V_1^2 = 10\\,(d_2 - d_1) = 10 \\cdot 1 = 10 > 0"
+        }
+      ],
+      "rubric": [
+        "בלוח חלק האנרגיה המכנית של כל גוף נשמרת אחרי הקריעה",
+        "ברגע הקריעה לשני הגופים אותו גודל מהירות, אבל הגוף הקל גבוה יותר על הלוח",
+        "לכן הגוף הקל יורד גובה גדול יותר, ומגיע לתחתית הלוח במהירות גדולה יותר"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}
