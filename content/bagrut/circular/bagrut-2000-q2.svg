@@ -8,7 +8,7 @@
 <marker id="f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
 </defs>
 <ellipse cx="150" cy="120" rx="130" ry="60" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2"/>
-<ellipse cx="150" cy="120" rx="80" ry="34" fill="#ffffff" stroke="var(--d-line)" stroke-width="2"/>
+<ellipse cx="150" cy="120" rx="80" ry="34" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="2"/>
 <circle cx="150" cy="120" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
 <text class="heb" x="150" y="220" text-anchor="middle" direction="rtl">תרשים א</text>
 <polygon points="320,250 540,250 540,147.4" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2" stroke-linejoin="round"/>

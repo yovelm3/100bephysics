@@ -54,7 +54,7 @@
 <rect x="440" y="168" width="140" height="12" rx="0" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2"/>
 <text class="label" x="588" y="178" text-anchor="start">A</text>
 <rect x="480" y="112" width="60" height="56" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="510" y="145" text-anchor="middle" style="fill:#ffffff">B</text>
+<text class="label" x="510" y="145" text-anchor="middle" style="fill:var(--d-on-body)">B</text>
 <rect x="505" y="300" width="110" height="140" rx="0" fill="none" stroke="var(--d-hatch)" stroke-width="1"/>
 <circle cx="560" cy="390" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
 <text class="label" x="550" y="386" text-anchor="end">m</text>

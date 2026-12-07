@@ -11,7 +11,7 @@
 <line x1="40" y1="80" x2="240" y2="80" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
 <line x1="240" y1="80" x2="240" y2="140" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
 <rect x="90" y="36" width="60" height="44" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="120" y="63" text-anchor="middle" style="fill:#ffffff">M</text>
+<text class="label" x="120" y="63" text-anchor="middle" style="fill:var(--d-on-body)">M</text>
 <circle cx="252" cy="68" r="12" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2"/>
 <circle cx="252" cy="68" r="2.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
 <line x1="150" y1="58" x2="252" y2="56" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>

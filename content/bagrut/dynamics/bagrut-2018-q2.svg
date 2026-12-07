@@ -14,11 +14,11 @@
 <circle cx="338" cy="44" r="10" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2"/>
 <circle cx="338" cy="44" r="2.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
 <rect x="195" y="90" width="30" height="20" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5" transform="rotate(-24 210 100)"/>
-<text class="label" x="210" y="105" text-anchor="middle" style="fill:#ffffff">m₁</text>
+<text class="label" x="210" y="105" text-anchor="middle" style="fill:var(--d-on-body)">m₁</text>
 <line x1="225" y1="93" x2="334" y2="36" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="348" y1="44" x2="348" y2="100" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
 <rect x="334" y="100" width="28" height="32" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="348" y="121" text-anchor="middle" style="fill:#ffffff">m₂</text>
+<text class="label" x="348" y="121" text-anchor="middle" style="fill:var(--d-on-body)">m₂</text>
 <line x1="190" y1="104" x2="150" y2="122" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
 <text class="label" x="146" y="112" text-anchor="end">F</text>
 <line x1="120" y1="120" x2="88.9" y2="133.8" stroke="var(--d-line)" stroke-width="1.4" marker-end="url(#f-arr)" stroke-linecap="round"/>

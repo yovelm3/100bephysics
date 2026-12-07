@@ -36,7 +36,7 @@
 <path id="track" d="M 60,120 Q 190,352 620,352" fill="none" stroke="var(--d-line)" stroke-width="3.5"/>
 <rect x="30" y="366" width="610" height="12" rx="0" fill="url(#f-hatch)" stroke="none" stroke-width="0"/>
 <line x1="30" y1="366" x2="640" y2="366" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
-<g id="cart" transform="translate(79.7 151.3) rotate(55.0)"><rect x="-38" y="-44" width="76" height="30" rx="5" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.6"/><rect x="-30" y="-39" width="22" height="13" rx="2" fill="#ffffff" opacity="0.35"/><circle cx="-22" cy="-10" r="10" fill="var(--d-label)"/><circle cx="22" cy="-10" r="10" fill="var(--d-label)"/><circle cx="-22" cy="-10" r="3.5" fill="#ffffff"/><circle cx="22" cy="-10" r="3.5" fill="#ffffff"/></g>
+<g id="cart" transform="translate(79.7 151.3) rotate(55.0)"><rect x="-38" y="-44" width="76" height="30" rx="5" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.6"/><rect x="-30" y="-39" width="22" height="13" rx="2" fill="var(--d-on-body)" opacity="0.35"/><circle cx="-22" cy="-10" r="10" fill="var(--d-label)"/><circle cx="22" cy="-10" r="10" fill="var(--d-label)"/><circle cx="-22" cy="-10" r="3.5" fill="var(--d-on-body)"/><circle cx="22" cy="-10" r="3.5" fill="var(--d-on-body)"/></g>
 <text class="heb" x="150" y="118" text-anchor="end" direction="rtl">יוצאת ממנוחה</text>
 <text class="heb" x="470" y="318" text-anchor="middle" direction="rtl">מסלול עקום, בלי חיכוך (סעיף ה)</text>
 <line x1="40" y1="560" x2="158" y2="560" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>

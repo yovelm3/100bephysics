@@ -13,7 +13,7 @@
 <path d="M 150,170 A 50 50 0 0 0 147.7,155" fill="none" stroke="var(--d-line)" stroke-width="1.5" stroke-linejoin="round"/>
 <text class="label" x="165.2" y="165" text-anchor="middle">α</text>
 <rect x="265" y="93" width="50" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5" transform="rotate(-17.5 290 108)"/>
-<text class="label" x="290" y="113" text-anchor="middle" style="fill:#ffffff">m</text>
+<text class="label" x="290" y="113" text-anchor="middle" style="fill:var(--d-on-body)">m</text>
 <line x1="200" y1="118" x2="262" y2="118" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
 <text class="label" x="196" y="122" text-anchor="end">F</text>
 </svg>

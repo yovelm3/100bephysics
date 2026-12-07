@@ -63,8 +63,8 @@
 <rect x="450" y="60" width="100" height="6" rx="0" fill="url(#f-hatch)" stroke="none" stroke-width="0"/>
 <line x1="450" y1="60" x2="550" y2="60" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
 <rect x="460" y="36" width="20" height="20" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="470" y="51" text-anchor="middle" style="fill:#ffffff">m</text>
+<text class="label" x="470" y="51" text-anchor="middle" style="fill:var(--d-on-body)">m</text>
 <line x1="484" y1="40" x2="506" y2="40" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
 <rect x="518" y="34" width="24" height="24" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="530" y="51" text-anchor="middle" style="fill:#ffffff">M</text>
+<text class="label" x="530" y="51" text-anchor="middle" style="fill:var(--d-on-body)">M</text>
 </svg>

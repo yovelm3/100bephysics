@@ -101,6 +101,8 @@ header :focus-visible {
   --d-fill: #e8f4ef;
   --d-ask: #c2410c;
   --d-force: #1d4ed8;
+  --d-paper: #ffffff; /* the page under the drawing: holes, hollow points */
+  --d-on-body: #ffffff; /* text written on a filled body (var(--d-body)) */
 }
 .fig svg { display: block; height: auto; width: 100%; }
 .fig .label { font-family: KaTeX_Main, "Times New Roman", serif; font-size: 16px; fill: var(--d-label); }

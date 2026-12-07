@@ -17,9 +17,9 @@
 <line x1="162" y1="90" x2="162" y2="190" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
 <text class="label" x="170" y="150" text-anchor="start">b</text>
 <rect x="101" y="190" width="34" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="118" y="210" text-anchor="middle" style="fill:#ffffff">M</text>
+<text class="label" x="118" y="210" text-anchor="middle" style="fill:var(--d-on-body)">M</text>
 <rect x="145" y="190" width="34" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="162" y="210" text-anchor="middle" style="fill:#ffffff">M</text>
+<text class="label" x="162" y="210" text-anchor="middle" style="fill:var(--d-on-body)">M</text>
 <text class="heb" x="140" y="322" text-anchor="middle" direction="rtl">תרשים א</text>
 <rect x="340" y="8" width="120" height="12" rx="0" fill="url(#f-hatch)" stroke="none" stroke-width="0"/>
 <line x1="340" y1="20" x2="460" y2="20" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
@@ -31,12 +31,12 @@
 <line x1="422" y1="90" x2="422" y2="190" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
 <text class="label" x="430" y="150" text-anchor="start">b</text>
 <rect x="361" y="190" width="34" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="378" y="210" text-anchor="middle" style="fill:#ffffff">M</text>
+<text class="label" x="378" y="210" text-anchor="middle" style="fill:var(--d-on-body)">M</text>
 <rect x="405" y="190" width="34" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="422" y="210" text-anchor="middle" style="fill:#ffffff">M</text>
+<text class="label" x="422" y="210" text-anchor="middle" style="fill:var(--d-on-body)">M</text>
 <line x1="422" y1="220" x2="422" y2="270" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
 <text class="label" x="430" y="250" text-anchor="start">d</text>
 <rect x="408" y="271" width="28" height="26" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="422" y="289" text-anchor="middle" style="fill:#ffffff">m</text>
+<text class="label" x="422" y="289" text-anchor="middle" style="fill:var(--d-on-body)">m</text>
 <text class="heb" x="400" y="322" text-anchor="middle" direction="rtl">תרשים ב</text>
 </svg>
