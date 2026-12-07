@@ -20,10 +20,11 @@ import { SPECS } from "../src/lib/animations/q";
 /** Animations that are not built on the shared engine: number of parts they cover. */
 const LEGACY_ANIMATIONS: Record<string, number> = { "bagrut-1987-q1": 3 };
 /**
- * Whether question texts were rephrased from the source. The bagrut questions keep the exam's wording
- * (parts split or merged only by the owner's decision), so false. Ask the owner before changing this.
+ * Whether question texts were rephrased from the source. Owner's decision (2026-12-07): the wording is changed
+ * lightly (other connecting words, phrasing) while the meaning, data and parts stay exactly as in the exam,
+ * so it is never a word-for-word copy. Not a find-and-replace rule: each text is rephrased by sense.
  */
-const REWORDED = false;
+const REWORDED = true;
 
 const repo = path.resolve(__dirname, "..");
 const outDir = path.join(repo, "export/v1");
