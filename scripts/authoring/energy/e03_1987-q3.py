@@ -19,7 +19,7 @@ def forces(note):
 E(id="bagrut-1987-q3", year=1987, label="1987 שאלה 3", topic="energy", sub="en-work", diff=4, fig=fig,
   stem=r"על מדרון ששיפועו בזווית $\alpha$ מונח גוף שמסתו $m$. מקדם החיכוך בין הגוף למדרון הוא $\mu$. על הגוף מפעילים כוח $F$ קבוע ואופקי (ראו תרשים).",
   parts=[
-    P("א", r"מה הגודל המזערי $F_{\min}$ של הכוח, שבעזרתו אפשר לדחוף את הגוף במעלה המדרון? האם תמיד אפשר למצוא כוח $F$ כזה? נמקו.", OPEN, ["fbd", "signs", "principle", "algebra"], [
+    P("א", r"מה הגודל המזערי $F_{\min}$ של הכוח, שבעזרתו אפשר לדחוף את הגוף במעלה המדרון? האם תמיד אפשר למצוא כוח $F$ כזה? נמקו.", choice([r"$F_{\min} = mg\,\frac{\sin\alpha - \mu\cos\alpha}{\cos\alpha + \mu\sin\alpha}$", r"$F_{\min} = mg\,\frac{\sin\alpha + \mu\cos\alpha}{\cos\alpha - \mu\sin\alpha}$", r"$F_{\min} = mg\,\frac{\sin\alpha + \mu\cos\alpha}{\cos\alpha + \mu\sin\alpha}$", r"$F_{\min} = mg\,\frac{\cos\alpha + \mu\sin\alpha}{\sin\alpha - \mu\cos\alpha}$"], 1), ["fbd", "signs", "principle", "algebra"], [
         X(r"הכוח המזערי הוא הכוח שמזיז את הגוף במעלה המדרון במהירות קבועה, כלומר בלי תאוצה. נבנה תרשים כוחות, נבחר כיוון חיובי, ונכתוב משוואת כוחות בשני כיוונים: לאורך המדרון ובניצב לו."),
         D(r"תרשים הכוחות על הגוף", lambda: forces("הגוף נע במעלה המדרון")),
         S(r"בוחרים כיוון חיובי", r"החוק הראשון של ניוטון: מהירות קבועה, ולכן הכוח השקול אפס. השאלה לא קובעת כיוון. בוחרים את כיוון התנועה, במעלה המדרון, כחיובי. בניצב למדרון בוחרים כחיובי את הכיוון שיוצא מהמדרון", r"(+)\ \nearrow"),
@@ -35,8 +35,9 @@ E(id="bagrut-1987-q3", year=1987, label="1987 שאלה 3", topic="energy", sub="
         S(r"מוציאים גורם משותף", r"באגף שמאל F משותף, ובאגף ימין mg משותף", r"F(\cos\alpha - \mu\sin\alpha) = mg(\sin\alpha + \mu\cos\alpha)"),
         S(r"מחלקים", r"מחלקים את שני האגפים בביטוי שבסוגריים באגף שמאל", r"F_{\min} = mg\,\frac{\sin\alpha + \mu\cos\alpha}{\cos\alpha - \mu\sin\alpha}"),
         S(r"האם תמיד קיים כוח כזה", r"הכוח חייב להיות חיובי. המונה תמיד חיובי, ולכן גם המכנה צריך להיות חיובי. אם המכנה אפס או שלילי, אין כוח אופקי שמזיז את הגוף: ככל שמגדילים את הכוח, הוא לוחץ את הגוף אל המדרון ומגדיל את החיכוך יותר ממה שהוא דוחף", r"\cos\alpha - \mu\sin\alpha > 0 \;\Rightarrow\; \mu < \frac{\cos\alpha}{\sin\alpha}"),
-    ], r"$F_{\min} = mg\,\frac{\sin\alpha + \mu\cos\alpha}{\cos\alpha - \mu\sin\alpha}$. לא תמיד: רק כאשר $\mu < \frac{\cos\alpha}{\sin\alpha}$", key=r"mg(sinα+μcosα)/(cosα−μsinα)"),
-    P("ב", r"מפעילים כעת כוח אופקי שגודלו פי שלושה מהכוח המזערי, $F = 3F_{\min}$. מה גודל התאוצה של הגוף במעלה המדרון?", OPEN, ["fbd", "signs", "principle", "algebra"], [
+    ], r"$F_{\min} = mg\,\frac{\sin\alpha + \mu\cos\alpha}{\cos\alpha - \mu\sin\alpha}$. לא תמיד: רק כאשר $\mu < \frac{\cos\alpha}{\sin\alpha}$", key=r"mg(sinα+μcosα)/(cosα−μsinα)",
+      rubric=[r"הכוח חייב להיות חיובי, והמונה תמיד חיובי", r"לכן המכנה צריך להיות חיובי: מקדם החיכוך קטן מהקוטנגנס של זווית המדרון", r"אחרת, ככל שמגדילים את הכוח הוא לוחץ את הגוף אל המדרון ומגדיל את החיכוך יותר ממה שהוא דוחף, ואין כוח אופקי שמזיז את הגוף"]),
+    P("ב", r"מפעילים כעת כוח אופקי שגודלו פי שלושה מהכוח המזערי, $F = 3F_{\min}$. מה גודל התאוצה של הגוף במעלה המדרון?", choice([r"$a = 3g(\sin\alpha + \mu\cos\alpha)$", r"$a = g(\sin\alpha + \mu\cos\alpha)$", r"$a = 2g(\sin\alpha + \mu\cos\alpha)$", r"$a = 2g(\cos\alpha + \mu\sin\alpha)$"], 2), ["fbd", "signs", "principle", "algebra"], [
         X(r"הכוחות שפועלים על הגוף הם אותם כוחות כמו בסעיף א, ובאותם כיוונים. ההבדל: עכשיו הכוח F גדול יותר, ולכן לגוף יש תאוצה במעלה המדרון. כותבים את אותה משוואת כוחות לאורך המדרון, אבל הפעם עם תאוצה."),
         D(r"תרשים הכוחות על הגוף (אותם כוחות כמו בסעיף א, הכוח F גדול יותר)", lambda: fbd([("F", 0, 1.5), ("mg", -90, 1.0), ("N", 90 + A, 1.3), ("fₖ", 180 + A, 0.8)], "תרשים כוחות: כוח F אופקי גדול, כוח הכובד, הנורמלי והחיכוך במורד המדרון. הכיוון החיובי במעלה המדרון", positive=A, tilt=A, surface="below", note="הגוף מאיץ במעלה המדרון")),
         S(r"הכיוון החיובי", r"כמו בסעיף א: במעלה המדרון, כיוון התנועה. עכשיו יש תאוצה, ולכן משתמשים בחוק השני של ניוטון", r"(+)\ \nearrow"),
@@ -48,7 +49,7 @@ E(id="bagrut-1987-q3", year=1987, label="1987 שאלה 3", topic="energy", sub="
         S(r"מציבים ומפשטים", r"פי שלושה מהביטוי, פחות פעם אחת אותו ביטוי, נותן פעמיים את הביטוי", r"3mg(\sin\alpha + \mu\cos\alpha) - mg(\sin\alpha + \mu\cos\alpha) = 2mg(\sin\alpha + \mu\cos\alpha) = ma"),
         S(r"מחלקים את משוואת הכוחות במסה", r"המסה מופיעה בשני האגפים ולכן מצטמצמת: התאוצה לא תלויה במסה", r"a = 2g(\sin\alpha + \mu\cos\alpha)"),
     ], r"$a = 2g(\sin\alpha + \mu\cos\alpha)$", key=r"2g(sinα+μcosα)"),
-    P("ג", r"בתנאי סעיף ב (כלומר כאשר $F = 3F_{\min}$), הגוף עובר לאורך המדרון מרחק $\ell$. מה העבודה שעשה הכוח $F$ בדרך זו?", OPEN, ["principle", "algebra"], [
+    P("ג", r"בתנאי סעיף ב (כלומר כאשר $F = 3F_{\min}$), הגוף עובר לאורך המדרון מרחק $\ell$. מה העבודה שעשה הכוח $F$ בדרך זו?", choice([r"$W = 3mg\,\ell\cos\alpha\,\frac{\sin\alpha + \mu\cos\alpha}{\cos\alpha - \mu\sin\alpha}$", r"$W = 3mg\,\ell\,\frac{\sin\alpha + \mu\cos\alpha}{\cos\alpha - \mu\sin\alpha}$", r"$W = 3mg\,\ell\sin\alpha\,\frac{\sin\alpha + \mu\cos\alpha}{\cos\alpha - \mu\sin\alpha}$", r"$W = mg\,\ell\cos\alpha\,\frac{\sin\alpha + \mu\cos\alpha}{\cos\alpha - \mu\sin\alpha}$"], 0), ["principle", "algebra"], [
         X(r"העבודה של כוח קבוע היא הכוח כפול התזוזה כפול הקוסינוס של הזווית ביניהם. הכוח אופקי והתזוזה לאורך המדרון, ולכן הזווית ביניהם היא זווית המדרון."),
         X(r"כיוון חיובי: במעלה המדרון, כמו בסעיפים א ו-ב."),
         S(r"עבודה של כוח קבוע", r"הזווית בין הכוח האופקי לבין התזוזה לאורך המדרון היא זווית המדרון", r"W = F\,\ell\cos\alpha", eq=r"W = F\cos\theta\,\Delta s"),

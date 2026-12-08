@@ -40,14 +40,14 @@
   "parts": [
     {
       "label": "א",
-      "question": "מה גודל המהירות של הגוף בנקודה $C$, ומה הכיוון שלה?",
+      "question": "מה גודל המהירות של הגוף בנקודה $C$, ומה הכיוון שלה? (בתשובות: החץ $\\uparrow$ פירושו כלפי מעלה, והסימון $\\to O'$ פירושו אופקית אל $O'$.)",
       "answer": {
         "type": "choice",
         "choices": [
-          "$\\sqrt{2g(R - r)}$, כלפי מעלה",
-          "$\\sqrt{2gR}$, כלפי מעלה",
-          "$\\sqrt{2g(R - r)}$, אופקית אל $O'$",
-          "$\\sqrt{2g(R - 2r)}$, כלפי מעלה"
+          "$V_C = \\sqrt{2g(R - r)},\\ \\uparrow$",
+          "$V_C = \\sqrt{2gR},\\ \\uparrow$",
+          "$V_C = \\sqrt{2g(R - r)},\\ \\to O'$",
+          "$V_C = \\sqrt{2g(R - 2r)},\\ \\uparrow$"
         ],
         "correct": 0
       },
@@ -85,14 +85,14 @@
     },
     {
       "label": "ב1",
-      "question": "מה התאוצה הרדיאלית בנקודה $C$?",
+      "question": "מה התאוצה הרדיאלית בנקודה $C$? (בתשובות: הסימון $\\to O'$ פירושו אופקית אל $O'$, והחץ $\\downarrow$ פירושו כלפי מטה.)",
       "answer": {
         "type": "choice",
         "choices": [
-          "$2g\\left(\\frac{R}{r} - 1\\right)$, אופקית אל $O'$",
-          "$g\\left(\\frac{R}{r} - 1\\right)$, אופקית אל $O'$",
-          "$2g\\left(\\frac{R}{r} - 1\\right)$, כלפי מטה",
-          "$\\frac{2gR}{r}$, אופקית אל $O'$"
+          "$a_R = 2g\\left(\\frac{R}{r} - 1\\right),\\ \\to O'$",
+          "$a_R = g\\left(\\frac{R}{r} - 1\\right),\\ \\to O'$",
+          "$a_R = 2g\\left(\\frac{R}{r} - 1\\right),\\ \\downarrow$",
+          "$a_R = \\frac{2gR}{r},\\ \\to O'$"
         ],
         "correct": 0
       },

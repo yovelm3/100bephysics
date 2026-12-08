@@ -42,7 +42,14 @@
       "label": "א",
       "question": "הראו שהתנועה של המטוטלת הרמונית, ומצאו ביטוי לזמן המחזור של התנודות.",
       "answer": {
-        "type": "open"
+        "type": "choice",
+        "choices": [
+          "$T_{(\\mathrm{s})} = 2\\pi\\sqrt{\\frac{g}{\\ell}}$",
+          "$T_{(\\mathrm{s})} = \\pi\\sqrt{\\frac{\\ell}{g}}$",
+          "$T_{(\\mathrm{s})} = 2\\pi\\sqrt{\\frac{2\\ell}{g}}$",
+          "$T_{(\\mathrm{s})} = 2\\pi\\sqrt{\\frac{\\ell}{g}}$"
+        ],
+        "correct": 3
       },
       "skills": [
         "fbd",

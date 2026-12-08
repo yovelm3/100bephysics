@@ -113,10 +113,10 @@
       "answer": {
         "type": "choice",
         "choices": [
-          "$U_2 = \\frac{2m_1}{m_1 + m_2}v$",
-          "$U_2 = \\frac{m_1 - m_2}{m_1 + m_2}v$",
-          "$U_2 = \\frac{m_1}{m_1 + m_2}v$",
-          "$U_2 = \\frac{2m_2}{m_1 + m_2}v$"
+          "$U_2 = \\frac{2m_1}{m_1 + m_2}V$",
+          "$U_2 = \\frac{m_1 - m_2}{m_1 + m_2}V$",
+          "$U_2 = \\frac{m_1}{m_1 + m_2}V$",
+          "$U_2 = \\frac{2m_2}{m_1 + m_2}V$"
         ],
         "correct": 0
       },
@@ -152,7 +152,7 @@
           "check": true
         }
       ],
-      "finalAnswer": "$U_2 = \\frac{2m_1}{m_1 + m_2}v$",
+      "finalAnswer": "$U_2 = \\frac{2m_1}{m_1 + m_2}V$",
       "keyAnswer": "u2 = 2m1·v1/(m1+m2)"
     },
     {
