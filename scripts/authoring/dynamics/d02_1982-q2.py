@@ -7,7 +7,7 @@ def fig():
     g.rect(40, 120, 400, 12, fill="url(#f-hatch)", stroke="none", width=0); g.line(40, 120, 440, 120)
     g.line(440, 120, 440, 270)
     g.poly([(210, 82), (330, 82), (318, 112), (222, 112)], fill="var(--d-body)")
-    g.text(270, 102, "m", color="#ffffff")
+    g.text(270, 102, "m", color="var(--d-on-body)")
     for wx in (236, 304):
         g.circle(wx, 116, 6, fill="var(--d-label)")
     g.pulley(450, 106, 14)

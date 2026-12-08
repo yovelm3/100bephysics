@@ -22,9 +22,9 @@ def cart(g, u, cid="cart"):
     x, y, ang = bez(u)
     g.add(f'<g id="{cid}" transform="translate({x:.1f} {y:.1f}) rotate({ang:.1f})">'
           '<rect x="-38" y="-44" width="76" height="30" rx="5" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.6"/>'
-          '<rect x="-30" y="-39" width="22" height="13" rx="2" fill="#ffffff" opacity="0.35"/>'
+          '<rect x="-30" y="-39" width="22" height="13" rx="2" fill="var(--d-on-body)" opacity="0.35"/>'
           '<circle cx="-22" cy="-10" r="10" fill="var(--d-label)"/><circle cx="22" cy="-10" r="10" fill="var(--d-label)"/>'
-          '<circle cx="-22" cy="-10" r="3.5" fill="#ffffff"/><circle cx="22" cy="-10" r="3.5" fill="#ffffff"/></g>')
+          '<circle cx="-22" cy="-10" r="3.5" fill="var(--d-on-body)"/><circle cx="22" cy="-10" r="3.5" fill="var(--d-on-body)"/></g>')
 
 def fig():
     g = Fig(660, 600, "למעלה: טבלת מקום-זמן של קרונית במישור משופע. באמצע: קרונית שעומדת בראש מסלול עקום בלי חיכוך. המסלול תלול בהתחלה ונעשה כמעט אופקי בתחתית. למטה: ארבעה גרפים אפשריים של גודל המהירות כפונקציה של הזמן, I עד IV")

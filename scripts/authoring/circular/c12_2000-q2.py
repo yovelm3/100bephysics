@@ -6,7 +6,7 @@ import math
 def fig():
     g = Fig(560, 280, "תרשים א: כביש מעגלי משופע, ומכונית בזווית אלפא. תרשים ב: חתך של הכביש הנטוי עם המכונית, הכוח הנורמלי N, כוח הכובד mg, וצירי x ו-y")
     g.add('<ellipse cx="150" cy="120" rx="130" ry="60" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2"/>')
-    g.add('<ellipse cx="150" cy="120" rx="80" ry="34" fill="#ffffff" stroke="var(--d-line)" stroke-width="2"/>')
+    g.add('<ellipse cx="150" cy="120" rx="80" ry="34" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="2"/>')
     g.dot(150, 120); g.heb(150, 220, "תרשים א")
     a = math.radians(25)
     g.poly([(320, 250), (540, 250), (540, 250 - 220 * math.tan(a))], fill="var(--d-fill)")

@@ -10,7 +10,7 @@ E0 = G * Ms * m / (2 * r)
 def fig():
     g = Fig(560, 260, "השמש במרכז. מסלול כדור הארץ, והחללית על אותו מסלול. רחוק יותר: מסלול גדול של אריס")
     cx, cy = 200, 130
-    g.circle(cx, cy, 18, fill="var(--d-accent, var(--d-body))"); g.heb(cx, cy + 40, "שמש")
+    g.circle(cx, cy, 18, fill="var(--d-body)"); g.heb(cx, cy + 40, "שמש")
     g.circle(cx, cy, 70, fill="none", stroke="var(--d-line)", width=1.3, dash="5 4")
     g.circle(cx + 70, cy, 7); g.heb(cx + 82, cy + 4, "כדור הארץ", anchor="start")
     g.ball(cx - 50, cy - 49, r=5); g.heb(cx - 74, cy - 62, "חללית")

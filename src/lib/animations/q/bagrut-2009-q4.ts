@@ -27,7 +27,9 @@ export const spec = storySpec({
     { from: (mm) => mm.events.x20, to: (mm) => mm.events.x50, pace: 0.4, caption: "מ-20 עד 50 m פועל גם כוח קבוע F1. מה גודלו?" },
     { to: (mm) => mm.events.stop, pace: 0.4, caption: "ב-50 m הכוח F1 מפסיק. מה העבודה של החיכוך מ-0 עד שהתיבה נעצרת?" },
     { from: (mm) => mm.events.x20, to: (mm) => mm.events.x50, pace: 0.4, caption: "במקום F1 פועל כוח נטוי F2, עם אותו רכיב אופקי. האם העבודה של החיכוך שווה, גדולה או קטנה?" },
-    { to: () => 0.5, pace: 0.4, caption: "גוף קטן נע על משטח כלשהו. איזה היגד מתאים לגרף של אנרגיית הגובה מול האנרגיה הקינטית?" },
+    { to: () => 0.5, pace: 0.4, caption: "היגד 1: גוף על משטח אופקי חלק, בהשפעת כוח קבוע. האם הגרף מתאים?" },
+    { to: () => 0.5, pace: 0.4, caption: "היגד 2: גוף במורד מישור משופע מחוספס. האם הגרף מתאים?" },
+    { to: () => 0.5, pace: 0.4, caption: "היגד 3: גוף בנפילה חופשית. האם הגרף מתאים?" },
   ],
   draw: (P, mm, t, part) => {
     const G = P.graph({ xPx: 140, yPx: 22, wPx: 420, hPx: 150, tMax: 135, vMin: 0, vMax: 45, xLabel: "x (m)", yLabel: "Ek (J)" });
@@ -44,6 +46,6 @@ export const spec = storySpec({
     if (part === 1) askLabel(P, b.x, 0, "F1 = ?", 0, -50);
     if (part === 2 && t >= mm.events.stop - 1e-9) askLabel(P, b.x, 0, "W(f) = ?", 0, -50);
     if (part === 3) askLabel(P, b.x, 0, "W(f) ?", 0, -50);
-    if (part === 4) askLabel(P, 60, 20, "(1) (2) (3) ?", 0, 0);
+    if (part >= 4) askLabel(P, 60, 20, `(${part - 3}) ?`, 0, 0);
   },
 });

@@ -42,7 +42,8 @@ export const spec = storySpec({
   parts: [
     { to: (m) => m.events["h11.D"], pace: 1, caption: "למה שינוי של הגובה HA משנה את המהירות בנקודה D?" },
     { to: (m) => m.events["low.stop"], pace: 1, caption: "משחררים מגובה ששווה לגובה של D. האם הגוף יגיע ל-D?" },
-    { to: (m) => m.events["h11.D"], pace: 1, caption: "חשבו את vD² ושרטטו את הגרף של vD² כפונקציה של HA." },
+    { to: (m) => m.events["h11.D"], pace: 1, caption: "חשבו את vD² לכל גובה בטבלה." },
+    { to: (m) => m.events["h11.D"], pace: 1, caption: "שרטטו את הגרף של vD² כפונקציה של HA." },
     { to: (m) => m.events["h11.D"], pace: 1, caption: "מה הגובה הקטן ביותר שממנו הגוף יגיע ל-D?" },
     { to: (m) => m.events["h11.D"], pace: 1, caption: "HA = 1.1 m, ו-D בגובה 0.3 m. מה העבודה של כוח החיכוך?" },
   ],
@@ -61,8 +62,9 @@ export const spec = storySpec({
     P.mono(-HA, HA, "A", { tone: "data", size: 11, dxPx: -12 });
     if (part === 0) askLabel(P, D[0], D[1], "vD(HA) ?", 10, -30);
     if (part === 1) askLabel(P, D[0], D[1], "?", 10, -30);
-    if (part === 2) askLabel(P, D[0], D[1], "vD² (HA) ?", 10, -30);
-    if (part === 3) askLabel(P, -0.6, 1.2, "HA min = ?", 0, 0);
-    if (part === 4 && t >= m.events["h11.C"] - 1e-9) askLabel(P, 0.5, 0, "W(f) = ?", 0, -30);
+    if (part === 2) askLabel(P, D[0], D[1], "vD² = ?", 10, -30);
+    if (part === 3) askLabel(P, D[0], D[1], "vD² (HA) ?", 10, -30);
+    if (part === 4) askLabel(P, -0.6, 1.2, "HA min = ?", 0, 0);
+    if (part === 5 && t >= m.events["h11.C"] - 1e-9) askLabel(P, 0.5, 0, "W(f) = ?", 0, -30);
   },
 });

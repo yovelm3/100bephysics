@@ -25,8 +25,11 @@ export const spec = storySpec({
   answers: { top: [4, 1e-9], relStop: [3, 1e-9], hit: [8, 1e-9] },
   parts: [
     { to: (m) => m.events.top + 0.6, pace: 1, hideClock: true, caption: "האבן עולה ומאטה. מתי המהירות שלה מתאפסת, לפי מי שעומד על הקרקע?" },
-    { to: (m) => m.events.hit, pace: 1, caption: "מהזריקה ועד הפגיעה בקרקע: איך משתנים המקום, המהירות והתאוצה של האבן?" },
-    { to: (m) => m.events.hit, pace: 1, hideClock: true, caption: "אדם בכדור פורח עולה במהירות קבועה. מתי האבן נראית לו עוצרת? ואיך נראית לו המהירות שלה לאורך הזמן?" },
+    { to: (m) => m.events.hit, pace: 1, caption: "מהזריקה ועד הפגיעה בקרקע: איך משתנה המקום של האבן?" },
+    { to: (m) => m.events.hit, pace: 1, caption: "איך משתנה המהירות של האבן?" },
+    { to: (m) => m.events.hit, pace: 1, caption: "איך משתנה התאוצה של האבן?" },
+    { to: (m) => m.events.hit, pace: 1, hideClock: true, caption: "אדם בכדור פורח עולה במהירות קבועה. מתי האבן נראית לו עוצרת?" },
+    { to: (m) => m.events.hit, pace: 1, hideClock: true, caption: "איך נראית לו המהירות של האבן לאורך הזמן?" },
   ],
   draw: (P, m, t, part) => {
     P.ground(0, -66, 86);
@@ -36,9 +39,11 @@ export const spec = storySpec({
     if (part === 0 && t >= m.events.top - 1e-9) askLabel(P, -20, m.values.H, "t = ?", 16, 0);
     if (part === 1) {
       P.line(-30, 0, -30, 85, { tone: "line", w: 1.2 }); P.mono(-30, 85, "y", { tone: "line", size: 12, dyPx: -6 });
-      P.line(-32, st.s.y, -28, st.s.y, { tone: "ask", w: 2 }); askLabel(P, -30, st.s.y, "y = ?", -58, 4);
+      P.line(-32, st.s.y, -28, st.s.y, { tone: "ask", w: 2 }); askLabel(P, -30, st.s.y, "y(t) ?", -58, 4);
     }
-    if (part === 2) {
+    if (part === 2) askLabel(P, st.s.x, st.s.y, "v(t) ?", -58, 4);
+    if (part === 3) askLabel(P, st.s.x, st.s.y, "a(t) ?", -58, 4);
+    if (part === 4 || part === 5) {
       const b = st.bal;
       const bx = P.sx(b.x), by = P.sy(b.y);
       envelope(P, b.x, b.y);
@@ -46,7 +51,7 @@ export const spec = storySpec({
       P.path([[bx - 10, by], [bx + 10, by], [bx + 10, by - 12], [bx - 10, by - 12], [bx - 10, by]], { tone: "line", w: 1.8 });
       P.arrowScreen(bx + 30, by - 20, bx + 30, by - 50, { tone: "data", w: 2.2 });
       P.textPx(bx + 36, by - 32, "10 m/s", { tone: "data", size: 11, anchor: "start" });
-      P.heb(b.x, b.y, "המהירות של האבן לפי האדם?", { tone: "ask", anchor: "end", dxPx: 44, dyPx: -50, size: 13 });
+      P.heb(b.x, b.y, part === 4 ? "מתי האבן נראית לו עוצרת?" : "המהירות של האבן לפי האדם?", { tone: "ask", anchor: "end", dxPx: 44, dyPx: -50, size: 13 });
     }
   },
 });

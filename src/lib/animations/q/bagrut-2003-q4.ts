@@ -24,19 +24,13 @@ export const spec = storySpec({
   order: { run: ["wall1", "wall2", "wall3", "wall4"], bounce: ["top1", "floor1", "top2", "floor2"] },
   answers: { "run.wall2": [4, 1e-9], "bounce.floor1": [4, 1e-9], "bounce.h": [20, 1e-9] },
   parts: [
-    { to: () => T, pace: 0.6, caption: "איזה גרף מתאר את ניסוי 1, הכדור שרץ בין הקירות?" },
-    { to: () => T, pace: 0.6, caption: "איזה גרף מתאר את ניסוי 2, הכדור שקופץ?" },
-    { to: () => T, pace: 0.6, caption: "איזה גרף מתאר את ניסוי 3, הכדור על הקפיץ?" },
-    { to: () => T, pace: 0.6, hideClock: true, caption: "מה זמן המחזור בניסוי 1?" },
-    { to: () => T, pace: 0.6, hideClock: true, caption: "מה זמן המחזור בניסוי 2?" },
-    { to: () => T, pace: 0.6, hideClock: true, caption: "מה זמן המחזור בניסוי 3?" },
-    { to: () => T, pace: 0.6, caption: "מה המהירות המרבית בניסוי 1?" },
-    { to: () => T, pace: 0.6, caption: "מה המהירות המרבית בניסוי 2?" },
-    { to: () => T, pace: 0.6, caption: "מה המהירות המרבית בניסוי 3?" },
+    { to: () => T, pace: 0.6, caption: "איזה גרף מתאר כל אחד מהניסויים: הכדור שרץ בין הקירות, הכדור שקופץ, והכדור על הקפיץ?" },
+    { to: () => T, pace: 0.6, hideClock: true, caption: "מה זמן המחזור בכל אחד משלושת הניסויים?" },
+    { to: () => T, pace: 0.6, caption: "מה המהירות המרבית בכל אחד משלושת הניסויים?" },
     { to: () => T, pace: 0.6, caption: "תנו דוגמאות לרגעים שבהם המהירות אפס והתאוצה לא אפס, משני ניסויים שונים." },
   ],
   draw: (P, m, t, part) => {
-    const s = m.state(t), exp = part === 9 ? -1 : part % 3;
+    const s = m.state(t), exp: number = -1;
     if (exp === 0 || exp === -1) {
       P.line(-3.6, 1, -0.4, 1, { tone: "line", w: 2 }); P.wall(-3.6, 1, 2.2, "left"); P.wall(-0.4, 1, 2.2, "right");
       P.circle(-3.4 + s["run.r"].x * 1.4, 1.25, 7, { fill: "body" }); P.heb(-2, 3, "ניסוי 1", { tone: "data", size: 11 });
@@ -49,7 +43,7 @@ export const spec = storySpec({
       P.line(7.5, 20, 10.5, 20, { tone: "line", w: 3 }); P.spring(9, 20, 9, y + 0.5, { coils: 10, ampPx: 6 }); P.circle(9, y, 7, { fill: "runner" });
       P.heb(9, 22, "ניסוי 3 (המשרעת מוגדלת בציור)", { tone: "data", size: 10 });
     }
-    const asks = ["?", "?", "?", "T = ?", "T = ?", "T = ?", "v max = ?", "v max = ?", "v max = ?", "v = 0, a ≠ 0 ?"];
+    const asks = ["?", "T = ?", "v max = ?", "v = 0, a ≠ 0 ?"];
     askLabel(P, 4, 10, asks[part], 0, 0);
   },
 });

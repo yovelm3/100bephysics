@@ -9,7 +9,7 @@ def cart(g, x, y, pend, ball, label=None, w=96, h=70):
     px = x + w / 2 + (pend * 30)
     g.line(x + w / 2, y, px, y + 20, width=1.5); g.circle(px, y + 20, 6, fill="var(--d-label)")
     bx = x + w / 2 + (ball * 30)
-    g.line(x + w / 2, y + h, bx, y + h - 18, width=1.5); g.circle(bx, y + h - 24, 6, fill="#ffffff", stroke="var(--d-line)")
+    g.line(x + w / 2, y + h, bx, y + h - 18, width=1.5); g.circle(bx, y + h - 24, 6, fill="var(--d-paper)", stroke="var(--d-line)")
     if label:
         g.heb(x + w / 2, y + h + 38, label)
 

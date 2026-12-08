@@ -26,20 +26,22 @@ export const spec: AnimSpec = {
   view: { x0: -0.32, x1: 1.0, y0: -0.12, y1: 0.66 },
   views: undefined,
   parts: [
-    { to: (m) => m.events["e:end"], pace: 5, caption: "A מגיע לקטע הישר ופוגע ב-B. מה המהירויות אחרי התנגשות פלסטית (למעלה), ואחרי התנגשות אלסטית מצחית (למטה)?" },
+    { to: (m) => m.events["e:end"], pace: 5, caption: "A מגיע לקטע הישר ופוגע ב-B. מה המהירות אחרי התנגשות פלסטית (למעלה)?" },
+    { to: (m) => m.events["e:end"], pace: 5, caption: "ואחרי התנגשות אלסטית מצחית (למטה), מה המהירות של A ומה המהירות של B?" },
     { to: (m) => m.events["e:end"], pace: 5, caption: "ההתנגשות אלסטית אבל לא מצחית, ו-A ממשיך בזווית α לכיוון שלו. מה אפשר לומר על התנועה של B?" },
   ],
   draw: (P, m, t, part) => {
     const s = m.state(t);
     for (const [k, y] of Object.entries(rows)) {
-      if (part === 1 && k === "p") continue;
+      if (part === 0 && k === "e") continue;
+      if (part >= 1 && k === "p") continue;
       P.poly(arc(0, y + r, r, -Math.PI / 2, 0, 40), { close: false, fill: "none", tone: "line", w: 2.2 });
       P.line(0, y, 0.98, y, { tone: "line", w: 2.2 });
       const a = s[`${k}:a`], b = s[`${k}:b`];
       P.circle(a.x, y + 0.02, 7, { fill: "body" }); P.mono(a.x, y + 0.02, "A", { tone: "body", size: 11, dyPx: -12 });
       P.circle(b.x, y + 0.015, 5, { fill: "b2" }); P.mono(b.x, y + 0.015, "B", { tone: "b2", size: 11, dyPx: -10 });
       P.heb(0.75, y + 0.2, k === "p" ? "פלסטית" : "אלסטית", { tone: "data", size: 11 });
-      if (t >= m.events[`${k}:end`] - 1e-9) { askLabel(P, a.x, y, "u = ?", -10, -26); if (k === "e") askLabel(P, b.x, y, part === 1 ? "θ ?" : "u = ?", 10, -26); }
+      if (t >= m.events[`${k}:end`] - 1e-9) { askLabel(P, a.x, y, "u = ?", -10, -26); if (k === "e") askLabel(P, b.x, y, part === 2 ? "θ ?" : "u = ?", 10, -26); }
     }
   },
 };

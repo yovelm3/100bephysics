@@ -24,7 +24,9 @@ export const spec = storySpec({
     { to: (mm) => mm.events.end, pace: 3, caption: "הראו שכשהמסה קבועה, קצב השינוי בתנע שווה ל-ma." },
     { to: (mm) => mm.events.end, pace: 3, caption: "לפי גרף הכוח: מה השינוי בתנע של הכדור בחבטה?" },
     { to: (mm) => mm.events.end, pace: 3, caption: "החבטה אופקית, כשהכדור עולה ב-5 m/s. מה המהירות שלו מיד אחרי החבטה?" },
-    { to: (mm) => mm.events.hit, pace: 3, caption: "כדור פוגע ברצפה ב-12 m/s וחוזר ב-12 m/s. איזה היגד נכון?" },
+    { to: (mm) => mm.events.hit, pace: 3, caption: "כדור פוגע ברצפה ב-12 m/s וחוזר ב-12 m/s. היגד 1: התנע של הכדור ושל כדור הארץ השתנו?" },
+    { to: (mm) => mm.events.hit, pace: 3, caption: "היגד 2: התנע של הכדור השתנה, ושל כדור הארץ לא השתנה כלל?" },
+    { to: (mm) => mm.events.hit, pace: 3, caption: "היגד 3: התנע והאנרגיה הקינטית של הכדור השתנו?" },
   ],
   draw: (P, mm, t, part) => {
     P.ground(0, -1.4, 13.4);
@@ -35,6 +37,6 @@ export const spec = storySpec({
     if (part === 1) askLabel(P, 2, 6, "Δp = ?", 0, 0);
     if (part === 2 && after) askLabel(P, b.x, b.y, "v = ?, θ = ?", 10, -30);
     if (part === 0) askLabel(P, 2, 6, "Δp/Δt = ma ?", 0, 0);
-    if (part === 3) askLabel(P, 6, 6, "(1) (2) (3) ?", 0, 0);
+    if (part >= 3) askLabel(P, 6, 6, `(${part - 2}) ?`, 0, 0);
   },
 });

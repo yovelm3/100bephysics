@@ -17,8 +17,7 @@ export const spec: AnimSpec = {
   parts: [
     { to: (m) => m.events.free + 0.02, pace: 10, caption: "החוט נקרע והקפיץ דוחף את התיבות. האם התנע של המערכת נשמר עד שהתיבות עוזבות את הקפיץ?" },
     { to: (m) => m.events.free + 0.02, pace: 10, caption: "האם האנרגיה המכנית של המערכת נשמרת בזמן הזה?" },
-    { to: (m) => m.events.end, pace: 6, caption: "מה גודל המהירות uA?" },
-    { to: (m) => m.events.end, pace: 6, caption: "מה גודל המהירות uB?" },
+    { to: (m) => m.events.end, pace: 6, caption: "מה גודלי המהירויות uA ו-uB?" },
     { to: (m) => m.events.end, pace: 6, caption: "A מגיעה למדרון, עולה עד גובה 0.1 m וגולשת חזרה. הוכיחו שהמדרון לא חלק." },
     { to: (m) => m.events.end, pace: 6, caption: "תולים על המוט של A מטוטלת קטנה בזמן שהיא נעה על המשטח האופקי. איזה איור מתאר אותה נכון?" },
   ],
@@ -34,8 +33,8 @@ export const spec: AnimSpec = {
     if (part === 0) askLabel(P, 0.5, 0.8, "p = const ?", 0, 0);
     if (part === 1) askLabel(P, 0.5, 0.8, "E = const ?", 0, 0);
     if (part === 2 && free) askLabel(P, s.a.x, 0.45, "uA = ?", -20, -16);
-    if (part === 3 && free) askLabel(P, s.b.x, 0.45, "uB = ?", 20, -16);
+    if (part === 2 && free) askLabel(P, s.b.x, 0.45, "uB = ?", 20, -16);
+    if (part === 3) askLabel(P, s.a.x, 0.2, "?", -20, -16);
     if (part === 4) askLabel(P, s.a.x, 0.2, "?", -20, -16);
-    if (part === 5) askLabel(P, s.a.x, 0.2, "?", -20, -16);
   },
 };

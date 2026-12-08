@@ -8,7 +8,7 @@ def fig():
     g.path("M 100,58 Q 140,100 100,142", stroke="var(--d-line)", width=3)
     g.line(100, 58, 100, 142, width=1.2)
     g.arrow(100, 100, 150, 100, None)
-    g.circle(440, 100, 9, fill="#c2410c"); g.line(440, 91, 440, 84, width=1.5)
+    g.circle(440, 100, 9, fill="var(--d-ask)"); g.line(440, 91, 440, 84, width=1.5)
     g.heb(440, 76, "תפוח"); g.heb(100, 46, "קשת"); g.heb(480, 240, "קרקע")
     g.dim(100, 100, 440, 100, "6 m", offset=40, side=-1)
     g.dim(300, 100, 300, 220, "1.8 m")

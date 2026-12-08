@@ -4,9 +4,9 @@ STRICT["on"] = True
 
 def fig():
     g = Fig(560, 240, "תרשים א: משקולת m תלויה במנוחה על חוט באורך ℓ מהתקרה. תרשים ב: הכוחות על המשקולת: T כלפי מעלה ו-mg כלפי מטה")
-    g.ceiling(330, 450, 30); g.line(390, 30, 390, 140, width=1.5); g.ball(390, 150, 12); g.text(390, 155, "m", color="#ffffff"); g.text(400, 90, "ℓ", anchor="start")
+    g.ceiling(330, 450, 30); g.line(390, 30, 390, 140, width=1.5); g.ball(390, 150, 12); g.text(390, 155, "m", color="var(--d-on-body)"); g.text(400, 90, "ℓ", anchor="start")
     g.heb(390, 220, "תרשים א")
-    g.ball(160, 120, 12); g.text(160, 125, "m", color="#ffffff")
+    g.ball(160, 120, 12); g.text(160, 125, "m", color="var(--d-on-body)")
     g.arrow(160, 106, 160, 50, "T", lx=172, ly=74, anchor="start"); g.arrow(160, 134, 160, 190, "mg", lx=172, ly=176, anchor="start")
     g.heb(160, 220, "תרשים ב")
     return g

@@ -27,9 +27,12 @@ export const spec = storySpec({
   order: ["F100", "F500", "F800"],
   answers: { a800: [6, 1e-9] },
   parts: [
-    { to: () => 1, pace: 1, caption: "האדם מושך את קצה S3 בכוח של 100 N. מה הכוח שהאדם מפעיל על הקרקע, המתיחות ב-S1, והכוח של המשקולת על הקרקע?" },
+    { to: () => 1, pace: 1, caption: "האדם מושך את קצה S3 בכוח של 100 N. מה הכוח שהאדם מפעיל על הקרקע?" },
+    { to: () => 1, pace: 1, caption: "באותו מצב: מה המתיחות בחוט S1?" },
+    { to: () => 1, pace: 1, caption: "באותו מצב: מה הכוח שהמשקולת מפעילה על הקרקע?" },
     { to: () => 2, pace: 1, caption: "מה הכוח הקטן ביותר שבו צריך למשוך, כדי שהמשקולת לא תלחץ על הקרקע?" },
-    { to: () => 2.3, pace: 1, caption: "האדם מושך בכוח הגדול ביותר שבו הוא עוד לא מתרומם. מה הכוח, והאם המשקולת מאיצה?" },
+    { to: () => 2.3, pace: 1, caption: "האדם מושך בכוח הגדול ביותר שבו הוא עוד לא מתרומם. מה הכוח שהוא מפעיל על החוט?" },
+    { to: () => 2.3, pace: 1, caption: "באותו מצב: האם המשקולת מאיצה?" },
   ],
   draw: (P, m, t, part) => {
     const s = m.state(t).w;
@@ -51,8 +54,11 @@ export const spec = storySpec({
     P.person(-0.48, 0, t, { tone: "runner", facing: 1 });
     P.arrowPx(-0.62, hand, 0, 34, { tone: "force", label: `${T} N` });
     P.mono(-0.9, 0, "80 kg", { tone: "data", size: 11, dyPx: 14 });
-    if (part === 0) { askLabel(P, -0.48, 0, "N = ?", -70, -24); askLabel(P, -0.3, 2.8, "T₁ = ?", -40, 0); askLabel(P, 0.3, 0, "N(M) = ?", 50, -10); }
-    if (part === 1 && t >= 1) askLabel(P, -0.48, hand, "F min = ?", -60, 10);
-    if (part === 2 && t >= 2) { askLabel(P, -0.48, hand, "F = ?", -60, 10); askLabel(P, 0.3, s.y, "a = ?", 50, -10); }
+    if (part === 0) askLabel(P, -0.48, 0, "N = ?", -70, -24);
+    if (part === 1) askLabel(P, -0.3, 2.8, "T₁ = ?", -40, 0);
+    if (part === 2) askLabel(P, 0.3, 0, "N(M) = ?", 50, -10);
+    if (part === 3 && t >= 1) askLabel(P, -0.48, hand, "F min = ?", -60, 10);
+    if (part === 4 && t >= 2) askLabel(P, -0.48, hand, "F = ?", -60, 10);
+    if (part === 5 && t >= 2) askLabel(P, 0.3, s.y, "a = ?", 50, -10);
   },
 });

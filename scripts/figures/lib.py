@@ -124,7 +124,7 @@ class Fig:
             self.text(cx + rr * math.cos(m), cy - rr * math.sin(m) + 5, label)
         return self
 
-    def block(self, cx, cy, w, h, label=None, angle=0, fill="var(--d-body)", text_color="#ffffff"):
+    def block(self, cx, cy, w, h, label=None, angle=0, fill="var(--d-body)", text_color="var(--d-on-body)"):
         """Block centred at (cx, cy) rotated by angle degrees (math convention)."""
         t = f' transform="rotate({f(-angle)} {f(cx)} {f(cy)})"' if angle else ""
         self.add(f'<rect x="{f(cx - w / 2)}" y="{f(cy - h / 2)}" width="{f(w)}" height="{f(h)}" rx="2" fill="{fill}" stroke="var(--d-line)" stroke-width="1.5"{t}/>')

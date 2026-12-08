@@ -94,12 +94,22 @@
       ]
     },
     {
-      "label": "ג1",
-      "question": "מה גודל המהירות של דסקית I אחרי ההתנגשות?",
+      "label": "ג",
+      "question": "מה המהירות של דסקית I אחרי ההתנגשות (גודל וכיוון)? את הכיוון כתבו כזווית בין כיוון התנועה לבין ציר $x$.",
       "answer": {
-        "type": "number",
-        "value": 8.717797887081346,
-        "unit": "m/s"
+        "type": "multi",
+        "items": [
+          {
+            "label": "גודל המהירות",
+            "value": 8.717797887081346,
+            "unit": "m/s"
+          },
+          {
+            "label": "הזווית עם ציר x",
+            "value": 23.41322444637054,
+            "unit": "°"
+          }
+        ]
       },
       "skills": [
         "principle",
@@ -124,25 +134,6 @@
           "what": "הגודל",
           "why": "לפי משפט פיתגורס",
           "tex": "U_1 = \\sqrt{8^2 + 3.46^2} = \\sqrt{76} \\approx 8.72\\,\\text{m/s}"
-        }
-      ],
-      "finalAnswer": "$\\approx 8.72\\,\\text{m/s}$",
-      "keyAnswer": "u1=8.72 m/s"
-    },
-    {
-      "label": "ג2",
-      "question": "מה הזווית בין כיוון התנועה של דסקית I אחרי ההתנגשות לבין ציר $x$?",
-      "answer": {
-        "type": "number",
-        "value": 23.41322444637054,
-        "unit": "°"
-      },
-      "skills": [
-        "algebra"
-      ],
-      "solution": [
-        {
-          "explain": "ציר x בכיוון התנועה של דסקית I, וציר y למעלה בתרשים (כמו בסעיף ג1)."
         },
         {
           "what": "הזווית",
@@ -150,8 +141,8 @@
           "tex": "\\tan\\beta = \\frac{3.46}{8} \\;\\Rightarrow\\; \\beta \\approx 23.4^\\circ"
         }
       ],
-      "finalAnswer": "$\\approx 23.4^\\circ$ מעל ציר $x$",
-      "keyAnswer": "β=23.4°"
+      "finalAnswer": "$\\approx 8.72\\,\\text{m/s}$, בזווית $\\approx 23.4^\\circ$ מעל ציר $x$",
+      "keyAnswer": "u1=8.72 m/s ; β=23.4°"
     }
   ]
 }

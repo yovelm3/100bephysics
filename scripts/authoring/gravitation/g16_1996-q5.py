@@ -13,7 +13,7 @@ def fig():
     g.spring(cx, 60, cx, 130, coils=7, amp=7, lead=6)
     g.block(cx, 146, 34, 28, "2 kg")
     for dx in (-26, -10, 6, 22):
-        g.line(cx + dx, 234, cx + dx * 1.4, 280, width=1.6, stroke="var(--d-accent, var(--d-body))")
+        g.line(cx + dx, 234, cx + dx * 1.4, 280, width=1.6, stroke="var(--d-body)")
     g.arrow(cx + 70, 200, cx + 70, 130, "a", lx=cx + 80, ly=170, anchor="start")
     g.heb(cx - 52, 110, "מד-כוח", anchor="end")
     return g

@@ -25,7 +25,8 @@ export const spec = storySpec({
   order: { A: ["t4"], B: ["t4"], C: ["t4"] },
   answers: { "A.x4": [12, 1e-9], "A.y4": [-16, 1e-9], "C.x4": [24, 1e-9] },
   parts: [
-    { to: () => T, pace: 1.2, caption: "בכל שנייה מסומן המקום של גוף א'. מה המהירות האופקית שבה הוא נזרק, ומה תאוצת הנפילה בכוכב?" },
+    { to: () => T, pace: 1.2, caption: "בכל שנייה מסומן המקום של גוף א'. מה המהירות האופקית שבה הוא נזרק?" },
+    { to: () => T, pace: 1.2, caption: "מה תאוצת הנפילה בכוכב?" },
     { to: () => T, pace: 1.2, caption: "גוף ב' משוחרר ממנוחה וגוף ג' נזרק במהירות כפולה, באותו רגע ומאותה נקודה. איפה יהיה כל אחד בכל שנייה?" },
     { to: () => T, pace: 1.2, caption: "וקטור המהירות של גוף א' בשני רגעים. לאן מכוון ההפרש בין שני הווקטורים?" },
   ],
@@ -37,17 +38,18 @@ export const spec = storySpec({
     P.mono(26.2, 0, "x (m)", { tone: "line", size: 12, anchor: "end", dyPx: -8 }); P.mono(0, -17.2, "y (m)", { tone: "line", size: 12, anchor: "start", dxPx: 6 });
     for (let i = 4; i <= 24; i += 4) P.mono(i, 0, String(i), { tone: "data", size: 11, dyPx: -6 });
     for (let j = 4; j <= 16; j += 4) P.mono(0, -j, String(j), { tone: "data", size: 11, anchor: "end", dxPx: -5, dyPx: 4 });
-    const keys = part === 1 ? ["A", "B", "C"] : ["A"];
+    const keys = part === 2 ? ["A", "B", "C"] : ["A"];
     const tones = { A: "body", B: "b2", C: "runner" } as const;
     for (const k of keys) {
       // the marked places at whole seconds so far
       for (let s = 0; s <= Math.min(t, T) + 1e-9; s++) { const p = m.state(s)[`${k}.b`]; P.circle(p.x, p.y, 4, { fill: tones[k as "A"] }); }
       const p = m.state(Math.min(t, T))[`${k}.b`];
       P.circle(p.x, p.y, 7, { fill: tones[k as "A"] });
-      if (part === 1) P.mono(p.x, p.y, k === "A" ? "א'" : k === "B" ? "ב'" : "ג'", { tone: tones[k as "A"], size: 13, dxPx: 12, dyPx: -8 });
+      if (part === 2) P.mono(p.x, p.y, k === "A" ? "א'" : k === "B" ? "ב'" : "ג'", { tone: tones[k as "A"], size: 13, dxPx: 12, dyPx: -8 });
     }
-    if (part === 0 && t >= T - 1e-9) { askLabel(P, 12, -2, "v₀ = ?", 0, 0); askLabel(P, 12, -4, "g = ?", 0, 0); }
-    if (part === 2) {
+    if (part === 0 && t >= T - 1e-9) askLabel(P, 12, -2, "v₀ = ?", 0, 0);
+    if (part === 1 && t >= T - 1e-9) askLabel(P, 12, -4, "g = ?", 0, 0);
+    if (part === 3) {
       for (const [tt, lab] of [[1, "v₁"], [3, "v₂"]] as const) {
         if (t < tt) continue;
         const s = m.state(tt)["A.b"];

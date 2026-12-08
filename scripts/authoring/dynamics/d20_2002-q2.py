@@ -6,7 +6,7 @@ a = 0.4 / 0.64
 def fig():
     g = Fig(560, 230, "קרונית במסה 0.6 קילוגרם על שולחן, קשורה בחוט שעובר על גלגלת למשקולת במסה 0.04 קילוגרם")
     g.rect(60, 90, 320, 10, fill="url(#f-hatch)", stroke="none", width=0); g.line(60, 90, 380, 90); g.line(380, 90, 380, 220)
-    g.rect(140, 54, 90, 28, fill="var(--d-body)"); g.text(185, 74, "M", color="#ffffff")
+    g.rect(140, 54, 90, 28, fill="var(--d-body)"); g.text(185, 74, "M", color="var(--d-on-body)")
     for x in (158, 212): g.circle(x, 84, 6, fill="var(--d-label)")
     g.pulley(392, 78, 12); g.line(230, 66, 392, 66, width=1.5); g.line(404, 78, 404, 150, width=1.5)
     g.block(404, 166, 28, 28, "m")

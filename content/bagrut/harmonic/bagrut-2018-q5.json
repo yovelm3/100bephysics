@@ -39,12 +39,22 @@
   "position": 19,
   "parts": [
     {
-      "label": "א1",
-      "question": "מה זמן המחזור $T$ של התנודה של העגלה?",
+      "label": "א",
+      "question": "מה זמן המחזור $T$ ומה המשרעת $A$ של התנודה של העגלה?",
       "answer": {
-        "type": "number",
-        "value": 2.0,
-        "unit": "s"
+        "type": "multi",
+        "items": [
+          {
+            "label": "זמן המחזור",
+            "value": 2.0,
+            "unit": "s"
+          },
+          {
+            "label": "המשרעת",
+            "value": 20.0,
+            "unit": "cm"
+          }
+        ]
       },
       "skills": [
         "graph"
@@ -54,23 +64,7 @@
           "what": "מקצה לקצה",
           "why": "העגלה עוברת מקצה אחד לקצה השני בחצי מחזור. לפי הטבלה זה לוקח שנייה",
           "tex": "\\frac{T}{2} = 1.0\\,\\text{s} \\;\\Rightarrow\\; T = 2\\,\\text{s}"
-        }
-      ],
-      "finalAnswer": "$T = 2\\,\\text{s}$",
-      "keyAnswer": "T=2 s"
-    },
-    {
-      "label": "א2",
-      "question": "מה המשרעת $A$ של התנודה?",
-      "answer": {
-        "type": "number",
-        "value": 20.0,
-        "unit": "cm"
-      },
-      "skills": [
-        "graph"
-      ],
-      "solution": [
+        },
         {
           "explain": "ציר איקס לפי הסרגל, חיובי ימינה, הרחק מהקיר. בהתחלה, באפס, הקפיץ מכווץ עשרים סנטימטר, ולכן הוא רפוי בעשרים סנטימטר. זו נקודת שיווי המשקל."
         },
@@ -80,8 +74,8 @@
           "tex": "A = \\frac{40 - 0}{2} = 20\\,\\text{cm}"
         }
       ],
-      "finalAnswer": "$A = 20\\,\\text{cm}$",
-      "keyAnswer": "A=20 cm"
+      "finalAnswer": "$T = 2\\,\\text{s}$, $A = 20\\,\\text{cm}$",
+      "keyAnswer": "T=2 s ; A=20 cm"
     },
     {
       "label": "ב",

@@ -42,14 +42,14 @@ const speedUp = storySpec({
   order: ["slip"],
   answers: { f2: [2.25, 1e-3], fB: [0.03, 1e-4] },
   parts: [
-    { to: (mm) => mm.events.slip, pace: 1, caption: "מגדילים את התדירות לאט מאפס. באיזה ערך של f² המטבע מתחיל להחליק?" },
-    { to: (mm) => mm.events.slip, pace: 1, caption: "מה כוח החיכוך בנקודה B?" },
+    { to: (mm) => mm.events.slip, pace: 1, caption: "מגדילים את התדירות לאט מאפס. באיזה ערך של f² המטבע מתחיל להחליק, ומה כוח החיכוך בנקודה B?" },
   ],
   draw: (P, mm, t, part) => {
     // the turned angle: f² = rate·t, so f = √(rate·t) and the angle is 2π·∫f dt
     const ang = 2 * Math.PI * (2 / 3) * Math.sqrt(rate) * Math.pow(Math.max(t, 0), 1.5);
-    top(P, rMax * Math.cos(ang), rMax * Math.sin(ang), part === 0 ? "f² = ?" : "f(B) = ?");
+    top(P, rMax * Math.cos(ang), rMax * Math.sin(ang), "f², f(B) = ?");
+    void part;
     void mm;
   },
 });
-export const spec = joinSpecs("bagrut-2012-q5", [{ key: "turn", spec: turning, parts: [0, 1, 2] }, { key: "up", spec: speedUp, parts: [0, 1] }], [["turn", 0], ["turn", 1], ["up", 0], ["up", 1], ["turn", 2]]);
+export const spec = joinSpecs("bagrut-2012-q5", [{ key: "turn", spec: turning, parts: [0, 1, 2] }, { key: "up", spec: speedUp, parts: [0] }], [["turn", 0], ["turn", 1], ["up", 0], ["turn", 2]]);

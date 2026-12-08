@@ -102,12 +102,22 @@
       ]
     },
     {
-      "label": "ג1",
-      "question": "מה גודל המהירות $U_A$?",
+      "label": "ג",
+      "question": "מה גודלי המהירויות $U_A$ ו-$U_B$?",
       "answer": {
-        "type": "number",
-        "value": 2.0,
-        "unit": "m/s"
+        "type": "multi",
+        "items": [
+          {
+            "label": "המהירות של A",
+            "value": 2.0,
+            "unit": "m/s"
+          },
+          {
+            "label": "המהירות של B",
+            "value": 6.0,
+            "unit": "m/s"
+          }
+        ]
       },
       "skills": [
         "principle",
@@ -139,34 +149,15 @@
           "what": "פותרים",
           "why": "מוציאים שורש",
           "tex": "U_A = \\sqrt{4} = 2\\,\\text{m/s}"
-        }
-      ],
-      "finalAnswer": "$2\\,\\text{m/s}$",
-      "keyAnswer": "uA=2 m/s"
-    },
-    {
-      "label": "ג2",
-      "question": "מה גודל המהירות $U_B$?",
-      "answer": {
-        "type": "number",
-        "value": 6.0,
-        "unit": "m/s"
-      },
-      "skills": [
-        "principle"
-      ],
-      "solution": [
-        {
-          "explain": "כיוון חיובי: כיוון התנועה של תיבה A. השאלה שואלת על הגודל, ותיבה B נעה בכיוון ההפוך."
         },
         {
-          "what": "מהקשר",
-          "why": "מהסעיף הקודם, המהירות של התיבה הקלה גדולה פי שלושה",
+          "what": "המהירות של B",
+          "why": "מהקשר בין המהירויות, המהירות של התיבה הקלה גדולה פי שלושה. השאלה שואלת על הגודל, ותיבה B נעה בכיוון ההפוך",
           "tex": "U_B = 3 \\cdot 2 = 6\\,\\text{m/s}"
         }
       ],
-      "finalAnswer": "$6\\,\\text{m/s}$",
-      "keyAnswer": "uB=−6 m/s"
+      "finalAnswer": "$U_A = 2\\,\\text{m/s}$, $U_B = 6\\,\\text{m/s}$",
+      "keyAnswer": "uA=2 m/s ; uB=−6 m/s"
     },
     {
       "label": "ד",

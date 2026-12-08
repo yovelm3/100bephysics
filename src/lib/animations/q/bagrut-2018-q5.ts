@@ -7,8 +7,7 @@ export const spec = shmSpec({
   answers: { T: [2, 1e-3] },
   extra: (P, x, t) => { for (let k = 0; k <= Math.floor(t / 0.1 + 1e-9); k++) { const xx = 0.6 - 0.2 * Math.cos(Math.PI * k * 0.1); P.line(xx, -0.08, xx, -0.04, { tone: "idle", w: 1.2 }); } void x; },
   parts: [
-    { caption: "מה זמן המחזור?", ask: "T = ?", clock: false },
-    { caption: "מה המשרעת?", ask: "A = ?", until: 0.01 },
+    { caption: "מה זמן המחזור ומה המשרעת?", ask: "T, A = ?", clock: false },
     { caption: "לפי הטבלה: מה המהירות המרבית?", ask: "v max = ?" },
     { caption: "M = 3 ק\"ג. מה קבוע הקפיץ?", ask: "k = ?" },
     { caption: "ב-t = 0.8 s העגלה בנקודה C. אילו כוחות פועלים עליה?", ask: "?", until: 0.4 },

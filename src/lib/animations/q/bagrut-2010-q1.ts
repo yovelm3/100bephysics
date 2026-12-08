@@ -34,9 +34,12 @@ export const spec = storySpec({
   // the trend line reproduces the measurements to about 0.05 m/s²
   answers: Object.fromEntries(measured.map((a, k) => [`k${k}.a`, [a, 0.06]])),
   parts: [
-    { to: () => 0.4, pace: 4, caption: "בכל מדידה עוברת משקולת אחת מהעגלה לסל. הכינו טבלה של m, Fg ו-a, ושרטטו את הגרף של a כפונקציה של Fg." },
+    { to: () => 0.4, pace: 4, caption: "בכל מדידה עוברת משקולת אחת מהעגלה לסל. הכינו טבלה של m, Fg ו-a." },
+    { to: () => 0.4, pace: 4, caption: "שרטטו את הגרף של a כפונקציה של Fg." },
     { to: () => 0.4, pace: 4, caption: "אילו כוחות פועלים על העגלה, ואילו על הסל?" },
-    { to: () => 0.4, pace: 4, caption: "מה הביטוי של a כפונקציה של Fg? האם הוא לינארי?" },
+    { to: () => 0.4, pace: 4, caption: "מי מפעיל כל כוח?" },
+    { to: () => 0.4, pace: 4, caption: "מה הביטוי של a כפונקציה של Fg?" },
+    { to: () => 0.4, pace: 4, caption: "האם הפונקציה לינארית?" },
     { to: () => 0.4, pace: 4, caption: "מה המסה של העגלה M0, לפי הגרף?" },
   ],
   draw: (P, m, t, part) => {
@@ -54,9 +57,11 @@ export const spec = storySpec({
       P.mono(1.3, y, `${measured[k]}`, { tone: "data", size: 10, dyPx: 4 });
     });
     P.textPx(P.sx(1.3), 16, "a (m/s²)", { tone: "text", size: 10 });
-    if (part === 0) askLabel(P, 0.6, 0.1, "a(Fg) ?", 0, 0);
-    if (part === 1) askLabel(P, 0.6, 0.1, "?", 0, 0);
-    if (part === 2) askLabel(P, 0.6, 0.1, "a = f(Fg) ?", 0, 0);
-    if (part === 3) askLabel(P, 0.6, 0.1, "M0 = ?", 0, 0);
+    if (part === 0) askLabel(P, 0.6, 0.1, "m, Fg ?", 0, 0);
+    if (part === 1) askLabel(P, 0.6, 0.1, "a(Fg) ?", 0, 0);
+    if (part === 2 || part === 3) askLabel(P, 0.6, 0.1, "?", 0, 0);
+    if (part === 4) askLabel(P, 0.6, 0.1, "a = f(Fg) ?", 0, 0);
+    if (part === 5) askLabel(P, 0.6, 0.1, "?", 0, 0);
+    if (part === 6) askLabel(P, 0.6, 0.1, "M0 = ?", 0, 0);
   },
 });
