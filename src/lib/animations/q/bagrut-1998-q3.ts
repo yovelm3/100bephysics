@@ -19,11 +19,12 @@ export const spec = storySpec({
   parts: [
     { to: () => 2, pace: 1.2, caption: "המשקולת במנוחה ביחס למכונית, והחוט נטוי בזווית α. האם הכוח השקול עליה אפס?" },
     { to: () => 2, pace: 1.2, caption: "האם הכוח שמראה מד הכוח קטן מ-mg, גדול ממנו או שווה לו?" },
-    { to: () => 2, pace: 1.2, caption: "התאוצה ימינה. האם המכונית יכולה לנסוע ימינה? שמאלה?" },
+    { to: () => 2, pace: 1.2, caption: "התאוצה ימינה. האם המכונית יכולה לנסוע ימינה?" },
+    { to: () => 2, pace: 1.2, caption: "האם המכונית יכולה לנסוע שמאלה?" },
     { to: () => 2, pace: 1.2, caption: "המכונית עולה בגבעה במהירות קבועה, והחוט אנכי. מה מראה מד הכוח?" },
   ],
   draw: (P, m, t, part) => {
-    const onHill = part === 3;
+    const onHill = part === 4;
     const s = m.state(t)[onHill ? "hill.c" : "flat.c"];
     const ang = onHill ? hill : 0;
     const c = Math.cos(ang), sn = Math.sin(ang);
@@ -43,7 +44,8 @@ export const spec = storySpec({
     if (!onHill) P.arrowPx(R(1.6, 3.4)[0], R(1.6, 3.4)[1], 50, 0, { tone: "force", label: "a" });
     if (Math.abs(s.vx) > 0.05) P.arrowPx(R(1.6, 4.2)[0], R(1.6, 4.2)[1], s.vx * 8 * c, -s.vx * 8 * sn, { tone: "vel", label: "v" });
     if (part === 0) askLabel(P, bob[0], bob[1], "ΣF ?", 18, 10);
-    if (part === 1 || part === 3) askLabel(P, top[0], top[1] - 0.5, "F ? mg", 20, 0);
-    if (part === 2) askLabel(P, R(1.6, 4.2)[0], R(1.6, 4.2)[1], "← ? →", 0, -26);
+    if (part === 1 || part === 4) askLabel(P, top[0], top[1] - 0.5, "F ? mg", 20, 0);
+    if (part === 2) askLabel(P, R(1.6, 4.2)[0], R(1.6, 4.2)[1], "→ ?", 0, -26);
+    if (part === 3) askLabel(P, R(1.6, 4.2)[0], R(1.6, 4.2)[1], "← ?", 0, -26);
   },
 });

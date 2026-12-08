@@ -2,6 +2,14 @@
   "id": "bagrut-1983-q1",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-08",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 1983,
     "label": "1983 שאלה 1"
@@ -47,18 +55,18 @@
         {
           "what": "התנגשות אלסטית בקיר",
           "why": "הקיר לא זז, ולכן בהתנגשות אלסטית גודל המהירות לא משתנה, רק הכיוון",
-          "tex": "u = v"
+          "tex": "u = V"
         },
         {
           "what": "משוואת כוחות לאורך המדרון",
-          "why": "בלי חיכוך, הכוח היחיד לאורך המדרון הוא רכיב הכובד. מחלקים במסה",
+          "why": "החוק השני של ניוטון: יש תאוצה. בלי חיכוך, הכוח היחיד לאורך המדרון הוא רכיב הכובד. מחלקים במסה",
           "tex": "mg\\sin\\alpha = ma \\;\\Rightarrow\\; a = g\\sin\\alpha",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
         {
           "what": "הזמנים",
           "why": "בירידה המהירות גדלה מאפס ל-v, ובעלייה קטנה מ-v לאפס, באותו גודל של תאוצה",
-          "tex": "t_\\downarrow = \\frac{v}{a} = t_\\uparrow \\;\\Rightarrow\\; \\frac{t_\\downarrow}{t_\\uparrow} = 1",
+          "tex": "t_\\downarrow = \\frac{V}{a} = t_\\uparrow \\;\\Rightarrow\\; \\frac{t_\\downarrow}{t_\\uparrow} = 1",
           "eq": "v = v_0 + at"
         }
       ],
@@ -90,7 +98,7 @@
         },
         {
           "what": "משוואת כוחות בירידה",
-          "why": "בכיוון החיובי, במורד, רכיב הכובד. נגדו החיכוך",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי, במורד, רכיב הכובד. נגדו החיכוך",
           "tex": "mg\\sin\\alpha - f_k = m\\,a_\\downarrow",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -106,7 +114,7 @@
         },
         {
           "what": "משוואת כוחות בעלייה",
-          "why": "עכשיו הכיוון החיובי במעלה. בכיוון הזה לא פועל אף כוח. נגדו רכיב הכובד והחיכוך",
+          "why": "החוק השני של ניוטון: יש תאוצה. עכשיו הכיוון החיובי במעלה. בכיוון הזה לא פועל אף כוח. נגדו רכיב הכובד והחיכוך",
           "tex": "0 - mg\\sin\\alpha - f_k = m\\,a",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -118,7 +126,7 @@
         {
           "what": "הזמנים",
           "why": "הגוף מגיע לקיר במהירות v, ויוצא ממנו באותה מהירות",
-          "tex": "t_\\downarrow = \\frac{v}{a_\\downarrow},\\qquad t_\\uparrow = \\frac{v}{|a_\\uparrow|}",
+          "tex": "t_\\downarrow = \\frac{V}{a_\\downarrow},\\qquad t_\\uparrow = \\frac{V}{|a_\\uparrow|}",
           "eq": "v = v_0 + at"
         },
         {
@@ -147,7 +155,12 @@
         }
       ],
       "finalAnswer": "כשאין חיכוך היחס הוא $1$",
-      "keyAnswer": null
+      "keyAnswer": null,
+      "rubric": [
+        "כשאין חיכוך, מקדם החיכוך אפס",
+        "מציבים אפס בביטוי של סעיף א2, והמונה והמכנה שווים לסינוס הזווית",
+        "היחס יוצא אחד, כמו בסעיף א1"
+      ]
     }
   ]
 }

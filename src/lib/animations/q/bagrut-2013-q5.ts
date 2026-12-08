@@ -40,7 +40,9 @@ export const spec: AnimSpec = {
     { to: () => 3, pace: 1, caption: "מה התאוצה של הרקטה ברגע שהיא עוזבת את כן השיגור?" },
     { to: () => tEnd, pace: 0.15, caption: "איך פועל מנוע של רקטה?" },
     { to: () => tEnd, pace: 0.15, caption: "הכוח F קבוע. האם התאוצה גדלה, קטנה או לא משתנה?" },
-    { to: () => 3, pace: 1, caption: "הלוויין נפרד מהרקטה ונע רק בהשפעת הכבידה, במסלול שבתרשים. מה אפשר לומר על המסלול?" },
+    { to: () => 3, pace: 1, caption: "הלוויין נפרד מהרקטה ונע רק בהשפעת הכבידה, במסלול שבתרשים. לאן מכוונת המהירות ב-B וב-D?" },
+    { to: () => 3, pace: 1, caption: "לאן מכוונת התאוצה בנקודה A?" },
+    { to: () => 3, pace: 1, caption: "לאן מכוון הכוח השקול בנקודות C ו-E?" },
     { to: () => 3, pace: 1, caption: "באיזו נקודה מהירות הלוויין גדולה יותר: A או E?" },
   ],
   draw: (P, mm, t, part) => {
@@ -48,7 +50,7 @@ export const spec: AnimSpec = {
     const r = mm.state(t).r;
     P.poly([[-400, r.y], [400, r.y], [400, r.y + 2000], [0, r.y + 2900], [-400, r.y + 2000]], { tone: "body", fill: "body" });
     if (part <= 1) { P.arrowPx(0, r.y + 2900, 0, -50, { tone: "force", label: "F" }); P.arrowPx(0, r.y + 900, 0, 40, { tone: "force", label: "Mg" }); }
-    const asks = ["?", "a = ?", "?", "a(t) ?", "?", "vA ? vE"];
+    const asks = ["?", "a = ?", "?", "a(t) ?", "V ?", "a ?", "ΣF ?", "vA ? vE"];
     askLabel(P, 0, r.y + 1400, asks[part], 30, 0);
   },
 };

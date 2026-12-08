@@ -25,7 +25,9 @@ export const spec = storySpec({
     { to: (m) => m.events.landB, pace: 0.8, caption: "הגרף מתאר את המהירות של אחד הכדורים (הכיוון החיובי כלפי מטה). של איזה כדור?" },
     { to: (m) => m.events.landB, pace: 0.8, caption: "לפי הגרף: מה גובה המגדל?" },
     { to: () => 2, pace: 0.8, caption: "מה המרחק האנכי בין כדור A לכדור B ברגע t = 2 s?" },
-    { to: (m) => m.events.landB, pace: 0.8, caption: "מוסיפים את הגרפים של שני הכדורים האחרים. מה המשמעות של כל אחד מהערכים המסומנים?" },
+    { to: (m) => m.events.landB, pace: 0.8, caption: "מוסיפים את הגרפים של שני הכדורים האחרים. מה המשמעות של השיפוע?" },
+    { to: (m) => m.events.landB, pace: 0.8, caption: "מה המשמעות של נקודת החיתוך עם ציר המהירות?" },
+    { to: (m) => m.events.landB, pace: 0.8, caption: "מה המשמעות של השטח שבין הגרף לציר הזמן?" },
     { to: (m) => m.events.landB, pace: 0.8, caption: "עכשיו פועל על כל כדור חיכוך קבוע עם האוויר. האם כדור A פוגע בקרקע מהר יותר מכדור B?" },
   ],
   draw: (P, m, t, part) => {
@@ -44,11 +46,11 @@ export const spec = storySpec({
       const q = s[k];
       P.ball(q.x, q.y, { rPx: 6, tone, label: L });
       if (Math.abs(q.vy) > 0.3) P.arrowPx(q.x, q.y + 2, 0, -q.vy * 1.4, { tone: "vel" });
-      if (part === 4 && Math.abs(q.vy) > 0.3) P.arrowPx(q.x + 3, q.y + 2, 0, Math.sign(q.vy) * 18, { tone: "ask" });
+      if (part === 6 && Math.abs(q.vy) > 0.3) P.arrowPx(q.x + 3, q.y + 2, 0, Math.sign(q.vy) * 18, { tone: "ask" });
     }
     if (part === 1) askSpan(P, 46, 0, H, "H = ?", 8);
     if (part === 2 && t >= 2 - 1e-9) askSpan(P, -16, s.a.y, s.b.y, "Δy = ?", -14);
-    if (part === 3) askLabel(P, -100, 80, "(1) (2) (3) ?", 0, 0);
-    if (part === 4 && t >= m.events.landB - 1e-9) askLabel(P, 0, 0, "vA ? vB", 0, -40);
+    if (part >= 3 && part <= 5) askLabel(P, -100, 80, ["a ?", "V0 ?", "Δy ?"][part - 3], 0, 0);
+    if (part === 6 && t >= m.events.landB - 1e-9) askLabel(P, 0, 0, "vA ? vB", 0, -40);
   },
 });

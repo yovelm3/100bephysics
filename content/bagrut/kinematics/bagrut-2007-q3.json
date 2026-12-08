@@ -2,6 +2,14 @@
   "id": "bagrut-2007-q3",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-02",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 2007,
     "label": "2007 שאלה 3"
@@ -13,7 +21,7 @@
   "status": "published",
   "needsReview": false,
   "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nסעיף ב הוא סעיף אחד, כמו במקור, עם שתי תיבות: גודל וזווית.\nמה לבדוק: רק לאשר.",
-  "stem": "זורקים באלכסון כדור שמסתו $0.25\\,\\text{kg}$, מנקודה מסוימת מעל הקרקע. בתרשים א מוצגות מדידות של הרכיב האופקי של מהירות הכדור, $v_x$, כפונקציה של הזמן. בתרשים ב מוצגות מדידות של הרכיב האנכי של מהירות הכדור, $v_y$, כפונקציה של הזמן.",
+  "stem": "זורקים באלכסון כדור שמסתו $0.25\\,\\text{kg}$, מנקודה מסוימת מעל הקרקע. בתרשים א מוצגות מדידות של הרכיב האופקי של מהירות הכדור, $V_x$, כפונקציה של הזמן. בתרשים ב מוצגות מדידות של הרכיב האנכי של מהירות הכדור, $V_y$, כפונקציה של הזמן.",
   "figure": {
     "type": "svg",
     "file": "bagrut-2007-q3.svg",
@@ -53,11 +61,16 @@
         {
           "what": "קוראים את הרכיב האנכי ברגע הזריקה",
           "why": "מתרשים ב, בתחילת הגרף. הוא חיובי, כלומר כלפי מעלה",
-          "tex": "v_{0y} = +2\\,\\text{m/s}"
+          "tex": "V_{0y} = +2\\,\\text{m/s}"
         }
       ],
       "finalAnswer": "מעל האופק: הרכיב האנכי ההתחלתי חיובי",
-      "keyAnswer": "מעל האופק"
+      "keyAnswer": "מעל האופק",
+      "rubric": [
+        "הרכיב האנכי של המהירות ברגע הזריקה נקרא מתרשים ב",
+        "הוא חיובי, ובתרשים הזה החיובי הוא כלפי מעלה (הרכיב יורד בגלל הכובד)",
+        "לכן המהירות ההתחלתית מכוונת מעל האופק"
+      ]
     },
     {
       "label": "ב",
@@ -83,14 +96,17 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כלפי מעלה (לפי תרשים ב, כמו בכל זריקה). בציר האופקי: כיוון הזריקה."
+        },
+        {
           "what": "רכיבי המהירות ההתחלתית",
           "why": "קוראים משני התרשימים, ברגע הזריקה",
-          "tex": "v_{0x} = 3\\,\\text{m/s},\\qquad v_{0y} = 2\\,\\text{m/s}"
+          "tex": "V_{0x} = 3\\,\\text{m/s},\\qquad V_{0y} = 2\\,\\text{m/s}"
         },
         {
           "what": "הגודל לפי משפט פיתגורס",
           "why": "שני הרכיבים ניצבים זה לזה",
-          "tex": "v_0 = \\sqrt{3^2 + 2^2} = \\sqrt{13} \\approx 3.6\\,\\text{m/s}"
+          "tex": "V_0 = \\sqrt{3^2 + 2^2} = \\sqrt{13} \\approx 3.6\\,\\text{m/s}"
         },
         {
           "what": "הזווית עם האופק",
@@ -116,7 +132,7 @@
       ],
       "solution": [
         {
-          "explain": "ההעתק האנכי הוא השטח שמתחת לגרף של הרכיב האנכי, עם סימן: שטח מעל הציר הוא תנועה כלפי מעלה, ושטח מתחת לציר הוא תנועה כלפי מטה."
+          "explain": "כיוון חיובי: כלפי מעלה (לפי תרשים ב, כמו בכל זריקה). בציר האופקי: כיוון הזריקה. ההעתק האנכי הוא השטח שמתחת לגרף של הרכיב האנכי, עם סימן: שטח מעל הציר הוא תנועה כלפי מעלה, ושטח מתחת לציר הוא תנועה כלפי מטה."
         },
         {
           "what": "השטח מעל הציר",
@@ -158,9 +174,12 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כלפי מעלה (לפי תרשים ב, כמו בכל זריקה). בציר האופקי: כיוון הזריקה."
+        },
+        {
           "what": "המהירות בשיא",
           "why": "בשיא הרכיב האנכי אפס, ונשאר רק הרכיב האופקי, שלא משתנה",
-          "tex": "v_{\\max h} = v_x = 3\\,\\text{m/s}"
+          "tex": "V_{\\max h} = V_x = 3\\,\\text{m/s}"
         },
         {
           "what": "האנרגיה הקינטית",
@@ -174,7 +193,7 @@
     },
     {
       "label": "ה",
-      "question": "זורקים את הכדור שוב מאותה נקודה, באותה מהירות (גודל וכיוון). הפעם, בזמן התנועה פועל על הכדור כוח אופקי קבוע של $2\\,\\text{N}$, נגד הכיוון של הרכיב האופקי של המהירות ההתחלתית. שרטטו גרף של הרכיב האופקי של מהירות הכדור, $v_x$, כפונקציה של הזמן, מרגע הזריקה עד הפגיעה בקרקע.",
+      "question": "זורקים את הכדור שוב מאותה נקודה, באותה מהירות (גודל וכיוון). הפעם, בזמן התנועה פועל על הכדור כוח אופקי קבוע של $2\\,\\text{N}$, נגד הכיוון של הרכיב האופקי של המהירות ההתחלתית. שרטטו גרף של הרכיב האופקי של מהירות הכדור, $V_x$, כפונקציה של הזמן, מרגע הזריקה עד הפגיעה בקרקע.",
       "answer": {
         "type": "open"
       },
@@ -193,7 +212,7 @@
         },
         {
           "what": "משוואת כוחות בציר האופקי",
-          "why": "בכיוון החיובי לא פועל אף כוח. נגדו פועל הכוח הנוסף",
+          "why": "החוק השני של ניוטון: בציר האופקי יש עכשיו תאוצה. בכיוון החיובי לא פועל אף כוח, ולכן באגף הזה אפס. נגדו פועל הכוח הנוסף, עם סימן מינוס",
           "tex": "0 - F = m a_x",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -205,13 +224,13 @@
         {
           "what": "משוואת המהירות בציר האופקי",
           "why": "מתחילים מהרכיב האופקי ההתחלתי",
-          "tex": "v_x = 3 + (-8)\\,t",
+          "tex": "V_x = 3 + (-8)\\,t",
           "eq": "v = v_0 + at"
         },
         {
           "what": "נקודות חשובות בגרף",
           "why": "הרגע שבו הרכיב האופקי מתאפס, והערך ברגע הפגיעה",
-          "tex": "v_x = 0 \\;\\Rightarrow\\; t = 0.375\\,\\text{s} \\qquad v_x(0.6) = 3 - 4.8 = -1.8\\,\\text{m/s}"
+          "tex": "V_x = 0 \\;\\Rightarrow\\; t = 0.375\\,\\text{s} \\qquad V_x(0.6) = 3 - 4.8 = -1.8\\,\\text{m/s}"
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 300\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התשובה: הרכיב האופקי של המהירות כפונקציה של הזמן, כשפועל הכוח האופקי. קו ישר יורד מ-3 מטר לשנייה, חוצה את האפס אחרי 0.375 שניות, ומגיע למינוס 1.8 אחרי 0.6 שניות\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"133.6\" y1=\"200\" x2=\"133.6\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"197.3\" y1=\"200\" x2=\"197.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"260.9\" y1=\"200\" x2=\"260.9\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"308.6\" y1=\"200\" x2=\"308.6\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"388.2\" y1=\"200\" x2=\"388.2\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"451.8\" y1=\"200\" x2=\"451.8\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"185.7\" x2=\"490\" y2=\"185.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"162.9\" x2=\"490\" y2=\"162.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"105.7\" x2=\"490\" y2=\"105.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"77.1\" x2=\"490\" y2=\"77.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"48.6\" x2=\"490\" y2=\"48.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"134.3\" x2=\"508\" y2=\"134.3\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"206\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"133.6\" y1=\"130.3\" x2=\"133.6\" y2=\"138.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"133.6\" y=\"152.3\" text-anchor=\"middle\">0.1</text>\n<line x1=\"197.3\" y1=\"130.3\" x2=\"197.3\" y2=\"138.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"197.3\" y=\"152.3\" text-anchor=\"middle\">0.2</text>\n<line x1=\"260.9\" y1=\"130.3\" x2=\"260.9\" y2=\"138.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"260.9\" y=\"152.3\" text-anchor=\"middle\">0.3</text>\n<line x1=\"308.6\" y1=\"130.3\" x2=\"308.6\" y2=\"138.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"308.6\" y=\"152.3\" text-anchor=\"middle\">0.375</text>\n<line x1=\"388.2\" y1=\"130.3\" x2=\"388.2\" y2=\"138.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"388.2\" y=\"152.3\" text-anchor=\"middle\">0.5</text>\n<line x1=\"451.8\" y1=\"130.3\" x2=\"451.8\" y2=\"138.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"451.8\" y=\"152.3\" text-anchor=\"middle\">0.6</text>\n<line x1=\"66\" y1=\"185.7\" x2=\"74\" y2=\"185.7\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"189.7\" text-anchor=\"end\">-1.8</text>\n<line x1=\"66\" y1=\"162.9\" x2=\"74\" y2=\"162.9\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"166.9\" text-anchor=\"end\">-1</text>\n<line x1=\"66\" y1=\"105.7\" x2=\"74\" y2=\"105.7\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"109.7\" text-anchor=\"end\">1</text>\n<line x1=\"66\" y1=\"77.1\" x2=\"74\" y2=\"77.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"81.1\" text-anchor=\"end\">2</text>\n<line x1=\"66\" y1=\"48.6\" x2=\"74\" y2=\"48.6\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"52.6\" text-anchor=\"end\">3</text>\n<text class=\"label\" x=\"506\" y=\"124.3\" text-anchor=\"end\">t (s)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">vₓ (m/s)</text>\n<polyline points=\"70,48.6 451.8,185.7\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<line x1=\"451.8\" y1=\"185.7\" x2=\"451.8\" y2=\"134.3\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n<line x1=\"451.8\" y1=\"185.7\" x2=\"70\" y2=\"185.7\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n</svg>\n",

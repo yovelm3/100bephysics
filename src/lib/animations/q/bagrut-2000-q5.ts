@@ -24,8 +24,7 @@ export const spec = storySpec({
   parts: [
     { to: (m) => m.events.end, pace: 3, caption: "מה התנע הכולל של שתי הדסקיות אחרי ההתנגשות, בגודל ובכיוון?" },
     { to: (m) => m.events.end, pace: 3, caption: "למה אי אפשר ששתי הדסקיות ינועו אחרי ההתנגשות ברביע הרביעי?" },
-    { to: (m) => m.events.end, pace: 3, caption: "מה גודל המהירות של דסקית I אחרי ההתנגשות?" },
-    { to: (m) => m.events.end, pace: 3, caption: "מה הזווית בין כיוון התנועה של דסקית I לבין ציר x?" },
+    { to: (m) => m.events.end, pace: 3, caption: "מה המהירות של דסקית I אחרי ההתנגשות, בגודל ובכיוון (הזווית עם ציר x)?" },
   ],
   draw: (P, m, t, part) => {
     P.arrow(-3.1, 0, 4.1, 0, { tone: "line", w: 1 }); P.mono(4.1, 0, "x", { tone: "text", size: 12, dyPx: 14 });
@@ -37,6 +36,6 @@ export const spec = storySpec({
     if (!after || part === 0 || part === 1) P.arrowPx(s.I.x, s.I.y, s.I.vx * 6, -s.I.vy * 6, { tone: "vel" });
     if (part === 0 && after) askLabel(P, 2, 1.8, "p = ?", 0, 0);
     if (part === 1) askLabel(P, 2, -1.8, "?", 0, 0);
-    if ((part === 2 || part === 3) && after) askLabel(P, s.I.x, s.I.y, part === 2 ? "u₁ = ?" : "θ = ?", 16, 20);
+    if (part === 2 && after) askLabel(P, s.I.x, s.I.y, "u₁, θ = ?", 16, 20);
   },
 });

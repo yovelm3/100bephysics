@@ -2,6 +2,14 @@
   "id": "bagrut-1984c-q2",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-01",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 1984,
     "label": "1984 שאלה 2 (שאלון השלמה)"
@@ -54,17 +62,17 @@
         {
           "what": "שלב ראשון: תאוצה חיובית קבועה",
           "why": "המהירות גדלה בהדרגה מאפס, ולכן השיפוע של גרף המקום גדל: עקומה שנפתחת כלפי מעלה",
-          "tex": "a > 0 \\;\\Rightarrow\\; v \\uparrow"
+          "tex": "a > 0 \\;\\Rightarrow\\; V \\uparrow"
         },
         {
           "what": "שלב שני: התאוצה אפס",
           "why": "המהירות נשארת קבועה וחיובית, ולכן גרף המקום הוא קו ישר עולה, בלי קפיצות",
-          "tex": "a = 0 \\;\\Rightarrow\\; \\Delta v = 0,\\quad v > 0"
+          "tex": "a = 0 \\;\\Rightarrow\\; \\Delta V = 0,\\quad V > 0"
         },
         {
           "what": "שלב שלישי: תאוצה שלילית",
           "why": "המהירות קטנה אבל עדיין חיובית. הגוף ממשיך להתקדם, והשיפוע הולך וקטן: עקומה שמתכופפת כלפי מטה",
-          "tex": "a < 0 \\;\\Rightarrow\\; v \\downarrow"
+          "tex": "a < 0 \\;\\Rightarrow\\; V \\downarrow"
         },
         {
           "what": "פוסלים את שאר הגרפים",

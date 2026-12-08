@@ -2,6 +2,14 @@
   "id": "bagrut-1994-q1",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-01",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 1994,
     "label": "1994 שאלה 1"
@@ -45,12 +53,12 @@
       ],
       "solution": [
         {
-          "explain": "בזריקה אנכית המהירות קטנה בעשרה מטר לשנייה בכל שנייה, עד שהיא מתאפסת בשיא. השאלה לא קבעה כיוון כאן, ובוחרים כלפי מעלה כחיובי, כמו בסעיף ב."
+          "explain": "בזריקה אנכית המהירות קטנה בעשרה מטר לשנייה בכל שנייה, עד שהיא מתאפסת בשיא. כיוון חיובי: כלפי מעלה, כמו בכל זריקה (וכך גם הציר שהשאלה מגדירה בסעיף ב)."
         },
         {
           "what": "משוואת המהירות",
-          "why": "התאוצה כאן היא תאוצת הכובד, ולכן מציבים אותה במקום התאוצה. היא שלילית כי היא כלפי מטה, נגד הכיוון החיובי",
-          "tex": "v = 40 + (-10)\\,t",
+          "why": "התאוצה נקבעת רק מכוח הכובד, ולכן מציבים את תאוצת הכובד במקום התאוצה. היא שלילית כי היא כלפי מטה, נגד הכיוון החיובי",
+          "tex": "V = 40 + (-10)\\,t",
           "eq": "v = v_0 + at"
         },
         {
@@ -63,8 +71,8 @@
       "keyAnswer": "t=4 s"
     },
     {
-      "label": "ב",
-      "question": "ציר המקום $y$ מכוון כלפי מעלה, וראשיתו בנקודה על הקרקע שממנה נזרקה האבן. הרגע $t = 0$ הוא רגע הזריקה. שרטטו, מרגע הזריקה עד רגע הפגיעה בקרקע, גרפים של: (1) מקום האבן כפונקציה של הזמן, (2) מהירות האבן כפונקציה של הזמן, (3) תאוצת האבן כפונקציה של הזמן.",
+      "label": "ב1",
+      "question": "מקום האבן כפונקציה של הזמן.",
       "answer": {
         "type": "open"
       },
@@ -78,7 +86,7 @@
         },
         {
           "what": "משוואת המקום",
-          "why": "התאוצה היא תאוצת הכובד, שלילית כי היא כלפי מטה",
+          "why": "התאוצה נקבעת רק מכוח הכובד, ולכן מציבים את תאוצת הכובד. היא שלילית כי היא כלפי מטה",
           "tex": "y = 0 + 40t + \\tfrac{1}{2}(-10)t^2 = 40t - 5t^2",
           "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
         },
@@ -95,16 +103,53 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 300\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התשובה: מקום האבן כפונקציה של הזמן. פרבולה הפוכה שמתחילה באפס, מגיעה לשיא של 80 מטר אחרי 4 שניות, וחוזרת לאפס אחרי 8 שניות\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"163.3\" y1=\"250\" x2=\"163.3\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"256.7\" y1=\"250\" x2=\"256.7\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"250\" x2=\"350\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"443.3\" y1=\"250\" x2=\"443.3\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"205.6\" x2=\"490\" y2=\"205.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"161.1\" x2=\"490\" y2=\"161.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"116.7\" x2=\"490\" y2=\"116.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"72.2\" x2=\"490\" y2=\"72.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"250\" x2=\"508\" y2=\"250\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"250\" x2=\"70\" y2=\"32\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"163.3\" y1=\"246\" x2=\"163.3\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"163.3\" y=\"268\" text-anchor=\"middle\">2</text>\n<line x1=\"256.7\" y1=\"246\" x2=\"256.7\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"256.7\" y=\"268\" text-anchor=\"middle\">4</text>\n<line x1=\"350\" y1=\"246\" x2=\"350\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"350\" y=\"268\" text-anchor=\"middle\">6</text>\n<line x1=\"443.3\" y1=\"246\" x2=\"443.3\" y2=\"254\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"443.3\" y=\"268\" text-anchor=\"middle\">8</text>\n<line x1=\"66\" y1=\"205.6\" x2=\"74\" y2=\"205.6\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"209.6\" text-anchor=\"end\">20</text>\n<line x1=\"66\" y1=\"161.1\" x2=\"74\" y2=\"161.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"165.1\" text-anchor=\"end\">40</text>\n<line x1=\"66\" y1=\"116.7\" x2=\"74\" y2=\"116.7\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"120.7\" text-anchor=\"end\">60</text>\n<line x1=\"66\" y1=\"72.2\" x2=\"74\" y2=\"72.2\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"76.2\" text-anchor=\"end\">80</text>\n<text class=\"label\" x=\"506\" y=\"240\" text-anchor=\"end\">t (s)</text>\n<text class=\"label\" x=\"80\" y=\"44\" text-anchor=\"start\">y (m)</text>\n<polyline points=\"70,250 76.2,238.3 82.4,227.1 88.7,216.2 94.9,205.8 101.1,195.7 107.3,186 113.6,176.7 119.8,167.8 126,159.3 132.2,151.2 138.4,143.5 144.7,136.2 150.9,129.3 157.1,122.8 163.3,116.7 169.6,110.9 175.8,105.6 182,100.7 188.2,96.1 194.4,92 200.7,88.2 206.9,84.9 213.1,81.9 219.3,79.3 225.6,77.2 231.8,75.4 238,74 244.2,73 250.4,72.4 256.7,72.2 262.9,72.4 269.1,73 275.3,74 281.6,75.4 287.8,77.2 294,79.3 300.2,81.9 306.4,84.9 312.7,88.2 318.9,92 325.1,96.1 331.3,100.7 337.6,105.6 343.8,110.9 350,116.7 356.2,122.8 362.4,129.3 368.7,136.2 374.9,143.5 381.1,151.2 387.3,159.3 393.6,167.8 399.8,176.7 406,186 412.2,195.7 418.4,205.8 424.7,216.2 430.9,227.1 437.1,238.3 443.3,250\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<line x1=\"256.7\" y1=\"72.2\" x2=\"256.7\" y2=\"250\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n<line x1=\"256.7\" y1=\"72.2\" x2=\"70\" y2=\"72.2\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n</svg>\n",
           "caption": "גרף 1: מקום כפונקציה של הזמן"
+        }
+      ],
+      "finalAnswer": "פרבולה הפוכה: מ-$0$ עד שיא של $80\\,\\text{m}$ אחרי $4\\,\\text{s}$, וחזרה ל-$0$ אחרי $8\\,\\text{s}$",
+      "keyAnswer": null,
+      "intro": "ציר המקום $y$ מכוון כלפי מעלה, וראשיתו בנקודה על הקרקע שממנה נזרקה האבן. הרגע $t = 0$ הוא רגע הזריקה. שרטטו גרפים שמתארים, מרגע הזריקה עד רגע הפגיעה בקרקע, את:"
+    },
+    {
+      "label": "ב2",
+      "question": "מהירות האבן כפונקציה של הזמן.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "הכיוון החיובי כלפי מעלה. האבן פוגעת בקרקע אחרי שמונה שניות (סעיף ב1)."
         },
         {
           "what": "גרף המהירות",
           "why": "קו ישר יורד, כי התאוצה קבועה. הוא חוצה את האפס בשיא",
-          "tex": "v = 40 - 10t:\\quad v(0) = 40,\\ \\ v(8) = -40\\,\\text{m/s}",
+          "tex": "V = 40 - 10t:\\quad V(0) = 40,\\ \\ V(8) = -40\\,\\text{m/s}",
           "eq": "v = v_0 + at"
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 320\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התשובה: מהירות האבן כפונקציה של הזמן. קו ישר יורד מ-40 מטר לשנייה, חוצה את האפס אחרי 4 שניות, ומגיע למינוס 40 אחרי 8 שניות\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"163.3\" y1=\"290\" x2=\"163.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"256.7\" y1=\"290\" x2=\"256.7\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"290\" x2=\"350\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"443.3\" y1=\"290\" x2=\"443.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"252.5\" x2=\"490\" y2=\"252.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"202.5\" x2=\"490\" y2=\"202.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"102.5\" x2=\"490\" y2=\"102.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"52.5\" x2=\"490\" y2=\"52.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"152.5\" x2=\"508\" y2=\"152.5\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"296\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"163.3\" y1=\"148.5\" x2=\"163.3\" y2=\"156.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"163.3\" y=\"170.5\" text-anchor=\"middle\">2</text>\n<line x1=\"256.7\" y1=\"148.5\" x2=\"256.7\" y2=\"156.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"256.7\" y=\"170.5\" text-anchor=\"middle\">4</text>\n<line x1=\"350\" y1=\"148.5\" x2=\"350\" y2=\"156.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"350\" y=\"170.5\" text-anchor=\"middle\">6</text>\n<line x1=\"443.3\" y1=\"148.5\" x2=\"443.3\" y2=\"156.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"443.3\" y=\"170.5\" text-anchor=\"middle\">8</text>\n<line x1=\"66\" y1=\"252.5\" x2=\"74\" y2=\"252.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"256.5\" text-anchor=\"end\">-40</text>\n<line x1=\"66\" y1=\"202.5\" x2=\"74\" y2=\"202.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"206.5\" text-anchor=\"end\">-20</text>\n<line x1=\"66\" y1=\"102.5\" x2=\"74\" y2=\"102.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"106.5\" text-anchor=\"end\">20</text>\n<line x1=\"66\" y1=\"52.5\" x2=\"74\" y2=\"52.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"56.5\" text-anchor=\"end\">40</text>\n<text class=\"label\" x=\"506\" y=\"142.5\" text-anchor=\"end\">t (s)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">v (m/s)</text>\n<polyline points=\"70,52.5 443.3,252.5\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<line x1=\"256.7\" y1=\"152.5\" x2=\"256.7\" y2=\"152.5\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n<line x1=\"256.7\" y1=\"152.5\" x2=\"70\" y2=\"152.5\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"451.3\" y=\"256.5\" text-anchor=\"start\">-40</text>\n</svg>\n",
           "caption": "גרף 2: מהירות כפונקציה של הזמן"
+        }
+      ],
+      "finalAnswer": "קו ישר יורד מ-$40$ עד $-40\\,\\text{m/s}$",
+      "keyAnswer": null
+    },
+    {
+      "label": "ב3",
+      "question": "תאוצת האבן כפונקציה של הזמן.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "הכיוון החיובי כלפי מעלה. האבן פוגעת בקרקע אחרי שמונה שניות (סעיף ב1)."
         },
         {
           "what": "גרף התאוצה",
@@ -116,12 +161,12 @@
           "caption": "גרף 3: תאוצה כפונקציה של הזמן"
         }
       ],
-      "finalAnswer": "ראו את שלושת הגרפים",
+      "finalAnswer": "קו אופקי: $a = -10\\,\\text{m/s}^2$ כל הזמן",
       "keyAnswer": null
     },
     {
-      "label": "ג",
-      "question": "אדם בכדור פורח עולה במהירות קבועה של $10\\,\\text{m/s}$ כלפי מעלה. (1) כעבור כמה זמן מרגע הזריקה מתאפסת מהירות האבן לפי האדם שבכדור הפורח? (2) שרטטו גרף של מהירות האבן לפי האדם שבכדור הפורח, כפונקציה של הזמן, מרגע הזריקה עד רגע הפגיעה בקרקע.",
+      "label": "ג1",
+      "question": "כעבור כמה זמן מרגע הזריקה מתאפסת מהירות האבן לפי האדם שבכדור הפורח?",
       "answer": {
         "type": "number",
         "value": 3.0,
@@ -129,35 +174,52 @@
       },
       "skills": [
         "principle",
-        "algebra",
-        "graph"
+        "algebra"
       ],
       "solution": [
         {
-          "explain": "האדם רואה את המהירות היחסית: מהירות האבן פחות המהירות שלו. היא מתאפסת כשהאבן נעה בדיוק כמוהו."
+          "explain": "כיוון חיובי: כלפי מעלה, כמו בכל השאלה. האדם רואה את המהירות היחסית: מהירות האבן פחות המהירות שלו. היא מתאפסת כשהאבן נעה בדיוק כמוהו."
         },
         {
           "what": "המהירות היחסית",
           "why": "מחסירים את מהירות האדם ממהירות האבן. כלפי מעלה חיובי",
-          "tex": "v' = (40 - 10t) - 10 = 30 - 10t"
+          "tex": "V' = (40 - 10t) - 10 = 30 - 10t"
         },
         {
           "what": "מציבים מהירות יחסית אפס",
           "why": "ברגע הזה האבן נראית לאדם עומדת",
           "tex": "0 = 30 - 10t \\;\\Rightarrow\\; t = 3\\,\\text{s}"
+        }
+      ],
+      "finalAnswer": "$3\\,\\text{s}$",
+      "keyAnswer": "t=3 s",
+      "intro": "אדם בכדור פורח עולה במהירות קבועה של $10\\,\\text{m/s}$ כלפי מעלה."
+    },
+    {
+      "label": "ג2",
+      "question": "שרטטו גרף של מהירות האבן לפי האדם שבכדור הפורח, כפונקציה של הזמן, מרגע הזריקה עד רגע הפגיעה בקרקע.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph"
+      ],
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה. המהירות לפי האדם היא מהירות האבן פחות המהירות שלו (סעיף ג1)."
         },
         {
           "what": "נקודות הקצה של הגרף",
           "why": "מהירות האדם קבועה, ולכן הגרף הוא הגרף של סעיף ב, מוזז בעשר כלפי מטה, עם אותו שיפוע",
-          "tex": "v'(0) = 30,\\qquad v'(8) = -50\\,\\text{m/s}"
+          "tex": "V'(0) = 30,\\qquad V'(8) = -50\\,\\text{m/s}"
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 320\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התשובה: מהירות האבן לפי האדם בכדור הפורח. קו ישר יורד מ-30 מטר לשנייה, חוצה את האפס אחרי 3 שניות, ומגיע למינוס 50 אחרי 8 שניות\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"163.3\" y1=\"290\" x2=\"163.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"256.7\" y1=\"290\" x2=\"256.7\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"290\" x2=\"350\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"443.3\" y1=\"290\" x2=\"443.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"252.5\" x2=\"490\" y2=\"252.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"202.5\" x2=\"490\" y2=\"202.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"77.5\" x2=\"490\" y2=\"77.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"152.5\" x2=\"508\" y2=\"152.5\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"296\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"163.3\" y1=\"148.5\" x2=\"163.3\" y2=\"156.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"163.3\" y=\"170.5\" text-anchor=\"middle\">2</text>\n<line x1=\"256.7\" y1=\"148.5\" x2=\"256.7\" y2=\"156.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"256.7\" y=\"170.5\" text-anchor=\"middle\">4</text>\n<line x1=\"350\" y1=\"148.5\" x2=\"350\" y2=\"156.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"350\" y=\"170.5\" text-anchor=\"middle\">6</text>\n<line x1=\"443.3\" y1=\"148.5\" x2=\"443.3\" y2=\"156.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"443.3\" y=\"170.5\" text-anchor=\"middle\">8</text>\n<line x1=\"66\" y1=\"252.5\" x2=\"74\" y2=\"252.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"256.5\" text-anchor=\"end\">-40</text>\n<line x1=\"66\" y1=\"202.5\" x2=\"74\" y2=\"202.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"206.5\" text-anchor=\"end\">-20</text>\n<line x1=\"66\" y1=\"77.5\" x2=\"74\" y2=\"77.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"81.5\" text-anchor=\"end\">30</text>\n<text class=\"label\" x=\"506\" y=\"142.5\" text-anchor=\"end\">t (s)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">v (m/s)</text>\n<polyline points=\"70,77.5 443.3,277.5\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"152.5\" x2=\"210\" y2=\"152.5\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"152.5\" x2=\"70\" y2=\"152.5\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"451.3\" y=\"281.5\" text-anchor=\"start\">-50</text>\n</svg>\n",
           "caption": "הגרף: מהירות האבן לפי האדם בכדור הפורח"
         }
       ],
-      "finalAnswer": "$3\\,\\text{s}$. הגרף: קו ישר מ-$30$ עד $-50\\,\\text{m/s}$",
-      "keyAnswer": "t=3 s"
+      "finalAnswer": "קו ישר יורד מ-$30$ עד $-50\\,\\text{m/s}$, וחוצה את האפס אחרי $3\\,\\text{s}$",
+      "keyAnswer": null
     }
   ]
 }

@@ -2,6 +2,14 @@
   "id": "bagrut-1987-q3",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-10",
+    "date": "2026-12-06"
+  },
   "source": {
     "year": 1987,
     "label": "1987 שאלה 3"
@@ -34,7 +42,14 @@
       "label": "א",
       "question": "מה הגודל המזערי $F_{\\min}$ של הכוח, שבעזרתו אפשר לדחוף את הגוף במעלה המדרון? האם תמיד אפשר למצוא כוח $F$ כזה? נמקו.",
       "answer": {
-        "type": "open"
+        "type": "choice",
+        "choices": [
+          "$F_{\\min} = mg\\,\\frac{\\sin\\alpha - \\mu\\cos\\alpha}{\\cos\\alpha + \\mu\\sin\\alpha}$",
+          "$F_{\\min} = mg\\,\\frac{\\sin\\alpha + \\mu\\cos\\alpha}{\\cos\\alpha - \\mu\\sin\\alpha}$",
+          "$F_{\\min} = mg\\,\\frac{\\sin\\alpha + \\mu\\cos\\alpha}{\\cos\\alpha + \\mu\\sin\\alpha}$",
+          "$F_{\\min} = mg\\,\\frac{\\cos\\alpha + \\mu\\sin\\alpha}{\\sin\\alpha - \\mu\\cos\\alpha}$"
+        ],
+        "correct": 1
       },
       "skills": [
         "fbd",
@@ -52,7 +67,7 @@
         },
         {
           "what": "בוחרים כיוון חיובי",
-          "why": "השאלה לא קובעת כיוון. בוחרים את כיוון התנועה, במעלה המדרון, כחיובי. בניצב למדרון בוחרים כחיובי את הכיוון שיוצא מהמדרון",
+          "why": "החוק הראשון של ניוטון: מהירות קבועה, ולכן הכוח השקול אפס. השאלה לא קובעת כיוון. בוחרים את כיוון התנועה, במעלה המדרון, כחיובי. בניצב למדרון בוחרים כחיובי את הכיוון שיוצא מהמדרון",
           "tex": "(+)\\ \\nearrow"
         },
         {
@@ -120,13 +135,25 @@
         }
       ],
       "finalAnswer": "$F_{\\min} = mg\\,\\frac{\\sin\\alpha + \\mu\\cos\\alpha}{\\cos\\alpha - \\mu\\sin\\alpha}$. לא תמיד: רק כאשר $\\mu < \\frac{\\cos\\alpha}{\\sin\\alpha}$",
-      "keyAnswer": "mg(sinα+μcosα)/(cosα−μsinα)"
+      "keyAnswer": "mg(sinα+μcosα)/(cosα−μsinα)",
+      "rubric": [
+        "הכוח חייב להיות חיובי, והמונה תמיד חיובי",
+        "לכן המכנה צריך להיות חיובי: מקדם החיכוך קטן מהקוטנגנס של זווית המדרון",
+        "אחרת, ככל שמגדילים את הכוח הוא לוחץ את הגוף אל המדרון ומגדיל את החיכוך יותר ממה שהוא דוחף, ואין כוח אופקי שמזיז את הגוף"
+      ]
     },
     {
       "label": "ב",
       "question": "מפעילים כעת כוח אופקי שגודלו פי שלושה מהכוח המזערי, $F = 3F_{\\min}$. מה גודל התאוצה של הגוף במעלה המדרון?",
       "answer": {
-        "type": "open"
+        "type": "choice",
+        "choices": [
+          "$a = 3g(\\sin\\alpha + \\mu\\cos\\alpha)$",
+          "$a = g(\\sin\\alpha + \\mu\\cos\\alpha)$",
+          "$a = 2g(\\sin\\alpha + \\mu\\cos\\alpha)$",
+          "$a = 2g(\\cos\\alpha + \\mu\\sin\\alpha)$"
+        ],
+        "correct": 2
       },
       "skills": [
         "fbd",
@@ -144,7 +171,7 @@
         },
         {
           "what": "הכיוון החיובי",
-          "why": "כמו בסעיף א: במעלה המדרון, כיוון התנועה",
+          "why": "כמו בסעיף א: במעלה המדרון, כיוון התנועה. עכשיו יש תאוצה, ולכן משתמשים בחוק השני של ניוטון",
           "tex": "(+)\\ \\nearrow"
         },
         {
@@ -191,7 +218,14 @@
       "label": "ג",
       "question": "בתנאי סעיף ב (כלומר כאשר $F = 3F_{\\min}$), הגוף עובר לאורך המדרון מרחק $\\ell$. מה העבודה שעשה הכוח $F$ בדרך זו?",
       "answer": {
-        "type": "open"
+        "type": "choice",
+        "choices": [
+          "$W = 3mg\\,\\ell\\cos\\alpha\\,\\frac{\\sin\\alpha + \\mu\\cos\\alpha}{\\cos\\alpha - \\mu\\sin\\alpha}$",
+          "$W = 3mg\\,\\ell\\,\\frac{\\sin\\alpha + \\mu\\cos\\alpha}{\\cos\\alpha - \\mu\\sin\\alpha}$",
+          "$W = 3mg\\,\\ell\\sin\\alpha\\,\\frac{\\sin\\alpha + \\mu\\cos\\alpha}{\\cos\\alpha - \\mu\\sin\\alpha}$",
+          "$W = mg\\,\\ell\\cos\\alpha\\,\\frac{\\sin\\alpha + \\mu\\cos\\alpha}{\\cos\\alpha - \\mu\\sin\\alpha}$"
+        ],
+        "correct": 0
       },
       "skills": [
         "principle",
@@ -200,6 +234,9 @@
       "solution": [
         {
           "explain": "העבודה של כוח קבוע היא הכוח כפול התזוזה כפול הקוסינוס של הזווית ביניהם. הכוח אופקי והתזוזה לאורך המדרון, ולכן הזווית ביניהם היא זווית המדרון."
+        },
+        {
+          "explain": "כיוון חיובי: במעלה המדרון, כמו בסעיפים א ו-ב."
         },
         {
           "what": "עבודה של כוח קבוע",
@@ -219,7 +256,12 @@
         }
       ],
       "finalAnswer": "$W = 3mg\\,\\ell\\cos\\alpha\\,\\frac{\\sin\\alpha + \\mu\\cos\\alpha}{\\cos\\alpha - \\mu\\sin\\alpha}$",
-      "keyAnswer": "mgℓ·cosα·(sinα+μcosα)/(cosα−μsinα)"
+      "keyAnswer": "mgℓ·cosα·(sinα+μcosα)/(cosα−μsinα)",
+      "rubric": [
+        "העבודה של כוח קבוע היא הכוח כפול התזוזה כפול הקוסינוס של הזווית ביניהם",
+        "הזווית בין הכוח האופקי לתזוזה לאורך המדרון היא זווית המדרון",
+        "מציבים את הכוח, פי שלושה מהכוח המזערי מסעיף א"
+      ]
     }
   ]
 }

@@ -28,19 +28,21 @@ export const spec = storySpec({
     { to: () => 5, pace: 1, caption: "המכונית מתחילה לנסוע. איזה כוח חיצוני דוחף אותה קדימה, ומי מפעיל אותו?" },
     { to: () => 5, pace: 1, caption: "על קרח המכונית לא יכולה להגיע לאותה תאוצה. למה?" },
     { to: (m) => m.events["ice.stop"], pace: 0.12, caption: "המכונית בולמת מ-90 קמ\"ש והגלגלים ננעלים. מה מרחק הבלימה עם קרח, ומה בלי קרח?" },
+    { to: (m) => m.events["ice.stop"], pace: 0.12, caption: "למה סוגרים לתנועה כבישים עם קרח?" },
     { to: () => 5, pace: 1, caption: "1000 ק\"ג, כוח של 1200 N קדימה, וחיכוך של 400 N נגד התנועה. מה התאוצה?" },
     { to: () => 5, pace: 1, caption: "למה לכל מכונית יש מהירות מרבית, גם אם היא מאיצה הרבה זמן?" },
   ],
   draw: (P, m, t, part) => {
-    if (part === 2) {
+    if (part === 2 || part === 3) {
       P.ground(0, -10, 338);
       P.line(-10, 60, 338, 60, { tone: "line", w: 1 });
       const ice = m.state(t)["ice.c"], dry = m.state(Math.min(t, m.events["dry.stop"]))["dry.c"];
       P.poly([[0, 60], [330, 60], [330, 62], [0, 62]], { tone: "soft", fill: "soft" });
       P.heb(160, 64, "קרח", { tone: "data", size: 11, dyPx: -8 });
       P.cart(ice.x, 62, { wPx: 40 }); P.cart(dry.x, 0, { wPx: 40, tone: "b2" });
-      if (t >= m.events["ice.stop"] - 1e-9) askWidth(P, 0, ice.x, 62, "d = ?", 30);
-      if (t >= m.events["dry.stop"] - 1e-9) askWidth(P, 0, dry.x, 0, "d = ?", 30);
+      if (part === 2 && t >= m.events["ice.stop"] - 1e-9) askWidth(P, 0, ice.x, 62, "d = ?", 30);
+      if (part === 2 && t >= m.events["dry.stop"] - 1e-9) askWidth(P, 0, dry.x, 0, "d = ?", 30);
+      if (part === 3 && t >= m.events["ice.stop"] - 1e-9) askLabel(P, ice.x, 62, "?", 0, -30);
       return;
     }
     const c = m.state(t)["go.c"];
@@ -50,7 +52,7 @@ export const spec = storySpec({
     if (c.vx > 0.05) P.arrowPx(c.x, 3, c.vx * 14, 0, { tone: "vel", label: "v" });
     if (part === 0) askLabel(P, c.x, 0, "F = ?", 0, 30);
     if (part === 1) askLabel(P, c.x, 0, "?", 0, 30);
-    if (part === 3) { P.arrowPx(c.x + 1, 1, 48, 0, { tone: "force", label: "1200 N" }); P.arrowPx(c.x - 1, 1, -16, 0, { tone: "force", label: "400 N" }); askLabel(P, c.x, 3, "a = ?", 0, -30); }
-    if (part === 4) askLabel(P, c.x, 3, "v max ?", 0, -30);
+    if (part === 4) { P.arrowPx(c.x + 1, 1, 48, 0, { tone: "force", label: "1200 N" }); P.arrowPx(c.x - 1, 1, -16, 0, { tone: "force", label: "400 N" }); askLabel(P, c.x, 3, "a = ?", 0, -30); }
+    if (part === 5) askLabel(P, c.x, 3, "v max ?", 0, -30);
   },
 });

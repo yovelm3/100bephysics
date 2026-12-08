@@ -2,6 +2,14 @@
   "id": "bagrut-1981-q2",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
   "source": {
     "year": 1981,
     "label": "1981 שאלה 2"
@@ -43,15 +51,24 @@
       ],
       "solution": [
         {
-          "what": "משוואת כוחות בכיוון המרכז",
-          "why": "כוח הכבידה נותן ללוויין את התאוצה אל המרכז. המרחק מהמרכז הוא רדיוס כדור הארץ ועוד הגובה, כלומר פי ארבעה מהרדיוס. המסה של הלוויין מצטמצמת",
-          "tex": "\\frac{GMm_1}{(4r)^2} = m_1\\frac{v^2}{4r} \\;\\Rightarrow\\; v = \\sqrt{\\frac{GM}{4r}}",
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הלוויין: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על הלוויין"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועל רק כוח הכבידה, ואין כוח נגדו. המרחק מהמרכז הוא רדיוס כדור הארץ ועוד הגובה, כלומר פי ארבעה מהרדיוס",
+          "tex": "\\frac{GMm_1}{(4r)^2} - 0 = m_1\\frac{V^2}{4r}",
           "eq": "F = \\frac{GMm}{r^2},\\qquad a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה של הלוויין מופיעה בשני האגפים ומצטמצמת. מבודדים את המהירות",
+          "tex": "\\frac{GM}{(4r)^2} = \\frac{V^2}{4r} \\;\\Rightarrow\\; V = \\sqrt{\\frac{GM}{4r}}"
         },
         {
           "what": "מציבים",
           "why": "מכפלת הקבוע במסת כדור הארץ שווה לתאוצת הכובד כפול ריבוע הרדיוס",
-          "tex": "GM = g r^2 \\;\\Rightarrow\\; v = \\sqrt{\\frac{g r}{4}} = \\sqrt{\\frac{10 \\cdot 6.4 \\times 10^6}{4}} = 4 \\times 10^3\\,\\text{m/s}",
+          "tex": "GM = g r^2 \\;\\Rightarrow\\; V = \\sqrt{\\frac{g r}{4}} = \\sqrt{\\frac{10 \\cdot 6.4 \\times 10^6}{4}} = 4 \\times 10^3\\,\\text{m/s}",
           "eq": "g^* = \\frac{GM}{r^2}"
         }
       ],
@@ -72,14 +89,14 @@
       "solution": [
         {
           "what": "שימור תנע",
-          "why": "ההתנגשות קצרה מאוד. אחריה שניהם עומדים לרגע, ולכן התנע הכולל אפס. הכיוון החיובי הוא כיוון הלוויין",
-          "tex": "500 \\cdot 4000 + 100\\,v_m = 0",
+          "why": "ההתנגשות קצרה מאוד, ולכן בזמן הזה כוח הכבידה כמעט לא משנה את התנע, והתנע של המערכת נשמר. אחרי ההתנגשות שניהם עומדים לרגע, ולכן התנע הכולל אפס. בחרנו כיוון חיובי: כיוון התנועה של הלוויין",
+          "tex": "500 \\cdot 4000 + 100\\,V_m = 0",
           "eq": "m_A\\vec v_A + m_B\\vec v_B = m_A\\vec u_A + m_B\\vec u_B"
         },
         {
           "what": "פותרים",
           "why": "המהירות שלילית, כלומר נגד כיוון הלוויין",
-          "tex": "v_m = -2 \\times 10^4\\,\\text{m/s}"
+          "tex": "V_m = -2 \\times 10^4\\,\\text{m/s}"
         }
       ],
       "finalAnswer": "$2 \\times 10^4\\,\\text{m/s}$, נגד הכיוון של הלוויין",
@@ -122,14 +139,14 @@
       "solution": [
         {
           "what": "שימור אנרגיה בשדה הכבידה",
-          "why": "הם מתחילים ממנוחה במרחק של ארבעה רדיוסים מהמרכז, ונופלים עד פני כדור הארץ. גובה הנפילה גדול, ולכן משתמשים באנרגיה של שדה כבידה ולא בכובד קבוע. המסה מצטמצמת",
-          "tex": "0 - \\frac{GMm}{4r} = \\tfrac{1}{2}m\\,v^2 - \\frac{GMm}{r} \\;\\Rightarrow\\; v^2 = \\frac{3GM}{2r}",
-          "eq": "U = -\\frac{GMm}{r}"
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). האנרגיה המכנית נשמרת: הכבידה היא כוח משמר, והיא הכוח היחיד שעושה עבודה. הם מתחילים ממנוחה במרחק של ארבעה רדיוסים מהמרכז, ונופלים עד פני כדור הארץ. גובה הנפילה גדול, ולכן משתמשים באנרגיה של שדה כבידה ולא בכובד קבוע. המסה מצטמצמת",
+          "tex": "0 - \\frac{GMm}{4r} = \\tfrac{1}{2}m\\,V^2 - \\frac{GMm}{r} \\;\\Rightarrow\\; V^2 = \\frac{3GM}{2r}",
+          "eq": "U_G = -\\frac{GMm}{r}"
         },
         {
           "what": "מציבים",
           "why": "מכפלת הקבוע במסה שווה לתאוצת הכובד כפול ריבוע הרדיוס",
-          "tex": "v = \\sqrt{\\frac{3 g r}{2}} = \\sqrt{9.6 \\times 10^7} \\approx 9.8 \\times 10^3\\,\\text{m/s}"
+          "tex": "V = \\sqrt{\\frac{3 g r}{2}} = \\sqrt{9.6 \\times 10^7} \\approx 9.8 \\times 10^3\\,\\text{m/s}"
         }
       ],
       "finalAnswer": "$\\approx 9.8 \\times 10^3\\,\\text{m/s}$",

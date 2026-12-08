@@ -11,7 +11,7 @@
 <line x1="40" y1="20" x2="40" y2="70" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
 <polyline points="40,58 44,58 47.7,66 51.3,50 55,66 58.7,50 62.3,66 66,50 69.7,66 73.3,50 77,66 80.7,50 84.3,66 88,58 92,58" fill="none" stroke="var(--d-line)" stroke-width="1.8" stroke-linejoin="round"/>
 <rect x="92" y="46" width="36" height="24" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="110" y="63" text-anchor="middle" style="fill:#ffffff">M</text>
+<text class="label" x="110" y="63" text-anchor="middle" style="fill:var(--d-on-body)">M</text>
 <line x1="30" y1="70" x2="600" y2="70" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="99.5" y1="100" x2="572" y2="100" stroke="var(--d-line)" stroke-width="1.4" marker-end="url(#f-arr)" stroke-linecap="round"/>
 <text class="label" x="588" y="120" text-anchor="end">x (cm)</text>

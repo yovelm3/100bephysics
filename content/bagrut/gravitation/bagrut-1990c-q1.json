@@ -2,6 +2,14 @@
   "id": "bagrut-1990c-q1",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
   "source": {
     "year": 1990,
     "label": "1990 שאלה 1 (שאלון השלמה)"

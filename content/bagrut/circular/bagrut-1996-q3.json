@@ -2,6 +2,14 @@
   "id": "bagrut-1996-q3",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-06",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 1996,
     "label": "1996 שאלה 3"
@@ -36,10 +44,10 @@
       "answer": {
         "type": "choice",
         "choices": [
-          "$v = \\sqrt{gL(1 - \\cos\\alpha)}$",
-          "$v = \\sqrt{2gL(1 - \\cos\\alpha)}$",
-          "$v = \\sqrt{gL(1 + \\cos\\alpha)}$",
-          "$v = \\sqrt{gL\\cos\\alpha}$"
+          "$V = \\sqrt{gL(1 - \\cos\\alpha)}$",
+          "$V = \\sqrt{2gL(1 - \\cos\\alpha)}$",
+          "$V = \\sqrt{gL(1 + \\cos\\alpha)}$",
+          "$V = \\sqrt{gL\\cos\\alpha}$"
         ],
         "correct": 0
       },
@@ -59,16 +67,16 @@
         {
           "what": "שימור אנרגיה",
           "why": "האנרגיה הפוטנציאלית שאבדה הופכת לאנרגיה קינטית",
-          "tex": "\\tfrac{1}{2}m v^2 = mg\\,\\Delta h",
+          "tex": "\\tfrac{1}{2}m V^2 = mg\\,\\Delta h",
           "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
         },
         {
           "what": "מחלקים במסה ומבודדים",
           "why": "מכפילים בשתיים",
-          "tex": "v^2 = gL(1 - \\cos\\alpha) \\;\\Rightarrow\\; v = \\sqrt{gL(1 - \\cos\\alpha)}"
+          "tex": "V^2 = gL(1 - \\cos\\alpha) \\;\\Rightarrow\\; V = \\sqrt{gL(1 - \\cos\\alpha)}"
         }
       ],
-      "finalAnswer": "$v = \\sqrt{gL(1 - \\cos\\alpha)}$",
+      "finalAnswer": "$V = \\sqrt{gL(1 - \\cos\\alpha)}$",
       "keyAnswer": "√(gℓ(1−cosα))"
     },
     {
@@ -92,8 +100,8 @@
         },
         {
           "what": "משוואת כוחות בכיוון המרכז",
-          "why": "בכיוון החיובי פועלים המתיחות ורכיב הכובד שבכיוון החוט",
-          "tex": "T + mg\\cos\\alpha = m\\,\\frac{v^2}{L/2}",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועלים המתיחות ורכיב הכובד שבכיוון החוט",
+          "tex": "T + mg\\cos\\alpha = m\\,\\frac{V^2}{L/2}",
           "eq": "a_R = \\frac{v^2}{r}"
         },
         {
@@ -108,7 +116,12 @@
         }
       ],
       "finalAnswer": "$\\cos\\alpha = 2/3$",
-      "keyAnswer": null
+      "keyAnswer": null,
+      "rubric": [
+        "בחלק העליון של הסיבוב סביב C, בציר הרדיאלי פועלים המתיחות ורכיב הכובד, שניהם אל המרכז",
+        "המתיחות מתאפסת כשרכיב הכובד לבדו נותן את התאוצה הרדיאלית",
+        "מציבים את המהירות מסעיף א ומקבלים שקוסינוס הזווית שווה לשתיים חלקי שלוש"
+      ]
     },
     {
       "label": "ג",
@@ -128,14 +141,22 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: ציר אנכי כלפי מעלה. ציר אופקי: כיוון הרכיב האופקי של המהירות."
+        },
+        {
           "what": "פועל רק הכובד",
-          "why": "החוט רפוי. לכדור יש מהירות באלכסון, והתאוצה היחידה היא תאוצת הכובד: זריקה משופעת",
+          "why": "החוק השני של ניוטון: יש תאוצה. החוט רפוי. לכדור יש מהירות באלכסון, והתאוצה היחידה היא תאוצת הכובד: זריקה משופעת",
           "tex": "0 + mg = ma \\;\\Rightarrow\\; \\vec a = \\vec g",
           "eq": "\\Sigma\\vec F = m\\vec a"
         }
       ],
       "finalAnswer": "פרבולה: זריקה משופעת",
-      "keyAnswer": "פרבולה"
+      "keyAnswer": "פרבולה",
+      "rubric": [
+        "כשהמתיחות אפס, הכוח היחיד הוא הכובד",
+        "לכדור יש מהירות באלכסון",
+        "זו זריקה משופעת, ולכן המסלול פרבולה"
+      ]
     }
   ]
 }

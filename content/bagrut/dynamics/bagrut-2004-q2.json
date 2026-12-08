@@ -2,6 +2,14 @@
   "id": "bagrut-2004-q2",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-05",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 2004,
     "label": "2004 שאלה 2"
@@ -12,7 +20,7 @@
   "difficulty": 3,
   "status": "published",
   "needsReview": false,
-  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nסעיפים א ו-ג הם סעיף אחד כל אחד, כמו במקור, עם כמה תיבות.\nמה לבדוק: רק לאשר.",
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nסעיפים א ו-ג מחולקים לתתי-סעיפים, כמו במקור.\nמה לבדוק: רק לאשר.",
   "stem": "בתרשים מוצגת מערכת שכוללת: גלגלת קבועה שמרכזה $O_1$, גלגלת ניידת שמרכזה $O_2$, שלושה חוטים $S_1$, $S_2$, $S_3$, ומשקולת שמסתה $M = 100\\,\\text{kg}$ שמונחת על הקרקע. אדם שמסתו $m = 80\\,\\text{kg}$ עומד על הקרקע ומחזיק את הקצה של החוט $S_3$. אפשר להזניח את מסת הגלגלות והחוטים, ואת החיכוך בצירי הגלגלות.",
   "figure": {
     "type": "svg",
@@ -31,27 +39,12 @@
   "position": 22,
   "parts": [
     {
-      "label": "א",
-      "question": "האדם מושך את קצה החוט $S_3$ כלפי מטה בכוח של $100\\,\\text{N}$. מה גודל הכוח שהאדם מפעיל על הקרקע? מה המתיחות בחוט $S_1$? מה גודל הכוח שהמשקולת מפעילה על הקרקע?",
+      "label": "א1",
+      "question": "מה גודל הכוח שהאדם מפעיל על הקרקע?",
       "answer": {
-        "type": "multi",
-        "items": [
-          {
-            "label": "הכוח של האדם על הקרקע",
-            "value": 700.0,
-            "unit": "N"
-          },
-          {
-            "label": "המתיחות בחוט S₁",
-            "value": 200.0,
-            "unit": "N"
-          },
-          {
-            "label": "הכוח של המשקולת על הקרקע",
-            "value": 800.0,
-            "unit": "N"
-          }
-        ]
+        "type": "number",
+        "value": 700.0,
+        "unit": "N"
       },
       "skills": [
         "fbd",
@@ -67,7 +60,7 @@
         },
         {
           "what": "משוואת כוחות לאדם",
-          "why": "האדם מושך את החוט כלפי מטה, ולכן לפי החוק השלישי החוט מושך אותו כלפי מעלה באותו כוח. גם הקרקע דוחפת אותו כלפי מעלה, והכובד נגדם",
+          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. האדם מושך את החוט כלפי מטה, ולכן לפי החוק השלישי החוט מושך אותו כלפי מעלה באותו כוח. גם הקרקע דוחפת אותו כלפי מעלה, והכובד נגדם",
           "tex": "T + N - mg = 0 \\;\\Rightarrow\\; N = 800 - 100 = 700\\,\\text{N}",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -76,6 +69,27 @@
           "why": "לפי החוק השלישי, שווה בגודלו לכוח הנורמלי והפוך בכיוונו",
           "tex": "N' = 700\\,\\text{N}\\ \\downarrow",
           "eq": "\\vec F_{1,2} = -\\vec F_{2,1}"
+        }
+      ],
+      "finalAnswer": "$700\\,\\text{N}$",
+      "keyAnswer": "700 N",
+      "intro": "האדם מושך את קצה החוט $S_3$ כלפי מטה בכוח של $100\\,\\text{N}$. מחשבים:"
+    },
+    {
+      "label": "א2",
+      "question": "מה המתיחות בחוט $S_1$?",
+      "answer": {
+        "type": "number",
+        "value": 200.0,
+        "unit": "N"
+      },
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה, והמתיחות זהה לאורך כל החוט $S_3$ (כמו בסעיף א1)."
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגלגלת הקבועה: החוט S1 כלפי מעלה, ושני הקטעים של החוט S3 כלפי מטה. הכיוון החיובי כלפי מעלה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"56\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"44\" text-anchor=\"middle\">S₁</text>\n<line x1=\"224\" y1=\"150\" x2=\"224\" y2=\"209\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"224\" y=\"233\" text-anchor=\"middle\">T</text>\n<line x1=\"196\" y1=\"150\" x2=\"196\" y2=\"209\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"196\" y=\"233\" text-anchor=\"middle\">T</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">גלגלת קלה</text>\n</svg>\n",
@@ -85,10 +99,30 @@
           "what": "משוואת כוחות לגלגלת הקבועה",
           "why": "שני קטעים של החוט S₃ יורדים ממנה, וכל אחד מושך כלפי מטה במאה ניוטון",
           "tex": "S_1 - 2T = 0 \\;\\Rightarrow\\; S_1 = 2 \\cdot 100 = 200\\,\\text{N}"
+        }
+      ],
+      "finalAnswer": "$200\\,\\text{N}$",
+      "keyAnswer": "200 N"
+    },
+    {
+      "label": "א3",
+      "question": "מה גודל הכוח שהמשקולת מפעילה על הקרקע?",
+      "answer": {
+        "type": "number",
+        "value": 800.0,
+        "unit": "N"
+      },
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה, והמתיחות זהה לאורך כל החוט $S_3$ (כמו בסעיף א1)."
         },
         {
           "what": "משוואת כוחות לגלגלת הניידת",
-          "why": "שני קטעים של החוט S₃ מחזיקים אותה כלפי מעלה, והחוט S₂ מושך אותה כלפי מטה",
+          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. שני קטעים של החוט S₃ מחזיקים אותה כלפי מעלה, והחוט S₂ מושך אותה כלפי מטה",
           "tex": "2T - S_2 = 0 \\;\\Rightarrow\\; S_2 = 200\\,\\text{N}"
         },
         {
@@ -97,12 +131,12 @@
         },
         {
           "what": "משוואת כוחות למשקולת",
-          "why": "הקרקע משלימה את מה שהחוט לא מחזיק",
+          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. הקרקע משלימה את מה שהחוט לא מחזיק",
           "tex": "S_2 + N_M - Mg = 0 \\;\\Rightarrow\\; N_M = 1000 - 200 = 800\\,\\text{N}"
         }
       ],
-      "finalAnswer": "האדם על הקרקע: $700\\,\\text{N}$. המתיחות בחוט $S_1$: $200\\,\\text{N}$. המשקולת על הקרקע: $800\\,\\text{N}$",
-      "keyAnswer": "700 N ; 200 N ; 800 N"
+      "finalAnswer": "$800\\,\\text{N}$",
+      "keyAnswer": "800 N"
     },
     {
       "label": "ב",
@@ -118,8 +152,11 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כלפי מעלה (כמו בסעיף א)."
+        },
+        {
           "what": "התנאי",
-          "why": "הכוח הנורמלי על המשקולת מתאפס, והחוט S₂ מחזיק את כל המשקל",
+          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. הכוח הנורמלי על המשקולת מתאפס, והחוט S₂ מחזיק את כל המשקל",
           "tex": "S_2 - Mg = 0 \\;\\Rightarrow\\; S_2 = 1000\\,\\text{N}",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -133,22 +170,12 @@
       "keyAnswer": "500 N"
     },
     {
-      "label": "ג",
-      "question": "האדם מושך את קצה החוט $S_3$ בכוח הגדול ביותר שבו הוא עדיין לא מתרומם מהקרקע (כלומר, כמעט לא מפעיל עליה כוח). מה הכוח שהאדם מפעיל על החוט במצב הזה? האם המשקולת מאיצה, ואם כן, מה התאוצה שלה?",
+      "label": "ג1",
+      "question": "מה גודל הכוח שהאדם מפעיל על החוט $S_3$ במצב הזה?",
       "answer": {
-        "type": "multi",
-        "items": [
-          {
-            "label": "הכוח של האדם על החוט",
-            "value": 800.0,
-            "unit": "N"
-          },
-          {
-            "label": "התאוצה של המשקולת (כלפי מעלה)",
-            "value": 6.0,
-            "unit": "m/s^2"
-          }
-        ]
+        "type": "number",
+        "value": 800.0,
+        "unit": "N"
       },
       "skills": [
         "fbd",
@@ -156,10 +183,34 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כלפי מעלה (כמו בסעיף א)."
+        },
+        {
           "what": "התנאי לאדם",
-          "why": "הכוח הנורמלי על האדם מתאפס, והחוט מחזיק את כל משקלו",
+          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. הכוח הנורמלי על האדם מתאפס, והחוט מחזיק את כל משקלו",
           "tex": "T + 0 - mg = 0 \\;\\Rightarrow\\; T = 800\\,\\text{N}",
           "eq": "\\Sigma\\vec F = m\\vec a"
+        }
+      ],
+      "finalAnswer": "$800\\,\\text{N}$",
+      "keyAnswer": "800 N",
+      "intro": "האדם מושך את קצה החוט $S_3$ בכוח הגדול ביותר שבו הוא עדיין לא מתרומם מהקרקע (כלומר, כמעט לא מפעיל עליה כוח)."
+    },
+    {
+      "label": "ג2",
+      "question": "האם במצב הזה המשקולת מאיצה? אם לא, נמקו. אם כן, מה התאוצה שלה?",
+      "answer": {
+        "type": "number",
+        "value": 6.0,
+        "unit": "m/s^2"
+      },
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה. המתיחות בחוט $S_3$ היא $800\\,\\text{N}$, כמו בסעיף ג1."
         },
         {
           "what": "הכוח בחוט S₂",
@@ -172,7 +223,7 @@
         },
         {
           "what": "משוואת כוחות למשקולת",
-          "why": "בכיוון החיובי פועל החוט, ונגדו הכובד. המשקולת כבר לא על הקרקע",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי פועל החוט, ונגדו הכובד. המשקולת כבר לא על הקרקע",
           "tex": "S_2 - Mg = Ma",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
@@ -182,8 +233,22 @@
           "tex": "a = \\frac{1600 - 1000}{100} = 6\\,\\text{m/s}^2"
         }
       ],
-      "finalAnswer": "הכוח $800\\,\\text{N}$. כן, המשקולת מאיצה ב-$6\\,\\text{m/s}^2$ כלפי מעלה",
-      "keyAnswer": "800 N ; 6 m/s^2 כלפי מעלה"
+      "finalAnswer": "כן, המשקולת מאיצה ב-$6\\,\\text{m/s}^2$ כלפי מעלה",
+      "keyAnswer": "6 m/s^2 כלפי מעלה",
+      "interaction": {
+        "kind": "yesno",
+        "correct": "yes",
+        "ifYes": {
+          "input": "number",
+          "unit": "m/s^2"
+        },
+        "ifNo": {
+          "input": "text"
+        },
+        "maxWrong": 2,
+        "afterMaxWrong": "המשקולת כן מאיצה: החוט $S_2$ מושך אותה בכוח גדול מהמשקל שלה.",
+        "hint": "השוו את הכוח שהחוט $S_2$ מפעיל על המשקולת למשקל שלה."
+      }
     }
   ]
 }

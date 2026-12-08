@@ -14,16 +14,16 @@
 <circle cx="117.2" cy="142.6" r="7" fill="var(--d-label)" stroke="var(--d-line)" stroke-width="2"/>
 <text class="label" x="105.2" y="146.6" text-anchor="end">1</text>
 <line x1="220" y1="20" x2="165.3" y2="170.4" stroke="var(--d-dim)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
-<circle cx="165.3" cy="170.4" r="7" fill="#ffffff" stroke="var(--d-line)" stroke-width="2"/>
+<circle cx="165.3" cy="170.4" r="7" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="2"/>
 <text class="label" x="153.3" y="174.4" text-anchor="end">2</text>
 <line x1="220" y1="20" x2="220" y2="180" stroke="var(--d-dim)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
-<circle cx="220" cy="180" r="7" fill="#ffffff" stroke="var(--d-line)" stroke-width="2"/>
+<circle cx="220" cy="180" r="7" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="2"/>
 <text class="label" x="232" y="184" text-anchor="start">3</text>
 <line x1="220" y1="20" x2="274.7" y2="170.4" stroke="var(--d-dim)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
-<circle cx="274.7" cy="170.4" r="7" fill="#ffffff" stroke="var(--d-line)" stroke-width="2"/>
+<circle cx="274.7" cy="170.4" r="7" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="2"/>
 <text class="label" x="286.7" y="174.4" text-anchor="start">4</text>
 <line x1="220" y1="20" x2="322.8" y2="142.6" stroke="var(--d-dim)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
-<circle cx="322.8" cy="142.6" r="7" fill="#ffffff" stroke="var(--d-line)" stroke-width="2"/>
+<circle cx="322.8" cy="142.6" r="7" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="2"/>
 <text class="label" x="334.8" y="146.6" text-anchor="start">5</text>
 <line x1="80" y1="142.6" x2="220" y2="142.6" stroke="var(--d-dim)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round"/>
 <line x1="80" y1="180" x2="220" y2="180" stroke="var(--d-dim)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round"/>

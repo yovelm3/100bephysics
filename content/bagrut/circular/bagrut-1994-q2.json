@@ -2,6 +2,14 @@
   "id": "bagrut-1994-q2",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-06",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 1994,
     "label": "1994 שאלה 2"
@@ -48,21 +56,21 @@
         {
           "what": "המהירות",
           "why": "תמיד בכיוון התנועה, משיקה למסלול",
-          "tex": "\\vec v \\perp \\vec r"
+          "tex": "\\vec V \\perp \\vec r"
         },
         {
           "what": "בנקודה B, על הקטע הישר",
           "why": "המרווחים גדלים: הגוף מאיץ. התאוצה בכיוון התנועה",
-          "tex": "34 \\to 66 \\to 158 \\;\\Rightarrow\\; \\vec a \\uparrow\\uparrow \\vec v"
+          "tex": "34 \\to 66 \\to 158 \\;\\Rightarrow\\; \\vec a \\uparrow\\uparrow \\vec V"
         },
         {
           "what": "בנקודה C, על הקטע הישר",
           "why": "המרווחים קטנים: הגוף מאט. התאוצה נגד כיוון התנועה",
-          "tex": "100 \\to 54 \\to 33 \\;\\Rightarrow\\; \\vec a \\uparrow\\downarrow \\vec v"
+          "tex": "100 \\to 54 \\to 33 \\;\\Rightarrow\\; \\vec a \\uparrow\\downarrow \\vec V"
         },
         {
           "what": "בנקודות E ו-F, על הקשת",
-          "why": "המסלול עקום, ולכן יש תאוצה רדיאלית אל המרכז. המרווחים גדלים, ולכן יש גם תאוצה משיקית קדימה. התאוצה הכוללת נוטה פנימה וקדימה",
+          "why": "החוק השני של ניוטון: יש תאוצה. המסלול עקום, ולכן יש תאוצה רדיאלית אל המרכז. המרווחים גדלים, ולכן יש גם תאוצה משיקית קדימה. התאוצה הכוללת נוטה פנימה וקדימה",
           "tex": "\\vec a = \\vec a_R + \\vec a_t",
           "eq": "a_R = \\frac{v^2}{r}"
         },
@@ -97,14 +105,22 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כיוון התנועה, מ-A ל-D."
+        },
+        {
           "what": "משווים מרווחים",
           "why": "באותו פרק זמן, ליד B הגוף עובר מרחק גדול בהרבה מאשר ליד C",
-          "tex": "\\Delta x_B > \\Delta x_C \\;\\Rightarrow\\; v_B > v_C",
+          "tex": "\\Delta x_B > \\Delta x_C \\;\\Rightarrow\\; V_B > V_C",
           "eq": "\\bar v = \\frac{\\Delta x}{\\Delta t}"
         }
       ],
       "finalAnswer": "גדול",
-      "keyAnswer": "vB > vC"
+      "keyAnswer": "vB > vC",
+      "rubric": [
+        "בין כל שתי נקודות עובר אותו זמן, ולכן מרווח גדול פירושו מהירות גדולה",
+        "המרווחים סביב B גדולים מהמרווחים סביב C",
+        "לכן המהירות ב-B גדולה יותר"
+      ]
     },
     {
       "label": "ב2",
@@ -123,13 +139,21 @@
       ],
       "solution": [
         {
+          "explain": "כיוון חיובי: כיוון התנועה, מ-A ל-D."
+        },
+        {
           "what": "השינוי במרווחים",
           "why": "ליד B המרווח הבא גדל בהרבה, בערך פי שניים וחצי. ליד C המרווחים קטנים רק מעט",
           "tex": "|\\Delta(\\Delta x)|_B > |\\Delta(\\Delta x)|_C \\;\\Rightarrow\\; |a_B| > |a_C|"
         }
       ],
       "finalAnswer": "גדול",
-      "keyAnswer": "|aB| > |aC|"
+      "keyAnswer": "|aB| > |aC|",
+      "rubric": [
+        "התאוצה קשורה לשינוי במרווחים בין נקודות עוקבות",
+        "סביב B המרווחים משתנים הרבה, וסביב C מעט",
+        "לכן גודל התאוצה ב-B גדול יותר"
+      ]
     }
   ]
 }

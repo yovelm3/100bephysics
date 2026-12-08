@@ -51,7 +51,9 @@ export const spec: AnimSpec = {
   answers: { v1: [9, 1e-9], v2: [-3, 1e-9], a: [3, 1e-9] },
   parts: [
     { to: () => T, pace: 1, caption: "הכוח גדל עם הזמן, לפי הגרף. איזו תנועה זו: קצובה, שוות תאוצה, או בתאוצה משתנה?" },
-    { to: () => T, pace: 1, caption: "שלושה מקרים: הכוח בכיוון המהירות, נגדה, או ניצב לה. מה המהירות ומה התאוצה ארבע שניות אחרי שהכוח מתחיל?" },
+    { to: () => T, pace: 1, caption: "מקרה 1: הכוח בכיוון המהירות. מה המהירות ומה התאוצה ארבע שניות אחרי שהכוח מתחיל?" },
+    { to: () => T, pace: 1, caption: "מקרה 2: הכוח נגד כיוון המהירות. מה המהירות ומה התאוצה ארבע שניות אחרי שהכוח מתחיל?" },
+    { to: () => T, pace: 1, caption: "מקרה 3: הכוח ניצב למהירות. מה המהירות ומה התאוצה ארבע שניות אחרי שהכוח מתחיל?" },
   ],
   draw: (P, mm, t, part) => {
     // the question's graph: F grows from 0 to 6 N in 4 s
@@ -64,7 +66,9 @@ export const spec: AnimSpec = {
     const rows = [["along", [1, 0], "(1)"], ["against", [-1, 0], "(2)"], ["side", [0, 1], "(3)"]] as const;
     for (const [key, [fx, fy], lab] of rows) {
       const b = s[key];
-      if (part === 0 && key !== "along") continue;
+      if ((part === 0 || part === 1) && key !== "along") continue;
+      if (part === 2 && key !== "against") continue;
+      if (part === 3 && key !== "side") continue;
       if (key === "side") {
         const path = Array.from({ length: 41 }, (_, i) => { const q = mm.state((Math.min(t, T) * i) / 40).side; return [q.x, q.y] as [number, number]; });
         P.poly(path, { close: false, fill: "none", tone: "soft", w: 1.4, dash: "4 4" });
@@ -74,7 +78,7 @@ export const spec: AnimSpec = {
       if (F > 0.05) P.arrowPx(b.x, b.y, fx * F * 9, -fy * F * 9, { tone: "force", label: "F" });
       const vpx = Math.hypot(b.vx, b.vy);
       if (vpx > 0.05) P.arrowPx(b.x, b.y + 0.9, b.vx * 5, -b.vy * 5, { tone: "vel", label: "v" });
-      if (part === 1 && t >= T - 1e-9) askLabel(P, b.x, b.y, "v = ?, a = ?", key === "along" ? -110 : 20, 26);
+      if (part >= 1 && t >= T - 1e-9) askLabel(P, b.x, b.y, "v = ?, a = ?", key === "along" ? -110 : 20, 26);
     }
     if (part === 0) askLabel(P, s.along.x, s.along.y, "a(t) ?", 20, 26);
   },

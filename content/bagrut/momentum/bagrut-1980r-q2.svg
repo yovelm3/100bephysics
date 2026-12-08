@@ -12,18 +12,18 @@
 <text class="label" x="256" y="174" text-anchor="start">x</text>
 <text class="label" x="66" y="26" text-anchor="start">y</text>
 <rect x="95" y="105" width="30" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="110" y="125" text-anchor="middle" style="fill:#ffffff">m</text>
+<text class="label" x="110" y="125" text-anchor="middle" style="fill:var(--d-on-body)">m</text>
 <polyline points="125,120 135,120 137.5,127 140,113 142.5,127 145,113 147.5,127 150,113 152.5,127 155,120 165,120" fill="none" stroke="var(--d-line)" stroke-width="1.8" stroke-linejoin="round"/>
 <rect x="165" y="105" width="30" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="180" y="125" text-anchor="middle" style="fill:#ffffff">m</text>
+<text class="label" x="180" y="125" text-anchor="middle" style="fill:var(--d-on-body)">m</text>
 <line x1="205" y1="90" x2="245" y2="60" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
 <text class="label" x="250" y="58" text-anchor="start">v₀ ?</text>
 <rect x="365" y="135" width="30" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="380" y="155" text-anchor="middle" style="fill:#ffffff">m</text>
+<text class="label" x="380" y="155" text-anchor="middle" style="fill:var(--d-on-body)">m</text>
 <line x1="397" y1="150" x2="457" y2="150" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
 <text class="label" x="430" y="140" text-anchor="middle">3 m/s</text>
 <rect x="315" y="95" width="30" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
-<text class="label" x="330" y="115" text-anchor="middle" style="fill:#ffffff">m</text>
+<text class="label" x="330" y="115" text-anchor="middle" style="fill:var(--d-on-body)">m</text>
 <line x1="330" y1="93" x2="330" y2="33" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
 <text class="label" x="340" y="60" text-anchor="start">4 m/s</text>
 <text class="heb" x="150" y="196" text-anchor="middle" direction="rtl">לפני</text>

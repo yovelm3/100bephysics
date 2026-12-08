@@ -2,6 +2,14 @@
   "id": "bagrut-1991-q3",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-08",
+    "date": "2026-12-02"
+  },
   "source": {
     "year": 1991,
     "label": "1991 שאלה 3"
@@ -13,7 +21,7 @@
   "status": "published",
   "needsReview": false,
   "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nבסעיף א התלמיד בוחר את צורת המסלול, ובפתרון יש ציור של המסלול.\nמה לבדוק: רק לאשר.",
-  "stem": "מבט מלמעלה: קרונית $K$ נוסעת על מסילה חלקה $EF$, שמונחת על רצפה אופקית, במהירות $v_1 = 0.2\\,\\text{m/s}$. קיר חלק $CD$ מקביל למסילה, במרחק $1\\,\\text{m}$ ממנה. כשהקרונית עוברת מול הנקודה $M$ שעל הקיר, זורקים ממנה כדור לכיוון הקיר, בניצב למסילה, במהירות $v_2 = 0.2\\,\\text{m/s}$ ביחס לקרונית. הכדור מתגלגל על הרצפה החלקה ומתנגש בקיר התנגשות אלסטית. הקרונית ממשיכה לנסוע לאורך המסילה. מזניחים את רוחב הקרונית ואת המרחק בינה לבין המסילה.",
+  "stem": "מבט מלמעלה: קרונית $K$ נוסעת על מסילה חלקה $EF$, שמונחת על רצפה אופקית, במהירות $V_1 = 0.2\\,\\text{m/s}$. קיר חלק $CD$ מקביל למסילה, במרחק $1\\,\\text{m}$ ממנה. כשהקרונית עוברת מול הנקודה $M$ שעל הקיר, זורקים ממנה כדור לכיוון הקיר, בניצב למסילה, במהירות $V_2 = 0.2\\,\\text{m/s}$ ביחס לקרונית. הכדור מתגלגל על הרצפה החלקה ומתנגש בקיר התנגשות אלסטית. הקרונית ממשיכה לנסוע לאורך המסילה. מזניחים את רוחב הקרונית ואת המרחק בינה לבין המסילה.",
   "figure": {
     "type": "svg",
     "file": "bagrut-1991-q3.svg",
@@ -53,12 +61,12 @@
         {
           "what": "מהירות הכדור ביחס לרצפה",
           "why": "לכדור יש את מהירות הקרונית, ועוד המהירות שבה נזרק ממנה",
-          "tex": "\\vec v = (0.2,\\ 0.2)\\,\\text{m/s}"
+          "tex": "\\vec V = (0.2,\\ 0.2)\\,\\text{m/s}"
         },
         {
           "what": "אין כוח בכיוון אופקי",
           "why": "הרצפה חלקה, ולכן המהירות לא משתנה. מהירות קבועה פירושה קו ישר. שני הרכיבים שווים, ולכן הזווית עם המסילה היא ארבעים וחמש מעלות",
-          "tex": "\\Delta\\vec v = 0,\\qquad \\tan\\theta = \\frac{0.2}{0.2} = 1 \\;\\Rightarrow\\; \\theta = 45^\\circ"
+          "tex": "\\Delta\\vec V = 0,\\qquad \\tan\\theta = \\frac{0.2}{0.2} = 1 \\;\\Rightarrow\\; \\theta = 45^\\circ"
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-47 0 494 380\" direction=\"ltr\" role=\"img\" aria-label=\"מבט מלמעלה: הכדור נע בקו ישר בזווית 45 מעלות מהמסילה אל הקיר, ניתר וחוזר בקו ישר אל המסילה. הקרונית נעה לאורך המסילה ופוגשת את הכדור\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"100\" y1=\"20\" x2=\"100\" y2=\"350\" stroke=\"var(--d-line)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"80\" y=\"30\" text-anchor=\"end\">F</text>\n<text class=\"label\" x=\"80\" y=\"350\" text-anchor=\"end\">E</text>\n<rect x=\"240\" y=\"20\" width=\"12\" height=\"330\" rx=\"0\" fill=\"url(#f-hatch)\" stroke=\"none\" stroke-width=\"0\"/>\n<line x1=\"240\" y1=\"20\" x2=\"240\" y2=\"350\" stroke=\"var(--d-line)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"264\" y=\"30\" text-anchor=\"start\">D</text>\n<text class=\"label\" x=\"264\" y=\"350\" text-anchor=\"start\">C</text>\n<circle cx=\"240\" cy=\"320\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"262\" y=\"324\" text-anchor=\"start\">M</text>\n<line x1=\"100\" y1=\"320\" x2=\"240\" y2=\"180\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-dasharray=\"7 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<line x1=\"240\" y1=\"180\" x2=\"100\" y2=\"40\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-dasharray=\"7 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<rect x=\"88\" y=\"300\" width=\"24\" height=\"40\" rx=\"0\" fill=\"var(--d-fill)\" stroke=\"var(--d-line)\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"80\" y=\"314\" text-anchor=\"end\">K</text>\n<polygon points=\"88,20 112,20 112,60 88,60\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"4 3\"/>\n<text class=\"label\" x=\"106\" y=\"284\" text-anchor=\"start\">45°</text>\n</svg>\n",
@@ -66,7 +74,12 @@
         }
       ],
       "finalAnswer": "קו ישר, בזווית $45^\\circ$ למסילה",
-      "keyAnswer": null
+      "keyAnswer": null,
+      "rubric": [
+        "ביחס לקרקע, לכדור יש מהירות לאורך המסילה, כמו לקרונית, ומהירות בניצב לה",
+        "שני הרכיבים קבועים, כי הרצפה חלקה ואין כוח אופקי",
+        "לכן המסלול הוא קו ישר"
+      ]
     },
     {
       "label": "ב",
@@ -80,6 +93,9 @@
         "principle"
       ],
       "solution": [
+        {
+          "explain": "ציר x לאורך המסילה, בכיוון הנסיעה. ציר y לכיוון הקיר (כמו בסעיף א)."
+        },
         {
           "what": "הזמן עד הקיר",
           "why": "רכיב המהירות לכיוון הקיר קבוע",
@@ -112,14 +128,22 @@
       ],
       "solution": [
         {
+          "explain": "ציר x לאורך המסילה, בכיוון הנסיעה. ציר y לכיוון הקיר (כמו בסעיף א)."
+        },
+        {
           "what": "שימור תנע לאורך המסילה",
-          "why": "הכדור נזרק בניצב למסילה, ולכן הוא ממשיך באותו רכיב מהירות לאורך המסילה כמו הקרונית. הדחיפה הניצבת שהקרונית מקבלת נבלמת על ידי המסילה",
-          "tex": "(m_K + m)\\,v_1 = m_K u_K + m\\,v_1 \\;\\Rightarrow\\; u_K = v_1",
+          "why": "שימור תנע לאורך המסילה: המסילה חלקה, ולאורכה אין כוח חיצוני. הכדור נזרק בניצב למסילה, ולכן הוא ממשיך באותו רכיב מהירות לאורך המסילה כמו הקרונית. הדחיפה הניצבת שהקרונית מקבלת נבלמת על ידי המסילה",
+          "tex": "(m_K + m)\\,V_1 = m_K u_K + m\\,V_1 \\;\\Rightarrow\\; u_K = V_1",
           "eq": "m_A\\vec v_A + m_B\\vec v_B = m_A\\vec u_A + m_B\\vec u_B"
         }
       ],
       "finalAnswer": "לא משתנה",
-      "keyAnswer": "אינה משתנה"
+      "keyAnswer": "אינה משתנה",
+      "rubric": [
+        "הכדור נזרק בניצב למסילה, ולאורך המסילה אין כוח חיצוני",
+        "לכן לאורך המסילה התנע של המערכת נשמר, והכדור שומר את רכיב המהירות של הקרונית",
+        "מהירות הקרונית לאורך המסילה לא משתנה"
+      ]
     },
     {
       "label": "ד",
@@ -134,9 +158,12 @@
       ],
       "solution": [
         {
+          "explain": "ציר x לאורך המסילה, בכיוון הנסיעה. ציר y לכיוון הקיר (כמו בסעיף א)."
+        },
+        {
           "what": "הכוח מהקיר",
           "why": "הקיר חלק, ולכן הוא דוחף רק בניצב אליו. הרכיב לאורך הקיר לא משתנה",
-          "tex": "v_x = 0.2\\,\\text{m/s}"
+          "tex": "V_x = 0.2\\,\\text{m/s}"
         },
         {
           "what": "ההתנגשות אלסטית",
@@ -147,7 +174,7 @@
         {
           "what": "הגודל",
           "why": "לפי משפט פיתגורס",
-          "tex": "v = \\sqrt{0.2^2 + 0.2^2} = 0.2\\sqrt{2} \\approx 0.28\\,\\text{m/s}"
+          "tex": "V = \\sqrt{0.2^2 + 0.2^2} = 0.2\\sqrt{2} \\approx 0.28\\,\\text{m/s}"
         }
       ],
       "finalAnswer": "$\\approx 0.28\\,\\text{m/s}$, בזווית $45^\\circ$ לקיר, ממשיך בכיוון הנסיעה וחוזר אל המסילה",
@@ -166,6 +193,9 @@
       ],
       "solution": [
         {
+          "explain": "ציר x לאורך המסילה, בכיוון הנסיעה. ציר y לכיוון הקיר (כמו בסעיף א)."
+        },
+        {
           "what": "הזמן עד שהכדור חוזר למסילה",
           "why": "עוד חמש שניות בחזרה, באותו רכיב מהירות",
           "tex": "t = 5 + 5 = 10\\,\\text{s}"
@@ -177,7 +207,12 @@
         }
       ],
       "finalAnswer": "כן, אחרי שהקרונית עוברת $2\\,\\text{m}$",
-      "keyAnswer": "ייפגשו לאחר שהקרונית תעבור 2 מטר"
+      "keyAnswer": "ייפגשו לאחר שהקרונית תעבור 2 מטר",
+      "rubric": [
+        "אחרי ההתנגשות האלסטית הרכיב לאורך המסילה לא משתנה, והרכיב בניצב מתהפך",
+        "הכדור חוזר למסילה אחרי אותו זמן שלקח לו להגיע לקיר",
+        "בזמן הזה הכדור והקרונית עוברים אותו מרחק לאורך המסילה, ולכן הם נפגשים"
+      ]
     }
   ]
 }

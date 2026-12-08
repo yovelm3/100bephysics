@@ -2,6 +2,14 @@
   "id": "bagrut-1980-q3",
   "pool": "bagrut",
   "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-13",
+    "date": "2026-12-07"
+  },
   "source": {
     "year": 1980,
     "label": "1980 שאלה 3"
@@ -42,27 +50,37 @@
       ],
       "solution": [
         {
-          "explain": "איקס הוא ההעתק מהמקום שבו הקפיץ רפוי. הכיוון החיובי ימינה."
+          "explain": "ציר איקס אופקי, לאורך השולחן. בחרנו כיוון חיובי ימינה, הכיוון שבו נמתח הקפיץ. ראשית הציר בנקודת שיווי המשקל, המקום שבו הקפיץ רפוי, ולכן איקס הוא גם ההתארכות של הקפיץ. בציר האנכי בחרנו כיוון חיובי כלפי מעלה."
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המסה: כוח הקפיץ שמאלה, אל מצב שיווי המשקל, הכוח הנורמלי כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי ימינה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"130\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"112\" y=\"156\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">sp</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"70\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"58\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"230\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"254\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>\n",
           "caption": "תרשים הכוחות על המסה כשהקפיץ מתוח"
         },
         {
-          "what": "הכוח היחיד בכיוון התנועה",
-          "why": "הכוח הנורמלי והכובד מאזנים זה את זה. נשאר כוח הקפיץ, שפרופורציוני להעתק ותמיד מכוון אל מצב שיווי המשקל",
-          "tex": "F_{sp} = -Kx",
+          "what": "משוואת כוחות בציר האנכי",
+          "why": "החוק הראשון של ניוטון: בציר האנכי אין תנועה. הכוח הנורמלי בכיוון החיובי, והכובד נגדו, ולכן הם מאזנים זה את זה",
+          "tex": "N - mg = 0"
+        },
+        {
+          "what": "משוואת כוחות בציר איקס",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי אין כוח, ולכן המשוואה נראית כך: כוח הקפיץ פועל נגד הכיוון החיובי כשהקפיץ מתוח, ותמיד אל נקודת שיווי המשקל. זה הכוח המחזיר",
+          "tex": "0 - Kx = ma",
           "eq": "F_{sp} = K\\Delta\\ell"
         },
         {
-          "what": "החוק השני",
-          "why": "מחלקים במסה. התאוצה פרופורציונית להעתק ובכיוון ההפוך לו, וזו תנועה הרמונית",
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה עוברת לצד השני. התאוצה פרופורציונית להעתק ובכיוון ההפוך לו, וזו תנועה הרמונית",
           "tex": "a = -\\frac{K}{m}\\,x",
           "eq": "a = -\\omega^2 x"
         }
       ],
       "finalAnswer": "תנועה הרמונית סביב המקום שבו הקפיץ רפוי",
-      "keyAnswer": null
+      "keyAnswer": null,
+      "rubric": [
+        "בכיוון התנועה פועל רק כוח הקפיץ, כי הכוח הנורמלי והכובד מאזנים זה את זה",
+        "כוח הקפיץ פרופורציוני להעתק מנקודת שיווי המשקל ותמיד מכוון אליה: כוח מחזיר",
+        "לפי החוק השני של ניוטון התאוצה פרופורציונית להעתק ובכיוון ההפוך לו, ולכן התנועה הרמונית פשוטה סביב המקום שבו הקפיץ רפוי"
+      ]
     },
     {
       "label": "ב",
@@ -98,13 +116,13 @@
         {
           "what": "המהירות המרבית",
           "why": "היא בנקודת שיווי המשקל",
-          "tex": "v_{\\max} = 0.1 \\cdot 10 = 1\\,\\text{m/s}",
+          "tex": "V_{\\max} = 0.1 \\cdot 10 = 1\\,\\text{m/s}",
           "eq": "v_{\\max} = A\\omega"
         },
         {
           "what": "בדיקה באנרגיה",
-          "why": "האנרגיה של הקפיץ המתוח הופכת לאנרגיה קינטית",
-          "tex": "\\tfrac{1}{2} \\cdot 200 \\cdot 0.1^2 = \\tfrac{1}{2} \\cdot 2\\,v^2 \\;\\Rightarrow\\; v = 1\\,\\text{m/s}",
+          "why": "האנרגיה המכנית נשמרת: השולחן חלק והקפיץ כוח משמר. האנרגיה של הקפיץ אפס כשהוא רפוי, והגובה לא משתנה. האנרגיה של הקפיץ המתוח הופכת לאנרגיה קינטית",
+          "tex": "\\tfrac{1}{2} \\cdot 200 \\cdot 0.1^2 = \\tfrac{1}{2} \\cdot 2\\,V^2 \\;\\Rightarrow\\; V = 1\\,\\text{m/s}",
           "eq": "U_{sp} = \\tfrac{1}{2}K(\\Delta\\ell)^2",
           "check": true
         }
@@ -145,9 +163,19 @@
       "label": "ד",
       "question": "באיזה רגע התאוצה של המסה בפעם הראשונה הגדולה ביותר (בגודל)? מה המהירות באותו רגע?",
       "answer": {
-        "type": "number",
-        "value": 0.0,
-        "unit": "s"
+        "type": "multi",
+        "items": [
+          {
+            "label": "t",
+            "value": 0.0,
+            "unit": "s"
+          },
+          {
+            "label": "V",
+            "value": 0.0,
+            "unit": "m/s"
+          }
+        ]
       },
       "skills": [
         "principle"
@@ -162,7 +190,7 @@
         {
           "what": "המהירות ברגע הזה",
           "why": "בקצה התנועה המסה עומדת לרגע",
-          "tex": "v = 0"
+          "tex": "V = 0"
         }
       ],
       "finalAnswer": "ברגע השחרור, $t = 0$, והמהירות אז אפס",

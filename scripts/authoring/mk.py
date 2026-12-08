@@ -134,6 +134,18 @@ def _clean(v):
     return v
 
 
+# Questions that passed a blind-solve verification batch: docs/changelog-data.json (also the source of the PDF change log).
+def _load_verified():
+    p = os.path.join(ROOT, "docs", "changelog-data.json")
+    if not os.path.exists(p):
+        return {}
+    data = json.load(open(p, encoding="utf-8"))
+    return {q["id"]: {"status": "verified", "batch": b["id"], "date": b["date"]} for b in data["batches"] if b.get("verifies") for q in b["questions"]}
+
+
+_VERIFIED = _load_verified()
+
+
 # The owner asked to put the site to work with all the questions (2026-11-22): every question is published,
 # and the review notes stay on the exercise for the owner to go through later (/admin/review, "published").
 PUBLISH = True
@@ -144,6 +156,11 @@ def E(id, year, label, topic, sub, diff, stem, parts, concepts, summary, note=No
         "id": id,
         "pool": "bagrut",
         "openToHighschool": False,
+        # Portable audience fields (docs/project-summary.md): every bagrut question is "high-school", never a challenge.
+        "level": "high-school",
+        "highSchoolChallenge": False,
+        "media3dUrl": None,
+        "verification": _VERIFIED.get(id),
         "source": {"year": year, "label": label},
         "topic": topic,
         "subtopic": sub,

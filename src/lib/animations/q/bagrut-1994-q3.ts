@@ -11,8 +11,7 @@ export const spec = collision({
   answers: { va: [1, 1e-9], vb: [7, 1e-9] },
   view: { x0: -0.4, x1: 7.4, y0: -0.8, y1: 3.1 },
   parts: [
-    { to: (m) => m.events.end, pace: 6, caption: "A משיג את B ונתקל בקפיץ. מה המהירות של A אחרי ההתנגשות, כשהוא כבר לא נוגע בקפיץ?" },
-    { to: (m) => m.events.end, pace: 6, caption: "מה המהירות של B אחרי ההתנגשות?" },
+    { to: (m) => m.events.end, pace: 6, caption: "A משיג את B ונתקל בקפיץ. מה המהירות של כל אחד מהגופים אחרי ההתנגשות, כש-A כבר לא נוגע בקפיץ?" },
     { from: (m) => m.events.hit - 0.05, to: (m) => (m.events.hit + m.events.sep) / 2, pace: 12, caption: "עד שהקפיץ מכווץ ביותר: האם האנרגיה הקינטית של שני הגופים נשמרת?" },
     { from: (m) => m.events.hit - 0.05, to: (m) => (m.events.hit + m.events.sep) / 2, pace: 12, caption: "האם התנע של שני הגופים נשמר?" },
     { from: (m) => m.events.hit - 0.05, to: (m) => (m.events.hit + m.events.sep) / 2, pace: 12, caption: "כשהקפיץ מכווץ ביותר, לשני הגופים אותה מהירות. מה היא?" },
@@ -31,10 +30,10 @@ export const spec = collision({
     P.arrowPx(b.x, 1.0, b.vx * 9, 0, { tone: "vel", label: "vB" });
     const end = t >= m.events.end - 1e-9;
     if (part === 0 && end) askLabel(P, a.x, 0.75, "vA = ?", 20, -20);
-    if (part === 1 && end) askLabel(P, b.x, 1.0, "vB = ?", 20, -20);
-    if (part === 2) askLabel(P, 3, 2.3, "K = const ?", 0, 0);
-    if (part === 3) askLabel(P, 3, 2.3, "p = const ?", 0, 0);
-    if (part === 4) askLabel(P, 3, 2.3, "v = ?", 0, 0);
-    if (part === 5) askLabel(P, bBack - 0.25, 0.25, "Δx max = ?", 0, -30);
+    if (part === 0 && end) askLabel(P, b.x, 1.0, "vB = ?", 20, -20);
+    if (part === 1) askLabel(P, 3, 2.3, "K = const ?", 0, 0);
+    if (part === 2) askLabel(P, 3, 2.3, "p = const ?", 0, 0);
+    if (part === 3) askLabel(P, 3, 2.3, "v = ?", 0, 0);
+    if (part === 4) askLabel(P, bBack - 0.25, 0.25, "Δx max = ?", 0, -30);
   },
 });

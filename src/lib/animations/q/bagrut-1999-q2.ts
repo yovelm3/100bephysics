@@ -31,8 +31,9 @@ export const spec = storySpec({
   parts: [
     { to: () => 2, pace: 1, caption: "אדם מחזיק את B, ושני הגופים במנוחה. מה המתיחות בחוט?",
       holds: () => [{ at: 1.2, label: "החוק הראשון של ניוטון: מנוחה, הכוחות על כל גוף מתאזנים", secs: 1.8 }] },
-    { from: () => 1.6, to: () => 4, pace: 1, caption: "מ-t = 2 s האדם דוחף את B כלפי מטה ב-15 N. מה התאוצה ומה המתיחות בחוט?",
+    { from: () => 1.6, to: () => 4, pace: 1, caption: "מ-t = 2 s האדם דוחף את B כלפי מטה ב-15 N. מה גודל התאוצה?",
       holds: () => [{ at: 2, label: "היד מתחילה לדחוף: החוק השני של ניוטון, יש תאוצה", where: [-0.5, H] }] },
+    { from: () => 1.6, to: () => 4, pace: 1, caption: "באותו זמן, מה המתיחות בחוט?" },
     { from: () => 3.6, to: (m) => m.events.lowest, pace: 1, caption: "ב-t = 4 s האדם עוזב. B עוד נע למטה, אבל משהו משתנה. מה התאוצה עכשיו?",
       holds: (m) => [{ at: 4, label: "היד עוזבת: נשארים רק המתיחות והכובד, והתאוצה מתהפכת", where: [-0.5, m.state(4).B.y] }] },
     { to: (m) => m.events.lowest + 0.4, pace: 1, caption: "B יורד, מאט ונעצר לרגע. מה המרחק הקטן ביותר בין B לרצפה?",
@@ -72,14 +73,14 @@ export const spec = storySpec({
       P.arrowPx(xB, s.B.y + 0.2, -40, 0, { tone: "runner", label: "F = 15 N" });
     }
     // the height at the start is data (parts that need it)
-    if ((part === 0 || part === 3) && t < 0.8) P.dim(1.9, 0, 1.9, H, "3.5 m", { offPx: 0 });
-    for (const [b, x] of [[s.A, 2.4], [s.B, -2.0]] as const) if (Math.abs(b.vy) > 0.05 && part !== 2) P.arrowPx(x, b.y + 0.3, 0, -b.vy * 14, { tone: "vel", label: "V" });
+    if ((part === 0 || part === 4) && t < 0.8) P.dim(1.9, 0, 1.9, H, "3.5 m", { offPx: 0 });
+    for (const [b, x] of [[s.A, 2.4], [s.B, -2.0]] as const) if (Math.abs(b.vy) > 0.05 && part !== 3) P.arrowPx(x, b.y + 0.3, 0, -b.vy * 14, { tone: "vel", label: "V" });
     // the acceleration's direction: what changes when the push stops (no value)
-    if (part === 1 || part === 2) {
+    if (part === 1 || part === 2 || part === 3) {
       const up = t < 4 ? 1 : -1;
       if (t >= 2) { P.arrowPx(3.1, s.A.y, 0, -up * 26, { tone: "force", label: "a" }); P.arrowPx(-2.6, s.B.y, 0, up * 26, { tone: "force", label: "a" }); }
     }
-    if (part === 2 && t >= 4) {
+    if (part === 3 && t >= 4) {
       // the forces on each body once the hand is gone: tension up, weight down (lengths in proportion, no values)
       const T = (2 * mA * mB * g) / (mA + mB), k = 1.3;
       P.arrowPx(xA, s.A.y + 0.4, 0, -T * k, { tone: "force", label: "T" });
@@ -88,8 +89,9 @@ export const spec = storySpec({
       P.arrowPx(xB, s.B.y - 0.35, 0, mB * g * k, { tone: "force", label: "m₂g" });
     }
     if (part === 0) { P.arrowPx(xA, s.A.y + 0.5, 0, -26, { tone: "ask", label: "T" }); P.arrowPx(xB, s.B.y + 0.45, 0, -26, { tone: "ask", label: "T" }); askLabel(P, 0, 6.6, "T = ?", 30, 0); }
-    if (part === 1 && t >= 2) askLabel(P, xA, s.A.y, "a = ?, T = ?", 70, -10);
-    if (part === 2 && t >= 4) askLabel(P, xA, s.A.y, "a = ?", 70, -10);
-    if (part === 3 && t >= m.events.lowest - 1e-9) askSpan(P, -2.4, 0, s.B.y, "d = ?", 0);
+    if (part === 1 && t >= 2) askLabel(P, xA, s.A.y, "a = ?", 70, -10);
+    if (part === 2 && t >= 2) askLabel(P, xA, s.A.y, "T = ?", 70, -10);
+    if (part === 3 && t >= 4) askLabel(P, xA, s.A.y, "a = ?", 70, -10);
+    if (part === 4 && t >= m.events.lowest - 1e-9) askSpan(P, -2.4, 0, s.B.y, "d = ?", 0);
   },
 });

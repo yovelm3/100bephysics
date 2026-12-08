@@ -124,7 +124,7 @@ class Fig:
             self.text(cx + rr * math.cos(m), cy - rr * math.sin(m) + 5, label)
         return self
 
-    def block(self, cx, cy, w, h, label=None, angle=0, fill="var(--d-body)", text_color="#ffffff"):
+    def block(self, cx, cy, w, h, label=None, angle=0, fill="var(--d-body)", text_color="var(--d-on-body)"):
         """Block centred at (cx, cy) rotated by angle degrees (math convention)."""
         t = f' transform="rotate({f(-angle)} {f(cx)} {f(cy)})"' if angle else ""
         self.add(f'<rect x="{f(cx - w / 2)}" y="{f(cy - h / 2)}" width="{f(w)}" height="{f(h)}" rx="2" fill="{fill}" stroke="var(--d-line)" stroke-width="1.5"{t}/>')
@@ -331,3 +331,10 @@ def fbd(forces, alt, positive=None, body="block", tilt=0, surface=None, w=420, h
     if note:  # bottom-right corner, away from the arrows
         g.heb(w - 12, h - 10, note, anchor="end")
     return g
+
+
+def orbit_fbd(who, label="F_G"):
+    """A body in a circular orbit: gravity is the only force, toward the centre (drawn below). Positive radial axis: always toward the centre."""
+    return lambda: fbd([(label, -90, 1.0)],
+                       f"תרשים כוחות על {who}: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל",
+                       positive=-90, body="ball", note="המרכז מתחת")
