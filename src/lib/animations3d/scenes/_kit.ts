@@ -1,0 +1,37 @@
+import type { Model } from "../../animations/engine";
+import { len, mul, unit } from "../math";
+import type { Item, Label3, Scene3D, Tone3, V3 } from "../types";
+
+/** Helpers shared by the 3D scenes. A point of the 2D model (meters, y up) is placed at z = 0 in the scene. */
+
+export const at2 = (k: number, x: number, y: number, z = 0): V3 => [x * k, y * k, z * k];
+export const tex = (s: string, tone?: Tone3): Label3 => ({ tex: s, tone });
+export const heb = (s: string, tone?: Tone3): Label3 => ({ heb: s, tone });
+
+/**
+ * An arrow in proportion: `phys` is the physical vector (N, m/s or m/s², in the scene's axes), drawn at the scene's
+ * scale for that kind, so its length is exactly scale × |phys| and its direction is exact.
+ */
+export function exact(sc: Pick<Scene3D, "scale">, id: string, from: V3, phys: V3, per: "force" | "vel" | "acc", tone: Tone3, label?: string): Item {
+  const s = sc.scale[per] ?? 1;
+  return { kind: "arrow", id, from, vec: mul(phys, s), per, mag: len(phys), tone, label: label ? tex(label, tone) : undefined };
+}
+
+/** An arrow of an asked quantity: exact direction, fixed length (never the answer), orange when this part asks it. */
+export function asked(id: string, from: V3, dir: V3, length: number, label?: string, tone: Tone3 = "ask"): Item {
+  return { kind: "arrow", id, from, vec: mul(unit(dir), length), tone, label: label ? tex(label, tone) : undefined };
+}
+
+/** What a part asks, in orange, next to a point (offset in screen pixels). */
+export const ask = (id: string, at: V3, s: string, offsetPx: [number, number] = [18, -18]): Item => ({ kind: "label", id, at, label: tex(s, "ask"), offsetPx });
+
+/** A dashed trail of a body from the start of the part's window to now (sampled from the model). */
+export function trail(id: string, m: Model, key: string, from: number, t: number, map: (x: number, y: number) => V3, n = 80, tone: Tone3 = "line"): Item | null {
+  if (t <= from + 1e-9) return null;
+  const pts: V3[] = [];
+  for (let i = 0; i <= n; i++) { const tt = from + ((t - from) * i) / n, b = m.state(tt)[key]; pts.push(map(b.x, b.y)); }
+  return { kind: "line", id, pts, tone, dashed: true };
+}
+
+export const partFrom = (sc: Scene3D, m: Model, part: number) => sc.base.parts[part].from?.(m) ?? 0;
+export const compact = (xs: (Item | null | false | undefined)[]): Item[] => xs.filter(Boolean) as Item[];

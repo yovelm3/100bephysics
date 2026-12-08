@@ -4,23 +4,26 @@ import { arc, askLabel, joinSpecs, seg, trackMotion } from "../kits";
  * 2007 q4: 0.2 kg released at A, 1.2 m above C, the bottom of a loop of r = 0.4 m (C bottom, D and F ends of the
  * horizontal diameter, E the top). Part ה: released at B, 0.9 m above C: it comes off before E, so that window ends at D.
  */
-const r = 0.4, hA = 1.2;
+export const r = 0.4, hA = 1.2;
 // the track before the loop is the curve of the question's drawing (not a straight ramp): a smooth bend from A down to C
-const xA = -1.6, xc = -0.7;
+export const xA = -1.6;
+const xc = -0.7;
 const curveAt = (u: number): [number, number] => [(1 - u) * (1 - u) * xA + 2 * u * (1 - u) * xc, (1 - u) * (1 - u) * hA];
 /** The track from height h (on the same curve) down to C: the first point, then 120 points ending at C. */
-const start = (h: number): [number, number][] => {
+export const start = (h: number): [number, number][] => {
   const u0 = 1 - Math.sqrt(h / hA);
   return [curveAt(u0), ...Array.from({ length: 120 }, (_, i) => curveAt(u0 + ((1 - u0) * (i + 1)) / 120))];
 };
 const curvePts = (h: number) => start(h);
-const loop = arc(0, r, r, 0, 2 * Math.PI, 800).slice(1);
+export const loop = arc(0, r, r, 0, 2 * Math.PI, 800).slice(1);
+/** After the loop the track rises from C to G, as in the drawing (shared with the 3D scene). */
+export const riseToG = () => Array.from({ length: 41 }, (_, i) => { const u = i / 40; return [2 * u * (1 - u) * 0.8 + u * u * 1.15, u * u * 0.85] as [number, number]; });
 const draw0 = (P: Parameters<NonNullable<Parameters<typeof trackMotion>[0]["extra"]>>[0]) => {
   P.ground(0, -2.0, 1.2);
   P.poly(curvePts(hA), { tone: "line", fill: "none", w: 2.4, close: false });
   P.ring(0, r, r, { tone: "line", w: 2.4 });
   // after the loop the track rises to G, as in the drawing
-  P.poly(Array.from({ length: 41 }, (_, i) => { const u = i / 40; return [2 * u * (1 - u) * 0.8 + u * u * 1.15, u * u * 0.85] as [number, number]; }), { tone: "line", fill: "none", w: 2.4, close: false });
+  P.poly(riseToG(), { tone: "line", fill: "none", w: 2.4, close: false });
   P.mono(1.15, 0.85, "G", { tone: "data", size: 12, dxPx: 10 });
   for (const [lab, x, y] of [["C", 0, 0], ["D", r, r], ["E", 0, 2 * r], ["F", -r, r]] as const) P.mono(x * 1.25, y === 0 ? 0 : (y - r) * 1.25 + r, lab, { tone: "data", size: 12, dyPx: y === 0 ? 16 : 4 });
 };

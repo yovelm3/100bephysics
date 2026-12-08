@@ -1,0 +1,37 @@
+// Reads the URL (params) when navigating.
+export const instant = false;
+
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { InlineText } from "@/components/SolutionSteps";
+import { Card, Page } from "@/components/ui";
+import { PILOT } from "../content";
+import { Demo3D } from "./Demo3D";
+
+export const metadata: Metadata = {
+  title: "הנפשה תלת-ממדית | 100 בפיזיקה",
+  robots: { index: false, follow: false },
+};
+
+export function generateStaticParams() {
+  return PILOT.map((q) => ({ id: q.id }));
+}
+
+/** One pilot question: the stem, the part tabs and the 3D figure of each part. No answers and no solutions. */
+export default async function Demo3DPage({ params }: PageProps<"/demo/3d/[id]">) {
+  const { id } = await params;
+  const q = PILOT.find((x) => x.id === id);
+  if (!q) notFound();
+  return (
+    <Page title={q.label} narrow={false}>
+      <Card>
+        <p className="leading-relaxed">
+          <InlineText text={q.stem} />
+        </p>
+      </Card>
+      <Demo3D id={q.id} parts={q.parts} />
+      <Link href="/demo/3d" className="self-start text-accent underline">לכל שאלות הפיילוט</Link>
+    </Page>
+  );
+}
