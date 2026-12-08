@@ -1,0 +1,329 @@
+{
+  "id": "bagrut-2009-q1",
+  "topic": "kinematics",
+  "subtopic": "kin-free-fall",
+  "position": 27,
+  "source": {
+    "year": 2009,
+    "label": "2009 שאלה 1",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-02",
+    "date": "2026-12-02"
+  },
+  "summary": "שני כדורים בזריקה אנכית מגבהים שונים: מפגש, מהירויות שוות בגודל, ותנועה יחסית בלי תאוצה.",
+  "concepts": [
+    "זריקה אנכית",
+    "מפגש",
+    "וקטור מהירות מול גודל",
+    "מערכת ייחוס נעה",
+    "תאוצה יחסית"
+  ],
+  "authorNote": "לשני גופים בנפילה חופשית אין תאוצה יחסית. אחד רואה את השני נע במהירות קבועה.",
+  "stem": "שני כדורים, $A$ ו-$B$, נזרקים כלפי מעלה באותו רגע. כדור $A$ נזרק מגג בניין שגובהו $45$ מטר, במהירות שגודלה $40\\,\\text{m/s}$. כדור $B$ נזרק מרגלי הבניין, במהירות שגודלה $55\\,\\text{m/s}$. כשכדור $A$ יורד, הוא עובר ליד גג הבניין ולא פוגע בו. ברגע מסוים הכדורים חולפים זה ליד זה, בלי להתנגש. אפשר להזניח את התנגדות האוויר.",
+  "figure": {
+    "file": "bagrut-2009-q1.svg",
+    "alt": "בניין בגובה 45 מטר. כדור A נזרק מהגג כלפי מעלה במהירות 40 מטר לשנייה, וכדור B נזרק מרגלי הבניין כלפי מעלה במהירות 55 מטר לשנייה"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "באיזה גובה מעל הקרקע חולפים הכדורים זה ליד זה?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 120,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$120\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה (בכל הזריקות, אלא אם נאמר אחרת). ראשית הציר בקרקע. לשני הכדורים התאוצה היא תאוצת הכובד, ולכן היא שלילית: היא כלפי מטה, נגד הכיוון החיובי."
+        },
+        {
+          "what": "משוואות המקום",
+          "why": "כדור A יוצא מגובה הגג, וכדור B מהקרקע. שתי מהירויות הזריקה כלפי מעלה, ולכן חיוביות",
+          "tex": "y_A = 45 + 40t - 5t^2 \\qquad y_B = 0 + 55t - 5t^2",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "משווים",
+          "why": "כשהם חולפים זה ליד זה הם באותו גובה. האיבר של ריבוע הזמן זהה ומתבטל",
+          "tex": "y_A = y_B \\;\\Rightarrow\\; 45 + 40t = 55t \\;\\Rightarrow\\; 15t = 45 \\;\\Rightarrow\\; t = 3\\,\\text{s}"
+        },
+        {
+          "what": "הגובה",
+          "why": "מציבים את הזמן באחת המשוואות",
+          "tex": "y = 55 \\cdot 3 - 5 \\cdot 3^2 = 165 - 45 = 120\\,\\text{m}"
+        },
+        {
+          "what": "בדיקה במשוואה השנייה",
+          "why": "צריך לצאת אותו גובה",
+          "tex": "y_A = 45 + 120 - 45 = 120\\,\\text{m} \\;\\checkmark",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "האם בזמן ששני הכדורים באוויר יש רגע שבו וקטורי המהירות שלהם שווים? אם כן, מצאו רגע זה. אם לא, נמקו.",
+      "skills": [
+        "principle",
+        "signs"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן",
+          "לא"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "לא: ההפרש בין המהירויות קבוע, $15\\,\\text{m/s}$",
+      "solution": [
+        {
+          "explain": "וקטורי מהירות שווים פירושו שני תנאים יחד: אותו גודל וגם אותו כיוון. כיוון חיובי: כלפי מעלה."
+        },
+        {
+          "what": "משוואות המהירות",
+          "why": "אותה תאוצה לשני הכדורים, כלפי מטה",
+          "tex": "V_A = 40 - 10t \\qquad V_B = 55 - 10t",
+          "eq": "v = v_0 + at"
+        },
+        {
+          "what": "ההפרש בין המהירויות",
+          "why": "התאוצות שוות, ולכן ההפרש נשאר כל הזמן כמו בהתחלה, ואף פעם לא אפס",
+          "tex": "V_B - V_A = (55 - 10t) - (40 - 10t) = 15\\,\\text{m/s}"
+        },
+        {
+          "what": "מסקנה",
+          "why": "כדי שהווקטורים יהיו שווים ההפרש צריך להיות אפס, וזה לא קורה אף פעם",
+          "tex": "V_B - V_A = 15 \\neq 0"
+        }
+      ],
+      "rubric": [
+        "וקטורי מהירות שווים פירושו אותו גודל וגם אותו כיוון",
+        "לשני הכדורים אותה תאוצה, ולכן ההפרש בין המהירויות קבוע",
+        "ההפרש הוא חמישה-עשר מטר לשנייה ולא מתאפס אף פעם",
+        "לכן אין רגע שבו וקטורי המהירות שווים"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "האם בזמן ששני הכדורים באוויר יש רגע שבו הגודל של המהירויות שלהם שווה? אם כן, מצאו רגע זה. אם לא, נמקו.",
+      "skills": [
+        "principle",
+        "signs",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 4.75,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "כן, ברגע $t = 4.75\\,\\text{s}$",
+      "solution": [
+        {
+          "explain": "כאן רק הגודל: מותר שהכיוונים יהיו הפוכים. כדור אחד יורד וכדור אחד עולה, באותה מהירות. כיוון חיובי: כלפי מעלה."
+        },
+        {
+          "what": "התנאי",
+          "why": "המהירויות שוות בגודל והפוכות בסימן",
+          "tex": "V_A = -V_B \\;\\Rightarrow\\; 40 - 10t = -(55 - 10t)"
+        },
+        {
+          "what": "פותחים סוגריים",
+          "why": "מעבירים את האיברים עם הזמן לאגף אחד",
+          "tex": "40 - 10t = -55 + 10t \\;\\Rightarrow\\; 95 = 20t"
+        },
+        {
+          "what": "מחלקים",
+          "why": "משוואה ממעלה ראשונה",
+          "tex": "t = 4.75\\,\\text{s}"
+        },
+        {
+          "what": "בדיקה",
+          "why": "מציבים בשתי משוואות המהירות",
+          "tex": "V_A = 40 - 47.5 = -7.5\\,\\text{m/s},\\qquad V_B = 55 - 47.5 = 7.5\\,\\text{m/s} \\;\\checkmark",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": {
+        "kind": "yesno",
+        "correct": "yes",
+        "ifYes": {
+          "input": "number",
+          "unit": "s"
+        },
+        "ifNo": {
+          "input": "text"
+        },
+        "maxWrong": 2,
+        "afterMaxWrong": "הטענה שאין רגע כזה לא נכונה: יש רגע שבו גודלי המהירויות שווים.",
+        "hint": "כדור אחד עולה והשני יורד. כתבו משוואת מהירות לכל כדור, ודרשו שהמהירויות יהיו שוות בגודל והפוכות בסימן."
+      },
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": "ציר מקום $y^*$ \"צמוד\" לכדור $B$: ראשית הציר בכדור $B$, וכיוונו החיובי כלפי מעלה.",
+      "prompt": "מצאו את התאוצה של כדור $A$ ביחס לציר $y^*$.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0,
+        "unit": "m/s^2",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$0$",
+      "solution": [
+        {
+          "explain": "ציר \"צמוד\" לכדור B פירושו: מודדים הכול ביחס לכדור B. הראשית נמצאת תמיד בכדור B, כלומר כדור B תמיד ב-y* = 0, והציר זז יחד איתו. המקום של A על הציר הזה הוא המרחק של A מעל B."
+        },
+        {
+          "what": "משוואות המקום של שני הכדורים",
+          "why": "כמו בסעיף א, ראשית בקרקע וכיוון חיובי כלפי מעלה",
+          "tex": "y_A = 45 + 40t - 5t^2 \\qquad y_B = 55t - 5t^2",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "המקום של A ביחס לציר של B",
+          "why": "המקום ביחס לכדור B הוא ההפרש בין המקומות",
+          "tex": "y^*_A = y_A - y_B"
+        },
+        {
+          "what": "מחסירים",
+          "why": "האיבר של ריבוע הזמן זהה בשתי המשוואות ומצטמצם, כי לשני הכדורים אותה תאוצה",
+          "tex": "y^*_A = (45 + 40t - 5t^2) - (55t - 5t^2) = 45 - 15t"
+        },
+        {
+          "what": "התאוצה",
+          "why": "במשוואה שהתקבלה אין איבר עם ריבוע הזמן, ולכן התאוצה ביחס לציר היא אפס",
+          "tex": "a^*_A = 0"
+        },
+        {
+          "what": "בדיקה בדרך אחרת",
+          "why": "התאוצה היחסית היא ההפרש בין התאוצות. שתיהן תאוצת הכובד",
+          "tex": "a^*_A = a_A - a_B = (-10) - (-10) = 0",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "מצאו את המהירות של כדור $A$ ברגע זריקת הכדורים, ביחס לציר $y^*$.",
+      "skills": [
+        "principle",
+        "signs"
+      ],
+      "answer": {
+        "type": "number",
+        "value": -15,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$-15\\,\\text{m/s}$: מנקודת המבט של כדור $B$, כדור $A$ מתקרב אליו כלפי מטה",
+      "solution": [
+        {
+          "explain": "המהירות ביחס לכדור B היא ההפרש בין המהירויות. כיוון חיובי: כלפי מעלה, כמו בציר y*."
+        },
+        {
+          "what": "המהירות של כל כדור ברגע הזריקה",
+          "why": "שני הכדורים נזרקים כלפי מעלה, כלומר בכיוון החיובי, ולכן שתי המהירויות חיוביות",
+          "tex": "V_A = +40\\,\\text{m/s} \\qquad V_B = +55\\,\\text{m/s}"
+        },
+        {
+          "what": "המהירות היחסית",
+          "why": "מחסירים את המהירות של כדור B מהמהירות של כדור A",
+          "tex": "V^*_A = V_A - V_B"
+        },
+        {
+          "what": "מציבים",
+          "why": "שומרים על הסימנים לפי הכיוון החיובי",
+          "tex": "V^*_A = 40 - 55 = -15\\,\\text{m/s}"
+        },
+        {
+          "what": "משמעות הסימן",
+          "why": "הסימן שלילי: מנקודת המבט של כדור B, כדור A נע כלפי מטה ומתקרב אליו",
+          "tex": "V^*_A < 0"
+        },
+        {
+          "what": "בדיקה בדרך אחרת",
+          "why": "במשוואת המקום היחסי מסעיף ד, המקדם של הזמן הוא המהירות היחסית",
+          "tex": "y^*_A = 45 - 15t \\;\\Rightarrow\\; V^*_A = -15\\,\\text{m/s}",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ו",
+      "intro": null,
+      "prompt": "שרטטו גרף של המקום של כדור $A$ ביחס לציר $y^*$ כפונקציה של הזמן, מרגע זריקת שני הכדורים עד הרגע שבו הם חולפים זה ליד זה.",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "קו ישר מ-$45\\,\\text{m}$ עד אפס אחרי $3\\,\\text{s}$",
+      "solution": [
+        {
+          "explain": "בדרך כלל, כשיש תאוצה, גרף של מקום כפונקציה של זמן הוא פרבולה. כאן מצאנו בסעיף ד שהתאוצה היחסית היא אפס, ולכן הגרף הוא קו ישר."
+        },
+        {
+          "what": "המקום היחסי",
+          "why": "בהתחלה כדור A ארבעים וחמישה מטר מעל כדור B. המהירות היחסית מסעיף ה קבועה, כי אין תאוצה יחסית",
+          "tex": "y^*_A = 45 + (-15)\\,t + \\tfrac{1}{2} \\cdot 0 \\cdot t^2 = 45 - 15t",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "זמן המפגש",
+          "why": "הכדורים נפגשים כשכדור A בראשית של הציר, כלומר המקום היחסי אפס",
+          "tex": "0 = 45 - 15t \\;\\Rightarrow\\; t = 3\\,\\text{s}"
+        },
+        {
+          "what": "בדיקה",
+          "why": "אותו זמן מפגש כמו בסעיף א",
+          "tex": "t = 3\\,\\text{s} \\;\\checkmark",
+          "check": true
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 280\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התשובה: המקום של כדור A לפי הציר שצמוד לכדור B, כפונקציה של הזמן. קו ישר יורד מ-45 מטר ברגע אפס, עד אפס אחרי 3 שניות\">\n<defs>\n<pattern id=\"bagrut-2009-q1-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2009-q1-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2009-q1-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2009-q1-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2009-q1-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2009-q1-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"193.5\" y1=\"240\" x2=\"193.5\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"317.1\" y1=\"240\" x2=\"317.1\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"440.6\" y1=\"240\" x2=\"440.6\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"183\" x2=\"490\" y2=\"183\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"126\" x2=\"490\" y2=\"126\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"69\" x2=\"490\" y2=\"69\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"240\" x2=\"508\" y2=\"240\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2009-q1-2-f-axis)\"/>\n<line x1=\"70\" y1=\"240\" x2=\"70\" y2=\"32\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2009-q1-2-f-axis)\"/>\n<line x1=\"193.5\" y1=\"236\" x2=\"193.5\" y2=\"244\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"193.5\" y=\"258\" text-anchor=\"middle\">1</text>\n<line x1=\"317.1\" y1=\"236\" x2=\"317.1\" y2=\"244\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"317.1\" y=\"258\" text-anchor=\"middle\">2</text>\n<line x1=\"440.6\" y1=\"236\" x2=\"440.6\" y2=\"244\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"440.6\" y=\"258\" text-anchor=\"middle\">3</text>\n<line x1=\"66\" y1=\"183\" x2=\"74\" y2=\"183\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"187\" text-anchor=\"end\">15</text>\n<line x1=\"66\" y1=\"126\" x2=\"74\" y2=\"126\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"130\" text-anchor=\"end\">30</text>\n<line x1=\"66\" y1=\"69\" x2=\"74\" y2=\"69\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"73\" text-anchor=\"end\">45</text>\n<text class=\"label\" x=\"506\" y=\"230\" text-anchor=\"end\">t (s)</text>\n<text class=\"label\" x=\"80\" y=\"44\" text-anchor=\"start\">y*_A (m)</text>\n<polyline points=\"70,69 440.6,240\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n</svg>",
+          "caption": "הגרף: המקום של כדור A ביחס לציר הצמוד לכדור B"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

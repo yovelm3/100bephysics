@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 0 572 440" direction="ltr" role="img" aria-label="קרונית נעה על שולחן לעבר חיישן כוח בקצה השולחן. גרף הכוח שהחיישן מפעיל על הקרונית כפונקציה של הזמן: עולה מאפס לשיא של 10 ניוטון ב-22 אלפיות שנייה ויורד לאפס ב-44 (תרשים ב)">
+<defs>
+<pattern id="bagrut-1997-q3-1-f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="bagrut-1997-q3-1-f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="bagrut-1997-q3-1-f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="bagrut-1997-q3-1-f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="bagrut-1997-q3-1-f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="bagrut-1997-q3-1-f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<rect x="140" y="70" width="260" height="8" rx="0" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2"/>
+<line x1="140" y1="78" x2="140" y2="120" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="400" y1="78" x2="400" y2="120" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<rect x="400" y="22" width="8" height="56" rx="0" fill="var(--d-label)" stroke="none" stroke-width="0"/>
+<text class="heb" x="392" y="18" text-anchor="start" direction="rtl">חיישן כוח</text>
+<rect x="182" y="40" width="56" height="22" rx="6" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
+<rect x="207.2" y="26" width="19.6" height="16" rx="4" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
+<circle cx="193.2" cy="62" r="8" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<circle cx="226.8" cy="62" r="8" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<line x1="250" y1="40" x2="300" y2="40" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-1997-q3-1-f-arr)"/>
+<text class="heb" x="270" y="140" text-anchor="middle" direction="rtl">תרשים א</text>
+<line x1="114.8" y1="400" x2="114.8" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="149.6" y1="400" x2="149.6" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="184.3" y1="400" x2="184.3" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="219.1" y1="400" x2="219.1" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="253.9" y1="400" x2="253.9" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="288.7" y1="400" x2="288.7" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="323.5" y1="400" x2="323.5" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="358.3" y1="400" x2="358.3" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="393" y1="400" x2="393" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="427.8" y1="400" x2="427.8" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="462.6" y1="400" x2="462.6" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="380" x2="480" y2="380" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="360" x2="480" y2="360" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="340" x2="480" y2="340" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="320" x2="480" y2="320" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="300" x2="480" y2="300" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="280" x2="480" y2="280" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="260" x2="480" y2="260" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="240" x2="480" y2="240" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="220" x2="480" y2="220" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="200" x2="480" y2="200" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="180" x2="480" y2="180" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="80" y1="400" x2="498" y2="400" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#bagrut-1997-q3-1-f-axis)"/>
+<line x1="80" y1="400" x2="80" y2="162" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#bagrut-1997-q3-1-f-axis)"/>
+<line x1="114.8" y1="396" x2="114.8" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="114.8" y="418" text-anchor="middle">4</text>
+<line x1="149.6" y1="396" x2="149.6" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="149.6" y="418" text-anchor="middle">8</text>
+<line x1="184.3" y1="396" x2="184.3" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="184.3" y="418" text-anchor="middle">12</text>
+<line x1="219.1" y1="396" x2="219.1" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="219.1" y="418" text-anchor="middle">16</text>
+<line x1="253.9" y1="396" x2="253.9" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="253.9" y="418" text-anchor="middle">20</text>
+<line x1="288.7" y1="396" x2="288.7" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="288.7" y="418" text-anchor="middle">24</text>
+<line x1="323.5" y1="396" x2="323.5" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="323.5" y="418" text-anchor="middle">28</text>
+<line x1="358.3" y1="396" x2="358.3" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="358.3" y="418" text-anchor="middle">32</text>
+<line x1="393" y1="396" x2="393" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="393" y="418" text-anchor="middle">36</text>
+<line x1="427.8" y1="396" x2="427.8" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="427.8" y="418" text-anchor="middle">40</text>
+<line x1="462.6" y1="396" x2="462.6" y2="404" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="462.6" y="418" text-anchor="middle">44</text>
+<line x1="76" y1="380" x2="84" y2="380" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="384" text-anchor="end">1</text>
+<line x1="76" y1="360" x2="84" y2="360" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="364" text-anchor="end">2</text>
+<line x1="76" y1="340" x2="84" y2="340" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="344" text-anchor="end">3</text>
+<line x1="76" y1="320" x2="84" y2="320" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="324" text-anchor="end">4</text>
+<line x1="76" y1="300" x2="84" y2="300" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="304" text-anchor="end">5</text>
+<line x1="76" y1="280" x2="84" y2="280" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="284" text-anchor="end">6</text>
+<line x1="76" y1="260" x2="84" y2="260" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="264" text-anchor="end">7</text>
+<line x1="76" y1="240" x2="84" y2="240" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="244" text-anchor="end">8</text>
+<line x1="76" y1="220" x2="84" y2="220" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="224" text-anchor="end">9</text>
+<line x1="76" y1="200" x2="84" y2="200" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="204" text-anchor="end">10</text>
+<line x1="76" y1="180" x2="84" y2="180" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="72" y="184" text-anchor="end">11</text>
+<text class="label" x="496" y="390" text-anchor="end">t (ms)</text>
+<text class="label" x="90" y="174" text-anchor="start">F (N)</text>
+<line x1="97.4" y1="400" x2="97.4" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="114.8" y1="400" x2="114.8" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="132.2" y1="400" x2="132.2" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="149.6" y1="400" x2="149.6" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="167" y1="400" x2="167" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="184.3" y1="400" x2="184.3" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="201.7" y1="400" x2="201.7" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="219.1" y1="400" x2="219.1" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="236.5" y1="400" x2="236.5" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="253.9" y1="400" x2="253.9" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="271.3" y1="400" x2="271.3" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="288.7" y1="400" x2="288.7" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="306.1" y1="400" x2="306.1" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="323.5" y1="400" x2="323.5" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="340.9" y1="400" x2="340.9" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="358.3" y1="400" x2="358.3" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="375.7" y1="400" x2="375.7" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="393" y1="400" x2="393" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="410.4" y1="400" x2="410.4" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="427.8" y1="400" x2="427.8" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="445.2" y1="400" x2="445.2" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="462.6" y1="400" x2="462.6" y2="180" stroke="var(--d-hatch)" stroke-width="0.6" stroke-linecap="round"/>
+<polyline points="80,400 86.4,389.5 92.8,379.1 99.1,368.7 105.5,358.4 111.9,348.2 118.3,338.2 124.6,328.3 131,318.7 137.4,309.2 143.8,300 150.1,291.1 156.5,282.4 162.9,274.1 169.3,266.2 175.7,258.6 182,251.4 188.4,244.6 194.8,238.2 201.2,232.3 207.5,226.8 213.9,221.8 220.3,217.3 226.7,213.3 233,209.8 239.4,206.8 245.8,204.4 252.2,202.5 258.6,201.1 264.9,200.3 271.3,200 277.7,200.3 284.1,201.1 290.4,202.5 296.8,204.4 303.2,206.8 309.6,209.8 315.9,213.3 322.3,217.3 328.7,221.8 335.1,226.8 341.4,232.3 347.8,238.2 354.2,244.6 360.6,251.4 367,258.6 373.3,266.2 379.7,274.1 386.1,282.4 392.5,291.1 398.8,300 405.2,309.2 411.6,318.7 418,328.3 424.3,338.2 430.7,348.2 437.1,358.4 443.5,368.7 449.9,379.1 456.2,389.5 462.6,400" fill="none" stroke="var(--d-body)" stroke-width="2.6" stroke-linejoin="round"/>
+<text class="heb" x="280" y="436" text-anchor="middle" direction="rtl">תרשים ב</text>
+</svg>

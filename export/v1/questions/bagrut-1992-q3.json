@@ -1,0 +1,182 @@
+{
+  "id": "bagrut-1992-q3",
+  "topic": "harmonic",
+  "subtopic": "harm-spring",
+  "position": 11,
+  "source": {
+    "year": 1992,
+    "label": "1992 שאלה 3",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-13",
+    "date": "2026-12-07"
+  },
+  "summary": "מדידת זמן מחזור לפי מספר גלילים: הגרף של ריבוע זמן המחזור ישר, משמעות החיתוכים, וקבוע הקפיץ מהשיפוע.",
+  "concepts": [
+    "ניסוי במתנד קפיץ",
+    "לינאריזציה של גרף",
+    "שגיאת מדידה"
+  ],
+  "authorNote": null,
+  "stem": "תלמיד בודק איך זמן המחזור של תנועה הרמונית תלוי במסה. הוא תולה סל על קפיץ, ומכניס לסל גלילי ברזל, כל אחד במסה $300\\,\\text{g}$. הוא מרים את הסל מעל נקודת שיווי המשקל ומשחרר. בעזרת שעון עצר הוא מודד את הזמן של עשרה מחזורים, ומחשב את זמן המחזור $T$ למספרים שונים של גלילים בסל. הטבלה מראה את התוצאות.",
+  "figure": {
+    "file": "bagrut-1992-q3.svg",
+    "alt": "טבלה: מספר הגלילים מ-1 עד 6, וזמן המחזור T בשניות: 0.63, 0.84, 1.01, 1.13, 1.26, 1.38"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "הסבירו למה התלמיד מדד עשרה מחזורים, למרות שהשעון שלו מודד מאיות שנייה.",
+      "skills": [
+        "understanding"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "כדי להקטין את השגיאה בגלל זמן התגובה",
+      "solution": [
+        {
+          "what": "זמן התגובה",
+          "why": "זמן התגובה של אדם, כשהוא לוחץ על השעון, הוא בערך עשירית שנייה. זה הרבה יותר מהדיוק של השעון",
+          "tex": "\\Delta t \\approx 0.1\\,\\text{s}"
+        },
+        {
+          "what": "מחלקים בעשרה",
+          "why": "אותה שגיאה מתחלקת על עשרה מחזורים, ולכן השגיאה בזמן מחזור אחד קטנה פי עשרה",
+          "tex": "\\Delta T = \\frac{\\Delta t}{10}"
+        }
+      ],
+      "rubric": [
+        "הדיוק של השעון גדול, אבל השגיאה העיקרית היא זמן התגובה של האדם שלוחץ, בערך עשירית שנייה",
+        "השגיאה הזו זהה כשמודדים מחזור אחד וכשמודדים עשרה",
+        "כשמחלקים את הזמן של עשרה מחזורים בעשרה, גם השגיאה מתחלקת בעשרה, והשגיאה היחסית בזמן המחזור קטנה פי עשרה"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "שרטטו גרף של $T^2$ כפונקציה של מספר הגלילים.",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "קו ישר, בשיפוע $\\approx 0.30\\,\\text{s}^2$ לכל גליל",
+      "solution": [
+        {
+          "what": "מחשבים את ריבוע זמן המחזור",
+          "why": "לכל שורה בטבלה",
+          "tex": "T^2 \\approx 0.40,\\quad 0.71,\\quad 1.02,\\quad 1.28,\\quad 1.59,\\quad 1.90\\,\\text{s}^2"
+        },
+        {
+          "what": "הקו",
+          "why": "הנקודות כמעט על קו ישר",
+          "tex": "T^2 \\approx 0.30\\,n + 0.10"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 0 480 280\" direction=\"ltr\" role=\"img\" aria-label=\"גרף ריבוע זמן המחזור כפונקציה של מספר הגלילים: שש נקודות על קו ישר עולה, שלא עובר בראשית אלא חותך את הציר האנכי מעט מעל האפס\">\n<defs>\n<pattern id=\"bagrut-1992-q3-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1992-q3-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1992-q3-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1992-q3-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1992-q3-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1992-q3-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"120\" y1=\"240\" x2=\"120\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"240\" x2=\"170\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"220\" y1=\"240\" x2=\"220\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"240\" x2=\"270\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"320\" y1=\"240\" x2=\"320\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"370\" y1=\"240\" x2=\"370\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"201.9\" x2=\"400\" y2=\"201.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"163.8\" x2=\"400\" y2=\"163.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"125.7\" x2=\"400\" y2=\"125.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"87.6\" x2=\"400\" y2=\"87.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"49.5\" x2=\"400\" y2=\"49.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"240\" x2=\"418\" y2=\"240\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-1992-q3-2-f-axis)\"/>\n<line x1=\"70\" y1=\"240\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-1992-q3-2-f-axis)\"/>\n<line x1=\"120\" y1=\"236\" x2=\"120\" y2=\"244\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"120\" y=\"258\" text-anchor=\"middle\">1</text>\n<line x1=\"170\" y1=\"236\" x2=\"170\" y2=\"244\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"170\" y=\"258\" text-anchor=\"middle\">2</text>\n<line x1=\"220\" y1=\"236\" x2=\"220\" y2=\"244\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"220\" y=\"258\" text-anchor=\"middle\">3</text>\n<line x1=\"270\" y1=\"236\" x2=\"270\" y2=\"244\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"270\" y=\"258\" text-anchor=\"middle\">4</text>\n<line x1=\"320\" y1=\"236\" x2=\"320\" y2=\"244\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"320\" y=\"258\" text-anchor=\"middle\">5</text>\n<line x1=\"370\" y1=\"236\" x2=\"370\" y2=\"244\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"370\" y=\"258\" text-anchor=\"middle\">6</text>\n<line x1=\"66\" y1=\"201.9\" x2=\"74\" y2=\"201.9\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"205.9\" text-anchor=\"end\">0.4</text>\n<line x1=\"66\" y1=\"163.8\" x2=\"74\" y2=\"163.8\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"167.8\" text-anchor=\"end\">0.8</text>\n<line x1=\"66\" y1=\"125.7\" x2=\"74\" y2=\"125.7\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"129.7\" text-anchor=\"end\">1.2</text>\n<line x1=\"66\" y1=\"87.6\" x2=\"74\" y2=\"87.6\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"91.6\" text-anchor=\"end\">1.6</text>\n<line x1=\"66\" y1=\"49.5\" x2=\"74\" y2=\"49.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"53.5\" text-anchor=\"end\">2</text>\n<text class=\"label\" x=\"416\" y=\"230\" text-anchor=\"end\">n</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">T² (s²)</text>\n<polyline points=\"70,230 390,48.2\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<circle cx=\"120\" cy=\"202.2\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"170\" cy=\"172.8\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"220\" cy=\"142.8\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"270\" cy=\"118.4\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"320\" cy=\"88.8\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"370\" cy=\"58.6\" r=\"4\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>",
+          "caption": "הגרף"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "האם הקו עובר בראשית הצירים? אם כן, מה המסקנה? אם לא, איזה גודל פיזיקלי מייצגת כל אחת מנקודות החיתוך של הקו עם הצירים?",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן",
+          "לא"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "לא עובר בראשית: החיתוך עם ציר $T^2$ הוא ריבוע זמן המחזור של הסל הריק, והחיתוך עם ציר $n$ הוא מינוס מסת הסל ביחידות של גליל",
+      "solution": [
+        {
+          "what": "הקשר לפי התיאוריה",
+          "why": "המסה שמתנודדת היא הסל ועוד הגלילים. נסמן את מסת הסל באות אם עם הציון אס",
+          "tex": "T^2 = \\frac{4\\pi^2}{K}\\,(m_s + 0.3\\,n)",
+          "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}}"
+        },
+        {
+          "what": "החיתוך עם הציר האנכי",
+          "why": "כשאין גלילים, נשאר הסל לבד",
+          "tex": "T^2(0) = \\frac{4\\pi^2 m_s}{K}"
+        },
+        {
+          "what": "החיתוך עם ציר הגלילים",
+          "why": "מספר שלילי של גלילים, שהמסה שלהם שווה למסת הסל",
+          "tex": "n_0 = -\\frac{m_s}{0.3}"
+        }
+      ],
+      "rubric": [
+        "הקו לא עובר בראשית, כי גם בלי גלילים הסל מתנודד: המסה שמתנודדת היא הסל ועוד הגלילים",
+        "החיתוך עם ציר ריבוע זמן המחזור הוא ריבוע זמן המחזור של הסל הריק",
+        "החיתוך עם ציר מספר הגלילים הוא מספר שלילי של גלילים, שהמסה שלהם שווה למסת הסל"
+      ],
+      "interaction": {
+        "kind": "yesno",
+        "correct": "no",
+        "ifYes": {
+          "input": "text"
+        },
+        "ifNo": {
+          "input": "text"
+        },
+        "maxWrong": 2,
+        "afterMaxWrong": "הקו לא עובר בראשית: גם בלי גלילים הסל עצמו מתנודד על הקפיץ, ולכן לריבוע זמן המחזור יש ערך גדול מאפס.",
+        "hint": "הסתכלו על הקו שמחברים את הנקודות: מה ריבוע זמן המחזור כשממשיכים את הקו עד אפס גלילים? מה עוד מתנודד על הקפיץ גם בלי גלילים?"
+      },
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "מה הקבוע של הקפיץ?",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 39.70416413759692,
+        "unit": "N/m",
+        "tolerancePct": 3
+      },
+      "finalAnswer": "$K \\approx 39.5\\,\\text{N/m}$",
+      "solution": [
+        {
+          "what": "השיפוע של הגרף",
+          "why": "בכל גליל נוסף ריבוע זמן המחזור גדל באותו שיעור",
+          "tex": "s \\approx \\frac{1.90 - 0.40}{6 - 1} \\approx 0.30\\,\\text{s}^2"
+        },
+        {
+          "what": "משווים לתיאוריה",
+          "why": "לפי הקשר מהסעיף הקודם, השיפוע הוא מה שמכפיל את מספר הגלילים",
+          "tex": "\\frac{4\\pi^2 \\cdot 0.3}{K} = 0.30 \\;\\Rightarrow\\; K \\approx 39.5\\,\\text{N/m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

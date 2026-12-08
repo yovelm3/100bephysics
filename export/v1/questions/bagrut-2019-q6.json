@@ -1,0 +1,249 @@
+{
+  "id": "bagrut-2019-q6",
+  "topic": "gravitation",
+  "subtopic": "grav-law",
+  "position": 32,
+  "source": {
+    "year": 2019,
+    "label": "2019 שאלה 6",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-12",
+    "date": "2026-12-06"
+  },
+  "summary": "אפולו 11: המהירות במסלול הביניים, למה אין שיווי משקל, והשקול של כוחות הכבידה של כדור הארץ והירח לאורך הדרך.",
+  "concepts": [
+    "מהירות במסלול",
+    "החוק הראשון של ניוטון",
+    "אנרגיה במסלול",
+    "שקול כוחות כבידה"
+  ],
+  "authorNote": null,
+  "stem": "ביולי 1969, במשימת אפולו 11, נשלחה חללית אל הירח. בדרך היא נכנסה ל\"מסלול ביניים\" מעגלי סביב כדור הארץ ונעה בו כמו לוויין, ומשם המשיכה לירח. במשימה הזו נחתו בפעם הראשונה בני אדם על הירח. מסת החללית $m$, והגובה של מסלול הביניים מעל פני כדור הארץ $h = 190\\,\\text{km}$. בסעיפים א עד ג רק כדור הארץ משפיע על החללית. נתונים: מסת כדור הארץ $5.98 \\times 10^{24}\\,\\text{kg}$, רדיוס כדור הארץ $6.37 \\times 10^6\\,\\text{m}$.",
+  "figure": {
+    "file": "bagrut-2019-q6.svg",
+    "alt": "למעלה: כדור הארץ, המרכז, נקודה D על הקו לירח, המרחק rE ממרכז כדור הארץ ל-D, והמרחק rM מ-D למרכז הירח. למטה: ארבעה גרפים של שקול כוחות הכבידה כפונקציה של המרחק r ממרכז כדור הארץ. גרף 1: קבוע וחיובי ואז קפיצה לשלילי. גרף 2: יורד מערך חיובי גדול ליד כדור הארץ, חוצה את האפס, ושואף לערך שלילי גדול ליד הירח. גרף 3: קו ישר יורד. גרף 4: יורד מערך חיובי גדול לערך שלילי קטן וקבוע כמעט"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "מה גודל המהירות של החללית במסלול הביניים?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 7797.61142289349,
+        "unit": "m/s",
+        "tolerancePct": 1
+      },
+      "finalAnswer": "$V \\approx 7.80 \\times 10^3\\,\\text{m/s}$",
+      "solution": [
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על החללית: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"bagrut-2019-q6-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2019-q6-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2019-q6-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2019-q6-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2019-q6-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2019-q6-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2019-q6-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2019-q6-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>",
+          "caption": "תרשים הכוחות על החללית"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועל רק כוח הכבידה, ואין כוח נגדו.",
+          "tex": "\\frac{GMm}{r^2} - 0 = m\\frac{V^2}{r}",
+          "eq": "F = \\frac{GMm}{r^2},\\qquad a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה של החללית מצטמצמת. מבודדים את המהירות. רדיוס המסלול הוא הרדיוס ועוד הגובה",
+          "tex": "r = R + h = 6.56 \\times 10^6\\,\\text{m},\\qquad V = \\sqrt{\\frac{GM}{r}} = \\sqrt{\\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24}}{6.56 \\times 10^6}} \\approx 7.80 \\times 10^3\\,\\text{m/s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "תלמידה טוענת שלפי החוק הראשון של ניוטון החללית במסלול הביניים נמצאת במצב התמדה, כי היא נעה במהירות שגודלה קבוע. האם היא צודקת? נמקו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "צודקת",
+          "לא צודקת"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "לא צודקת: הכיוון של המהירות משתנה, ולכן יש כוח שקול",
+      "solution": [
+        {
+          "what": "המהירות היא וקטור",
+          "why": "הגודל שלה קבוע, אבל הכיוון משתנה כל הזמן, ולכן יש תאוצה אל המרכז",
+          "tex": "a_R = \\frac{V^2}{r} \\ne 0"
+        },
+        {
+          "what": "החוק הראשון",
+          "why": "מצב התמדה יש רק כשהמהירות קבועה גם בגודל וגם בכיוון. כאן הכבידה היא כוח שקול שלא אפס",
+          "tex": "\\Sigma F = \\frac{GMm}{r^2} \\ne 0"
+        }
+      ],
+      "rubric": [
+        "המהירות היא וקטור: הגודל שלה קבוע, אבל הכיוון משתנה כל הזמן",
+        "לכן יש תאוצה אל מרכז המסלול, וכוח שקול שאינו אפס, הכבידה",
+        "מצב התמדה לפי החוק הראשון הוא רק מהירות קבועה בגודל ובכיוון, ולכן התלמידה לא צודקת"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג1",
+      "intro": null,
+      "prompt": "אם המסה של החללית במסלול הביניים הייתה גדולה יותר, האם גודל המהירות שלה היה גדל, קטן או לא משתנה? נמקו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גדל",
+          "קטן",
+          "לא משתנה"
+        ],
+        "correct": 2
+      },
+      "finalAnswer": "לא משתנה",
+      "solution": [
+        {
+          "what": "המסה מצטמצמת",
+          "why": "ממשוואת הכוחות בציר הרדיאלי, אחרי חלוקה במסה, המהירות תלויה רק במסת כדור הארץ וברדיוס",
+          "tex": "V = \\sqrt{\\frac{GM_E}{R_E + h}}"
+        }
+      ],
+      "rubric": [
+        "במשוואת הכוחות בציר הרדיאלי המסה של החללית מופיעה בשני האגפים ומצטמצמת",
+        "המהירות תלויה רק במסת כדור הארץ וברדיוס המסלול",
+        "לכן גודל המהירות לא משתנה"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג2",
+      "intro": null,
+      "prompt": "אם המסה של החללית הייתה גדולה יותר, האם האנרגיה המכנית הכוללת שלה הייתה גדלה, קטנה או לא משתנה? שימו לב לסימן של האנרגיה.",
+      "skills": [
+        "principle",
+        "signs"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גדלה",
+          "קטנה",
+          "לא משתנה"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "קטנה, כלומר נעשית שלילית יותר",
+      "solution": [
+        {
+          "what": "האנרגיה הכוללת במסלול",
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). לכן האנרגיה הכוללת במסלול שלילית, ופרופורציונית למסה",
+          "tex": "E = -\\frac{GMm}{2r}",
+          "eq": "E_k = \\frac{GMm}{2r},\\qquad E = -\\frac{GMm}{2r}"
+        },
+        {
+          "what": "מסה גדולה יותר",
+          "why": "הגודל של מספר שלילי גדל, ולכן המספר עצמו קטן",
+          "tex": "m\\uparrow \\;\\Rightarrow\\; E\\downarrow"
+        }
+      ],
+      "rubric": [
+        "כשהאנרגיה הפוטנציאלית אפס באינסוף, האנרגיה הכוללת במסלול מעגלי שלילית ופרופורציונית למסה",
+        "מסה גדולה יותר נותנת מספר שלילי גדול יותר בגודלו",
+        "לכן האנרגיה הכוללת קטנה, כלומר נעשית שלילית יותר"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": "החללית המשיכה ממסלול הביניים למסלול סביב הירח, לאורך הקו שמחבר את מרכז כדור הארץ למרכז הירח. הנקודה $D$ נמצאת על הקו הזה (ראו תרשים). בסעיפים ד ו-ה רק כדור הארץ והירח משפיעים על החללית.",
+      "prompt": "מה השקול של כוחות הכבידה על החללית בנקודה $D$, $\\Sigma F_G$, בעזרת $M_E$, $M_M$, $r_E$, $r_M$, $G$ ו-$m$? הכיוון החיובי הוא לכיוון כדור הארץ.",
+      "skills": [
+        "fbd",
+        "signs"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$\\frac{GM_E m}{r_E^2} - \\frac{GM_M m}{r_M^2}$",
+          "$\\frac{GM_E m}{r_E^2} + \\frac{GM_M m}{r_M^2}$",
+          "$\\frac{GM_M m}{r_M^2} - \\frac{GM_E m}{r_E^2}$",
+          "$\\frac{G(M_E - M_M)\\,m}{(r_E + r_M)^2}$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "$\\Sigma F_G = \\frac{GM_E m}{r_E^2} - \\frac{GM_M m}{r_M^2}$",
+      "solution": [
+        {
+          "what": "שני כוחות בכיוונים הפוכים",
+          "why": "כדור הארץ מושך את החללית אליו, בכיוון החיובי. הירח מושך אותה אליו, בכיוון ההפוך",
+          "tex": "\\Sigma F_G = \\frac{GM_E m}{r_E^2} - \\frac{GM_M m}{r_M^2}",
+          "eq": "F = \\frac{GMm}{r^2}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "לפניכם ארבעה גרפים מקורבים של השקול $\\Sigma F_G$ כפונקציה של המרחק $r$ של החללית ממרכז כדור הארץ. איזה גרף מתאר נכון את השקול בדרך ממסלול הביניים לירח?",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "גרף 2",
+      "solution": [
+        {
+          "what": "ליד כדור הארץ",
+          "why": "הכוח של כדור הארץ גדול מאוד, והשקול חיובי וגדול",
+          "tex": "\\Sigma F_G \\gg 0"
+        },
+        {
+          "what": "ליד הירח",
+          "why": "הכוח של הירח גובר, והשקול שלילי וגדל בגודלו",
+          "tex": "\\Sigma F_G \\ll 0"
+        },
+        {
+          "what": "באמצע",
+          "why": "השקול משתנה ברציפות, וחוצה את האפס בנקודה אחת",
+          "tex": "\\Sigma F_G(r_0) = 0"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

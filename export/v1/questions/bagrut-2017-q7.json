@@ -1,0 +1,238 @@
+{
+  "id": "bagrut-2017-q7",
+  "topic": "harmonic",
+  "subtopic": "harm-spring",
+  "position": 18,
+  "source": {
+    "year": 2017,
+    "label": "2017 שאלה 7",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 2,
+  "verification": {
+    "batch": "batch-13",
+    "date": "2026-12-07"
+  },
+  "summary": "קרונית על קפיץ: למה התאוצה משתנה, רבע מחזור, הכיוונים של המהירות והתאוצה, והמהירות המרבית.",
+  "concepts": [
+    "מתנד קפיץ",
+    "רבע מחזור",
+    "כיווני מהירות ותאוצה"
+  ],
+  "authorNote": null,
+  "stem": "קרונית עומדת על משטח אופקי בנקודה $O$. קפיץ אופקי רפוי קשור בקצה אחד לקרונית ובקצה השני לנקודה קבועה. מסת הקרונית $1.2\\,\\text{kg}$, וקבוע הקפיץ $30\\,\\text{N/m}$. מסת הקפיץ זניחה. מזיזים את הקרונית מ-$O$ לנקודה $A$, כך שהקפיץ נמתח $10\\,\\text{cm}$, ומשחררים ממנוחה. מזניחים את החיכוך.",
+  "figure": {
+    "file": "bagrut-2017-q7.svg",
+    "alt": "קרונית על משטח אופקי, קשורה לקפיץ אופקי שקצהו השני מחובר לקיר. נקודת שיווי המשקל O, הנקודה A 10 סנטימטר מימין, והנקודה B משמאל"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "איזו תנועה עושה הקרונית בדרך מ-$A$ ל-$O$: במהירות קבועה, בתאוצה קבועה, או בתאוצה שמשתנה? הסבירו.",
+      "skills": [
+        "principle",
+        "fbd"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "במהירות קבועה",
+          "בתאוצה קבועה",
+          "בתאוצה שמשתנה"
+        ],
+        "correct": 2
+      },
+      "finalAnswer": "בתאוצה שמשתנה: התאוצה קטנה ככל שמתקרבים ל-$O$",
+      "solution": [
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הקרונית: כוח הקפיץ אל הנקודה O, הכוח הנורמלי כלפי מעלה וכוח הכובד כלפי מטה\">\n<defs>\n<pattern id=\"bagrut-2017-q7-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2017-q7-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2017-q7-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2017-q7-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2017-q7-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2017-q7-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"144\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2017-q7-2-f-force)\"/>\n<text class=\"force\" x=\"126\" y=\"156\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">sp</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"70\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2017-q7-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"58\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"230\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2017-q7-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"254\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>",
+          "caption": "תרשים הכוחות על הקרונית בדרך"
+        },
+        {
+          "explain": "ציר איקס לאורך המשטח. בחרנו כיוון חיובי מ-O אל A, הכיוון שבו נמתח הקפיץ. ראשית הציר בנקודה O, נקודת שיווי המשקל, שבה הקפיץ רפוי. בציר האנכי בחרנו כיוון חיובי כלפי מעלה."
+        },
+        {
+          "what": "משוואת כוחות בציר האנכי",
+          "why": "החוק הראשון של ניוטון: אין תנועה אנכית. הכוח הנורמלי בכיוון החיובי, והכובד נגדו",
+          "tex": "N - mg = 0"
+        },
+        {
+          "what": "משוואת כוחות בציר איקס",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי אין כוח, ולכן המשוואה נראית כך: כוח הקפיץ פועל נגד הכיוון החיובי, אל O. הוא פרופורציוני למתיחה, והמתיחה קטנה ככל שהקרונית מתקרבת ל-O",
+          "tex": "0 - Kx = ma",
+          "eq": "F_{sp} = K\\Delta\\ell"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "התאוצה משתנה יחד עם ההעתק",
+          "tex": "a = -\\frac{K}{m}\\,x",
+          "eq": "a = -\\omega^2 x"
+        }
+      ],
+      "rubric": [
+        "הכוח השקול על הקרונית הוא כוח הקפיץ, כי הכוח הנורמלי והכובד מאזנים זה את זה",
+        "כוח הקפיץ פרופורציוני למתיחה, והמתיחה קטנה ככל שהקרונית מתקרבת ל-O",
+        "לפי החוק השני של ניוטון התאוצה היא הכוח חלקי המסה, ולכן גם היא קטנה: תנועה בתאוצה שמשתנה"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "כמה זמן עובר מהשחרור ב-$A$ עד שהקרונית עוברת בפעם הראשונה ב-$O$?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.3141592653589793,
+        "unit": "s",
+        "tolerancePct": 1
+      },
+      "finalAnswer": "$\\approx 0.314\\,\\text{s}$",
+      "solution": [
+        {
+          "what": "המהירות הזוויתית",
+          "why": "של מסה על קפיץ",
+          "tex": "\\omega = \\sqrt{\\frac{30}{1.2}} = 5\\,\\text{rad/s}",
+          "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}},\\qquad \\omega = \\frac{2\\pi}{T}"
+        },
+        {
+          "what": "רבע מחזור",
+          "why": "מהקצה לנקודת שיווי המשקל",
+          "tex": "t = \\frac{T}{4} = \\frac{\\pi}{2 \\cdot 5} \\approx 0.314\\,\\text{s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": "אחרי $O$ הקרונית ממשיכה לנוע עד שהיא נעצרת לרגע בנקודה $B$, ואז מתחילה לנוע שוב אל $O$.",
+      "prompt": "מה הכיוון של המהירות שלה ומה הכיוון של התאוצה שלה (אל $B$ או אל $O$) בדרך מ-$B$ אל $O$? נמקו את שתי התשובות.",
+      "skills": [
+        "principle",
+        "signs"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "המהירות אל $O$, והתאוצה אל $O$",
+          "המהירות אל $O$, והתאוצה אל $B$",
+          "המהירות אל $B$, והתאוצה אל $O$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "שתיהן אל $O$, והקרונית מאיצה",
+      "solution": [
+        {
+          "what": "המהירות",
+          "why": "הקרונית נעה מהנקודה האחת אל השנייה, ולכן המהירות בכיוון התנועה",
+          "tex": "\\vec V \\to O"
+        },
+        {
+          "what": "התאוצה",
+          "why": "הקפיץ מכווץ, ודוחף את הקרונית תמיד אל נקודת שיווי המשקל",
+          "tex": "\\vec a \\to O"
+        }
+      ],
+      "rubric": [
+        "הקרונית נעה מ-B אל O, ולכן המהירות שלה אל O",
+        "בין B ל-O הקפיץ מכווץ, ודוחף את הקרונית אל נקודת שיווי המשקל O",
+        "לפי החוק השני של ניוטון התאוצה בכיוון הכוח השקול, ולכן גם היא אל O, והקרונית מאיצה"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "מה גודל המהירות ומה גודל התאוצה של הקרונית ברגע שהיא עוברת ב-$O$?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "V",
+            "value": 0.5,
+            "unit": "m/s",
+            "tolerancePct": null
+          },
+          {
+            "label": "a",
+            "value": 0,
+            "unit": "m/s^2",
+            "tolerancePct": null
+          }
+        ]
+      },
+      "finalAnswer": "$V = 0.5\\,\\text{m/s}$ ו-$a = 0$",
+      "solution": [
+        {
+          "what": "בנקודה הזו הקפיץ רפוי",
+          "why": "החוק השני של ניוטון: ב-O הקפיץ רפוי ואין כוח אופקי, ולכן הכוח השקול אפס, וגם התאוצה",
+          "tex": "\\Sigma F = 0 \\;\\Rightarrow\\; a = 0"
+        },
+        {
+          "what": "המהירות המרבית",
+          "why": "היא בנקודת שיווי המשקל",
+          "tex": "V = 0.1 \\cdot 5 = 0.5\\,\\text{m/s}",
+          "eq": "v_{\\max} = A\\omega"
+        },
+        {
+          "what": "בדיקה באנרגיה",
+          "why": "האנרגיה המכנית נשמרת: אין חיכוך והקפיץ כוח משמר. האנרגיה של הקפיץ אפס ב-O, שם הוא רפוי. האנרגיה של הקפיץ המתוח הופכת לאנרגיה קינטית",
+          "tex": "\\tfrac{1}{2} \\cdot 30 \\cdot 0.1^2 = \\tfrac{1}{2} \\cdot 1.2\\,V^2 \\;\\Rightarrow\\; V = 0.5\\,\\text{m/s}",
+          "eq": "U_{sp} = \\tfrac{1}{2}K(\\Delta\\ell)^2",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "האם יכול להיות שבנקודה מסוימת המהירות של הקרונית אפס, אבל התאוצה שלה לא אפס? הסבירו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן",
+          "לא"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "כן: בנקודות $A$ ו-$B$",
+      "solution": [
+        {
+          "what": "בקצוות",
+          "why": "בקצה התנועה הקרונית עוצרת לרגע, אבל הקפיץ מתוח או מכווץ הכי הרבה, ולכן התאוצה שם הגדולה ביותר",
+          "tex": "V = 0,\\qquad |a| = \\omega^2 A = 25 \\cdot 0.1 = 2.5\\,\\text{m/s}^2",
+          "eq": "a = -\\omega^2 x"
+        }
+      ],
+      "rubric": [
+        "כן, בקצוות התנועה, בנקודות A ו-B",
+        "שם הקרונית עוצרת לרגע, ולכן המהירות אפס",
+        "אבל שם הקפיץ מתוח או מכווץ הכי הרבה, ולכן הכוח השקול והתאוצה הגדולים ביותר, לא אפס"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

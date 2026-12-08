@@ -1,0 +1,223 @@
+{
+  "id": "bagrut-1992-q5",
+  "topic": "gravitation",
+  "subtopic": "grav-orbits",
+  "position": 13,
+  "source": {
+    "year": 1992,
+    "label": "1992 שאלה 5",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-12",
+    "date": "2026-12-06"
+  },
+  "summary": "לוויינים: מה קורה לאנרגיות כשיורדים למסלול נמוך, מה מראים מאזניים בשיגור ובמסלול, וכל כמה זמן לוויין חוזר מעל אותה נקודה.",
+  "concepts": [
+    "אנרגיה של לוויין",
+    "משקל מדומה בשיגור",
+    "חוסר משקל במסלול",
+    "מהירות זוויתית יחסית"
+  ],
+  "authorNote": null,
+  "stem": "השאלה עוסקת בלוויינים שנעים סביב כדור הארץ.",
+  "figure": null,
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א1",
+      "intro": null,
+      "prompt": "לוויין עובר ממסלול מעגלי גבוה למסלול מעגלי נמוך סביב כדור הארץ. האם האנרגיה הקינטית שלו קטנה, גדלה או לא השתנתה? נמקו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "קטנה",
+          "גדלה",
+          "לא השתנתה"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "גדלה",
+      "solution": [
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הלוויין: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"bagrut-1992-q5-1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1992-q5-1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1992-q5-1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1992-q5-1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1992-q5-1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1992-q5-1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q5-1-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1992-q5-1-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>",
+          "caption": "תרשים הכוחות על הלוויין"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועל רק כוח הכבידה, ואין כוח נגדו.",
+          "tex": "\\frac{GMm}{r^2} - 0 = m\\frac{V^2}{r}",
+          "eq": "F = \\frac{GMm}{r^2},\\qquad a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "האנרגיה הקינטית",
+          "why": "כופלים את שני האגפים ברדיוס ובחצי",
+          "tex": "E_k = \\tfrac{1}{2}mv^2 = \\frac{GMm}{2r}",
+          "eq": "E_k = \\tfrac{1}{2}mv^2"
+        },
+        {
+          "what": "מסקנה",
+          "why": "האנרגיה הקינטית הפוכה לרדיוס. רדיוס קטן יותר נותן אנרגיה קינטית גדולה יותר",
+          "tex": "r\\downarrow \\;\\Rightarrow\\; E_k\\uparrow"
+        }
+      ],
+      "rubric": [
+        "ממשוואת הכוחות בציר הרדיאלי, האנרגיה הקינטית של לוויין במסלול מעגלי הפוכה לרדיוס",
+        "במסלול נמוך הרדיוס קטן יותר",
+        "לכן האנרגיה הקינטית גדלה"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "א2",
+      "intro": null,
+      "prompt": "האם האנרגיה הכוללת של הלוויין קטנה, גדלה או לא השתנתה? נמקו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "קטנה",
+          "גדלה",
+          "לא השתנתה"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "קטנה",
+      "solution": [
+        {
+          "what": "האנרגיה הכוללת",
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). מחברים את האנרגיה הקינטית ואת הפוטנציאלית. התוצאה שלילית, ובמסלול נמוך היא שלילית יותר, כלומר קטנה יותר",
+          "tex": "E = \\frac{GMm}{2r} - \\frac{GMm}{r} = -\\frac{GMm}{2r}",
+          "eq": "U_G = -\\frac{GMm}{r}"
+        }
+      ],
+      "rubric": [
+        "האנרגיה הכוללת של לוויין במסלול מעגלי היא מינוס חצי מגודל האנרגיה הפוטנציאלית, כשהאנרגיה הפוטנציאלית אפס באינסוף",
+        "במסלול נמוך היא שלילית יותר",
+        "לכן האנרגיה הכוללת קטנה"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב1",
+      "intro": "שוקלים גוף בתוך לוויין בעזרת מאזני קפיץ. כשהלוויין על הקרקע, המאזניים מראים $10\\,\\text{N}$.",
+      "prompt": "מה המאזניים מראים בזמן השיגור, כשתאוצת הלוויין $40\\,\\text{m/s}^2$ כלפי מעלה? הסבירו.",
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 50,
+        "unit": "N",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$50\\,\\text{N}$",
+      "solution": [
+        {
+          "explain": "המאזניים מראים את הכוח הנורמלי שהם מפעילים על הגוף. בחרנו כיוון חיובי כלפי מעלה, כיוון התאוצה."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף בזמן השיגור: הכוח הנורמלי של המאזניים כלפי מעלה, גדול פי חמישה מכוח הכובד כלפי מטה. הכיוון החיובי כלפי מעלה\">\n<defs>\n<pattern id=\"bagrut-1992-q5-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1992-q5-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1992-q5-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1992-q5-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1992-q5-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1992-q5-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"56\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q5-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"44\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"188\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q5-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"212\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1992-q5-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>",
+          "caption": "תרשים הכוחות על הגוף בזמן השיגור"
+        },
+        {
+          "what": "מסת הגוף",
+          "why": "על הקרקע המאזניים מראים את המשקל",
+          "tex": "m = \\frac{10}{10} = 1\\,\\text{kg}",
+          "eq": "F = mg"
+        },
+        {
+          "what": "משוואת כוחות",
+          "why": "החוק השני של ניוטון: הגוף מאיץ יחד עם הלוויין. בכיוון החיובי הכוח הנורמלי, ונגדו הכובד. בזמן השיגור הלוויין עוד ליד פני כדור הארץ",
+          "tex": "N - mg = ma \\;\\Rightarrow\\; N = 1 \\cdot (10 + 40) = 50\\,\\text{N}",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        }
+      ],
+      "rubric": [
+        "המאזניים מראים את הכוח הנורמלי שהם מפעילים על הגוף. על הקרקע זה המשקל, ולכן המסה קילוגרם אחד",
+        "בזמן השיגור הגוף מאיץ כלפי מעלה, ולפי החוק השני של ניוטון הכוח הנורמלי גדול מהכובד",
+        "הכוח הנורמלי הוא המסה כפול סכום תאוצת הכובד ותאוצת הלוויין, כלומר 50 ניוטון"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב2",
+      "intro": null,
+      "prompt": "מה מראים המאזניים כשהלוויין נע במסלול סביב כדור הארץ, אחרי שמנועי השיגור כבו? הסבירו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0,
+        "unit": "N",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$0$",
+      "solution": [
+        {
+          "what": "נפילה חופשית",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל). הלוויין והגוף נעים יחד, ורק הכבידה פועלת על הלוויין, ולכן התאוצה של שניהם היא תאוצת הכבידה. בכיוון החיובי הכבידה, ונגדו הכוח הנורמלי של המאזניים",
+          "tex": "mg^* - N = mg^* \\;\\Rightarrow\\; N = 0",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        }
+      ],
+      "rubric": [
+        "אחרי שהמנועים כבו רק הכבידה פועלת על הלוויין, ולכן הוא בנפילה חופשית",
+        "הגוף נע יחד עם הלוויין ולכן יש לו אותה תאוצה, תאוצת הכבידה",
+        "לפי החוק השני של ניוטון הכבידה לבדה נותנת לגוף את התאוצה הזאת, ולכן המאזניים לא דוחפים אותו ומראים אפס"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "לוויין נע מעל קו המשווה, באותו כיוון שבו כדור הארץ מסתובב סביב הציר שלו. זמן המחזור של הלוויין $12$ שעות. כל כמה זמן הלוויין עובר מעל נקודת תצפית מסוימת על הקרקע? הסבירו.",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 24,
+        "unit": "h",
+        "tolerancePct": null
+      },
+      "finalAnswer": "כל $24$ שעות",
+      "solution": [
+        {
+          "what": "המהירות הזוויתית היחסית",
+          "why": "הלוויין מסתובב מהר יותר מכדור הארץ. ביחס לנקודה על הקרקע הוא מתקדם בהפרש המהירויות הזוויתיות",
+          "tex": "\\Delta\\omega = \\frac{2\\pi}{12} - \\frac{2\\pi}{24} = \\frac{2\\pi}{24}\\,\\text{rad/h}",
+          "eq": "\\omega = \\frac{2\\pi}{T}"
+        },
+        {
+          "what": "הזמן בין מעברים",
+          "why": "הלוויין עובר מעל הנקודה פעם אחת בכל סיבוב יחסי שלם",
+          "tex": "t = \\frac{2\\pi}{2\\pi/24} = 24\\,\\text{h}"
+        }
+      ],
+      "rubric": [
+        "הלוויין מסתובב באותו כיוון כמו כדור הארץ, ומהר יותר",
+        "ביחס לנקודה על הקרקע הוא מתקדם בהפרש המהירויות הזוויתיות, שהוא סיבוב אחד ב-24 שעות",
+        "לכן הוא עובר מעל הנקודה כל 24 שעות"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

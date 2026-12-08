@@ -1,0 +1,178 @@
+{
+  "id": "bagrut-1994-q5",
+  "topic": "gravitation",
+  "subtopic": "grav-energy",
+  "position": 14,
+  "source": {
+    "year": 1994,
+    "label": "1994 שאלה 5",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 4,
+  "verification": {
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
+  "summary": "נפילה מגובה ששווה לרדיוס הכוכב: התאוצה משתנה פי ארבעה, הזמן נמצא בין שני גבולות, והמהירות מאנרגיה.",
+  "concepts": [
+    "תאוצת הכבידה במרחק",
+    "הערכה בגבולות",
+    "אנרגיה בשדה כבידה"
+  ],
+  "authorNote": null,
+  "stem": "לכוכב לכת דמיוני אין אטמוספרה. הרדיוס שלו $R = 10^7\\,\\text{m}$, ותאוצת הנפילה החופשית על פניו $10\\,\\text{m/s}^2$. משחררים גוף ממנוחה בנקודה $A$, שגבוהה $R$ מעל פני הכוכב, כלומר בגובה ששווה לרדיוס.",
+  "figure": null,
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א1",
+      "intro": null,
+      "prompt": "מה תאוצת הנפילה החופשית בנקודה $A$?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 2.5,
+        "unit": "m/s^2",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$2.5\\,\\text{m/s}^2$",
+      "solution": [
+        {
+          "what": "התאוצה הפוכה לריבוע המרחק",
+          "why": "הנקודה נמצאת במרחק של שני רדיוסים מהמרכז",
+          "tex": "g_A = \\frac{GM}{(2R)^2} = \\frac{1}{4} \\cdot \\frac{GM}{R^2} = \\frac{10}{4} = 2.5\\,\\text{m/s}^2",
+          "eq": "g^* = \\frac{GM}{r^2}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "א2",
+      "intro": null,
+      "prompt": "שרטטו גרף מקורב של תאוצת הנפילה החופשית כפונקציה של המרחק של הגוף ממרכז הכוכב, בדרך מ-$A$ עד פני הכוכב. כתבו על אילו תכונות מתמטיות הוא מבוסס.",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "עקומה יורדת, הפוכה לריבוע המרחק: $10$ ב-$R$ ו-$2.5$ ב-$2R$",
+      "solution": [
+        {
+          "what": "הקשר",
+          "why": "מכפלת הקבוע במסה שווה לתאוצת הכובד על הפנים כפול ריבוע הרדיוס",
+          "tex": "g(r) = \\frac{GM}{r^2} = \\frac{gR^2}{r^2}",
+          "eq": "g^* = \\frac{GM}{r^2}"
+        },
+        {
+          "what": "צורת הגרף",
+          "why": "התאוצה הפוכה לריבוע המרחק. העקומה יורדת ומתמתנת, מעשרה בפני הכוכב לשניים וחצי בנקודה ההתחלתית",
+          "tex": "g \\propto \\frac{1}{r^2}"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 0 480 270\" direction=\"ltr\" role=\"img\" aria-label=\"גרף תאוצת הנפילה כפונקציה של המרחק מהמרכז: עקומה יורדת מעשרה מטר לשנייה בריבוע ברדיוס אחד, לשניים וחצי בשני רדיוסים\">\n<defs>\n<pattern id=\"bagrut-1994-q5-1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1994-q5-1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1994-q5-1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1994-q5-1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1994-q5-1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1994-q5-1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"220\" y1=\"230\" x2=\"220\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"295\" y1=\"230\" x2=\"295\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"370\" y1=\"230\" x2=\"370\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"186.8\" x2=\"400\" y2=\"186.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"143.6\" x2=\"400\" y2=\"143.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"100.5\" x2=\"400\" y2=\"100.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"57.3\" x2=\"400\" y2=\"57.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"230\" x2=\"418\" y2=\"230\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-1994-q5-1-f-axis)\"/>\n<line x1=\"70\" y1=\"230\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-1994-q5-1-f-axis)\"/>\n<line x1=\"220\" y1=\"226\" x2=\"220\" y2=\"234\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"220\" y=\"248\" text-anchor=\"middle\">R</text>\n<line x1=\"295\" y1=\"226\" x2=\"295\" y2=\"234\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"295\" y=\"248\" text-anchor=\"middle\">1.5R</text>\n<line x1=\"370\" y1=\"226\" x2=\"370\" y2=\"234\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"370\" y=\"248\" text-anchor=\"middle\">2R</text>\n<line x1=\"66\" y1=\"186.8\" x2=\"74\" y2=\"186.8\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"190.8\" text-anchor=\"end\">2.5</text>\n<line x1=\"66\" y1=\"143.6\" x2=\"74\" y2=\"143.6\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"147.6\" text-anchor=\"end\">5</text>\n<line x1=\"66\" y1=\"100.5\" x2=\"74\" y2=\"100.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"104.5\" text-anchor=\"end\">7.5</text>\n<line x1=\"66\" y1=\"57.3\" x2=\"74\" y2=\"57.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"61.3\" text-anchor=\"end\">10</text>\n<text class=\"label\" x=\"416\" y=\"220\" text-anchor=\"end\">r</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">g (m/s²)</text>\n<polyline points=\"220,57.3 222.5,62.9 225,68.2 227.5,73.3 230,78.2 232.5,82.8 235,87.3 237.5,91.5 240,95.5 242.5,99.4 245,103.1 247.5,106.6 250,110.1 252.5,113.3 255,116.4 257.5,119.5 260,122.3 262.5,125.1 265,127.8 267.5,130.4 270,132.8 272.5,135.2 275,137.5 277.5,139.7 280,141.9 282.5,143.9 285,145.9 287.5,147.8 290,149.7 292.5,151.5 295,153.2 297.5,154.9 300,156.5 302.5,158.1 305,159.6 307.5,161.1 310,162.5 312.5,163.9 315,165.3 317.5,166.6 320,167.8 322.5,169 325,170.2 327.5,171.4 330,172.5 332.5,173.6 335,174.7 337.5,175.7 340,176.7 342.5,177.7 345,178.6 347.5,179.5 350,180.4 352.5,181.3 355,182.2 357.5,183 360,183.8 362.5,184.6 365,185.3 367.5,186.1 370,186.8\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<line x1=\"220\" y1=\"57.3\" x2=\"220\" y2=\"230\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"3 3\" stroke-linecap=\"round\"/>\n<line x1=\"370\" y1=\"186.8\" x2=\"370\" y2=\"230\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"3 3\" stroke-linecap=\"round\"/>\n</svg>",
+          "caption": "גרף התאוצה כפונקציה של המרחק"
+        }
+      ],
+      "rubric": [
+        "תאוצת הנפילה הפוכה לריבוע המרחק ממרכז הכוכב",
+        "בפני הכוכב היא עשרה, ובנקודה A, במרחק כפול, היא רבע מזה",
+        "הגרף עקומה יורדת שמתמתנת, ולא קו ישר"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "א3",
+      "intro": null,
+      "prompt": "העריכו את זמן הנפילה מהשחרור עד הפגיעה בפני הכוכב, בעזרת גבול עליון וגבול תחתון. מה הגבול התחתון?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 1414.213562373095,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\approx 1414\\,\\text{s}$",
+      "solution": [
+        {
+          "what": "הגבול התחתון",
+          "why": "בחרנו כיוון חיובי כלפי מעלה, וראשית הציר בפני הכוכב. אם כל הדרך הייתה בתאוצה הגדולה ביותר, הגוף היה מגיע מהר יותר מבמציאות. הגוף מתחיל ממנוחה בגובה ששווה לרדיוס, והתאוצה שלילית כי היא כלפי מטה",
+          "tex": "0 = R + 0 - \\tfrac{1}{2} \\cdot 10\\,t^2 \\;\\Rightarrow\\; t_{\\min} = \\sqrt{\\frac{2 \\cdot 10^7}{10}} \\approx 1414\\,\\text{s}",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "א4",
+      "intro": null,
+      "prompt": "מה הגבול העליון?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 2828.42712474619,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\approx 2828\\,\\text{s}$",
+      "solution": [
+        {
+          "what": "הגבול העליון",
+          "why": "כיוון חיובי כלפי מעלה, כמו בסעיף הקודם. אם כל הדרך הייתה בתאוצה הקטנה ביותר, הגוף היה מגיע לאט יותר מבמציאות",
+          "tex": "0 = R + 0 - \\tfrac{1}{2} \\cdot 2.5\\,t^2 \\;\\Rightarrow\\; t_{\\max} = \\sqrt{\\frac{2 \\cdot 10^7}{2.5}} \\approx 2828\\,\\text{s}",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "באיזו מהירות הגוף פוגע בפני הכוכב?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 10000,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$10^4\\,\\text{m/s}$",
+      "solution": [
+        {
+          "what": "שימור אנרגיה בשדה כבידה",
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). האנרגיה המכנית נשמרת: אין אטמוספרה, והכבידה, שהיא כוח משמר, היא הכוח היחיד. הגוף מתחיל ממנוחה במרחק של שני רדיוסים. המסה של הגוף מצטמצמת. מכפלת הקבוע במסה שווה לתאוצה על הפנים כפול ריבוע הרדיוס",
+          "tex": "0 - \\frac{GMm}{2R} = \\tfrac{1}{2}m\\,V^2 - \\frac{GMm}{R} \\;\\Rightarrow\\; V^2 = \\frac{GM}{R} = gR",
+          "eq": "U_G = -\\frac{GMm}{r}"
+        },
+        {
+          "what": "המהירות",
+          "why": "מציבים ומוציאים שורש",
+          "tex": "V = \\sqrt{10 \\cdot 10^7} = 10^4\\,\\text{m/s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

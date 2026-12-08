@@ -1,0 +1,150 @@
+{
+  "id": "bagrut-1996-q4",
+  "topic": "momentum",
+  "subtopic": "mom-collisions",
+  "position": 13,
+  "source": {
+    "year": 1996,
+    "label": "1996 שאלה 4",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 4,
+  "verification": {
+    "batch": "batch-08",
+    "date": "2026-12-02"
+  },
+  "summary": "קליע שעובר דרך לוח שמתנודד על קפיץ ועוצר אותו: הקשר בין הפרש מהירויות הקליע למשרעת, ולמה אפשר לעצור רק בשיווי משקל.",
+  "concepts": [
+    "שיווי משקל של קפיץ",
+    "תנודה הרמונית",
+    "שימור תנע",
+    "עצירה קבועה"
+  ],
+  "authorNote": null,
+  "stem": "קפיץ קל, שקבוע הקפיץ שלו $K$, תלוי מהתקרה. לקצה התחתון שלו מחובר לוח עץ אופקי שמסתו $M$. במצב שיווי משקל הקפיץ ארוך ב-$d$ מהאורך הרפוי שלו.",
+  "figure": {
+    "file": "bagrut-1996-q4.svg",
+    "alt": "קפיץ תלוי מהתקרה, ובקצהו לוח עץ אופקי במסה M. קליע במסה m נע אנכית כלפי מעלה במהירות v, חודר דרך הלוח ויוצא במהירות u"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "כתבו את $d$ בעזרת $M$ ו-$K$.",
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$d = \\frac{Mg}{K}$",
+          "$d = \\frac{K}{Mg}$",
+          "$d = \\frac{2Mg}{K}$",
+          "$d = \\sqrt{\\frac{M}{K}}$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "$d = \\frac{Mg}{K}$",
+      "solution": [
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הלוח: כוח הקפיץ כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי כלפי מעלה\">\n<defs>\n<pattern id=\"bagrut-1996-q4-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1996-q4-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1996-q4-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1996-q4-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1996-q4-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1996-q4-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"70\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1996-q4-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"58\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">sp</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"230\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1996-q4-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"254\" text-anchor=\"middle\">Mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1996-q4-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>",
+          "caption": "תרשים הכוחות על הלוח"
+        },
+        {
+          "what": "משוואת כוחות",
+          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. בשיווי משקל התאוצה אפס. הכיוון החיובי כלפי מעלה, ולא נקבע בשאלה",
+          "tex": "F_{sp} - Mg = 0",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מציבים את כוח הקפיץ",
+          "why": "ההתארכות היא המרחק שנשאל עליו",
+          "tex": "K d = Mg \\;\\Rightarrow\\; d = \\frac{Mg}{K}",
+          "eq": "F_{sp} = K\\Delta\\ell"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "מושכים את הלוח מטה מרחק $A$ ממצב שיווי המשקל ומשחררים אותו, והוא מתנודד. ברגע שהלוח עובר בנקודת שיווי המשקל בדרכו מטה, פוגע בו קליע שמסתו $m$ ונע אנכית כלפי מעלה במהירות $V$. הקליע עובר דרך הלוח ויוצא ממנו במהירות $u$, והלוח נעצר ונשאר במנוחה בנקודת שיווי המשקל. ההתנגשות קצרה מאוד, ומסת הלוח לא משתנה. מה ההפרש בין גדלי המהירויות של הקליע, $V - u$, בעזרת $M$, $K$, $m$ ו-$A$?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$V - u = \\frac{A}{m}\\sqrt{MK}$",
+          "$V - u = \\frac{A}{m}\\sqrt{\\frac{K}{M}}$",
+          "$V - u = \\frac{MA}{m}\\cdot\\frac{K}{M}$",
+          "$V - u = A\\sqrt{\\frac{K}{m}}$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "$V - u = \\frac{A}{m}\\sqrt{MK}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה (כמו בסעיף א)."
+        },
+        {
+          "what": "מהירות הלוח בשיווי משקל",
+          "why": "הלוח עושה תנודה הרמונית במשרעת שנשאלה. בנקודת שיווי המשקל המהירות שלו מרבית",
+          "tex": "V = \\omega A = A\\sqrt{\\frac{K}{M}}",
+          "eq": "v_{\\max} = \\omega A,\\qquad \\omega = \\sqrt{\\frac{K}{m}}"
+        },
+        {
+          "what": "שימור תנע בהתנגשות",
+          "why": "שימור תנע: בזמן הקצר של ההתנגשות הכוח החיצוני השקול זניח. ההתנגשות קצרה מאוד, ולכן אפשר להזניח את הכובד ואת כוח הקפיץ בזמנה. הכיוון החיובי כלפי מעלה. הלוח יורד לפני ההתנגשות, ואחריה הוא במנוחה",
+          "tex": "m V + M(-V) = m u + M \\cdot 0",
+          "eq": "m_A\\vec v_A + m_B\\vec v_B = m_A\\vec u_A + m_B\\vec u_B"
+        },
+        {
+          "what": "מבודדים",
+          "why": "מציבים את מהירות הלוח",
+          "tex": "V - u = \\frac{M V}{m} = \\frac{M A}{m}\\sqrt{\\frac{K}{M}} = \\frac{A}{m}\\sqrt{MK}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "קליע אחר, שנע אנכית כלפי מעלה, פוגע בלוח כשהלוח נמצא במרחק כלשהו מנקודת שיווי המשקל, ועובר דרכו. הסבירו למה במקרה הזה הלוח לא יכול להיעצר ולהישאר במנוחה.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "רק בנקודת שיווי המשקל הכוח השקול אפס",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה (כמו בסעיף א)."
+        },
+        {
+          "what": "מחוץ לשיווי המשקל",
+          "why": "גם אם הלוח נעצר לרגע, הקפיץ לא מאזן שם בדיוק את הכובד. הכוח השקול לא אפס, ולכן יש ללוח תאוצה והוא ממשיך לזוז",
+          "tex": "x \\ne 0 \\;\\Rightarrow\\; \\Sigma F = -Kx \\ne 0"
+        }
+      ],
+      "rubric": [
+        "כדי שהלוח ייעצר ויישאר במנוחה, הוא צריך להיות במנוחה בנקודה שבה הכוח השקול עליו אפס",
+        "הנקודה היחידה כזו היא נקודת שיווי המשקל",
+        "בכל מקום אחר הכוח השקול על הלוח לא אפס, ולכן הוא יאיץ, גם אם נעצר לרגע"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

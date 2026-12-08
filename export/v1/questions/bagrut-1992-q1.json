@@ -1,0 +1,323 @@
+{
+  "id": "bagrut-1992-q1",
+  "topic": "kinematics",
+  "subtopic": "kin-graphs",
+  "position": 9,
+  "source": {
+    "year": 1992,
+    "label": "1992 שאלה 1",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-01",
+    "date": "2026-12-02"
+  },
+  "summary": "מעלית שעולה, עוצרת ויורדת: כיוון וגודל מהירות מגרף, גבהים משטחים, ומה מראים מאזניים בכל קטע.",
+  "concepts": [
+    "גרף מהירות-זמן",
+    "שטח כהעתק",
+    "משקל מדומה במעלית",
+    "החוק השני של ניוטון",
+    "סימן התאוצה"
+  ],
+  "authorNote": "מאזניים מראים את הכוח הנורמלי, לא את המשקל. כשהתאוצה כלפי מעלה (גם כשהמעלית יורדת ומאטה) הם מראים יותר.",
+  "stem": "הגרף מתאר את המהירות של מעלית בבניין רב-קומות. הגרף מחולק לשבעה קטעים, מ-$A$ עד $G$. המעלית יוצאת מקומת הקרקע, והכיוון כלפי מעלה נבחר כחיובי. על רצפת המעלית עומדים מאזני קפיץ שמכוילים בקילוגרמים, ועליהם מונח שק מלט. בקטע $A$ מראים המאזניים $55$.",
+  "figure": {
+    "file": "bagrut-1992-q1.svg",
+    "alt": "גרף מהירות-זמן של מעלית בשבעה קטעים A עד G, כיוון חיובי כלפי מעלה"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "קבעו לכל קטע אם המעלית עולה או יורדת, ואם גודל המהירות שלה קבוע, גדל או קטן.",
+      "skills": [
+        "graph",
+        "understanding"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "ראו את הטבלה",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה, נקבע בשאלה. סימן המהירות קובע את כיוון התנועה: מהירות חיובית פירושה שהמעלית עולה. גודל המהירות הוא המרחק של הגרף מהציר."
+        },
+        {
+          "what": "קטעים A, B, C",
+          "why": "המהירות חיובית, ולכן המעלית עולה. בקטע הראשון הגרף מתרחק מהציר, בשני הוא אופקי, ובשלישי הוא מתקרב לציר",
+          "tex": "V > 0"
+        },
+        {
+          "what": "קטע D",
+          "why": "המהירות אפס לאורך כל הקטע: המעלית עומדת",
+          "tex": "V = 0"
+        },
+        {
+          "what": "קטעים E, F, G",
+          "why": "המהירות שלילית, ולכן המעלית יורדת. בקטע הראשון הגרף מתרחק מהציר, בשני הוא אופקי, ובשלישי הוא חוזר לציר",
+          "tex": "V < 0"
+        },
+        {
+          "caption": "התשובה בטבלה",
+          "head": [
+            "קטע",
+            "כיוון התנועה",
+            "גודל המהירות"
+          ],
+          "rows": [
+            [
+              "A",
+              "עולה",
+              "גדל"
+            ],
+            [
+              "B",
+              "עולה",
+              "קבוע"
+            ],
+            [
+              "C",
+              "עולה",
+              "קטן"
+            ],
+            [
+              "D",
+              "עומדת",
+              "אפס"
+            ],
+            [
+              "E",
+              "יורדת",
+              "גדל"
+            ],
+            [
+              "F",
+              "יורדת",
+              "קבוע"
+            ],
+            [
+              "G",
+              "יורדת",
+              "קטן"
+            ]
+          ]
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "מה הגובה המרבי שאליו מגיעה המעלית?",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 15,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$15\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה, נקבע בשאלה. המעלית עולה כל עוד המהירות חיובית, כלומר עד סוף קטע C, אחרי שבע שניות. הגובה הוא השטח שמתחת לגרף עד שם."
+        },
+        {
+          "what": "שטח הטרפז",
+          "why": "הבסיס הגדול הוא כל זמן העלייה, הבסיס הקטן הוא קטע B שבו המהירות קבועה, והגובה הוא המהירות המרבית",
+          "tex": "H = \\frac{7 + (6 - 3)}{2} \\cdot 3 = 15\\,\\text{m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "באיזה גובה נמצאת המעלית בסוף התנועה?",
+      "skills": [
+        "graph",
+        "algebra",
+        "signs"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 5,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$5\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מעלה, נקבע בשאלה. בירידה, מעשר עד שבע-עשרה שניות, השטח נמצא מתחת לציר. זה העתק בכיוון השלילי, כלומר כלפי מטה."
+        },
+        {
+          "what": "שטח הטרפז מתחת לציר",
+          "why": "הבסיס הגדול שבע שניות, הבסיס הקטן הוא קטע F, והעומק מינוס שתיים",
+          "tex": "\\frac{7 + 3}{2} \\cdot (-2) = -10\\,\\text{m}"
+        },
+        {
+          "what": "מחברים את ההעתקים",
+          "why": "ההעתק כלפי מעלה ועוד ההעתק כלפי מטה",
+          "tex": "h = 15 + (-10) = 5\\,\\text{m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "מה המסה של שק המלט? מה יראו המאזניים בקטעים $B$, $D$ ו-$F$, בקטע $C$, בקטע $E$ ובקטע $G$?",
+      "skills": [
+        "fbd",
+        "principle",
+        "graph",
+        "signs"
+      ],
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "מסת השק",
+            "value": 50,
+            "unit": "kg",
+            "tolerancePct": null
+          },
+          {
+            "label": "קטעים B, D, F",
+            "value": 50,
+            "unit": "kg",
+            "tolerancePct": null
+          },
+          {
+            "label": "קטע C",
+            "value": 35,
+            "unit": "kg",
+            "tolerancePct": null
+          },
+          {
+            "label": "קטע E",
+            "value": 40,
+            "unit": "kg",
+            "tolerancePct": null
+          },
+          {
+            "label": "קטע G",
+            "value": 53.33333333333333,
+            "unit": "kg",
+            "tolerancePct": null
+          }
+        ]
+      },
+      "finalAnswer": "מסת השק $50\\,\\text{kg}$. המאזניים: $50$ בקטעים B, D, F; $35$ בקטע C; $40$ בקטע E; $\\approx 53.3$ בקטע G",
+      "solution": [
+        {
+          "explain": "המאזניים מראים את הכוח הנורמלי שהם מפעילים על השק, מחולק בתאוצת הכובד, כי הם מכוילים בקילוגרמים. על השק פועלים שני כוחות: הנורמלי כלפי מעלה והכובד כלפי מטה. הכיוון החיובי כלפי מעלה, כפי שנקבע בשאלה. בכל קטע שהתאוצה שונה, הנורמלי שונה, ולכן יש תרשים כוחות חדש."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על שק המלט: הכוח הנורמלי N של המאזניים כלפי מעלה, וכוח הכובד mg כלפי מטה. הנורמלי גדול מהכובד. הכיוון החיובי כלפי מעלה, כפי שנקבע בשאלה\">\n<defs>\n<pattern id=\"bagrut-1992-q1-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1992-q1-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1992-q1-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1992-q1-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1992-q1-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1992-q1-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"38.5\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"26.5\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1992-q1-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">הנורמלי גדול מהכובד</text>\n</svg>",
+          "caption": "קטע A: תרשים הכוחות (החוק השני: תאוצה כלפי מעלה)"
+        },
+        {
+          "what": "התאוצה בקטע A",
+          "why": "שיפוע הגרף",
+          "tex": "a_A = \\frac{3 - 0}{3 - 0} = 1\\,\\text{m/s}^2",
+          "eq": "\\bar a = \\frac{\\Delta v}{\\Delta t}"
+        },
+        {
+          "what": "הכוח שהמאזניים מפעילים",
+          "why": "המאזניים מראים חמישים וחמש, כלומר הנורמלי שווה למספר הזה כפול תאוצת הכובד",
+          "tex": "N_A = 55 \\cdot 10 = 550\\,\\text{N}"
+        },
+        {
+          "what": "משוואת כוחות",
+          "why": "החוק השני של ניוטון: בקטע A המעלית מאיצה כלפי מעלה. בכיוון החיובי פועל הנורמלי, ונגדו פועל הכובד",
+          "tex": "N_A - mg = m a_A",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מוציאים את המסה כגורם משותף",
+          "why": "מעבירים את הכובד לאגף ימין",
+          "tex": "N_A = m(g + a_A)"
+        },
+        {
+          "what": "מחלקים ומציבים",
+          "why": "המסה היא הנעלם",
+          "tex": "m = \\frac{550}{10 + 1} = 50\\,\\text{kg}"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על שק המלט: הכוח הנורמלי N של המאזניים כלפי מעלה, וכוח הכובד mg כלפי מטה. הנורמלי שווה לכובד. הכיוון החיובי כלפי מעלה, כפי שנקבע בשאלה\">\n<defs>\n<pattern id=\"bagrut-1992-q1-3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1992-q1-3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1992-q1-3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1992-q1-3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1992-q1-3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1992-q1-3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"56\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"44\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1992-q1-3-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">הנורמלי שווה לכובד</text>\n</svg>",
+          "caption": "קטעים B, D, F: תרשים הכוחות (החוק הראשון: מהירות קבועה או מנוחה)"
+        },
+        {
+          "what": "משוואת כוחות בלי תאוצה",
+          "why": "החוק הראשון של ניוטון: בקטעים B ו-F המהירות קבועה, ובקטע D המעלית במנוחה. אין תאוצה, ולכן סכום הכוחות אפס",
+          "tex": "N - mg = m \\cdot 0 \\;\\Rightarrow\\; N = mg = 500\\,\\text{N}"
+        },
+        {
+          "what": "מה מראים המאזניים",
+          "why": "מחלקים בתאוצת הכובד",
+          "tex": "\\frac{500}{10} = 50"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על שק המלט: הכוח הנורמלי N של המאזניים כלפי מעלה, וכוח הכובד mg כלפי מטה. הנורמלי קטן מהכובד. הכיוון החיובי כלפי מעלה, כפי שנקבע בשאלה\">\n<defs>\n<pattern id=\"bagrut-1992-q1-4-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1992-q1-4-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1992-q1-4-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1992-q1-4-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1992-q1-4-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1992-q1-4-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"77\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-4-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"65\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-4-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1992-q1-4-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">הנורמלי קטן מהכובד</text>\n</svg>",
+          "caption": "קטע C: תרשים הכוחות (החוק השני: תאוצה כלפי מטה)"
+        },
+        {
+          "what": "התאוצה בקטע C",
+          "why": "המהירות יורדת משלוש לאפס בשנייה אחת. התאוצה שלילית, כלומר כלפי מטה",
+          "tex": "a_C = \\frac{0 - 3}{7 - 6} = -3\\,\\text{m/s}^2"
+        },
+        {
+          "what": "משוואת כוחות ומה מראים המאזניים",
+          "why": "החוק השני של ניוטון, אותה משוואה. התאוצה נכנסת עם הסימן שלה",
+          "tex": "N_C = m(g + a_C) = 50 \\cdot (10 - 3) = 350\\,\\text{N} \\;\\Rightarrow\\; 35"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על שק המלט: הכוח הנורמלי N של המאזניים כלפי מעלה, וכוח הכובד mg כלפי מטה. הנורמלי קטן מהכובד. הכיוון החיובי כלפי מעלה, כפי שנקבע בשאלה\">\n<defs>\n<pattern id=\"bagrut-1992-q1-5-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1992-q1-5-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1992-q1-5-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1992-q1-5-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1992-q1-5-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1992-q1-5-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"70\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-5-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"58\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-5-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1992-q1-5-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">הנורמלי קטן מהכובד</text>\n</svg>",
+          "caption": "קטע E: תרשים הכוחות (החוק השני: תאוצה כלפי מטה)"
+        },
+        {
+          "what": "התאוצה בקטע E",
+          "why": "המהירות יורדת מאפס למינוס שתיים בשנייה אחת",
+          "tex": "a_E = \\frac{-2 - 0}{11 - 10} = -2\\,\\text{m/s}^2"
+        },
+        {
+          "what": "משוואת כוחות ומה מראים המאזניים",
+          "why": "החוק השני של ניוטון, אותה משוואה. התאוצה שלילית, נגד הכיוון החיובי",
+          "tex": "N_E = m(g + a_E) = 50 \\cdot (10 - 2) = 400\\,\\text{N} \\;\\Rightarrow\\; 40"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על שק המלט: הכוח הנורמלי N של המאזניים כלפי מעלה, וכוח הכובד mg כלפי מטה. הנורמלי גדול מהכובד. הכיוון החיובי כלפי מעלה, כפי שנקבע בשאלה\">\n<defs>\n<pattern id=\"bagrut-1992-q1-6-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1992-q1-6-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1992-q1-6-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1992-q1-6-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1992-q1-6-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1992-q1-6-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"51.1\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-6-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"39.1\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1992-q1-6-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1992-q1-6-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">הנורמלי גדול מהכובד</text>\n</svg>",
+          "caption": "קטע G: תרשים הכוחות (החוק השני: תאוצה כלפי מעלה)"
+        },
+        {
+          "what": "התאוצה בקטע G",
+          "why": "המעלית יורדת ומאטה. המהירות עולה ממינוס שתיים לאפס בשלוש שניות, ולכן התאוצה חיובית, כלומר כלפי מעלה",
+          "tex": "a_G = \\frac{0 - (-2)}{17 - 14} \\approx 0.667\\,\\text{m/s}^2"
+        },
+        {
+          "what": "משוואת כוחות ומה מראים המאזניים",
+          "why": "החוק השני של ניוטון, אותה משוואה. התאוצה חיובית, כלפי מעלה",
+          "tex": "N_G = m(g + a_G) = 50 \\cdot (10 + 0.667) \\approx 533\\,\\text{N} \\;\\Rightarrow\\; 53.3"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

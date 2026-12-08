@@ -1,0 +1,230 @@
+{
+  "id": "bagrut-1990-q1",
+  "topic": "kinematics",
+  "subtopic": "kin-projectile",
+  "position": 8,
+  "source": {
+    "year": 1990,
+    "label": "1990 שאלה 1",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 2,
+  "verification": {
+    "batch": "batch-01",
+    "date": "2026-12-02"
+  },
+  "summary": "זריקה אופקית מגג, ואחר כך אותה זריקה עם כוח אופקי נוסף: מה משתנה ומה לא.",
+  "concepts": [
+    "זריקה אופקית",
+    "אי-תלות בין הצירים",
+    "כוח אופקי קבוע",
+    "תנועה ממנוחה בכוח קבוע"
+  ],
+  "authorNote": "כוח אופקי לא משנה את זמן הנפילה. הזמן נקבע רק מהתנועה האנכית.",
+  "stem": "מגג בניין שגובהו $h = 5\\,\\text{m}$ זורקים כדור שמסתו $m = 0.1\\,\\text{kg}$ בכיוון אופקי, במהירות $V_0 = 5\\,\\text{m/s}$. אפשר להזניח את התנגדות האוויר.",
+  "figure": {
+    "file": "bagrut-1990-q1.svg",
+    "alt": "כדור על קצה גג בניין בגובה 5 מטר נזרק אופקית במהירות v0"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "באיזה מרחק מבסיס הבניין פוגע הכדור בקרקע?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 5,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$5\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "מפרקים את התנועה לשני צירים שלא תלויים זה בזה. מהציר האנכי מוצאים את זמן הנפילה, ובציר האופקי המהירות קבועה. כיוון חיובי בציר האנכי: כלפי מעלה, כמו בכל זריקה (השאלה לא קבעה אחרת). ראשית הציר בקרקע, ליד בסיס הבניין. בציר האופקי בוחרים את כיוון הזריקה כחיובי."
+        },
+        {
+          "what": "משוואת המקום בציר האנכי",
+          "why": "הכדור יוצא מגובה הגג ופוגע בקרקע, בגובה אפס. בזריקה אופקית המהירות האנכית בהתחלה אפס. התאוצה נקבעת רק מכוח הכובד, ולכן מציבים את תאוצת הכובד במקום התאוצה. היא שלילית, כי היא כלפי מטה, נגד הכיוון החיובי",
+          "tex": "0 = 5 + 0 \\cdot t + \\tfrac{1}{2} \\cdot (-10) \\cdot t^2",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "מעבירים אגף",
+          "why": "מעבירים את האיבר עם הזמן לאגף שמאל",
+          "tex": "5t^2 = 5"
+        },
+        {
+          "what": "מבודדים את הזמן",
+          "why": "מחלקים בחמש ומוציאים שורש. זמן הוא חיובי",
+          "tex": "t^2 = 1 \\;\\Rightarrow\\; t = 1\\,\\text{s}"
+        },
+        {
+          "what": "המרחק האופקי",
+          "why": "בציר האופקי לא פועל כוח, ולכן המהירות נשארת קבועה",
+          "tex": "x = 0 + 5 \\cdot 1 = 5\\,\\text{m}",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "מה גודל המהירות של הכדור ברגע הפגיעה בקרקע?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 11.180339887498949,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\approx 11.18\\,\\text{m/s}$",
+      "solution": [
+        {
+          "explain": "ברגע הפגיעה יש לכדור רכיב אופקי, שלא השתנה, ורכיב אנכי שנצבר בנפילה. כיוון חיובי בציר האנכי: כלפי מעלה, כמו בכל זריקה (השאלה לא קבעה אחרת). ראשית הציר בקרקע, ליד בסיס הבניין."
+        },
+        {
+          "what": "הרכיב האנכי",
+          "why": "מתחיל מאפס. התאוצה היא תאוצת הכובד, שלילית כי היא כלפי מטה. זמן הנפילה מסעיף א",
+          "tex": "V_y = 0 + (-10) \\cdot 1 = -10\\,\\text{m/s}",
+          "eq": "v = v_0 + at"
+        },
+        {
+          "what": "משמעות הסימן",
+          "why": "הסימן השלילי אומר שהכדור נע כלפי מטה. לגודל המהירות צריך רק את גודל הרכיב",
+          "tex": "|V_y| = 10\\,\\text{m/s}"
+        },
+        {
+          "what": "גודל המהירות לפי משפט פיתגורס",
+          "why": "שני הרכיבים ניצבים זה לזה",
+          "tex": "V = \\sqrt{V_x^2 + V_y^2} = \\sqrt{5^2 + 10^2} = \\sqrt{125} \\approx 11.18\\,\\text{m/s}"
+        },
+        {
+          "what": "בדיקה באנרגיה",
+          "why": "בלי התנגדות אוויר האנרגיה המכנית נשמרת",
+          "tex": "V^2 = V_0^2 + 2gh = 25 + 100 = 125 \\;\\checkmark",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "נניח שבנוסף לכוח הכובד פועל על הכדור כוח קבוע $F = 0.2\\,\\text{N}$ בכיוון המהירות ההתחלתית שלו. באיזה מרחק מבסיס הבניין יפגע הכדור בקרקע?",
+      "skills": [
+        "principle",
+        "algebra",
+        "fbd"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 6,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$6\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "הכוח הנוסף אופקי, ולכן הוא לא משנה את התנועה האנכית: זמן הנפילה נשאר שנייה אחת. בציר האופקי יש עכשיו תאוצה. כיוון חיובי בציר האנכי: כלפי מעלה, כמו בכל זריקה (השאלה לא קבעה אחרת). ראשית הציר בקרקע, ליד בסיס הבניין. בציר האופקי: כיוון הזריקה חיובי."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הכדור באוויר: כוח הכובד mg כלפי מטה, והכוח הקבוע F אופקי בכיוון הזריקה. הכיוון החיובי בציר האופקי הוא כיוון הזריקה\">\n<defs>\n<pattern id=\"bagrut-1990-q1-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1990-q1-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1990-q1-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1990-q1-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1990-q1-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1990-q1-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"290\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1990-q1-2-f-force)\"/>\n<text class=\"force\" x=\"308\" y=\"156\" text-anchor=\"middle\">F</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"265\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1990-q1-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"289\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1990-q1-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">כוח נוסף אופקי</text>\n</svg>",
+          "caption": "תרשים הכוחות על הכדור באוויר"
+        },
+        {
+          "what": "משוואת כוחות בציר האופקי",
+          "why": "החוק השני של ניוטון: בציר האופקי יש תאוצה. בכיוון החיובי פועל רק הכוח הנוסף. נגדו לא פועל כוח אופקי, כי הכובד אנכי",
+          "tex": "F - 0 = m a_x",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "כך התאוצה האופקית נשארת לבד",
+          "tex": "a_x = \\frac{F}{m} = \\frac{0.2}{0.1} = 2\\,\\text{m/s}^2"
+        },
+        {
+          "what": "זמן הנפילה",
+          "why": "בציר האנכי פועל רק הכובד, בדיוק כמו בסעיף א",
+          "tex": "t = 1\\,\\text{s}"
+        },
+        {
+          "what": "משוואת המקום בציר האופקי",
+          "why": "עכשיו יש תאוצה בכיוון התנועה",
+          "tex": "x = 0 + 5 \\cdot 1 + \\tfrac{1}{2} \\cdot 2 \\cdot 1^2 = 6\\,\\text{m}",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "במקרה אחר משחררים את הכדור ממנוחה מגג הבניין, ופועל עליו אותו כוח אופקי קבוע. מה צורת המסלול שלו: קו ישר, פרבולה, היפרבולה או מסלול אחר? נמקו.",
+      "skills": [
+        "understanding",
+        "principle"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "קו ישר, בכיוון הכוח השקול (שיפוע $5$ ביחס לאופק)",
+      "solution": [
+        {
+          "explain": "כשגוף יוצא ממנוחה והכוח השקול עליו קבוע, הוא נע בקו ישר בכיוון הכוח השקול. כיוון חיובי בציר האנכי: כלפי מעלה, כמו בכל זריקה (השאלה לא קבעה אחרת). ראשית הציר בקרקע, ליד בסיס הבניין. בציר האופקי: כיוון הכוח הנוסף חיובי."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הכדור באוויר: כוח הכובד mg כלפי מטה, והכוח הקבוע F אופקי בכיוון הזריקה. הכיוון החיובי בציר האופקי הוא כיוון הזריקה\">\n<defs>\n<pattern id=\"bagrut-1990-q1-3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1990-q1-3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1990-q1-3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1990-q1-3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1990-q1-3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1990-q1-3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"290\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1990-q1-3-f-force)\"/>\n<text class=\"force\" x=\"308\" y=\"156\" text-anchor=\"middle\">F</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"265\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1990-q1-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"289\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1990-q1-3-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">יוצא ממנוחה</text>\n</svg>",
+          "caption": "תרשים הכוחות על הכדור (אותם כוחות, אבל הכדור יוצא ממנוחה)"
+        },
+        {
+          "what": "הכוח השקול",
+          "why": "הכובד והכוח האופקי קבועים, ולכן גם השקול שלהם קבוע בגודל ובכיוון",
+          "tex": "\\Sigma\\vec F = m\\vec g + \\vec F,\\qquad \\Delta(\\Sigma\\vec F) = 0"
+        },
+        {
+          "what": "התאוצות בשני הצירים",
+          "why": "מחלקים כל רכיב של הכוח השקול במסה",
+          "tex": "a_x = \\frac{0.2}{0.1} = 2\\,\\text{m/s}^2 \\qquad a_y = -g = -10\\,\\text{m/s}^2"
+        },
+        {
+          "what": "ההעתק בשני הצירים",
+          "why": "בשני הצירים הכדור יוצא בלי מהירות. מודדים את ההעתק מנקודת השחרור",
+          "tex": "\\Delta x = \\tfrac{1}{2} a_x t^2 \\qquad \\Delta y = \\tfrac{1}{2} a_y t^2",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "מחלקים את שתי המשוואות",
+          "why": "היחס בין שני ההעתקים קבוע ולא תלוי בזמן, ולכן כל הנקודות על קו ישר אחד. הסימן השלילי: הקו יורד",
+          "tex": "\\frac{\\Delta y}{\\Delta x} = \\frac{a_y}{a_x} = \\frac{-10}{2} = -5"
+        }
+      ],
+      "rubric": [
+        "על הכדור פועלים שני כוחות קבועים: הכובד והכוח האופקי, ולכן הכוח השקול קבוע בגודל ובכיוון",
+        "לכן התאוצה קבועה בגודל ובכיוון",
+        "הכדור יוצא ממנוחה, כך שאין מהירות התחלתית בכיוון אחר מכיוון התאוצה",
+        "גוף שיוצא ממנוחה בתאוצה קבועה נע בקו ישר בכיוון התאוצה, כלומר בכיוון הכוח השקול",
+        "בדיקה: היחס בין ההעתק האנכי להעתק האופקי קבוע בכל רגע"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

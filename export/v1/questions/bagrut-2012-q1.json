@@ -1,0 +1,281 @@
+{
+  "id": "bagrut-2012-q1",
+  "topic": "kinematics",
+  "subtopic": "kin-free-fall",
+  "position": 29,
+  "source": {
+    "year": 2012,
+    "label": "2012 שאלה 1",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-03",
+    "date": "2026-12-02"
+  },
+  "summary": "ניסוי נפילה על כוכב אחר: מהירויות מטבלה, קו מגמה, תאוצת הנפילה, ומסת הכוכב ביחס לכדור הארץ.",
+  "concepts": [
+    "נפילה חופשית בכוכב אחר",
+    "מהירות רגעית מטבלה",
+    "קו מגמה",
+    "שיפוע כתאוצה",
+    "תאוצת כובד ומסת כוכב"
+  ],
+  "authorNote": null,
+  "stem": "האסטרונאוטיות אליס וקורל נחתו על כוכב לכת, וערכו שם ניסוי בנפילה חופשית. הן שחררו גוף מגובה מסוים מעל פני הכוכב, ורשמו את המקום האנכי שלו לפי ציר $y$, שכיוונו החיובי כלפי מטה, כפונקציה של הזמן $t$. המהירות של הגוף ברגע $t = 0$ לא בהכרח אפס. התוצאות מוצגות בטבלה.",
+  "figure": {
+    "file": "bagrut-2012-q1.svg",
+    "alt": "טבלה: מקום הגוף y במטרים בזמנים 0 עד 0.48 שניות, ושורה ריקה למהירויות"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "העתיקו את הטבלה. חשבו בקירוב את מהירות הגוף ברגע $t = 0.24\\,\\text{s}$, פרטו את החישוב, וכתבו את התוצאה במקום המתאים בטבלה.",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 6.0625,
+        "unit": "m/s",
+        "tolerancePct": 2
+      },
+      "finalAnswer": "$\\approx 6.06\\,\\text{m/s}$",
+      "solution": [
+        {
+          "explain": "הכיוון החיובי נקבע בשאלה: כלפי מטה. המהירות הרגעית קרובה מאוד למהירות הממוצעת בפרק זמן שהרגע נמצא באמצעו. לכן לוקחים את הנקודה שלפני הרגע ואת הנקודה שאחריו."
+        },
+        {
+          "what": "בוחרים את הנקודות סביב הרגע",
+          "why": "הנקודה שלפניו והנקודה שאחריו בטבלה",
+          "tex": "t = 0.16\\,\\text{s}:\\ y = 0.430\\,\\text{m} \\qquad t = 0.32\\,\\text{s}:\\ y = 1.400\\,\\text{m}"
+        },
+        {
+          "what": "המהירות הממוצעת בפרק הזה",
+          "why": "ההעתק חלקי הזמן",
+          "tex": "V(0.24) \\approx \\frac{1.400 - 0.430}{0.32 - 0.16} = \\frac{0.97}{0.16} \\approx 6.06\\,\\text{m/s}",
+          "eq": "\\bar v = \\frac{\\Delta x}{\\Delta t}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "חשבו את מהירות הגוף ברגעים $t = 0.08\\,\\text{s}$, $0.16\\,\\text{s}$, $0.32\\,\\text{s}$ ו-$0.4\\,\\text{s}$, וכתבו את התוצאות בטבלה.",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "$t = 0.08\\,\\text{s}$",
+            "value": 2.5875,
+            "unit": "m/s",
+            "tolerancePct": 2
+          },
+          {
+            "label": "$t = 0.16\\,\\text{s}$",
+            "value": 4.125,
+            "unit": "m/s",
+            "tolerancePct": 2
+          },
+          {
+            "label": "$t = 0.32\\,\\text{s}$",
+            "value": 7.437499999999999,
+            "unit": "m/s",
+            "tolerancePct": 2
+          },
+          {
+            "label": "$t = 0.4\\,\\text{s}$",
+            "value": 9,
+            "unit": "m/s",
+            "tolerancePct": 2
+          }
+        ]
+      },
+      "finalAnswer": "$\\approx 2.59,\\ 4.13,\\ 7.44,\\ 9\\ \\text{m/s}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מטה, נקבע בשאלה (ציר y). זה חריג לכלל הרגיל של תנועה אנכית, ולכן מודגש. אותה שיטה כמו בסעיף א: הנקודה שלפני כל רגע והנקודה שאחריו, חלקי שש-עשרה מאיות שנייה."
+        },
+        {
+          "what": "הרגע הראשון",
+          "why": "הנקודה הראשונה בטבלה והנקודה השלישית",
+          "tex": "V(0.08) \\approx \\frac{0.430 - 0.016}{0.16} \\approx 2.59\\,\\text{m/s}",
+          "eq": "\\bar v = \\frac{\\Delta x}{\\Delta t}"
+        },
+        {
+          "what": "הרגע השני",
+          "why": "אותה שיטה",
+          "tex": "V(0.16) \\approx \\frac{0.810 - 0.150}{0.16} \\approx 4.13\\,\\text{m/s}"
+        },
+        {
+          "what": "הרגע השלישי",
+          "why": "אותה שיטה",
+          "tex": "V(0.32) \\approx \\frac{2.000 - 0.810}{0.16} \\approx 7.44\\,\\text{m/s}"
+        },
+        {
+          "what": "הרגע הרביעי",
+          "why": "אותה שיטה",
+          "tex": "V(0.4) \\approx \\frac{2.840 - 1.400}{0.16} = 9\\,\\text{m/s}"
+        },
+        {
+          "caption": "הטבלה עם המהירויות",
+          "head": [
+            "$t\\,(\\text{s})$",
+            "$V\\,(\\text{m/s})$"
+          ],
+          "rows": [
+            [
+              "0.08",
+              "2.59"
+            ],
+            [
+              "0.16",
+              "4.13"
+            ],
+            [
+              "0.24",
+              "6.06"
+            ],
+            [
+              "0.32",
+              "7.44"
+            ],
+            [
+              "0.4",
+              "9"
+            ]
+          ]
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "שרטטו דיאגרמת פיזור, כלומר נקודות במערכת צירים, של מהירות הגוף כפונקציה של הזמן. הוסיפו קו מגמה.",
+      "skills": [
+        "graph"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "נקודות כמעט על קו ישר עולה",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מטה, נקבע בשאלה (ציר y). זה חריג לכלל הרגיל של תנועה אנכית, ולכן מודגש."
+        },
+        {
+          "what": "הנקודות",
+          "why": "מהטבלה של סעיפים א ו-ב",
+          "tex": "(0.08,\\ 2.59),\\ (0.16,\\ 4.13),\\ (0.24,\\ 6.06),\\ (0.32,\\ 7.44),\\ (0.4,\\ 9)"
+        },
+        {
+          "what": "קו המגמה",
+          "why": "קו ישר אחד שעובר קרוב ככל האפשר לכל הנקודות. הוא לא חייב לעבור דרך כולן",
+          "tex": "V \\approx 1.0 + 20t"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 310\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התשובה: חמש נקודות של מהירות כפונקציה של הזמן, מ-2.59 מטר לשנייה אחרי 0.08 שניות ועד 9 אחרי 0.4 שניות, וקו מגמה ישר שעובר קרוב לכולן\">\n<defs>\n<pattern id=\"bagrut-2012-q1-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2012-q1-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2012-q1-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2012-q1-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2012-q1-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2012-q1-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"143\" y1=\"270\" x2=\"143\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"216.1\" y1=\"270\" x2=\"216.1\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"289.1\" y1=\"270\" x2=\"289.1\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"362.2\" y1=\"270\" x2=\"362.2\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"435.2\" y1=\"270\" x2=\"435.2\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"228.1\" x2=\"490\" y2=\"228.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"186.2\" x2=\"490\" y2=\"186.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"144.3\" x2=\"490\" y2=\"144.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"102.4\" x2=\"490\" y2=\"102.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"60.5\" x2=\"490\" y2=\"60.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"270\" x2=\"508\" y2=\"270\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2012-q1-2-f-axis)\"/>\n<line x1=\"70\" y1=\"270\" x2=\"70\" y2=\"32\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2012-q1-2-f-axis)\"/>\n<line x1=\"143\" y1=\"266\" x2=\"143\" y2=\"274\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"143\" y=\"288\" text-anchor=\"middle\">0.08</text>\n<line x1=\"216.1\" y1=\"266\" x2=\"216.1\" y2=\"274\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"216.1\" y=\"288\" text-anchor=\"middle\">0.16</text>\n<line x1=\"289.1\" y1=\"266\" x2=\"289.1\" y2=\"274\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"289.1\" y=\"288\" text-anchor=\"middle\">0.24</text>\n<line x1=\"362.2\" y1=\"266\" x2=\"362.2\" y2=\"274\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"362.2\" y=\"288\" text-anchor=\"middle\">0.32</text>\n<line x1=\"435.2\" y1=\"266\" x2=\"435.2\" y2=\"274\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"435.2\" y=\"288\" text-anchor=\"middle\">0.4</text>\n<line x1=\"66\" y1=\"228.1\" x2=\"74\" y2=\"228.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"232.1\" text-anchor=\"end\">2</text>\n<line x1=\"66\" y1=\"186.2\" x2=\"74\" y2=\"186.2\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"190.2\" text-anchor=\"end\">4</text>\n<line x1=\"66\" y1=\"144.3\" x2=\"74\" y2=\"144.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"148.3\" text-anchor=\"end\">6</text>\n<line x1=\"66\" y1=\"102.4\" x2=\"74\" y2=\"102.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"106.4\" text-anchor=\"end\">8</text>\n<line x1=\"66\" y1=\"60.5\" x2=\"74\" y2=\"60.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"64.5\" text-anchor=\"end\">10</text>\n<text class=\"label\" x=\"506\" y=\"260\" text-anchor=\"end\">t (s)</text>\n<text class=\"label\" x=\"80\" y=\"44\" text-anchor=\"start\">v (m/s)</text>\n<polyline points=\"70,249 480.9,58.8\" fill=\"none\" stroke=\"var(--d-ask)\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-dasharray=\"7 5\"/>\n<circle cx=\"143\" cy=\"215.8\" r=\"5.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"216.1\" cy=\"183.6\" r=\"5.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"289.1\" cy=\"143\" r=\"5.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"362.2\" cy=\"114.2\" r=\"5.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"435.2\" cy=\"81.4\" r=\"5.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"heb\" x=\"471.7\" y=\"85.1\" text-anchor=\"start\" direction=\"rtl\">קו מגמה</text>\n</svg>",
+          "caption": "הדיאגרמה: הנקודות וקו המגמה"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "מה השיפוע של קו המגמה? מה מייצג הגודל הזה? הסבירו.",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 20.171875,
+        "unit": "m/s^2",
+        "tolerancePct": 3
+      },
+      "finalAnswer": "$\\approx 20\\,\\text{m/s}^2$: תאוצת הנפילה החופשית בכוכב",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מטה, נקבע בשאלה (ציר y). זה חריג לכלל הרגיל של תנועה אנכית, ולכן מודגש."
+        },
+        {
+          "what": "שיפוע בין שתי נקודות רחוקות על הקו",
+          "why": "לוקחים נקודות רחוקות זו מזו, כי אז טעות קטנה בקריאה משפיעה פחות",
+          "tex": "\\frac{9 - 2.59}{0.4 - 0.08} \\approx 20\\,\\text{m/s}^2",
+          "eq": "\\bar a = \\frac{\\Delta v}{\\Delta t}"
+        },
+        {
+          "what": "המשמעות",
+          "why": "השיפוע של גרף מהירות-זמן הוא התאוצה. בנפילה חופשית זו תאוצת הנפילה בכוכב",
+          "tex": "g^* \\approx 20\\,\\text{m/s}^2"
+        }
+      ],
+      "rubric": [
+        "השיפוע של קו המגמה בגרף מהירות-זמן הוא התאוצה",
+        "הגוף נופל בהשפעת כוח הכובד של הכוכב בלבד",
+        "לכן השיפוע הוא תאוצת הנפילה החופשית על פני כוכב הלכת, בערך עשרים מטר לשנייה בריבוע"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "נתון שהרדיוס של כוכב הלכת שווה לרדיוס של כדור הארץ. היעזרו בתוצאות הניסוי, וחשבו את היחס בין המסה של כוכב הלכת למסה של כדור הארץ.",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 2,
+        "unit": "",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$2$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כלפי מטה, נקבע בשאלה (ציר y). זה חריג לכלל הרגיל של תנועה אנכית, ולכן מודגש."
+        },
+        {
+          "what": "תאוצת הנפילה על פני כוכב",
+          "why": "לפי חוק הכבידה, היא תלויה במסה של הכוכב וברדיוס שלו",
+          "tex": "g^* = \\frac{GM}{r^2}",
+          "eq": "g^* = \\frac{GM}{r^2}"
+        },
+        {
+          "what": "כותבים את היחס",
+          "why": "מחלקים את הביטוי של כוכב הלכת בביטוי של כדור הארץ. הקבוע והרדיוסים השווים מתבטלים",
+          "tex": "\\frac{g^*}{g} = \\frac{GM^*/r^2}{GM_E/r^2} = \\frac{M^*}{M_E}"
+        },
+        {
+          "what": "מציבים",
+          "why": "התאוצה מסעיף ד, ותאוצת הכובד בכדור הארץ",
+          "tex": "\\frac{M^*}{M_E} = \\frac{20}{10} = 2"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

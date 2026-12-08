@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" direction="ltr" role="img" aria-label="גוף במסה 0.3 קילוגרם קשור לחוט באורך 0.8 מטר ונע במעגל אנכי סביב O. A הנקודה הנמוכה, B הגבוהה, C ו-D בקצוות הקוטר האופקי. הגוף נע בכיוון השעון">
+<defs>
+<pattern id="bagrut-1990-q3-1-f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="bagrut-1990-q3-1-f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="bagrut-1990-q3-1-f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="bagrut-1990-q3-1-f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="bagrut-1990-q3-1-f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="bagrut-1990-q3-1-f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<circle cx="280" cy="125" r="95" fill="none" stroke="var(--d-line)" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="280" cy="125" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="290" y="119" text-anchor="start">O</text>
+<circle cx="280" cy="220" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="280" y="244" text-anchor="middle">A</text>
+<circle cx="280" cy="30" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="280" y="20" text-anchor="middle">B</text>
+<circle cx="185" cy="125" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="171" y="130" text-anchor="middle">C</text>
+<circle cx="375" cy="125" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="389" y="130" text-anchor="middle">D</text>
+<line x1="280" y1="125" x2="213" y2="192" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="213" cy="192" r="8" fill="var(--d-body)" stroke="none" stroke-width="2"/>
+<text class="dim" x="234" y="151" text-anchor="middle" transform="rotate(-45 234 151)">0.8 m</text>
+<line x1="212.8" y1="57.8" x2="228.3" y2="45.3" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#bagrut-1990-q3-1-f-arr)" stroke-linecap="round"/>
+<line x1="347.2" y1="57.8" x2="359.7" y2="73.3" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#bagrut-1990-q3-1-f-arr)" stroke-linecap="round"/>
+<line x1="347.2" y1="192.2" x2="331.7" y2="204.7" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#bagrut-1990-q3-1-f-arr)" stroke-linecap="round"/>
+<rect x="60" y="240" width="440" height="12" rx="0" fill="url(#bagrut-1990-q3-1-f-hatch)" stroke="none" stroke-width="0"/>
+<line x1="60" y1="240" x2="500" y2="240" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,246 @@
+{
+  "id": "bagrut-2009-q3",
+  "topic": "circular",
+  "subtopic": "circ-horizontal",
+  "position": 20,
+  "source": {
+    "year": 2009,
+    "label": "2009 שאלה 3",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 4,
+  "verification": {
+    "batch": "batch-07",
+    "date": "2026-12-02"
+  },
+  "summary": "מטוטלת קונית במנוע: גרף של $\\cos\\alpha$ מול $1/f^2$ הוא קו ישר, ומהשיפוע מוצאים את אורך החוט ואת התדירות הקטנה ביותר.",
+  "concepts": [
+    "מטוטלת קונית",
+    "לינאריזציה של גרף",
+    "שיפוע",
+    "תדירות מינימלית"
+  ],
+  "authorNote": null,
+  "stem": "אסף ערך ניסוי עם מנוע חשמלי שמסובב ציר אנכי. הוא חיבר לראש הציר חוט באורך $L$, וקשר לקצה החוט כדור קטן שמסתו $m$. רדיוס הכדור קטן מאוד לעומת אורך החוט. כשהמנוע פועל, הכדור נע במעגל אופקי. אסף שינה כמה פעמים את תדירות הסיבוב $f$ של הציר, ובכל פעם מדד את הזווית $\\alpha$ בין החוט לאנך. התוצאות בטבלה.",
+  "figure": {
+    "file": "bagrut-2009-q3.svg",
+    "alt": "ציר אנכי שמסובב מנוע. בראשו חוט באורך L ובקצהו כדור m שנע במעגל אופקי. החוט נוטה בזווית אלפא מהאנך. וטבלה: תדירות ומידת הזווית בשש מדידות"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "שרטטו תרשים של הכוחות על הכדור, ובעזרתו מצאו ביטוי ל-$\\cos\\alpha$ כפונקציה של $1/f^2$.",
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$\\cos\\alpha = \\frac{g}{4\\pi^2 L} \\cdot \\frac{1}{f^2}$",
+          "$\\cos\\alpha = \\frac{4\\pi^2 L}{g} \\cdot \\frac{1}{f^2}$",
+          "$\\cos\\alpha = \\frac{g}{2\\pi L} \\cdot \\frac{1}{f^2}$",
+          "$\\cos\\alpha = \\frac{g}{4\\pi^2} \\cdot \\frac{1}{f^2}$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "$\\cos\\alpha = \\frac{g}{4\\pi^2 L} \\cdot \\frac{1}{f^2}$",
+      "solution": [
+        {
+          "explain": "בוחרים כחיובי את הכיוון האופקי אל מרכז המעגל, וכלפי מעלה בציר האנכי. רדיוס המעגל הוא הרכיב האופקי של החוט."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הכדור: מתיחות החוט לאורך החוט, למעלה ואל הציר, וכוח הכובד כלפי מטה. הכיוון החיובי אופקית אל מרכז המעגל\">\n<defs>\n<pattern id=\"bagrut-2009-q3-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2009-q3-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2009-q3-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2009-q3-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2009-q3-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2009-q3-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"140.6\" y2=\"67.3\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q3-2-f-force)\"/>\n<text class=\"force\" x=\"129\" y=\"59.5\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"237\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q3-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"261\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"86\" y1=\"242\" x2=\"46\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2009-q3-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"34\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז משמאל</text>\n</svg>",
+          "caption": "תרשים הכוחות על הכדור"
+        },
+        {
+          "what": "משוואת כוחות בציר האנכי",
+          "why": "החוק הראשון של ניוטון: אין תאוצה בציר הזה, ולכן סכום הכוחות אפס. הכדור לא עולה ולא יורד",
+          "tex": "T\\cos\\alpha - mg = 0",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "משוואת כוחות בכיוון המרכז",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועל רק הרכיב האופקי של המתיחות",
+          "tex": "T\\sin\\alpha = m\\,(2\\pi f)^2\\,L\\sin\\alpha",
+          "eq": "a_R = \\omega^2 r"
+        },
+        {
+          "what": "מצמצמים",
+          "why": "הסינוס מופיע בשני האגפים",
+          "tex": "T = 4\\pi^2 f^2 m L",
+          "eq": "\\omega = 2\\pi f"
+        },
+        {
+          "what": "מציבים במשוואה האנכית",
+          "why": "מבודדים את הקוסינוס. המסה מצטמצמת",
+          "tex": "\\cos\\alpha = \\frac{mg}{T} = \\frac{g}{4\\pi^2 L} \\cdot \\frac{1}{f^2}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "העתיקו את הטבלה, הוסיפו לה את $1/f^2$ ואת $\\cos\\alpha$ (עיגול לשתי ספרות אחרי הנקודה), ושרטטו גרף של $\\cos\\alpha$ כפונקציה של $1/f^2$.",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "קו ישר דרך הראשית",
+      "solution": [
+        {
+          "explain": "ציר רדיאלי: חיובי תמיד לכיוון מרכז המעגל. ציר אנכי: כלפי מעלה."
+        },
+        {
+          "what": "אחד חלקי ריבוע התדירות",
+          "why": "מחשבים לכל תדירות",
+          "tex": "\\frac{1}{f^2}:\\ 5.67,\\ 4.94,\\ 4.00,\\ 2.78,\\ 2.04,\\ 1.00\\ \\text{s}^2"
+        },
+        {
+          "what": "הקוסינוס של הזווית",
+          "why": "מחשבים לכל זווית",
+          "tex": "\\cos\\alpha:\\ 0.95,\\ 0.85,\\ 0.71,\\ 0.45,\\ 0.34,\\ 0.17"
+        },
+        {
+          "caption": "הטבלה המלאה",
+          "head": [
+            "$f\\,(\\text{Hz})$",
+            "$\\alpha$",
+            "$1/f^2\\,(\\text{s}^2)$",
+            "$\\cos\\alpha$"
+          ],
+          "rows": [
+            [
+              "0.42",
+              "18°",
+              "5.67",
+              "0.95"
+            ],
+            [
+              "0.45",
+              "32°",
+              "4.94",
+              "0.85"
+            ],
+            [
+              "0.5",
+              "45°",
+              "4.00",
+              "0.71"
+            ],
+            [
+              "0.6",
+              "63°",
+              "2.78",
+              "0.45"
+            ],
+            [
+              "0.7",
+              "70°",
+              "2.04",
+              "0.34"
+            ],
+            [
+              "1",
+              "80°",
+              "1.00",
+              "0.17"
+            ]
+          ]
+        },
+        {
+          "what": "הגרף",
+          "why": "הנקודות כמעט על קו ישר שעובר קרוב לראשית, כמו שהביטוי מסעיף א צופה",
+          "tex": "\\cos\\alpha \\approx 0.17 \\cdot \\frac{1}{f^2}"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 300\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התשובה: הקוסינוס של הזווית כפונקציה של אחד חלקי ריבוע התדירות. שש נקודות כמעט על קו ישר שעובר קרוב לראשית, בשיפוע של כ-0.17\">\n<defs>\n<pattern id=\"bagrut-2009-q3-3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2009-q3-3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2009-q3-3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2009-q3-3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2009-q3-3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2009-q3-3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"136.7\" y1=\"260\" x2=\"136.7\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"203.3\" y1=\"260\" x2=\"203.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"260\" x2=\"270\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"336.7\" y1=\"260\" x2=\"336.7\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"403.3\" y1=\"260\" x2=\"403.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"470\" y1=\"260\" x2=\"470\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"219.3\" x2=\"490\" y2=\"219.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"178.5\" x2=\"490\" y2=\"178.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"137.8\" x2=\"490\" y2=\"137.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"97\" x2=\"490\" y2=\"97\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"56.3\" x2=\"490\" y2=\"56.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"260\" x2=\"508\" y2=\"260\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2009-q3-3-f-axis)\"/>\n<line x1=\"70\" y1=\"260\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2009-q3-3-f-axis)\"/>\n<line x1=\"136.7\" y1=\"256\" x2=\"136.7\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"136.7\" y=\"278\" text-anchor=\"middle\">1</text>\n<line x1=\"203.3\" y1=\"256\" x2=\"203.3\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"203.3\" y=\"278\" text-anchor=\"middle\">2</text>\n<line x1=\"270\" y1=\"256\" x2=\"270\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"270\" y=\"278\" text-anchor=\"middle\">3</text>\n<line x1=\"336.7\" y1=\"256\" x2=\"336.7\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"336.7\" y=\"278\" text-anchor=\"middle\">4</text>\n<line x1=\"403.3\" y1=\"256\" x2=\"403.3\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"403.3\" y=\"278\" text-anchor=\"middle\">5</text>\n<line x1=\"470\" y1=\"256\" x2=\"470\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"470\" y=\"278\" text-anchor=\"middle\">6</text>\n<line x1=\"66\" y1=\"219.3\" x2=\"74\" y2=\"219.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"223.3\" text-anchor=\"end\">0.2</text>\n<line x1=\"66\" y1=\"178.5\" x2=\"74\" y2=\"178.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"182.5\" text-anchor=\"end\">0.4</text>\n<line x1=\"66\" y1=\"137.8\" x2=\"74\" y2=\"137.8\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"141.8\" text-anchor=\"end\">0.6</text>\n<line x1=\"66\" y1=\"97\" x2=\"74\" y2=\"97\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"101\" text-anchor=\"end\">0.8</text>\n<line x1=\"66\" y1=\"56.3\" x2=\"74\" y2=\"56.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"60.3\" text-anchor=\"end\">1</text>\n<text class=\"label\" x=\"506\" y=\"250\" text-anchor=\"end\">1/f² (s²)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">cos α</text>\n<polyline points=\"70,260.3 476.7,48.3\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<circle cx=\"447.9\" cy=\"66.3\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"399.2\" cy=\"87.2\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"336.7\" cy=\"116\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"255.2\" cy=\"167.5\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"206.1\" cy=\"190.3\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"136.7\" cy=\"224.6\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>",
+          "caption": "הגרף: הקוסינוס של הזווית כפונקציה של אחד חלקי ריבוע התדירות"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "מה אורך החוט $L$, לפי שיפוע הגרף?",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 1.4845513269215742,
+        "unit": "m",
+        "tolerancePct": 4
+      },
+      "finalAnswer": "$L \\approx 1.5\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "ציר רדיאלי: חיובי תמיד לכיוון מרכז המעגל. ציר אנכי: כלפי מעלה."
+        },
+        {
+          "what": "השיפוע",
+          "why": "מקו המגמה",
+          "tex": "s \\approx 0.17\\,\\text{s}^{-2}"
+        },
+        {
+          "what": "משווים לביטוי",
+          "why": "לפי סעיף א, השיפוע הוא תאוצת הכובד חלקי ארבעה פאי בריבוע כפול אורך החוט",
+          "tex": "\\frac{g}{4\\pi^2 L} = s \\;\\Rightarrow\\; L = \\frac{10}{4\\pi^2 \\cdot 0.17} \\approx 1.5\\,\\text{m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "לפי הגרף, מה התדירות הקטנה ביותר של סיבוב הציר שבה הכדור ינוע במעגל?",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.4130689235496236,
+        "unit": "Hz",
+        "tolerancePct": 4
+      },
+      "finalAnswer": "$\\approx 0.41\\,\\text{Hz}$",
+      "solution": [
+        {
+          "explain": "ציר רדיאלי: חיובי תמיד לכיוון מרכז המעגל. ציר אנכי: כלפי מעלה."
+        },
+        {
+          "what": "הגבול",
+          "why": "הקוסינוס לא יכול להיות גדול מאחד. כשהוא אחד, החוט אנכי והכדור לא מסתובב במעגל",
+          "tex": "\\cos\\alpha = 1 \\;\\Rightarrow\\; s \\cdot \\frac{1}{f^2} = 1"
+        },
+        {
+          "what": "התדירות",
+          "why": "מבודדים ומוציאים שורש",
+          "tex": "f_{\\min} = \\sqrt{s} \\approx 0.41\\,\\text{Hz}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

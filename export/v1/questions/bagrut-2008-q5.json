@@ -1,0 +1,199 @@
+{
+  "id": "bagrut-2008-q5",
+  "topic": "energy",
+  "subtopic": "en-conservation",
+  "position": 9,
+  "source": {
+    "year": 2008,
+    "label": "2008 שאלה 5",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-10",
+    "date": "2026-12-06"
+  },
+  "summary": "שני קפיצים: משמעות הקבוע, מתיחה משני הצדדים, חיבור בטור, ותיבה שעוברת מקפיץ לקפיץ דרך מדרגה.",
+  "concepts": [
+    "חוק הוק",
+    "קפיצים בטור",
+    "אנרגיה אלסטית",
+    "שימור אנרגיה"
+  ],
+  "authorNote": null,
+  "stem": "לתלמיד יש שני קפיצים קלים: קפיץ א, שהקבוע שלו $K_1 = 100\\,\\text{N/m}$, וקפיץ ב, שהקבוע שלו $K_2 = 50\\,\\text{N/m}$.",
+  "figure": {
+    "file": "bagrut-2008-q5.svg",
+    "alt": "מסילה חסרת חיכוך ABCD: קטע אופקי AB, עלייה, וקטע אופקי CD בגובה 0.2 מטר מעל AB. קפיץ א מחובר בנקודה A לקיר, וקפיץ ב מחובר בנקודה D לקיר. תיבה מונחת ליד קפיץ א"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "מה המשמעות של הנתון $K_1 = 100\\,\\text{N/m}$?",
+      "skills": [
+        "understanding"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "כוח של $100\\,\\text{N}$ מותח את קפיץ א או מכווץ אותו במטר אחד",
+      "solution": [
+        {
+          "what": "חוק הוק",
+          "why": "קבוע הקפיץ הוא הכוח שצריך לכל מטר של שינוי באורך",
+          "tex": "F_{sp} = K_1\\Delta\\ell",
+          "eq": "F_{sp} = K\\Delta\\ell"
+        }
+      ],
+      "rubric": [
+        "לפי חוק הוק, הכוח של הקפיץ שווה לקבוע כפול השינוי באורך",
+        "הקבוע הוא הכוח שצריך לכל מטר של שינוי באורך",
+        "כוח של מאה ניוטון משנה את אורך קפיץ א במטר אחד"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "שני תלמידים מושכים את שני הקצוות של קפיץ א, כל אחד בכוח של $50\\,\\text{N}$. מה ההתארכות של הקפיץ?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.5,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$0.5\\,\\text{m}$",
+      "solution": [
+        {
+          "what": "הכוח בקפיץ",
+          "why": "החוק הראשון של ניוטון: הקפיץ קל ובשיווי משקל. כל צד מושך בחמישים ניוטון. זה בדיוק כמו קפיץ שקשור לקיר, ומושכים אותו בחמישים ניוטון",
+          "tex": "50 = 100\\,\\Delta\\ell \\;\\Rightarrow\\; \\Delta\\ell = 0.5\\,\\text{m}",
+          "eq": "F_{sp} = K\\Delta\\ell"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג1",
+      "intro": null,
+      "prompt": "התלמיד קושר קצה אחד של קפיץ א לוו בקיר, ואת הקצה השני לקצה של קפיץ ב. את הקצה החופשי של קפיץ ב הוא מושך בכוח של $25\\,\\text{N}$. מה ההתארכות של קפיץ א?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.25,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$0.25\\,\\text{m}$",
+      "solution": [
+        {
+          "what": "קפיצים בטור",
+          "why": "הקפיצים קלים ובשיווי משקל (החוק הראשון של ניוטון), ולכן אותו כוח פועל לאורך כל השרשרת",
+          "tex": "25 = 100\\,\\Delta\\ell_1 \\;\\Rightarrow\\; \\Delta\\ell_1 = 0.25\\,\\text{m}",
+          "eq": "F_{sp} = K\\Delta\\ell"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג2",
+      "intro": null,
+      "prompt": "מה ההתארכות של קפיץ ב?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.5,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$0.5\\,\\text{m}$",
+      "solution": [
+        {
+          "what": "אותו כוח",
+          "why": "גם קפיץ ב נמתח בעשרים וחמישה ניוטון",
+          "tex": "25 = 50\\,\\Delta\\ell_2 \\;\\Rightarrow\\; \\Delta\\ell_2 = 0.5\\,\\text{m}",
+          "eq": "F_{sp} = K\\Delta\\ell"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "התרשים מראה מסילה בלי חיכוך $ABCD$. הקטעים $AB$ ו-$CD$ אופקיים, והקטע $CD$ גבוה $0.2\\,\\text{m}$ מעל $AB$. קפיץ א מונח על $AB$, וקצה אחד שלו קשור ל-$A$. קפיץ ב מונח על $CD$, וקצה אחד שלו קשור ל-$D$. אפשר לכווץ את שני הקפיצים. התלמיד מכווץ את קפיץ א ב-$0.2\\,\\text{m}$, מצמיד לקצה החופשי שלו תיבה שמסתה $0.4\\,\\text{kg}$, ומשחרר אותה ממנוחה. התיבה מחליקה על המסילה ולא עוזבת אותה. האם התיבה מגיעה לקפיץ ב? אם לא, נמקו. אם כן, מה הכיווץ המרבי של קפיץ ב?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.21908902300206645,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "כן, והכיווץ המרבי $\\approx 0.219\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "גובה אפס (מישור הייחוס): הקטע AB. האנרגיה המכנית נשמרת: המסילה בלי חיכוך, והכוחות שעושים עבודה, הכובד והקפיצים, משמרים."
+        },
+        {
+          "what": "האנרגיה בקפיץ א",
+          "why": "זו כל האנרגיה של המערכת בהתחלה",
+          "tex": "U_{sp} = \\tfrac{1}{2} \\cdot 100 \\cdot 0.2^2 = 2\\,\\text{J}",
+          "eq": "U_{sp} = \\tfrac{1}{2}K(\\Delta\\ell)^2"
+        },
+        {
+          "what": "האנרגיה שצריך כדי לעלות",
+          "why": "כדי להגיע לקטע העליון צריך אנרגיית גובה. יש מספיק אנרגיה",
+          "tex": "U_G = 0.4 \\cdot 10 \\cdot 0.2 = 0.8\\,\\text{J} < 2\\,\\text{J}",
+          "eq": "U_G = mgh"
+        },
+        {
+          "what": "שימור אנרגיה עד הכיווץ המרבי",
+          "why": "אין חיכוך. בכיווץ המרבי התיבה נעצרת לרגע, וכל מה שלא הפך לאנרגיית גובה נאגר בקפיץ ב",
+          "tex": "2 = 0.8 + \\tfrac{1}{2} \\cdot 50\\,(\\Delta\\ell_2)^2"
+        },
+        {
+          "what": "פותרים",
+          "why": "מבודדים את הכיווץ",
+          "tex": "(\\Delta\\ell_2)^2 = \\frac{1.2}{25} = 0.048 \\;\\Rightarrow\\; \\Delta\\ell_2 \\approx 0.219\\,\\text{m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": {
+        "kind": "yesno",
+        "correct": "yes",
+        "ifYes": {
+          "input": "number",
+          "unit": "m"
+        },
+        "ifNo": {
+          "input": "text"
+        },
+        "maxWrong": 2,
+        "afterMaxWrong": "הטענה שהתיבה לא מגיעה לקפיץ ב לא נכונה: האנרגיה בקפיץ א גדולה מאנרגיית הגובה שצריך.",
+        "hint": "השוו את האנרגיה שבקפיץ א לאנרגיית הגובה שצריך כדי לעלות לקטע CD. אם נשארת אנרגיה, היא נאגרת בקפיץ ב."
+      },
+      "hasAnimation": true
+    }
+  ]
+}

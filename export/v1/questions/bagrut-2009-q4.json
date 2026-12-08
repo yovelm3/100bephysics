@@ -1,0 +1,301 @@
+{
+  "id": "bagrut-2009-q4",
+  "topic": "energy",
+  "subtopic": "en-friction",
+  "position": 10,
+  "source": {
+    "year": 2009,
+    "label": "2009 שאלה 4",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-10",
+    "date": "2026-12-06"
+  },
+  "summary": "תיבה על משטח מחוספס לפי גרף אנרגיה קינטית: מתי פועל כוח נוסף, מה גודלו, העבודה של החיכוך, ואיזה מצב מתאים לגרף של אנרגיה שנשמרת.",
+  "concepts": [
+    "משפט העבודה והאנרגיה",
+    "עבודת חיכוך",
+    "כוח נטוי וכוח נורמלי",
+    "שימור אנרגיה מכנית"
+  ],
+  "authorNote": null,
+  "stem": "תיבה שמסתה $0.5\\,\\text{kg}$ נעה בקו ישר על משטח אופקי מחוספס, בכיוון החיובי של ציר $x$. מקדם החיכוך הקינטי בין התיבה למשטח $\\mu_k = 0.1$. ברגע $t = 0$ התיבה בנקודה $x = 0$. הגרף בתרשים א מראה את האנרגיה הקינטית $E_k$ של התיבה כפונקציה של המקום $x$, ב-$50$ המטרים הראשונים של התנועה.",
+  "figure": {
+    "file": "bagrut-2009-q4.svg",
+    "alt": "תרשים א: האנרגיה הקינטית של התיבה כפונקציה של המקום: 16 ג'אול קבועה עד 20 מטר, ואחר כך עולה בקו ישר ל-40 ג'אול ב-50 מטר. תרשים ב: אנרגיית הגובה כפונקציה של האנרגיה הקינטית: קו ישר מ-10 ג'אול ל-0"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "האם בעשרים המטרים הראשונים פועל על התיבה כוח אופקי נוסף על החיכוך? הסבירו.",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן",
+          "לא"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "כן: האנרגיה הקינטית לא קטנה, למרות החיכוך",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: הכיוון החיובי של ציר x, כיוון התנועה."
+        },
+        {
+          "what": "האנרגיה הקינטית קבועה",
+          "why": "לפי משפט העבודה והאנרגיה, העבודה הכוללת אפס. החיכוך עושה עבודה שלילית, ולכן חייב לפעול כוח נוסף שעושה עבודה חיובית ומאזן אותו",
+          "tex": "W_{\\text{tot}} = \\Delta E_k = 16 - 16 = 0",
+          "eq": "W_{\\text{tot}} = \\Delta E_k"
+        }
+      ],
+      "rubric": [
+        "לפי הגרף האנרגיה הקינטית קבועה בעשרים המטרים הראשונים",
+        "לפי משפט העבודה והאנרגיה העבודה הכוללת אפס",
+        "החיכוך עושה עבודה שלילית, ולכן חייב לפעול כוח נוסף שעושה עבודה חיובית ומאזן אותו"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "מ-$x = 20\\,\\text{m}$ עד $x = 50\\,\\text{m}$ פועל על התיבה, נוסף על החיכוך, כוח אופקי קבוע $F_1$. מה גודל הכוח $F_1$?",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 1.3,
+        "unit": "N",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$1.3\\,\\text{N}$",
+      "solution": [
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על התיבה: הכוח אף אחת בכיוון התנועה, חיכוך קינטי נגד התנועה, הכוח הנורמלי כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי הוא כיוון התנועה\">\n<defs>\n<pattern id=\"bagrut-2009-q4-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2009-q4-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2009-q4-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2009-q4-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2009-q4-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2009-q4-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"279.5\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q4-2-f-force)\"/>\n<text class=\"force\" x=\"297.5\" y=\"156\" text-anchor=\"middle\">F₁</text>\n<line x1=\"210\" y1=\"150\" x2=\"165\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q4-2-f-force)\"/>\n<text class=\"force\" x=\"147\" y=\"156\" text-anchor=\"middle\">fₖ</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"56\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q4-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"44\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q4-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2009-q4-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>",
+          "caption": "תרשים הכוחות על התיבה"
+        },
+        {
+          "what": "משפט העבודה והאנרגיה",
+          "why": "כיוון חיובי: כיוון התנועה. העבודה של כל כוח היא הכוח כפול הדרך. הכוח הנוסף בכיוון התנועה, והחיכוך נגדה. הכוח הנורמלי והכובד ניצבים לתנועה ולא עושים עבודה",
+          "tex": "F_1 \\cdot 30 - f_k \\cdot 30 = 40 - 16",
+          "eq": "W_{\\text{tot}} = \\Delta E_k"
+        },
+        {
+          "what": "מציבים את החיכוך",
+          "why": "החוק הראשון של ניוטון בציר האנכי: אין תאוצה אנכית, ולכן הכוח הנורמלי שווה לכובד",
+          "tex": "f_k = \\mu N = 0.1 \\cdot 0.5 \\cdot 10 = 0.5\\,\\text{N}",
+          "eq": "f_k = \\mu_k N"
+        },
+        {
+          "what": "פותרים",
+          "why": "מחלקים בדרך",
+          "tex": "F_1 - 0.5 = \\frac{24}{30} = 0.8 \\;\\Rightarrow\\; F_1 = 1.3\\,\\text{N}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "ברגע שהתיבה מגיעה ל-$x = 50\\,\\text{m}$ הכוח $F_1$ מפסיק לפעול. מה העבודה של כוח החיכוך מ-$x = 0$ עד שהתיבה נעצרת?",
+      "skills": [
+        "principle",
+        "signs"
+      ],
+      "answer": {
+        "type": "number",
+        "value": -65,
+        "unit": "J",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$-65\\,\\text{J}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כיוון התנועה. החיכוך הוא כוח לא משמר, והעבודה שלו שלילית: הוא פועל נגד התנועה."
+        },
+        {
+          "what": "הדרך אחרי חמישים מטר",
+          "why": "נשאר רק החיכוך, והוא לוקח את כל האנרגיה הקינטית",
+          "tex": "-f_k\\,d = 0 - 40 \\;\\Rightarrow\\; 0.5\\,d = 40 \\;\\Rightarrow\\; d = 80\\,\\text{m}",
+          "eq": "W_{\\text{tot}} = \\Delta E_k"
+        },
+        {
+          "what": "העבודה של החיכוך",
+          "why": "החיכוך פועל לאורך כל הדרך, מאה ושלושים מטר, תמיד נגד התנועה",
+          "tex": "W_{f} = f_k \\cos 180^\\circ \\cdot 130 = -0.5 \\cdot 130 = -65\\,\\text{J}",
+          "eq": "W = F\\cos\\theta\\,\\Delta s"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "נניח שמ-$x = 20\\,\\text{m}$ עד $x = 50\\,\\text{m}$ מפעילים על התיבה, במקום $F_1$, כוח $F_2$ שנטוי בזווית $\\alpha$ מעל האופק, והרכיב האופקי שלו שווה ל-$F_1$. האם האנרגיה הקינטית ב-$x = 50\\,\\text{m}$ תהיה שווה ל-$40\\,\\text{J}$, גדולה ממנה או קטנה ממנה? הסבירו.",
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "שווה",
+          "גדולה",
+          "קטנה"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "גדולה: החיכוך קטן יותר",
+      "solution": [
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על התיבה: הכוח אף שתיים נטוי מעל האופק, חיכוך קינטי נגד התנועה, הכוח הנורמלי כלפי מעלה, קטן יותר מכוח הכובד, וכוח הכובד כלפי מטה\">\n<defs>\n<pattern id=\"bagrut-2009-q4-3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2009-q4-3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2009-q4-3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2009-q4-3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2009-q4-3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2009-q4-3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"276.3\" y2=\"111.8\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q4-3-f-force)\"/>\n<text class=\"force\" x=\"291.8\" y=\"108.8\" text-anchor=\"middle\">F₂</text>\n<line x1=\"210\" y1=\"150\" x2=\"168.5\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q4-3-f-force)\"/>\n<text class=\"force\" x=\"150.5\" y=\"156\" text-anchor=\"middle\">fₖ</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"70\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q4-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"58\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2009-q4-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2009-q4-3-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>",
+          "caption": "תרשים הכוחות על התיבה עם הכוח הנטוי"
+        },
+        {
+          "what": "משוואת כוחות בניצב למשטח",
+          "why": "החוק הראשון של ניוטון בציר האנכי: אין תנועה בכיוון הזה. הרכיב האנכי של הכוח מרים מעט את התיבה, ולכן הכוח הנורמלי קטן",
+          "tex": "N + F_2\\sin\\alpha - mg = 0 \\;\\Rightarrow\\; N = mg - F_2\\sin\\alpha < mg",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מסקנה",
+          "why": "החיכוך פרופורציוני לכוח הנורמלי, ולכן הוא קטן. העבודה של הרכיב האופקי זהה, והחיכוך לוקח פחות",
+          "tex": "f_k = \\mu N < 0.5\\,\\text{N} \\;\\Rightarrow\\; E_k > 40\\,\\text{J}",
+          "eq": "f_k = \\mu_k N"
+        }
+      ],
+      "rubric": [
+        "לכוח הנטוי יש רכיב אנכי כלפי מעלה, ולכן הכוח הנורמלי קטן מהכובד",
+        "החיכוך פרופורציוני לכוח הנורמלי, ולכן גם הוא קטן",
+        "העבודה של הרכיב האופקי זהה, והחיכוך לוקח פחות אנרגיה, ולכן האנרגיה הקינטית גדולה מארבעים ג'אול"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה1",
+      "intro": "גוף קטן נע על משטח כלשהו. הגרף בתרשים ב מראה את הקשר בין אנרגיית הגובה של הגוף לאנרגיה הקינטית שלו. לפניכם שלושה היגדים שמתארים את התנועה של הגוף. האם הגרף מתאים לכל אחד מהם? הסבירו.",
+      "prompt": "הגוף נע על משטח אופקי חלק, בהשפעת כוח קבוע.",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "הגרף מתאים",
+          "הגרף לא מתאים"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "הגרף לא מתאים: על משטח אופקי אנרגיית הגובה לא משתנה",
+      "solution": [
+        {
+          "what": "מה הגרף אומר",
+          "why": "בכל נקודה על הקו סכום שתי האנרגיות זהה, ולכן האנרגיה המכנית נשמרת, ואנרגיית הגובה משתנה",
+          "tex": "U_G + E_k = 10\\,\\text{J}"
+        },
+        {
+          "what": "בודקים את ההיגד",
+          "why": "על משטח אופקי הגובה לא משתנה, ולכן אנרגיית הגובה קבועה. בגרף היא משתנה",
+          "tex": "\\Delta U_G = 0"
+        }
+      ],
+      "rubric": [
+        "לפי הגרף אנרגיית הגובה משתנה, וסכום שתי האנרגיות קבוע",
+        "על משטח אופקי אנרגיית הגובה לא משתנה, ולכן הגרף לא מתאים"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה2",
+      "intro": null,
+      "prompt": "הגוף נע במורד מישור משופע מחוספס.",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "הגרף מתאים",
+          "הגרף לא מתאים"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "הגרף לא מתאים: החיכוך מקטין את האנרגיה המכנית",
+      "solution": [
+        {
+          "what": "מה הגרף אומר",
+          "why": "סכום אנרגיית הגובה והאנרגיה הקינטית זהה בכל נקודה, כלומר האנרגיה המכנית נשמרת",
+          "tex": "U_G + E_k = 10\\,\\text{J}"
+        },
+        {
+          "what": "בודקים את ההיגד",
+          "why": "על מישור מחוספס החיכוך עושה עבודה שלילית, והאנרגיה המכנית קטנה",
+          "tex": "\\Delta E = W_f < 0"
+        }
+      ],
+      "rubric": [
+        "לפי הגרף האנרגיה המכנית נשמרת",
+        "על מישור מחוספס החיכוך מקטין את האנרגיה המכנית, ולכן הגרף לא מתאים"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה3",
+      "intro": null,
+      "prompt": "הגוף נופל נפילה חופשית.",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "הגרף מתאים",
+          "הגרף לא מתאים"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "הגרף מתאים: בנפילה חופשית האנרגיה המכנית נשמרת ואנרגיית הגובה הופכת לקינטית",
+      "solution": [
+        {
+          "what": "מה הגרף אומר",
+          "why": "סכום אנרגיית הגובה והאנרגיה הקינטית זהה בכל נקודה, ואנרגיית הגובה הופכת לקינטית",
+          "tex": "U_G + E_k = 10\\,\\text{J}"
+        },
+        {
+          "what": "בודקים את ההיגד",
+          "why": "בנפילה חופשית פועל רק כוח הכובד, ולכן האנרגיה המכנית נשמרת",
+          "tex": "\\Delta E = 0"
+        }
+      ],
+      "rubric": [
+        "בנפילה חופשית פועל רק כוח הכובד, ולכן האנרגיה המכנית נשמרת",
+        "אנרגיית הגובה הופכת לקינטית, והסכום קבוע כמו בגרף"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

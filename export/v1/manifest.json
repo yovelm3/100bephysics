@@ -1,0 +1,1548 @@
+{
+  "formatVersion": 1,
+  "subject": "physics",
+  "exportedAt": "2026-12-08T13:23:23.618Z",
+  "sourceCommit": "e52b191dc7e1faef8df1721cd5c85bc6440269f7",
+  "questionCount": 198,
+  "files": [
+    {
+      "path": "figures/bagrut-1980-q2.svg",
+      "sha256": "d5698c57737931c7638bc866b3c034cc10cc6fa44f77400b58f131ede98edae4"
+    },
+    {
+      "path": "figures/bagrut-1980-q3.svg",
+      "sha256": "e7fdca959d897fff8c2c4d9354b18548fc1507a07aa765551eb27fd7dd49454e"
+    },
+    {
+      "path": "figures/bagrut-1980r-q2.svg",
+      "sha256": "89aa3256ca0941701db2e83a72a1143c62b54fa9638c5262848f7be3881ac170"
+    },
+    {
+      "path": "figures/bagrut-1980w-q2.svg",
+      "sha256": "47ca9289697ce05b8c65ee591d3c6fa32315d9bb34cf099c8254867d0441da5f"
+    },
+    {
+      "path": "figures/bagrut-1981-q1.svg",
+      "sha256": "c2d1b72edb1b934694e3af7962b779c6ff02efdafd9e82a662d3f511a77ae92e"
+    },
+    {
+      "path": "figures/bagrut-1981-q2.svg",
+      "sha256": "2067f63b3be57728437c91b80801c510759f972b3d2d8f68596f59d78193cca3"
+    },
+    {
+      "path": "figures/bagrut-1981-q3.svg",
+      "sha256": "6aa6f8a984238334363defd1463f7862e08ae5b2f918fb8896c592af964870ec"
+    },
+    {
+      "path": "figures/bagrut-1981c-q7.svg",
+      "sha256": "e9d25daf1d2b770de360e257011b7420233c19b961a0b5072f0b7382a3a1c23f"
+    },
+    {
+      "path": "figures/bagrut-1982-q2.svg",
+      "sha256": "ab6f2a575c53d5d70b57aa2f5f832d24f68b7d57e70fb93150c3c35221853743"
+    },
+    {
+      "path": "figures/bagrut-1982c-q1.svg",
+      "sha256": "b4bb13586468f858b095c3f03a2feec4d53d7d5c83d41b78bf69a0443856afa1"
+    },
+    {
+      "path": "figures/bagrut-1983-q1.svg",
+      "sha256": "e3a6b0abd21af526926a9eb5d49ae707700de6db06952df26e244ef227fa889a"
+    },
+    {
+      "path": "figures/bagrut-1983-q2.svg",
+      "sha256": "6df4a8f9c18837962582a0857bb46fc80d94ad0c84a80f3674d2c399bafe2bc4"
+    },
+    {
+      "path": "figures/bagrut-1983-q3.svg",
+      "sha256": "d48d930d3cf7936fc71df96281072f2416da2dbfd8f63f878adf5cf9b52f686e"
+    },
+    {
+      "path": "figures/bagrut-1983c-q2.svg",
+      "sha256": "8bd00bd69a68c593521092710d7bf96bbd54cdf5ece45188ac3d278c9aface25"
+    },
+    {
+      "path": "figures/bagrut-1984-q1.svg",
+      "sha256": "6be0966caee01859d07bed0b56a4b4975b9457492b029f23d0992a50a459c35a"
+    },
+    {
+      "path": "figures/bagrut-1984c-q1.svg",
+      "sha256": "cb723b3e79399ef4d4ff34c2a386b988bbc4e56f490289917b3d6aee7bded785"
+    },
+    {
+      "path": "figures/bagrut-1984c-q2.svg",
+      "sha256": "22e90fb5631d3a767814825038f4d06adf3a95aa8ccfaaae64e97f0d54997012"
+    },
+    {
+      "path": "figures/bagrut-1985-q1.svg",
+      "sha256": "007f815407b8cb80be86afa5b81a9c9b85af394321fdf6d06fd1db4656afd259"
+    },
+    {
+      "path": "figures/bagrut-1985-q2.svg",
+      "sha256": "186b281c946d9a123d0afe87677983f2c4ee35a55cc0b18be838d2307c2260c0"
+    },
+    {
+      "path": "figures/bagrut-1985-q3.svg",
+      "sha256": "5bb2188b68af7c2c92c6f990c49ce57de9280941564adc87ab2cf008be8ca883"
+    },
+    {
+      "path": "figures/bagrut-1985c-q1.svg",
+      "sha256": "8a2dcc085d031de2e39f3b8bcc9c060bf0684152bdf78ffb18c4564cd2944161"
+    },
+    {
+      "path": "figures/bagrut-1986-q1.svg",
+      "sha256": "7e363ce3397d6864856b154273d642409f2ffacf18036c4c81444d8b177a474c"
+    },
+    {
+      "path": "figures/bagrut-1986-q2.svg",
+      "sha256": "4496f209ef213d1b556587def1a205a589d00f67994cfc6a3f395f9e629739f5"
+    },
+    {
+      "path": "figures/bagrut-1986-q3.svg",
+      "sha256": "b451919cae927b14675e42897a4d314d002388161ff42bf2ceb3306693b5f854"
+    },
+    {
+      "path": "figures/bagrut-1986-q4.svg",
+      "sha256": "6510f2464ef4578cff1c52350fceff15e17dfe8ffe15f855b2da48f1e4ea6dc3"
+    },
+    {
+      "path": "figures/bagrut-1987-q2.svg",
+      "sha256": "9cec992893b44dc16bead47f558a549a4c6efd6185eb006c599288b3bb35dc52"
+    },
+    {
+      "path": "figures/bagrut-1987-q3.svg",
+      "sha256": "fba8fd2269473b864d6495ba62f4bcb44b0a4f546d1a4e1848cc66ae0d27799a"
+    },
+    {
+      "path": "figures/bagrut-1987-q4.svg",
+      "sha256": "863b85b15d10c161dfbb5325282708aaa4b5c6c1344800cd8c18118a8ba92285"
+    },
+    {
+      "path": "figures/bagrut-1988-q1.svg",
+      "sha256": "1d7744e38fb77465d5ebe947894a27e79b41ae20bd09c85cfeb333da1ef7167a"
+    },
+    {
+      "path": "figures/bagrut-1988-q2.svg",
+      "sha256": "369d3a553f45d190573f44c2670836f09c8b3f487fdc1ac3be313386d6be655f"
+    },
+    {
+      "path": "figures/bagrut-1988-q4.svg",
+      "sha256": "228ef65a14bed36bf3d69a4a5977ac8ac0bf0d581b5157ab49bb3323c59df380"
+    },
+    {
+      "path": "figures/bagrut-1989-q1.svg",
+      "sha256": "aa6a675c302665725e57a26cfceafcb74c1578c738c20384168c322ff72fffad"
+    },
+    {
+      "path": "figures/bagrut-1989-q2.svg",
+      "sha256": "88181c9d58d4b2ddbcffce21fd48df872f268596bf8b64460d6a9c03ebc6699d"
+    },
+    {
+      "path": "figures/bagrut-1989-q3.svg",
+      "sha256": "50f0aff4cdee1071d85f86c823cc448682a83e077f4c460ed9cf8391595944ca"
+    },
+    {
+      "path": "figures/bagrut-1989-q4.svg",
+      "sha256": "0ea00be3971d4d5a35c66425189f33c4cb03d33c24da12d73d2c91938f351e57"
+    },
+    {
+      "path": "figures/bagrut-1989-q5.svg",
+      "sha256": "535ea7aa2001c3fd3935a68a370542491d9c0efbcb8e4134ed08a7ac823e81b2"
+    },
+    {
+      "path": "figures/bagrut-1990-q1.svg",
+      "sha256": "b8d8f22ab484f699a8eed845a204a832519834b3e63bd64da09c4dfc99cab59a"
+    },
+    {
+      "path": "figures/bagrut-1990-q2.svg",
+      "sha256": "da7b6353c155533806ab26a300b46d4cb9354d17d18fb3a0a02441c7e67c646f"
+    },
+    {
+      "path": "figures/bagrut-1990-q3.svg",
+      "sha256": "ffbb0507fb826abe87449dfed721c5ab36096f5ed63b0c4c4c6b507d619865f2"
+    },
+    {
+      "path": "figures/bagrut-1990-q4.svg",
+      "sha256": "51d3e7a823fcd901d206729c18720353b57ef63d4ca2a39d82c6918cf75407ca"
+    },
+    {
+      "path": "figures/bagrut-1991-q1.svg",
+      "sha256": "29b7d2b534e5e2caea7fe695f7d8b72b997b8aa201b5bff9682505e2dedfb6b3"
+    },
+    {
+      "path": "figures/bagrut-1991-q2.svg",
+      "sha256": "336dcd4f80121091308e7b8257cfe7818427e6039c37306f0c4d481080d2faa3"
+    },
+    {
+      "path": "figures/bagrut-1991-q3.svg",
+      "sha256": "706ad1c72baf05552654b73d25846e6869e42edef5df6e58ebf5f24e84e918a6"
+    },
+    {
+      "path": "figures/bagrut-1991-q4.svg",
+      "sha256": "e52eebc63daa8fd77ef13425fbd19b062d734814244abe8bfa5b489093e02c26"
+    },
+    {
+      "path": "figures/bagrut-1991c-q1.svg",
+      "sha256": "2f1154b82ec676b516cf4b6e182bec04701fa68bace72cdcb81ac6ffaa3f1414"
+    },
+    {
+      "path": "figures/bagrut-1992-q1.svg",
+      "sha256": "d6eac76d49044285f7834accacb466423830d7b87a1327ef65efdb47d416ca29"
+    },
+    {
+      "path": "figures/bagrut-1992-q2.svg",
+      "sha256": "16e261ff952e59ed32a8686963d7b536993ad959ed7d8e3e77aef6a30c403762"
+    },
+    {
+      "path": "figures/bagrut-1992-q3.svg",
+      "sha256": "f605459d36981e81e6b7a24e0d92cec2ed9109c9aa1b82015b7a85f3f7b07d3c"
+    },
+    {
+      "path": "figures/bagrut-1992-q4.svg",
+      "sha256": "46e9ce30b97dc00e170fb7099ab67c0cf31d7dfc68fa1bebbb0895589f7a7274"
+    },
+    {
+      "path": "figures/bagrut-1993-q1.svg",
+      "sha256": "e72159d363fbd3b3df395b4bc411027bef2781b027c37aa5bb9455b17286d06c"
+    },
+    {
+      "path": "figures/bagrut-1993-q2.svg",
+      "sha256": "785dca100e58ccb50e711a3336aae67827269d9193dbd561239510cbf8ef65ee"
+    },
+    {
+      "path": "figures/bagrut-1993-q3.svg",
+      "sha256": "bcbd33c10f975a6ac9e23620f3edc8627473dfc0c47842df625fe4887b079d8b"
+    },
+    {
+      "path": "figures/bagrut-1993-q4.svg",
+      "sha256": "283359fcea80cf54487655b49e7c45bc8fb3877c51f465190ef6bf55211d5c1f"
+    },
+    {
+      "path": "figures/bagrut-1993-q5.svg",
+      "sha256": "cb3a3b475f449b69bf2ed2d383b28811693b9e744b6213c5f0c10d36fe3cab13"
+    },
+    {
+      "path": "figures/bagrut-1994-q1.svg",
+      "sha256": "d0aa5f14f1e7fed47fe6ac90b76ac1559f53506600f64a6465100f21329a8862"
+    },
+    {
+      "path": "figures/bagrut-1994-q2.svg",
+      "sha256": "1af2777a81e7011050b9775dfaf8c808ebab74e5c2c08ea577394285bd69535b"
+    },
+    {
+      "path": "figures/bagrut-1994-q3.svg",
+      "sha256": "4f3188054cf88aac2765e095d66df871f9ddc42858fd81de4c70a168a6d14a38"
+    },
+    {
+      "path": "figures/bagrut-1994-q4.svg",
+      "sha256": "67e9b6ccccc4e79ac424ab372cef2d378fa15970b6126adcfc2b9bf202a36c15"
+    },
+    {
+      "path": "figures/bagrut-1995-q1.svg",
+      "sha256": "477fa99b8705d0a5d994bd98008de9a3aeb1ee382df21351fee36d18fdaf9302"
+    },
+    {
+      "path": "figures/bagrut-1995-q2.svg",
+      "sha256": "75201d3652d6bdef6536f2404d0a7d29245164ec42f3a2140b1e87aaebf5b795"
+    },
+    {
+      "path": "figures/bagrut-1995-q3.svg",
+      "sha256": "a216ceb422694a77c5f08ee33366ab50850096880c8e6b2865a79a591e519a14"
+    },
+    {
+      "path": "figures/bagrut-1995-q4.svg",
+      "sha256": "cb35ded8797a06cbec8b5ffe681a889da16cc1e1a735b51b7d046199b0ca5b11"
+    },
+    {
+      "path": "figures/bagrut-1996-q1.svg",
+      "sha256": "4a200f54f5d82bd29e02aaf06ae4f6e05cee698b10af1e072e9ceb5cecbe19da"
+    },
+    {
+      "path": "figures/bagrut-1996-q2.svg",
+      "sha256": "637c4913e4afb9531c158c16140bbf496cf5bc43e795849e4dabbee226474363"
+    },
+    {
+      "path": "figures/bagrut-1996-q3.svg",
+      "sha256": "9eccbf0fe0bf51b8a48197827a530a4f54a440c6c706ea505b5edf1bc5972d8e"
+    },
+    {
+      "path": "figures/bagrut-1996-q4.svg",
+      "sha256": "d1d8cfd00a8b9a32ddf812c9933c4b3d63a1121ecd97bad1e293244c1774e6f5"
+    },
+    {
+      "path": "figures/bagrut-1996-q5.svg",
+      "sha256": "bc167ccdd950de4c7e467371bd4cb5403476ce71c258966d090250c1d64504e7"
+    },
+    {
+      "path": "figures/bagrut-1997-q1.svg",
+      "sha256": "c6916f46ff8498dcb8bc6685d48b4d98db0016e8edfe0896563d06193b9ac021"
+    },
+    {
+      "path": "figures/bagrut-1997-q2.svg",
+      "sha256": "a58d844dbe97d3f30fa94ba431b16f8619990d36272bd9b42b625fae6d5560da"
+    },
+    {
+      "path": "figures/bagrut-1997-q3.svg",
+      "sha256": "67d22419b8c20a112712912fa4e18a284cc682d92f1c9b8d79e2d4417dfdac14"
+    },
+    {
+      "path": "figures/bagrut-1997-q4.svg",
+      "sha256": "c83b71f58e5b6108f1267c49b6b7ca3aeebd423812c9336c54241a6cad9673eb"
+    },
+    {
+      "path": "figures/bagrut-1997-q5.svg",
+      "sha256": "d9fe9f8ccbe7ca52d8e57533e33a084e16a5d5f79660b7568ab7439fbe2204b1"
+    },
+    {
+      "path": "figures/bagrut-1998-q1.svg",
+      "sha256": "30153d3843f317b25587490c9725de5cd67f1d55afa49101a6fba3b9f41ad528"
+    },
+    {
+      "path": "figures/bagrut-1998-q2.svg",
+      "sha256": "2cd99550fa28c44019a498357c6d718344aaf64fbd5cccd0b202a2853d6a7a87"
+    },
+    {
+      "path": "figures/bagrut-1998-q3.svg",
+      "sha256": "9b8b30423ffbd547bb55befe486079bd65e145c8c66b6df224afe00bb69f6638"
+    },
+    {
+      "path": "figures/bagrut-1998-q4.svg",
+      "sha256": "8c5c391bc7952c522ba10dcf5104ccd6f064397e7e7e8dceb63896378d7c61d0"
+    },
+    {
+      "path": "figures/bagrut-1998-q5.svg",
+      "sha256": "254a89e63dc2e5626ec4b9fc8f6548396e9a1e417b58ed324eaad806c35bb955"
+    },
+    {
+      "path": "figures/bagrut-1999-q1.svg",
+      "sha256": "71ee4ce5ccddcf68bcd370b569947a7d789d806919311a3ae73e43b6f2905aad"
+    },
+    {
+      "path": "figures/bagrut-1999-q2.svg",
+      "sha256": "bf4a9aecb5d8140c8a304dbec2666832db92ac924073819a8ce39b3331da75d1"
+    },
+    {
+      "path": "figures/bagrut-1999-q3.svg",
+      "sha256": "bc56cfeb5d076773b7128b386eb854e9de6d9a7fa4ba64c43e6e2425b05cd57a"
+    },
+    {
+      "path": "figures/bagrut-1999-q4.svg",
+      "sha256": "b3abfe0ba56624598ad2d4d9ebfd9f5c47c1dac701c2e8aea1e1f18ca813f07a"
+    },
+    {
+      "path": "figures/bagrut-1999-q5.svg",
+      "sha256": "56401bd2d5c114b24015a696bab9ac7085e3a58781dacc5750f3b74276463608"
+    },
+    {
+      "path": "figures/bagrut-2000-q1.svg",
+      "sha256": "a47bc9b2948e85e50aa5f11ff7160e2aa5b7493e2bfc273af61f235c49952d5b"
+    },
+    {
+      "path": "figures/bagrut-2000-q2.svg",
+      "sha256": "3e4aa4d542b68a4c1f5a7fcf33b0df2ba8bf31c923bae6a2b22268f1b880c518"
+    },
+    {
+      "path": "figures/bagrut-2000-q3.svg",
+      "sha256": "a1ea9c9650d566cbdcd543dcd63d3d26e3ab0af4c0dc0a6d2b3ea48fe89af480"
+    },
+    {
+      "path": "figures/bagrut-2000-q4.svg",
+      "sha256": "6502618251ec24c149606303be5e4c3cfc8c1fed5c71779ad82d7b7e28392f2a"
+    },
+    {
+      "path": "figures/bagrut-2000-q5.svg",
+      "sha256": "71834c558671ba797a931fec7428aa147673e1a3d0d4d40583ff5997d85ac215"
+    },
+    {
+      "path": "figures/bagrut-2001-q1.svg",
+      "sha256": "f79c1501c14cbedf3f0e7b1823a0d870835a568a3fbfa11130f8613da9d2e9b0"
+    },
+    {
+      "path": "figures/bagrut-2001-q2.svg",
+      "sha256": "5bc880dee4a4cf10d947ee16e18515575f24ef901287ab2262b2d9f358e2ff63"
+    },
+    {
+      "path": "figures/bagrut-2001-q3.svg",
+      "sha256": "27ec61245341208e510739fb29303c7c542884dd12fa6847abb5ea93cad7999f"
+    },
+    {
+      "path": "figures/bagrut-2001-q4.svg",
+      "sha256": "652017d4d95f50a32015d52ced5a481ce2c35adbe3731dc527febf4d6ce560f9"
+    },
+    {
+      "path": "figures/bagrut-2001-q5.svg",
+      "sha256": "3ca5ac32f69dffb19003b780baf8f1a24e85ab0906a15b3dd2bac4d7803350e1"
+    },
+    {
+      "path": "figures/bagrut-2002-q1.svg",
+      "sha256": "c7e535b30a866c22b48b5f96a21eee2ed2a9d17d867ea19a49452ca0c1cc7473"
+    },
+    {
+      "path": "figures/bagrut-2002-q2.svg",
+      "sha256": "0b80a11f84a704eda53234cc2e56956f0d748d692574a11868c977da14739247"
+    },
+    {
+      "path": "figures/bagrut-2002-q3.svg",
+      "sha256": "a58eff8231d8a1d02bfad6046b552b99f7aed824640ff48d0aba4e58d532f145"
+    },
+    {
+      "path": "figures/bagrut-2002-q4.svg",
+      "sha256": "347446972e22eb9fb829610e6db39c745b94bec6ed1c1578c53c68560567036f"
+    },
+    {
+      "path": "figures/bagrut-2002-q5.svg",
+      "sha256": "c3392cab8f4b5a22443386c43f31352211c07905c1750c85ee5c476491d6fe80"
+    },
+    {
+      "path": "figures/bagrut-2003-q1.svg",
+      "sha256": "d73c74be7ac7beac8dc166f817be461f9ff4cdb6c2ad6a9074ef05d1739935c4"
+    },
+    {
+      "path": "figures/bagrut-2003-q2.svg",
+      "sha256": "9999f5a8e33085a03c4d7c915550c3c994c5ff58748212f1b125a3129c2b7ff9"
+    },
+    {
+      "path": "figures/bagrut-2003-q3.svg",
+      "sha256": "fa77925c6cc9d6f63cc0c9dd1355088416538b4edb0c526f0a624e2e8631f547"
+    },
+    {
+      "path": "figures/bagrut-2003-q4.svg",
+      "sha256": "6cab310ca0768ee14345014861e399cfa8d64f7010e575063e5ae8d7c70fca68"
+    },
+    {
+      "path": "figures/bagrut-2003-q5.svg",
+      "sha256": "abd2f31b5a2a9c31b02d5b40f29ae70a630a0bb945b01f2d0019cfd08e5bbe62"
+    },
+    {
+      "path": "figures/bagrut-2004-q1.svg",
+      "sha256": "cee7e6e681cd7a4cf66b30b1f7d13de79b562b6e12c3ebc323bd71ccae0790ea"
+    },
+    {
+      "path": "figures/bagrut-2004-q2.svg",
+      "sha256": "8fe052f24f27efd54f3d2fbe6da6fb386820eb3c016a95053c4c6f17ffdf23e9"
+    },
+    {
+      "path": "figures/bagrut-2004-q3.svg",
+      "sha256": "3f4fea459263a12cc3512b1194a6bb3a134008cddeee5154bb6cb8744e5a94cd"
+    },
+    {
+      "path": "figures/bagrut-2004-q4.svg",
+      "sha256": "436b9f780fbf0464a2a2e0b97168f7124c34503944155f82a3121fcdeb3a4dc6"
+    },
+    {
+      "path": "figures/bagrut-2004-q5.svg",
+      "sha256": "8be2e02fbaebbc469b95edc07722ea8d51c6e90fddd91da278b31d95fa4a1f55"
+    },
+    {
+      "path": "figures/bagrut-2005-q1.svg",
+      "sha256": "1a9cda4d67d0ef49633f059ec8b226cbfb0e0c5dd2e7738cb3c47ae0ead0588f"
+    },
+    {
+      "path": "figures/bagrut-2005-q2.svg",
+      "sha256": "06aa25b98e4e2e16eedf061560a8bdf22729503f6eccf15684d7de3c6ca33014"
+    },
+    {
+      "path": "figures/bagrut-2005-q3.svg",
+      "sha256": "bb2298f76b532851674de7394c5be2239fd0f4a8a191e9e0cdfa81a60dde0f88"
+    },
+    {
+      "path": "figures/bagrut-2005-q4.svg",
+      "sha256": "3142b68c52475127730a97effb2123c9cdccd85a474177f54b30db7818a68f11"
+    },
+    {
+      "path": "figures/bagrut-2005-q5.svg",
+      "sha256": "7d561cd86a82992208c259c1b0f656c1b5eef2d7857c97f2702c6eddc6400f8d"
+    },
+    {
+      "path": "figures/bagrut-2006-q1.svg",
+      "sha256": "0ae69a77d257a1fc7ef47ef2ed59f1a275e8f1e64cb652a02092c6951a2a3859"
+    },
+    {
+      "path": "figures/bagrut-2006-q2.svg",
+      "sha256": "e7a3410cfb56cee73f846d8c391b33af09c3445f29e37cf871e84ad9b3b625a5"
+    },
+    {
+      "path": "figures/bagrut-2006-q3.svg",
+      "sha256": "776e3f49cfd6d4809f81780dd040b51a04678e707faf984f950c64d4189e285c"
+    },
+    {
+      "path": "figures/bagrut-2006-q4.svg",
+      "sha256": "dffc72576129553d27da84e33d63848792f58dd6f2bcd55782a7236074ecc088"
+    },
+    {
+      "path": "figures/bagrut-2006-q5.svg",
+      "sha256": "625881334e4b0dd6da14f88f5ed562ce458c7d8565bec45fb565a7ca8d8ee428"
+    },
+    {
+      "path": "figures/bagrut-2007-q1.svg",
+      "sha256": "1f25ef46a6942604afa61c433271428973a4b950d443b88d8666e64bf1f6d95e"
+    },
+    {
+      "path": "figures/bagrut-2007-q2.svg",
+      "sha256": "46f7420e94b1c96270290bb8d44cdf1365a3624259696bee508e0d56b383c704"
+    },
+    {
+      "path": "figures/bagrut-2007-q3.svg",
+      "sha256": "221ed301e227d585753bf966461979e3b18c7be003bdcffc927c625ff9527072"
+    },
+    {
+      "path": "figures/bagrut-2007-q4.svg",
+      "sha256": "54dafa4c595e876ce849535ad5a558e2af71638a6e2e9fa309c492e3a61df29a"
+    },
+    {
+      "path": "figures/bagrut-2007-q5.svg",
+      "sha256": "dfb86a2c1dc7b0f3a7ce8dfbaebd71876a541d4c2d721707d91829e5b69d3419"
+    },
+    {
+      "path": "figures/bagrut-2008-q1.svg",
+      "sha256": "f621895f78969d1034101b79ffc2ed0476b3c0c402fd959b1ec24274e9352721"
+    },
+    {
+      "path": "figures/bagrut-2008-q2.svg",
+      "sha256": "46a4f77a8ab7506b4fa46ec3381e510c4060a925d18372e929b66897f3252334"
+    },
+    {
+      "path": "figures/bagrut-2008-q3.svg",
+      "sha256": "00dd00a9cab48a01f221f1eab080e25671a079bcf60d161db96f95a6b1f85942"
+    },
+    {
+      "path": "figures/bagrut-2008-q4.svg",
+      "sha256": "ee90f5da1f3423add12d7cd5eb42c29201c98e0d02433b6e0c4351ab8705cbbc"
+    },
+    {
+      "path": "figures/bagrut-2008-q5.svg",
+      "sha256": "6efe38cf2067d0bdf3c619cf7bf0097dba95ea5c55c95c06bbedb193e7dbf282"
+    },
+    {
+      "path": "figures/bagrut-2009-q1.svg",
+      "sha256": "ce9e7337e427572b4af02c7a0b5b6808bb3cf9fc1b2f05ca44df076585013da4"
+    },
+    {
+      "path": "figures/bagrut-2009-q2.svg",
+      "sha256": "d6bf3adea0176ead8e9f18c1c07f8042b942e060c1873211ac02b10d7f52c402"
+    },
+    {
+      "path": "figures/bagrut-2009-q3.svg",
+      "sha256": "5a55853bc53866f4dfa7d09f9f2417a0a3f1f7b6444e29016957b79ddd865e7c"
+    },
+    {
+      "path": "figures/bagrut-2009-q4.svg",
+      "sha256": "6d111356b10fbc52c798e58df5ebec9d920aed85e8a01862046ff70e5b144d05"
+    },
+    {
+      "path": "figures/bagrut-2009-q5.svg",
+      "sha256": "70b4010beea5a04eca4d1aa7e7b7ac42bfbd3162b199fafda64bb5c22eab57d1"
+    },
+    {
+      "path": "figures/bagrut-2010-q1.svg",
+      "sha256": "bd2851fa76a3e4bd95948dda786a2ed1eaa6ba4a255d95e7eead7468318a10c5"
+    },
+    {
+      "path": "figures/bagrut-2010-q2.svg",
+      "sha256": "4afe06ed975cee2845d2dea1949adf8b4165160e9095b5bb3cd665dbf150843f"
+    },
+    {
+      "path": "figures/bagrut-2010-q3.svg",
+      "sha256": "cb8e32039a775c5c93571280c3e92e0932b68ba10cd21d2f11b9eaf5a1d6fd28"
+    },
+    {
+      "path": "figures/bagrut-2010-q4.svg",
+      "sha256": "ab878b5141672657a01215d88753e004bedf4d0d9958d4766c0c45fa72475d52"
+    },
+    {
+      "path": "figures/bagrut-2010-q5.svg",
+      "sha256": "91df7a0d188e120b194448827e88a9dab5e327c0ffeee00245f89364457bda8b"
+    },
+    {
+      "path": "figures/bagrut-2011-q1.svg",
+      "sha256": "25da00cb18bf985b32e4419e4a6134c26acb2de5ea944842b9e27cf28c9ce519"
+    },
+    {
+      "path": "figures/bagrut-2011-q2.svg",
+      "sha256": "f509f403f7f6cd532812288c425fe6193d1537c8bf45bd8175503e7bc424ac7b"
+    },
+    {
+      "path": "figures/bagrut-2011-q3.svg",
+      "sha256": "6deddde20f9a7ae8dd1c4fe69e42e63edcbfca7fbee556deade86fe7d5672f4d"
+    },
+    {
+      "path": "figures/bagrut-2011-q4.svg",
+      "sha256": "9dfc9bbf40d47a6b2e6a6dfa19392751cf482b43079ec0179f5b0bfd36ed8072"
+    },
+    {
+      "path": "figures/bagrut-2011-q5.svg",
+      "sha256": "2800102d0847e0c776dd7c4f97ab7bb05bcad47b47a48eb3e13d75c842796bf8"
+    },
+    {
+      "path": "figures/bagrut-2012-q1.svg",
+      "sha256": "656017bee4844386b46d1472ebe3fa503ecb99e53a69e9aa71a4186c74e06536"
+    },
+    {
+      "path": "figures/bagrut-2012-q2.svg",
+      "sha256": "78e0bb139146a2b06ccc0a8c6565dd69c07d31e03c4068cc1a5ec0b7360248e0"
+    },
+    {
+      "path": "figures/bagrut-2012-q3.svg",
+      "sha256": "6db5c050cf47cee3fa7daf3d4b26e68118c8bd0b02cae29ea324a4adaafaa56b"
+    },
+    {
+      "path": "figures/bagrut-2012-q4.svg",
+      "sha256": "0600228a7f924049e4de73f08160afd018c4d1f0a8b11a12e6decb537ee1e2f8"
+    },
+    {
+      "path": "figures/bagrut-2012-q5.svg",
+      "sha256": "09aefe470438a51cc502c6a4f80294c245228298bc25ad2c21c0a1c090b3a14c"
+    },
+    {
+      "path": "figures/bagrut-2013-q1.svg",
+      "sha256": "8fcfff51fc1a25770a9a75c142fbf7ed4077e06babbe11043eedc083c904a8fd"
+    },
+    {
+      "path": "figures/bagrut-2013-q2.svg",
+      "sha256": "66899766186df84936ab488e3d72c229926684c5fd8d04070912de4d457eeef3"
+    },
+    {
+      "path": "figures/bagrut-2013-q4.svg",
+      "sha256": "8f811ba6f4dc60510600fd702a19f600d03371a48058af1db38e4b123fa5b58a"
+    },
+    {
+      "path": "figures/bagrut-2013-q5.svg",
+      "sha256": "ed37d2a1b2f286fa951bc6a99731b14c305df1b6660536ac6db056be67188dc2"
+    },
+    {
+      "path": "figures/bagrut-2014-q1.svg",
+      "sha256": "c972a6d48ef3b0ffa872ef213945f9754ddfc60f10ee0ba843a57d9461cd78f3"
+    },
+    {
+      "path": "figures/bagrut-2014-q4.svg",
+      "sha256": "f43e18310df700547946fcf1bad28858c08d025ab164faf714fa385cda117aea"
+    },
+    {
+      "path": "figures/bagrut-2014-q5.svg",
+      "sha256": "040bea88038cfb305e03a458f0d639e6d5ca99728f9390e4f641bbd77936c427"
+    },
+    {
+      "path": "figures/bagrut-2015-q1.svg",
+      "sha256": "4f213170db0c7d07dab1274ebea9f295b175df8253eed806999136f4d1e6864b"
+    },
+    {
+      "path": "figures/bagrut-2015-q2.svg",
+      "sha256": "4c0e318fac56b5031a6fc5e43b4d517a1be4277e12306aa429e4514f51788a2b"
+    },
+    {
+      "path": "figures/bagrut-2015-q3.svg",
+      "sha256": "1eae1fe55fecad337ffe6c58a2b950ac8718e61206497ab7a2faaffdfa0572f9"
+    },
+    {
+      "path": "figures/bagrut-2015-q4.svg",
+      "sha256": "70286bb3189bf07b04b1586defe7b577af43bc8e1d69de79762131693d78adfd"
+    },
+    {
+      "path": "figures/bagrut-2015-q5.svg",
+      "sha256": "576a881fb6591baf9d1f7dbc9cfcb83de3b797bac545894bcae9f263bcc0c004"
+    },
+    {
+      "path": "figures/bagrut-2016-q1.svg",
+      "sha256": "d84e7e794f8c4e8cf74af8ddbfc5d87c89cc60fdec23a13426a4f86cc9ec7f73"
+    },
+    {
+      "path": "figures/bagrut-2016-q2.svg",
+      "sha256": "2938dcc9ab92501d10f2a26a5c155697939ed7f73c7abd1425f2334185b9e099"
+    },
+    {
+      "path": "figures/bagrut-2016-q3.svg",
+      "sha256": "59ffc43a17c445485b1f661c1a4bc7c7fcdfed8aac94c4c826c64c7b14ecad49"
+    },
+    {
+      "path": "figures/bagrut-2016-q4.svg",
+      "sha256": "20d53ada3a160258d12788643a852f28b66ed7f9faf2dafee001319562c5b0a2"
+    },
+    {
+      "path": "figures/bagrut-2016-q5.svg",
+      "sha256": "48f5e4541ea78077e71896c9d91dec36930e295d983bcb9f32719e7df27ae10b"
+    },
+    {
+      "path": "figures/bagrut-2017-q1.svg",
+      "sha256": "b063a49adeda40c334cfc72b48f862f7d94c139001efe4eaecfd6652534ef132"
+    },
+    {
+      "path": "figures/bagrut-2017-q2.svg",
+      "sha256": "3fbb6278ff9e5c84d36bf2160f79de98a21727fe8bdef4c7d4d3563380fd6cea"
+    },
+    {
+      "path": "figures/bagrut-2017-q3.svg",
+      "sha256": "08c3761ce6514f553974759d79f64304b4598b3a9ebd2292b2c5cc5a393efee1"
+    },
+    {
+      "path": "figures/bagrut-2017-q7.svg",
+      "sha256": "ebdfa42dbd60026117c7cca44cf0e9f1e89da73ad12f663b8f5e831f3016fc19"
+    },
+    {
+      "path": "figures/bagrut-2017-q8.svg",
+      "sha256": "9e268bb85801b693ad33055e18f32dfb8e3811835b73ea0146932d5edba376f5"
+    },
+    {
+      "path": "figures/bagrut-2018-q1.svg",
+      "sha256": "aa56524c3e0d1d154898578ca52edc61e83128e14abce23108c675df671c9d12"
+    },
+    {
+      "path": "figures/bagrut-2018-q2.svg",
+      "sha256": "96bfbdc89d964575a99e7ad1a8a73e8391997d64cb818cedbe0c3630e7d1ded9"
+    },
+    {
+      "path": "figures/bagrut-2018-q3.svg",
+      "sha256": "cc1a371e870be405c3209983e2dcfd8108bcc163b35bed94632d0f5e9927f574"
+    },
+    {
+      "path": "figures/bagrut-2018-q4.svg",
+      "sha256": "82e9bcf8236bff98fc7ca5eb49a95519dd1e8fb946c3bc7a8e5d8bc76bd4a866"
+    },
+    {
+      "path": "figures/bagrut-2018-q5.svg",
+      "sha256": "56492332011f29f45fc8ebe16bf64841f951de004507bcfd7a4a03c36fee34a5"
+    },
+    {
+      "path": "figures/bagrut-2018-q6.svg",
+      "sha256": "5f73593ddfd384124b90104298086102490f6f894811b34046113fa02919ba4e"
+    },
+    {
+      "path": "figures/bagrut-2019-q1.svg",
+      "sha256": "5509026bcd12b695cafe94085e8dfa99a15c1abeb4c26082b7e22f8221b070b4"
+    },
+    {
+      "path": "figures/bagrut-2019-q2.svg",
+      "sha256": "1fe4002083b7d4ac02fc5e84e03cee095293f37d63a109a02545b067c09261b6"
+    },
+    {
+      "path": "figures/bagrut-2019-q3.svg",
+      "sha256": "28dfefe054318613253331417d269577eda3d83b65a11a473e19208fbf1ca3bf"
+    },
+    {
+      "path": "figures/bagrut-2019-q4.svg",
+      "sha256": "550aec29ebb2ac44f9a5230c27d44bcbe0d78357ee7ee8256066d0ff425f4e9b"
+    },
+    {
+      "path": "figures/bagrut-2019-q5.svg",
+      "sha256": "d7c0da72b98947527eec0763f202aa820f45ed4396b52a57f2aa5e57166f8f27"
+    },
+    {
+      "path": "figures/bagrut-2019-q6.svg",
+      "sha256": "1a7e0859610853872b39ec8c126b98164549594dfbf211385994e4f2a6df167c"
+    },
+    {
+      "path": "questions/bagrut-1980-q2.json",
+      "sha256": "11ed07b1d6b5189b1e919eb0e13b192478cfdee6096a8369ea086bd3c29f6d73"
+    },
+    {
+      "path": "questions/bagrut-1980-q3.json",
+      "sha256": "9233e729965360a9b421f81154c1e658b5b4d54d09f0d8955382551e4eece8cc"
+    },
+    {
+      "path": "questions/bagrut-1980r-q2.json",
+      "sha256": "69a21f21ad60f955987a5b79eaaeb0e7277174035570690734a24473af6baee8"
+    },
+    {
+      "path": "questions/bagrut-1980w-q2.json",
+      "sha256": "7c766be5283a5badd66d231e315bf66bb91cfc04a620d13d3d9f1adb8fdcde62"
+    },
+    {
+      "path": "questions/bagrut-1980w-q3.json",
+      "sha256": "e2906772ca0efe1216e0bf29ef44bf5a0837121bd2bd14a205e602ded55f8615"
+    },
+    {
+      "path": "questions/bagrut-1981-q1.json",
+      "sha256": "4cfd1a80e3652566137e8a00e14ab1640f0f44849cd87fd4ea1ba0d29c55f263"
+    },
+    {
+      "path": "questions/bagrut-1981-q2.json",
+      "sha256": "2bb36022f654054ef5e8d0911a7656ec89d802c57d23f91fb35f0d5c3eb29494"
+    },
+    {
+      "path": "questions/bagrut-1981-q3.json",
+      "sha256": "d392de2083cbdcbe6a8ce7aab62656d913a0c3559239d62402f586aefe6f9cf7"
+    },
+    {
+      "path": "questions/bagrut-1981c-q7.json",
+      "sha256": "c3744fabf0ebe158967ecb9ac3cf6abf34bd0cd40b69d8f5214eda1c95521c2a"
+    },
+    {
+      "path": "questions/bagrut-1982-q2.json",
+      "sha256": "072b5fe138f17bfd32de44bca3acd6ba9206e88a93ad338771cbce28bc060427"
+    },
+    {
+      "path": "questions/bagrut-1982-q3.json",
+      "sha256": "5dcebe6c2e6b5689444f7b9cf58fca5b2d41b5275d2d6c1da940df4870fc1e77"
+    },
+    {
+      "path": "questions/bagrut-1982c-q1.json",
+      "sha256": "cce77e0e78d6592481db65ca4e29a94cc21e4cc8f5e5b6bb3af2c0f55947d868"
+    },
+    {
+      "path": "questions/bagrut-1983-q1.json",
+      "sha256": "7df679c209d6a130046aaefa70ec6d2dae990907a57b133243aea7d7ad1d760d"
+    },
+    {
+      "path": "questions/bagrut-1983-q2.json",
+      "sha256": "2401e330ca56162c3da2d0241acc2a33ef496167c15d810086c464240ddc6217"
+    },
+    {
+      "path": "questions/bagrut-1983-q3.json",
+      "sha256": "b7e61db7472e4a7e2e4ea4155cd2d3e3a5734cfc517d0acf6bb64d39200b0559"
+    },
+    {
+      "path": "questions/bagrut-1983c-q2.json",
+      "sha256": "a873d2ece317b1d09050975dbffd1ab2846f4ec2813fe5b51234a941879789d8"
+    },
+    {
+      "path": "questions/bagrut-1984-q1.json",
+      "sha256": "440c5e4ca81fa3a543eb49810212f7dde2c19e74b943c85abc2dc736a787105a"
+    },
+    {
+      "path": "questions/bagrut-1984-q3.json",
+      "sha256": "f2ba6d7c1d27723e93e7dc8527d3f5a8e1305a3d3405baecf8ac2dd46c645ee7"
+    },
+    {
+      "path": "questions/bagrut-1984c-q1.json",
+      "sha256": "b2578fac14b0b9ce12083a0ab48b5c5c09c224db8d0832b1de8c2e1dad419ad2"
+    },
+    {
+      "path": "questions/bagrut-1984c-q2.json",
+      "sha256": "2adaa8c8bf162f13c9dfaf765571b5fb5df91beaeee673e0a78049cf4e2b2f4e"
+    },
+    {
+      "path": "questions/bagrut-1985-q1.json",
+      "sha256": "60a9b6a09cfe7a1c1597d12aa2178438d98428838c7f37c67f0ee688c85b62d2"
+    },
+    {
+      "path": "questions/bagrut-1985-q2.json",
+      "sha256": "c6177d2d0e7c180791185c9197984311fa3b5c312a9265437e2c6fb2f6cc691e"
+    },
+    {
+      "path": "questions/bagrut-1985-q3.json",
+      "sha256": "acc2129d1213c26f77fd61c2b5454d9608424f287a2deea081b2c09402d6e9fa"
+    },
+    {
+      "path": "questions/bagrut-1985c-q1.json",
+      "sha256": "8039f8b54f29b3fba03fb462854afd4a8c73659139256afff3bda44e3390f78c"
+    },
+    {
+      "path": "questions/bagrut-1986-q1.json",
+      "sha256": "4ab3c8ffe4a2308686abbe0208324391ba8a5d5c9784c1ccb2b4acf714f89cc5"
+    },
+    {
+      "path": "questions/bagrut-1986-q2.json",
+      "sha256": "43d9f40ac498c7cb46876d62a0a37e9971bacd5d55beab77d3c77ac11138167a"
+    },
+    {
+      "path": "questions/bagrut-1986-q3.json",
+      "sha256": "d576c7e904f1789fa47eff4a247ab62800f9b8d0cbfc6dc05781ab0741fb8069"
+    },
+    {
+      "path": "questions/bagrut-1986-q4.json",
+      "sha256": "8287061611b77e9485821193ef329791bf3db18873f6b401080b7394df69b6c3"
+    },
+    {
+      "path": "questions/bagrut-1986c-q30.json",
+      "sha256": "06a82615d721ba8afc9de15d7450ef1750616d126f23905718936847069dca64"
+    },
+    {
+      "path": "questions/bagrut-1987-q1.json",
+      "sha256": "3548d6477a4247f2dc37d99f042e1b154284f0e98d2d7f794f76f3baefbd951c"
+    },
+    {
+      "path": "questions/bagrut-1987-q2.json",
+      "sha256": "d622e5da6bbde4e28866815bab547555fadb7257505019e7ddea230c1fbf8f2f"
+    },
+    {
+      "path": "questions/bagrut-1987-q3.json",
+      "sha256": "54f186067ad5df8224b8a2268d240df5fe13b766d8043637562970ca9f47f86d"
+    },
+    {
+      "path": "questions/bagrut-1987-q4.json",
+      "sha256": "3314017f3a370c3b000239aa997a3c1bbca67db6230f4d5cffa5fe3392cf8c78"
+    },
+    {
+      "path": "questions/bagrut-1987-q5.json",
+      "sha256": "f5a14ac3967974f5f54ae7e548cd6e5a8b2316197636967e7d27d2046945202f"
+    },
+    {
+      "path": "questions/bagrut-1987c-q27.json",
+      "sha256": "4350761ede1b2a0397d5c2090c42717d6a79e15272a0084810071206b4c6db25"
+    },
+    {
+      "path": "questions/bagrut-1988-q1.json",
+      "sha256": "a64372c2f86f09c7d217b55ebd26be6e98f93eccda87909c4310043d8cd9d9d1"
+    },
+    {
+      "path": "questions/bagrut-1988-q2.json",
+      "sha256": "109406443a26fbb13713b17767b2826bd1fcaa3ee5f04ae66b8c95ff978b6559"
+    },
+    {
+      "path": "questions/bagrut-1988-q4.json",
+      "sha256": "d7a55917178422d6ae5bca7fe5fa34176c489472dd21aae37d250afad421e334"
+    },
+    {
+      "path": "questions/bagrut-1988-q5.json",
+      "sha256": "a2cb64c9cb2d0021a9b0b6b406a02914081327ffd7c6f67a9ccc8b23594ba393"
+    },
+    {
+      "path": "questions/bagrut-1988c-q7.json",
+      "sha256": "60c7d0989562730befea14f597a40453b9642038ccd636628be60be0a054082c"
+    },
+    {
+      "path": "questions/bagrut-1989-q1.json",
+      "sha256": "e80f91e80dec881b5a8d301b0fcd716bf99142bded72fa9f98cbb61b5eef5d55"
+    },
+    {
+      "path": "questions/bagrut-1989-q2.json",
+      "sha256": "166c45fd14b8b4c4dbb41838c9dce076bf8eaf77506964938dfb066de4e46718"
+    },
+    {
+      "path": "questions/bagrut-1989-q3.json",
+      "sha256": "0766e7a9e520fa1ca015faab128212d2c225b986c5f4b8bbd82479c69536a8ef"
+    },
+    {
+      "path": "questions/bagrut-1989-q4.json",
+      "sha256": "c7dbbcbc0c7725b99c77b446458af686fab817d6d8d5c87bf20a65dc55d8bec8"
+    },
+    {
+      "path": "questions/bagrut-1989-q5.json",
+      "sha256": "655212231002419663d31714fb5285653ec576db56daa13f8ee0462439d81bbc"
+    },
+    {
+      "path": "questions/bagrut-1990-q1.json",
+      "sha256": "1a5ebe8ed5af71e0c288a1f6542cc51b965305302fbb16f096048b7a29d532ef"
+    },
+    {
+      "path": "questions/bagrut-1990-q2.json",
+      "sha256": "c7575e0e518e8a76d548cdac8f9e8bc5936de9445a46e7c596a8d0f85beff885"
+    },
+    {
+      "path": "questions/bagrut-1990-q3.json",
+      "sha256": "48faa3f65b21257beaa3ed4336435185683abc2f8c4f5b8cf1d3bae839a06618"
+    },
+    {
+      "path": "questions/bagrut-1990-q4.json",
+      "sha256": "63885c7286bca1a301a8f16c24e359016e43962d99e03154e255e626f30b3aa9"
+    },
+    {
+      "path": "questions/bagrut-1990-q5.json",
+      "sha256": "ee948c1140562d5eef88bc32c5c31c2d7f4d1dd3d3ea6569599245dca10f064b"
+    },
+    {
+      "path": "questions/bagrut-1990c-q1.json",
+      "sha256": "eae131101e564a1af7bb0581f2d4cb3818b0338e9da87365a7a357e6cb5a8464"
+    },
+    {
+      "path": "questions/bagrut-1991-q1.json",
+      "sha256": "4942e9d68c1fc2faf5bd10c3a4164f62f73b491c5778ef9bdcde4d44031d521a"
+    },
+    {
+      "path": "questions/bagrut-1991-q2.json",
+      "sha256": "d0f1dbb31d6fc9e45b68f601f74b5e1ec21dcae67477abe29987bec22ad8f07c"
+    },
+    {
+      "path": "questions/bagrut-1991-q3.json",
+      "sha256": "861913205e0edd6ea5e5feac6c6d72772a1edeb058c169ba98c380d845072e14"
+    },
+    {
+      "path": "questions/bagrut-1991-q4.json",
+      "sha256": "60f54202f314e0fd10cb00a761277d03f73a747425947ffd7782fc80e9b93d56"
+    },
+    {
+      "path": "questions/bagrut-1991-q5.json",
+      "sha256": "6b9ae86eff5d389bae2c626be43efb40f51d372aac12e94ec071497b79ee2d0f"
+    },
+    {
+      "path": "questions/bagrut-1991c-q1.json",
+      "sha256": "32f93987fa9d28de340dec419dc3590fa4cfe573ac8f2a9548943a36bcf24eea"
+    },
+    {
+      "path": "questions/bagrut-1992-q1.json",
+      "sha256": "d15c150759c46bdcb8bd02150a4ce66d6a13e3def24d1643630b38e753162e43"
+    },
+    {
+      "path": "questions/bagrut-1992-q2.json",
+      "sha256": "6d8fcf51005ab184b382886e3513bea213fb06857b7d97ed1e5cf9bcc8e49e4d"
+    },
+    {
+      "path": "questions/bagrut-1992-q3.json",
+      "sha256": "f88a90ed6081f8f5f08fcd93266d0c14b7f3eb57aee6e3651c4616e9c1eae6b7"
+    },
+    {
+      "path": "questions/bagrut-1992-q4.json",
+      "sha256": "2004c3e6a482e8a56e8235bf7b497f6abc3b5345cd96306b782aada1d1739ef6"
+    },
+    {
+      "path": "questions/bagrut-1992-q5.json",
+      "sha256": "b8620815bd273631a715cd06449fe51016fce2bf04b01752090b652dee89f049"
+    },
+    {
+      "path": "questions/bagrut-1993-q1.json",
+      "sha256": "39e901cdfc7124980eacc72f03f8ee186f2cbe40123147a503996b000a75069a"
+    },
+    {
+      "path": "questions/bagrut-1993-q2.json",
+      "sha256": "af05628e8539ed6a2181216df346915a3528745d8e5ae554aa24b89b43ce6762"
+    },
+    {
+      "path": "questions/bagrut-1993-q3.json",
+      "sha256": "c64296d622db437354e46e7823801b200be22ed25f6ebebaa1fd7d40cbd0fc62"
+    },
+    {
+      "path": "questions/bagrut-1993-q4.json",
+      "sha256": "45250506825e562a5095978713f9975b6e0582f0d4ea1c97a94c33deb604c676"
+    },
+    {
+      "path": "questions/bagrut-1993-q5.json",
+      "sha256": "58df6d66ce97dceecf69647d100efb23b334f5639bbf2d35429059bdcae3217f"
+    },
+    {
+      "path": "questions/bagrut-1994-q1.json",
+      "sha256": "a83e87b164aadfdb8a59cd3de13e98dd147a3c514ea01f26b5c75a67ef277e39"
+    },
+    {
+      "path": "questions/bagrut-1994-q2.json",
+      "sha256": "b555416a7faeffdc69d8eaf3d45a066b2adafddd91fe4f87862bbe71c647cda7"
+    },
+    {
+      "path": "questions/bagrut-1994-q3.json",
+      "sha256": "f875b5803d52a46283ed5a26c1000d4487f3d398b0d56f2b49a3bee2d560665f"
+    },
+    {
+      "path": "questions/bagrut-1994-q4.json",
+      "sha256": "85576ad8efbccf2b3ec35c8028472d488913862dee7b4a522f0ff403ba0ffceb"
+    },
+    {
+      "path": "questions/bagrut-1994-q5.json",
+      "sha256": "d4cd0b5ea24347a137a586a15f73c81bb364b4d6de3617909ce34e7b9573dc93"
+    },
+    {
+      "path": "questions/bagrut-1995-q1.json",
+      "sha256": "8e2ea8772eb504d0c698abb72049c00f7992e641906e0aa76e87a48d28cb8134"
+    },
+    {
+      "path": "questions/bagrut-1995-q2.json",
+      "sha256": "5f96592c0a9b01ed567df47f7f5941c8702e5844d1dfb39fd8ef8527f8c4725a"
+    },
+    {
+      "path": "questions/bagrut-1995-q3.json",
+      "sha256": "d22daa2be590e2582eeb4130ce6cc1f3dbf0cdb8e2f6e87dfb664fb58d0d6c1b"
+    },
+    {
+      "path": "questions/bagrut-1995-q4.json",
+      "sha256": "09531ab6028191a1f8451ccc41a78fbf274160d977b7baaac3b7447d26a13263"
+    },
+    {
+      "path": "questions/bagrut-1995-q5.json",
+      "sha256": "a88f53ff63d21a6b569520bd313619a503ef077e9f1f605c798bbf4d374c86e3"
+    },
+    {
+      "path": "questions/bagrut-1996-q1.json",
+      "sha256": "a55305b9326866ac57236a893a2f84e0ed525f0f13a4b7ffcc8d7d9917d64c23"
+    },
+    {
+      "path": "questions/bagrut-1996-q2.json",
+      "sha256": "48ab486f03234273a880040a0bce2b01733667e09cf97695d9a2fbc46d513b11"
+    },
+    {
+      "path": "questions/bagrut-1996-q3.json",
+      "sha256": "c6b3fa19d731fe93814ef3e8eeb5d328c0035846f0bc3976d897ad28a2a507a7"
+    },
+    {
+      "path": "questions/bagrut-1996-q4.json",
+      "sha256": "af93ca6cf26e4c9df63b64fcea02e96fa0229ff74c48c1d962fd821424538add"
+    },
+    {
+      "path": "questions/bagrut-1996-q5.json",
+      "sha256": "71a9adc05ec7e8e937e59aff70706d8bd6d1394b725df41dbfbb70a66cf2bc6a"
+    },
+    {
+      "path": "questions/bagrut-1997-q1.json",
+      "sha256": "17181a17b9467ba0f88b693d9cb57f2779cc2dfc6cfde84da5fc4538cf2f6463"
+    },
+    {
+      "path": "questions/bagrut-1997-q2.json",
+      "sha256": "a66b0d780b6e4b18035f76679aea9556a6635d38a2cd28edfdfe42be10eaf44a"
+    },
+    {
+      "path": "questions/bagrut-1997-q3.json",
+      "sha256": "7473fb15d32daf593253ce2a87ba9498b74d2bc224ce6617c5e24722a3810e31"
+    },
+    {
+      "path": "questions/bagrut-1997-q4.json",
+      "sha256": "09d79ce67873ff082625828f3743b3ac273ffa2c99f45219a61bb4117f72b4bb"
+    },
+    {
+      "path": "questions/bagrut-1997-q5.json",
+      "sha256": "c751bca8306220fe73d866ceeb0f31e4dda8b173b3e11e424432e74233e10ecb"
+    },
+    {
+      "path": "questions/bagrut-1998-q1.json",
+      "sha256": "b9346b57cbefd25b8289d05b878c18c42a75348f2879f8abca97f6553bc1e0b4"
+    },
+    {
+      "path": "questions/bagrut-1998-q2.json",
+      "sha256": "0360a8cbe9bb1e827101b4a7453535c568d997a6516f5d7a2ac24f015a76fd64"
+    },
+    {
+      "path": "questions/bagrut-1998-q3.json",
+      "sha256": "719d6ca7442e390ecf900911565380200553aa3b28a9d44dce8d371dc2ab20d4"
+    },
+    {
+      "path": "questions/bagrut-1998-q4.json",
+      "sha256": "b0b67c0db0e918744ec5f9a69a0f3cfea8bba9029aace5ccec5589c0fec3b3b7"
+    },
+    {
+      "path": "questions/bagrut-1998-q5.json",
+      "sha256": "385e0eace1a4f2548446a92b9863d6c6bfb192540a56d0c51e084dce9ab07484"
+    },
+    {
+      "path": "questions/bagrut-1999-q1.json",
+      "sha256": "84142d593abfc637e517a9edf4a088a5782aa68dae217e41f7ab33b19f069e89"
+    },
+    {
+      "path": "questions/bagrut-1999-q2.json",
+      "sha256": "1e1f4212f37a121319e5f6557ce20d7cba0b3da4107146bc8d0c2a0a8ab200a1"
+    },
+    {
+      "path": "questions/bagrut-1999-q3.json",
+      "sha256": "651d6eddcd0d32d024cbe100382003ec074f048a0ad0a9bf2d3cf408f867d270"
+    },
+    {
+      "path": "questions/bagrut-1999-q4.json",
+      "sha256": "08e432fc794a0af6aff98a9a765c050d9e71ca1ea1d75cb7bd5522f22a9aa6aa"
+    },
+    {
+      "path": "questions/bagrut-1999-q5.json",
+      "sha256": "b180259526096917f2ffe8a674899c5a73b785ec1b7e54053a0a0993118ef0b1"
+    },
+    {
+      "path": "questions/bagrut-2000-q1.json",
+      "sha256": "c1c999d087b58f8c4c79c31e1f842f13104261e4d16065a2902babb797f7ab07"
+    },
+    {
+      "path": "questions/bagrut-2000-q2.json",
+      "sha256": "0428ec61364a3482bc373293efded3002c75dbd1b4579a2992ac85f7954c72cd"
+    },
+    {
+      "path": "questions/bagrut-2000-q3.json",
+      "sha256": "2c9e75d06f5f41a4392f110e354f5a06b87722b5cefead6dacf03a6629813479"
+    },
+    {
+      "path": "questions/bagrut-2000-q4.json",
+      "sha256": "79da76246f04b30f643992befcae8047b1a90cfeeb3ebf2a1f840c862bc99c8a"
+    },
+    {
+      "path": "questions/bagrut-2000-q5.json",
+      "sha256": "480ba9d8282fd3b25b92a1e6a2297f0ba861125c46957817f7abad6316cd1ef3"
+    },
+    {
+      "path": "questions/bagrut-2001-q1.json",
+      "sha256": "47f6a55d72d6beffcd52a7ba27402d220d4f882e14ed89457bd4ce0f60d9e104"
+    },
+    {
+      "path": "questions/bagrut-2001-q2.json",
+      "sha256": "d60c0706ef9263fa175be6252f53d32064f276c84994882c4ad88f05acd11c85"
+    },
+    {
+      "path": "questions/bagrut-2001-q3.json",
+      "sha256": "f1df97f429e6850e598ebc5a3c9aedbdd42d8624ad69f6106d10b1f0efd297e7"
+    },
+    {
+      "path": "questions/bagrut-2001-q4.json",
+      "sha256": "93d762678dcec6b80be2e0354b929e86b80bab74e7c787c541a52190d1f19171"
+    },
+    {
+      "path": "questions/bagrut-2001-q5.json",
+      "sha256": "e495d6a14c58426c91d63bd962306f95b6fd200843d50b390132966b9af07275"
+    },
+    {
+      "path": "questions/bagrut-2002-q1.json",
+      "sha256": "d4daf50cbc063f0b93d2c3204bc5e4d6d62aa3dec62a41213fcfa0109b16cc5c"
+    },
+    {
+      "path": "questions/bagrut-2002-q2.json",
+      "sha256": "6557dcecbe5b30cdf41cefb4043281c1ebf82659aa300ee7cdfb6628bda1cc8e"
+    },
+    {
+      "path": "questions/bagrut-2002-q3.json",
+      "sha256": "fa0a7644bb628a25654818530eb75959a02193d75d53b013f8228021715397bd"
+    },
+    {
+      "path": "questions/bagrut-2002-q4.json",
+      "sha256": "9bee94211ae16e1cee55663be66175b20b139275b527ad1b486c5fe82e4300f1"
+    },
+    {
+      "path": "questions/bagrut-2002-q5.json",
+      "sha256": "06cb80700aa6ae9dd9bf320a5f66049fd89da04f44976b903478c3c0edc6aafe"
+    },
+    {
+      "path": "questions/bagrut-2003-q1.json",
+      "sha256": "ecd6f4e7806d61ecc64a52b480d2621bcde2082da4e12326f1eacaa2c08ce405"
+    },
+    {
+      "path": "questions/bagrut-2003-q2.json",
+      "sha256": "4ec3c84e0275be5b2ff32c7768d1c95d04b4f12fabf962c4a207e542a8070c98"
+    },
+    {
+      "path": "questions/bagrut-2003-q3.json",
+      "sha256": "f2c121168f2c7191f25553c99c81f1c8b0f2d76a33411ddf6b00d706c80bbb94"
+    },
+    {
+      "path": "questions/bagrut-2003-q4.json",
+      "sha256": "106462f0a4d6eaf34c2d92b8fd61818bd3891aeebbcf70e063707308d68c782e"
+    },
+    {
+      "path": "questions/bagrut-2003-q5.json",
+      "sha256": "5ab9d3a2a94193abb402d4ba578d075db417420221f08fb5b65c77a2d7958f0a"
+    },
+    {
+      "path": "questions/bagrut-2004-q1.json",
+      "sha256": "e5b1761fad13c47aad6626ef664be3cf4224d9db4d0bbf91bdcd5ce9537e628c"
+    },
+    {
+      "path": "questions/bagrut-2004-q2.json",
+      "sha256": "ba01253a2b9bef4286503c3f1d0f018e55389f031b902356e066b5be67b85d07"
+    },
+    {
+      "path": "questions/bagrut-2004-q3.json",
+      "sha256": "76ccf338c637316192fc560f41abde4b51c67995e9e6b16ac9e19f730c73b595"
+    },
+    {
+      "path": "questions/bagrut-2004-q4.json",
+      "sha256": "cb5507e74f135a53032eca7afb16a18494566e775e4bbcbc5626f1a73959aa6e"
+    },
+    {
+      "path": "questions/bagrut-2004-q5.json",
+      "sha256": "31f3b3d824e832baf4ca4869c9885e346645b643c7a7ad7c5cc6196b3154ff0c"
+    },
+    {
+      "path": "questions/bagrut-2005-q1.json",
+      "sha256": "1c020f71b08ea39d87302cc1c80b4659dfbc40ffbe518b963a2c6266a460d065"
+    },
+    {
+      "path": "questions/bagrut-2005-q2.json",
+      "sha256": "be020e28598652e69c0de8d344259c85a68a62649c52b770520e0d923acc45f9"
+    },
+    {
+      "path": "questions/bagrut-2005-q3.json",
+      "sha256": "cfb626a4c6bf30f37cc2cd25d11ab2d60cfc884d8eecd7e2150641e36061cd51"
+    },
+    {
+      "path": "questions/bagrut-2005-q4.json",
+      "sha256": "925b6ba94393d4dd91105bab1616f91506eaa46bfa08079f640e835edce975b8"
+    },
+    {
+      "path": "questions/bagrut-2005-q5.json",
+      "sha256": "95d1a37636b3ebb47f70fd15ea262884501738e9dda4baebbb1fe371cc503690"
+    },
+    {
+      "path": "questions/bagrut-2006-q1.json",
+      "sha256": "6ec735542998cedc45deb8b3a52f748f3b7f5203ca62d18050b87f1c09de2f83"
+    },
+    {
+      "path": "questions/bagrut-2006-q2.json",
+      "sha256": "3ec36a55c1f90d83ef0459c76490f8feb42adc462a2b9b9cfa5715a78397af02"
+    },
+    {
+      "path": "questions/bagrut-2006-q3.json",
+      "sha256": "90b4e68658e1602f1e39d7290f8d194418a73a774be9d97958acf69b8f65d68d"
+    },
+    {
+      "path": "questions/bagrut-2006-q4.json",
+      "sha256": "9c9bab0f08e096a2f05bd5ec771737b4905292d2ae17e71c672efdc549b8236d"
+    },
+    {
+      "path": "questions/bagrut-2006-q5.json",
+      "sha256": "1469728715cbdd95d2e006c2ba2e76eba94cf3c33fe6d576a73e792092799e8c"
+    },
+    {
+      "path": "questions/bagrut-2007-q1.json",
+      "sha256": "1dfa60c4d7e61901ebe23a11d4bea364fe25732fc457e8e6f57a48584ba485d5"
+    },
+    {
+      "path": "questions/bagrut-2007-q2.json",
+      "sha256": "5e0e93cde42f8f74236c86e2427b812230c6474fe97c4f89986b603c58a19817"
+    },
+    {
+      "path": "questions/bagrut-2007-q3.json",
+      "sha256": "4d83bb4b3d8cc34ed09e16755d0f7a2342f5f9d1e07fc785514b97f58cb18adf"
+    },
+    {
+      "path": "questions/bagrut-2007-q4.json",
+      "sha256": "ccec6988712bd5fb0532555d9cadcdc0ef7c738b8638af973bf0a5bd6ade3a06"
+    },
+    {
+      "path": "questions/bagrut-2007-q5.json",
+      "sha256": "e7ead2cdeb4da2bca527c9403ffd5ce654bdfd9e127114e3a34a626e54ef05d2"
+    },
+    {
+      "path": "questions/bagrut-2008-q1.json",
+      "sha256": "7b897f8f327f15447cebc017fade2f8bb0ea92dab150e2c70d1b8c2f800277cd"
+    },
+    {
+      "path": "questions/bagrut-2008-q2.json",
+      "sha256": "a36bbbdb7b69d45cae45918a06e101c7b71180f18abb09aaa7387026aea75c90"
+    },
+    {
+      "path": "questions/bagrut-2008-q3.json",
+      "sha256": "5343bc2c582cd0c14ecde43f792f3fcee294895e5a729b3c3b29bb0718062d8d"
+    },
+    {
+      "path": "questions/bagrut-2008-q4.json",
+      "sha256": "3ecb138dac335aa716760345aa4ca8ea10abfc05ed76b6067675e4b261ddc851"
+    },
+    {
+      "path": "questions/bagrut-2008-q5.json",
+      "sha256": "aa4c0a227500c0faa9f7c0524a5eba7b2442df7b79e0bf17287a742a46fc61de"
+    },
+    {
+      "path": "questions/bagrut-2009-q1.json",
+      "sha256": "c621327fd533833649b0f54cf8862dd4ca2802e716532c7ed97a47cc8dee736c"
+    },
+    {
+      "path": "questions/bagrut-2009-q2.json",
+      "sha256": "c29ff70c89b81da6c2c7da8184e99216595582c22412445af1e66c58d34325ae"
+    },
+    {
+      "path": "questions/bagrut-2009-q3.json",
+      "sha256": "540dfe1b4e3a72788ed5cd5acff8c6d99b163d7f10301535ec04d9423605a606"
+    },
+    {
+      "path": "questions/bagrut-2009-q4.json",
+      "sha256": "906a33d6a262d3edd2992c2e46cebe4c6abb35090d76e4c74c7bd52c233ae5d7"
+    },
+    {
+      "path": "questions/bagrut-2009-q5.json",
+      "sha256": "36246baf5925e52218a7acaa89a16b2eea404487b0837f4a18572c4e2230459c"
+    },
+    {
+      "path": "questions/bagrut-2010-q1.json",
+      "sha256": "e4c4c40f134871aaa8480755c4bdebc808396b92ce6f6fe9c6ce8c21a049388b"
+    },
+    {
+      "path": "questions/bagrut-2010-q2.json",
+      "sha256": "416bb4a298855e7f99e730606c108d2042a9080afbc77cfa4c67fbb984905e17"
+    },
+    {
+      "path": "questions/bagrut-2010-q3.json",
+      "sha256": "3208adbae12115a72ff18246df67977c0f269bf8739053d6e4b6da6bdd8de31f"
+    },
+    {
+      "path": "questions/bagrut-2010-q4.json",
+      "sha256": "47a6352b5cc8f72f29c950bb8637c2d7e8859852a048c72c1e2e66fba3d15b2c"
+    },
+    {
+      "path": "questions/bagrut-2010-q5.json",
+      "sha256": "826d261dc69564b3e456f409cfc72aa58031211f2511b403e8b8ef5f1449f8af"
+    },
+    {
+      "path": "questions/bagrut-2011-q1.json",
+      "sha256": "ed4ec049ddb4aefacd60d388790484e1f0cb2709f74fa52da8fda7e05f3be444"
+    },
+    {
+      "path": "questions/bagrut-2011-q2.json",
+      "sha256": "b1c354d0968f24a8cd894c89650a923c77af26371ac8cbaf492a14537d48e1ce"
+    },
+    {
+      "path": "questions/bagrut-2011-q3.json",
+      "sha256": "5b6ef4609b8ee81aaf81a3b87f11da412d106af8afefa6964e7a68a0c539fa04"
+    },
+    {
+      "path": "questions/bagrut-2011-q4.json",
+      "sha256": "b448208a007de63d9388cb2cec55773c09e5f74a259462153a54536174f5dbaf"
+    },
+    {
+      "path": "questions/bagrut-2011-q5.json",
+      "sha256": "d6804c885a0061fc13ffec248f54193153b6e364cad34e86d8201c0219795c78"
+    },
+    {
+      "path": "questions/bagrut-2012-q1.json",
+      "sha256": "3bbc33e4eb63bc0e6cf28bef34144e0ea2f4d7375dc0cef3e75cd0f18d8d7c93"
+    },
+    {
+      "path": "questions/bagrut-2012-q2.json",
+      "sha256": "50e2a763492b5aee8a2656735aa28f1f4dfba7acb8638756bd047d11cd75e7bc"
+    },
+    {
+      "path": "questions/bagrut-2012-q3.json",
+      "sha256": "83191f5d742d97b573f38d125910262b7277da5b2b5395d530e8408052eb6c94"
+    },
+    {
+      "path": "questions/bagrut-2012-q4.json",
+      "sha256": "f5fac211a898b7c8d7d5d12dcfd1d21aab82fd2b2767b5f83b3c10de67a68961"
+    },
+    {
+      "path": "questions/bagrut-2012-q5.json",
+      "sha256": "b87a18505fee1852e4762918b15823057550cad569a884e302e93924774d8c5f"
+    },
+    {
+      "path": "questions/bagrut-2013-q1.json",
+      "sha256": "d590ff3abe2462941d782d7a2c6e60ae06f1f8a1e82de6248b9a54db6e3cc94f"
+    },
+    {
+      "path": "questions/bagrut-2013-q2.json",
+      "sha256": "0f2e9a9bf7ddc4959221a7adbec1b36289975091b2c3e181f6f9dee5b3a398ad"
+    },
+    {
+      "path": "questions/bagrut-2013-q3.json",
+      "sha256": "b8727ff482d21301bfeedb3e9ace68ae296fc4109ec6b1ac9765832a3b13a65f"
+    },
+    {
+      "path": "questions/bagrut-2013-q4.json",
+      "sha256": "3d631ac2847a4607cfd51d28f12af127540ac04bb5e23e1b1edc4edb06c163c4"
+    },
+    {
+      "path": "questions/bagrut-2013-q5.json",
+      "sha256": "0b1aa8b076e22143c9c9517f76b9dbc1fe04a3681afc70175095d855ee9a45a7"
+    },
+    {
+      "path": "questions/bagrut-2014-q1.json",
+      "sha256": "5968c2032fd49403eb2b2aceca11a9b83097c75ec0011631eca7e4d830060418"
+    },
+    {
+      "path": "questions/bagrut-2014-q2.json",
+      "sha256": "01feac37d2ea35409f00fc4d6d948899d1eb8e985e7403a87d35d5bd695158d3"
+    },
+    {
+      "path": "questions/bagrut-2014-q4.json",
+      "sha256": "0076a61699cb436b56c0e6d3596feea78510578ffff7c6815a5b21197032a8c9"
+    },
+    {
+      "path": "questions/bagrut-2014-q5.json",
+      "sha256": "dd09e32a9a2716e03cf4f7d3de115c7df6f389f861573ab50e1c94b76260430f"
+    },
+    {
+      "path": "questions/bagrut-2015-q1.json",
+      "sha256": "b204d7429657da5de7e04d34e958de0bbd95b7b4affce37f7341d0729479ad54"
+    },
+    {
+      "path": "questions/bagrut-2015-q2.json",
+      "sha256": "09097d720e2567916122ac7a240910605bb487ef2e0ed35470ad28b7436cd56b"
+    },
+    {
+      "path": "questions/bagrut-2015-q3.json",
+      "sha256": "e6fe26a22955e5b0ac8ff646d5cf44079d770a500a281c76381d59f067362e02"
+    },
+    {
+      "path": "questions/bagrut-2015-q4.json",
+      "sha256": "db9e6623f3dc1dbd9af3012709f13f29d9599eed1896f6da5157f1217b690bd1"
+    },
+    {
+      "path": "questions/bagrut-2015-q5.json",
+      "sha256": "184d8f1bfba3097618535b086dc4e1aec9d2497b099ee6dee9dcc821f87f4ad4"
+    },
+    {
+      "path": "questions/bagrut-2016-q1.json",
+      "sha256": "001741df38740517b1121c1c3a1894738620cc30540368315b2524535e8be384"
+    },
+    {
+      "path": "questions/bagrut-2016-q2.json",
+      "sha256": "f5f353aee7b713348107d846cfb29ab5f8d4f2a28dc4b086070231fdac814597"
+    },
+    {
+      "path": "questions/bagrut-2016-q3.json",
+      "sha256": "73a1fe908d73469dd40916ae282ca0bb1ee129085f95aff026af36c7bc77ac5c"
+    },
+    {
+      "path": "questions/bagrut-2016-q4.json",
+      "sha256": "958be13fbc8835846edcea709fced02dd2575d159ddcea360d0c91b98fe4b49d"
+    },
+    {
+      "path": "questions/bagrut-2016-q5.json",
+      "sha256": "ad0291f48a08674a7475872fb0269f04f84016a1bb3fdfa116de6c907c35c540"
+    },
+    {
+      "path": "questions/bagrut-2017-q1.json",
+      "sha256": "9cfe7befad98b8f2f63bb87094aad60f1ee8c657e5c381606af338ded4707c13"
+    },
+    {
+      "path": "questions/bagrut-2017-q2.json",
+      "sha256": "31d01748df74db239aee2aef2b927291059d8e6a09f5db8dca9479606112f7a0"
+    },
+    {
+      "path": "questions/bagrut-2017-q3.json",
+      "sha256": "4b2ea59e325562a2ca110513fdf7317931024d4990666fe932c39601b179e8af"
+    },
+    {
+      "path": "questions/bagrut-2017-q7.json",
+      "sha256": "7b6f3d894c4087536914f92a44283901c52f1d2841cc0fbb1d80dbfbe5f2fe7a"
+    },
+    {
+      "path": "questions/bagrut-2017-q8.json",
+      "sha256": "73348aafeaa5e94827cd2d6ef4d1cf0dd63e2f0df14fa7495aea77690fe51cc2"
+    },
+    {
+      "path": "questions/bagrut-2018-q1.json",
+      "sha256": "299b78ba0048cb4033c00b70b6850ec511620e506833ea4acefe83ceace408ba"
+    },
+    {
+      "path": "questions/bagrut-2018-q2.json",
+      "sha256": "d81d00b387336f8fe6c5333e49004ed0c2b64ecd7d5ae3acc04effa4a2172f9c"
+    },
+    {
+      "path": "questions/bagrut-2018-q3.json",
+      "sha256": "371e9d5287947f2883caa44575fc5b4da135b3c045263aaa006b9fda63e862c5"
+    },
+    {
+      "path": "questions/bagrut-2018-q4.json",
+      "sha256": "8daf779fdadf8d36c0880f725079bcca1d02aefda9e533d5d3848e0a71b52058"
+    },
+    {
+      "path": "questions/bagrut-2018-q5.json",
+      "sha256": "ab9e0bc0706173dfb9a456677fc613b2ac901f6cbe6b8417b45e69c067238639"
+    },
+    {
+      "path": "questions/bagrut-2018-q6.json",
+      "sha256": "c35f87a7e1a9b92842af7dd166bf5a71fd4ae9af584aad17a63a7598bbcafedf"
+    },
+    {
+      "path": "questions/bagrut-2019-q1.json",
+      "sha256": "867f25059e5868ebf0c61ce1b026bfa8b3ac24eff15fc694a37e40963fb91702"
+    },
+    {
+      "path": "questions/bagrut-2019-q2.json",
+      "sha256": "944ac0413b90c59f5785e7aa4008c9f7868352d362fe84fac41100a362184956"
+    },
+    {
+      "path": "questions/bagrut-2019-q3.json",
+      "sha256": "f3f1da6c842970f3410cef8ef2ef99a30e02f5010b73fca7189d56a387999c38"
+    },
+    {
+      "path": "questions/bagrut-2019-q4.json",
+      "sha256": "cea4e280fe494ec476b953d5179e9b62890ceac7993b2708ec71c9c0f458b4c5"
+    },
+    {
+      "path": "questions/bagrut-2019-q5.json",
+      "sha256": "3834a9c6865e6f04a2382da3ac1ce5814f49673b1dfd3b322967fd88b8142044"
+    },
+    {
+      "path": "questions/bagrut-2019-q6.json",
+      "sha256": "305446094ad1ca8bb23a3da65a1da136e9d482001b8a613be4ab7af93fe69e09"
+    },
+    {
+      "path": "topics.json",
+      "sha256": "6854ea44bda3ab14d3cd82297473c3293c45e25aa0b5d66ef70d1016d6d0dde2"
+    }
+  ],
+  "svgVars": [
+    "--d-ask",
+    "--d-body",
+    "--d-dim",
+    "--d-fill",
+    "--d-force",
+    "--d-hatch",
+    "--d-label",
+    "--d-line",
+    "--d-on-body",
+    "--d-paper"
+  ],
+  "svgClasses": [
+    "dim",
+    "force",
+    "heb",
+    "label"
+  ],
+  "removed": []
+}

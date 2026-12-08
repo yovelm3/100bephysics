@@ -1,0 +1,177 @@
+{
+  "id": "bagrut-2013-q3",
+  "topic": "energy",
+  "subtopic": "en-friction",
+  "position": 14,
+  "source": {
+    "year": 2013,
+    "label": "2013 שאלה 3",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 2,
+  "verification": {
+    "batch": "batch-10",
+    "date": "2026-12-06"
+  },
+  "summary": "מרחק בלימה: פרופורציוני לריבוע המהירות ולהפוך של התאוצה, ונמצא גם מאנרגיה ועבודה.",
+  "concepts": [
+    "מרחק בלימה",
+    "משוואה בלי זמן",
+    "משפט העבודה והאנרגיה",
+    "אנרגיה שהופכת לחום"
+  ],
+  "authorNote": null,
+  "stem": "מכונית נוסעת במהירות $V_0$ על כביש ישר ואופקי. היא מתחילה לבלום בתאוצה קבועה שגודלה $a$, ונעצרת אחרי מרחק $\\ell$.",
+  "figure": null,
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "מצאו ביטוי לקשר בין ריבוע המהירות $V_0^2$ לבין מרחק הבלימה $\\ell$.",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$V_0^2 = 2a\\ell$",
+          "$V_0^2 = a\\ell$",
+          "$V_0^2 = \\frac{a\\ell}{2}$",
+          "$V_0^2 = 2a\\ell^2$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "$V_0^2 = 2a\\ell$",
+      "solution": [
+        {
+          "explain": "הכיוון החיובי הוא כיוון הנסיעה, ולכן התאוצה בבלימה שלילית."
+        },
+        {
+          "what": "משוואה בלי זמן",
+          "why": "המכונית נעצרת בסוף הדרך",
+          "tex": "0 = V_0^2 + 2(-a)\\,\\ell \\;\\Rightarrow\\; V_0^2 = 2a\\ell",
+          "eq": "v^2 = v_0^2 + 2a(x - x_0)"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "בפעם אחרת המכונית נוסעת באותו כביש במהירות כפולה, $2V_0$, ובולמת באותה תאוצה. פי כמה השתנה מרחק הבלימה לעומת $\\ell$?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "",
+        "tolerancePct": null
+      },
+      "finalAnswer": "גדל פי $4$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כיוון הנסיעה, כמו בסעיף א."
+        },
+        {
+          "what": "המרחק פרופורציוני לריבוע המהירות",
+          "why": "מציבים בביטוי מהסעיף הקודם",
+          "tex": "\\ell' = \\frac{(2V_0)^2}{2a} = 4 \\cdot \\frac{V_0^2}{2a} = 4\\ell"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": "לקראת החורף מחליפים את הצמיגים, וכך אפשר לבלום בתאוצה גדולה פי $1.5$ מ-$a$.",
+      "prompt": "המכונית נוסעת במהירות המקורית $V_0$. פי כמה קטן מרחק הבלימה לעומת $\\ell$?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 1.5,
+        "unit": "",
+        "tolerancePct": null
+      },
+      "finalAnswer": "קטן פי $1.5$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כיוון הנסיעה, כמו בסעיף א."
+        },
+        {
+          "what": "המרחק הפוך לתאוצה",
+          "why": "מציבים בביטוי מהסעיף הראשון",
+          "tex": "\\ell' = \\frac{V_0^2}{2 \\cdot 1.5\\,a} = \\frac{\\ell}{1.5}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": "נתון: המהירות המקורית של המכונית $V_0 = 15\\,\\text{m/s}$, ומסת המכונית $m = 1500\\,\\text{kg}$.",
+      "prompt": "כמה אנרגיה בסך הכול הפכה לחום בבלימה מסעיף א?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 168750,
+        "unit": "J",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$168750\\,\\text{J}$",
+      "solution": [
+        {
+          "what": "כל האנרגיה הקינטית",
+          "why": "גובה אפס (מישור הייחוס): הכביש. הכביש אופקי, ולכן אנרגיית הגובה לא משתנה. כוחות לא משמרים (החיכוך בבלמים ובצמיגים) הופכים את כל האנרגיה הקינטית לחום",
+          "tex": "Q = \\tfrac{1}{2} \\cdot 1500 \\cdot 15^2 = 168750\\,\\text{J}",
+          "eq": "E_k = \\tfrac{1}{2}mv^2"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "הכוח השקול על המכונית בזמן הבלימה קבוע, וגודלו $f = 3000\\,\\text{N}$. מה מרחק הבלימה המקורי $\\ell$?",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 56.25,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$56.25\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כיוון הנסיעה. הכוח השקול נגד התנועה, ולכן העבודה שלו שלילית."
+        },
+        {
+          "what": "משפט העבודה והאנרגיה",
+          "why": "הכוח השקול פועל נגד התנועה, ועושה עבודה שלילית שמאפסת את האנרגיה הקינטית",
+          "tex": "-f\\,\\ell = 0 - 168750 \\;\\Rightarrow\\; \\ell = \\frac{168750}{3000} = 56.25\\,\\text{m}",
+          "eq": "W_{\\text{tot}} = \\Delta E_k"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

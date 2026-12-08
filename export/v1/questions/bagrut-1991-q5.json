@@ -1,0 +1,148 @@
+{
+  "id": "bagrut-1991-q5",
+  "topic": "gravitation",
+  "subtopic": "grav-orbits",
+  "position": 12,
+  "source": {
+    "year": 1991,
+    "label": "1991 שאלה 5",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": {
+    "batch": "batch-11",
+    "date": "2026-12-06"
+  },
+  "summary": "שני לוויינים במהירויות שונות: היחס בין הרדיוסים, היחס בין זמני המחזור, ולמה הכפלת המהירות משחררת לוויין.",
+  "concepts": [
+    "מהירות במסלול",
+    "החוק השלישי של קפלר",
+    "מהירות מילוט"
+  ],
+  "authorNote": null,
+  "stem": "לוויין אחד נע סביב כוכב במסלול מעגלי במהירות $V$. לוויין שני נע סביב אותו כוכב במסלול מעגלי במהירות $2V$.",
+  "figure": null,
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "לאיזה לוויין רדיוס מסלול גדול יותר, ופי כמה?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "",
+        "tolerancePct": null
+      },
+      "finalAnswer": "ללוויין הראשון, פי $4$",
+      "solution": [
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על לוויין: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"bagrut-1991-q5-1-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-1991-q5-1-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-1991-q5-1-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-1991-q5-1-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-1991-q5-1-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-1991-q5-1-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-1991-q5-1-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-1991-q5-1-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>",
+          "caption": "תרשים הכוחות על לוויין"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי פועל רק כוח הכבידה, ואין כוח נגדו.",
+          "tex": "\\frac{GMm}{r^2} - 0 = m\\frac{V^2}{r}",
+          "eq": "F = \\frac{GMm}{r^2},\\qquad a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה של הלוויין מופיעה בשני האגפים ומצטמצמת. מבודדים את הרדיוס",
+          "tex": "\\frac{GM}{r^2} = \\frac{V^2}{r} \\;\\Rightarrow\\; r = \\frac{GM}{V^2}"
+        },
+        {
+          "what": "היחס",
+          "why": "הרדיוס הפוך לריבוע המהירות. לראשון מהירות קטנה יותר",
+          "tex": "\\frac{r_1}{r_2} = \\left(\\frac{2V}{V}\\right)^2 = 4"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "לאיזה לוויין זמן מחזור גדול יותר, ופי כמה?",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "",
+        "tolerancePct": null
+      },
+      "finalAnswer": "לראשון, פי $8$",
+      "solution": [
+        {
+          "what": "זמן המחזור",
+          "why": "היקף המסלול חלקי המהירות",
+          "tex": "T = \\frac{2\\pi r}{V}",
+          "eq": "v = \\frac{2\\pi r}{T}"
+        },
+        {
+          "what": "היחס",
+          "why": "לראשון רדיוס גדול פי ארבעה ומהירות קטנה פי שניים",
+          "tex": "\\frac{T_1}{T_2} = \\frac{r_1}{r_2} \\cdot \\frac{V_2}{V_1} = 4 \\cdot 2 = 8"
+        },
+        {
+          "what": "בדיקה: החוק השלישי של קפלר",
+          "why": "זמן המחזור בריבוע פרופורציוני לרדיוס בחזקה שלישית",
+          "tex": "\\frac{T_1}{T_2} = \\left(\\frac{r_1}{r_2}\\right)^{3/2} = 4^{3/2} = 8 \\;\\checkmark",
+          "eq": "\\frac{r^3}{T^2} = \\frac{GM}{4\\pi^2}",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "מטאוריט פוגע בלוויין הראשון בכיוון התנועה שלו, ובגלל זה המהירות של הלוויין מוכפלת. האם הלוויין ישתחרר מהכוכב? הסבירו.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן",
+          "לא"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "כן: $2V$ גדולה ממהירות המילוט, $\\sqrt{2}V$",
+      "solution": [
+        {
+          "what": "מהירות המילוט במרחק הזה",
+          "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). אחרי הפגיעה האנרגיה המכנית נשמרת, כי רק הכבידה פועלת. במהירות המילוט האנרגיה הכוללת אפס. מציבים את הקשר מהסעיף הראשון",
+          "tex": "\\tfrac{1}{2}m V_e^2 - \\frac{GMm}{r_1} = 0 \\;\\Rightarrow\\; V_e = \\sqrt{\\frac{2GM}{r_1}} = \\sqrt{2}\\,V",
+          "eq": "U_G = -\\frac{GMm}{r}"
+        },
+        {
+          "what": "משווים",
+          "why": "המהירות החדשה גדולה ממהירות המילוט",
+          "tex": "2V > \\sqrt{2}\\,V"
+        }
+      ],
+      "rubric": [
+        "הלוויין משתחרר אם האנרגיה הכוללת שלו אחרי הפגיעה אפס או יותר",
+        "במרחק של הלוויין הראשון מהירות המילוט היא שורש שתיים כפול המהירות שלו במסלול",
+        "המהירות החדשה, פי שניים, גדולה ממהירות המילוט, ולכן הלוויין ישתחרר"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}
