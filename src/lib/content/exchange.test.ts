@@ -57,11 +57,14 @@ describe("the real content exports cleanly", () => {
       if (svg) {
         const fig = exchangeFigure(e.id, svg);
         expect(checkSvg(fig), e.id).toBeNull();
-        for (const m of fig.matchAll(/\sid="([^"]+)"/g)) expect(m[1].startsWith(`${e.id}-f1-`), `${e.id} id ${m[1]}`).toBe(true);
+        for (const m of fig.matchAll(/\sid="([^"]+)"/g)) expect(m[1].startsWith(`${e.id}-1-`), `${e.id} id ${m[1]}`).toBe(true);
         expect(svgVarsOf(fig).every((v) => v.startsWith("--d-"))).toBe(true);
       }
+      let n = e.figure ? 1 : 0;
       q.parts.forEach((p) => p.solution.forEach((s) => {
-        if ("draw" in s) for (const m of s.draw.matchAll(/\sid="([^"]+)"/g)) expect(m[1].startsWith(`${e.id}-d`), `${e.id} draw id ${m[1]}`).toBe(true);
+        if (!("draw" in s)) return;
+        const prefix = `${e.id}-${++n}-`;
+        for (const m of s.draw.matchAll(/\sid="([^"]+)"/g)) expect(m[1].startsWith(prefix), `${e.id} draw id ${m[1]}`).toBe(true);
       }));
     }
   });

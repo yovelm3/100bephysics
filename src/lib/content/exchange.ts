@@ -176,11 +176,13 @@ export function unitsOf(q: ExchangeQuestion): string[] {
 
 /**
  * One content file → one exchange question. `animatedParts`: how many parts (from א) have their own animation.
- * Drawn answers inside the solution get their ids scoped like figures ("<id>-d<n>-").
+ * Every drawing gets its internal ids scoped with "<id>-<figIndex>-": the figure is 1, drawn answers 2, 3, ...
+ * (or 1, 2, ... when the question has no figure).
  */
-export function toExchange(e: Exercise, opts: { animatedParts: number; reworded: boolean }): ExchangeQuestion {
-  let drawN = 0;
-  const origin = e.pool === "bagrut" ? "ministry-bagrut" : "author";
+export function toExchange(e: Exercise, opts: { animatedParts: number; reworded: boolean; originOther?: boolean }): ExchangeQuestion {
+  // Drawings are numbered in order: the question figure is 1, drawn answers in the solution follow it.
+  let figN = e.figure ? 1 : 0;
+  const origin = opts.originOther ? "other" : e.pool === "bagrut" ? "ministry-bagrut" : "author";
   return {
     id: e.id,
     topic: e.topic,
@@ -211,7 +213,7 @@ export function toExchange(e: Exercise, opts: { animatedParts: number; reworded:
               ? { type: "choice", choices: p.answer.choices, correct: p.answer.correct }
               : { type: "open" },
       finalAnswer: p.finalAnswer,
-      solution: p.solution.map((s) => ("draw" in s ? { draw: scopeSvgIds(s.draw, `${e.id}-d${++drawN}-`), caption: s.caption } : s)),
+      solution: p.solution.map((s) => ("draw" in s ? { draw: scopeSvgIds(s.draw, `${e.id}-${++figN}-`), caption: s.caption } : s)),
       rubric: p.rubric ?? null,
       interaction: p.interaction ?? null,
       hasAnimation: i < opts.animatedParts,
@@ -219,5 +221,5 @@ export function toExchange(e: Exercise, opts: { animatedParts: number; reworded:
   };
 }
 
-/** Figure file for a question: ids scoped with "<id>-f1-". */
-export const exchangeFigure = (id: string, svg: string) => scopeSvgIds(svg, `${id}-f1-`);
+/** Figure file for a question: ids scoped with "<id>-1-" (drawing number 1). */
+export const exchangeFigure = (id: string, svg: string) => scopeSvgIds(svg, `${id}-1-`);

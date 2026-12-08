@@ -20,11 +20,17 @@ import { SPECS } from "../src/lib/animations/q";
 /** Animations that are not built on the shared engine: number of parts they cover. */
 const LEGACY_ANIMATIONS: Record<string, number> = { "bagrut-1987-q1": 3 };
 /**
- * Whether question texts were rephrased from the source. Owner's decision (2026-12-07): the wording is changed
- * lightly (other connecting words, phrasing) while the meaning, data and parts stay exactly as in the exam,
- * so it is never a word-for-word copy. Not a find-and-replace rule: each text is rephrased by sense.
+ * Whether question texts were rephrased from the source. v1 (owner's decision, 2026-12-08): false. The texts
+ * follow the exam; a light rewording (physics, numbers and parts unchanged) may come in a later export.
  */
-const REWORDED = true;
+const REWORDED = false;
+/**
+ * Questions whose source cannot be confirmed as an official Ministry of Education Bagrut exam: origin "other".
+ * B-Master does not publish them until the source is clarified in writing.
+ */
+const ORIGIN_OTHER: Record<string, string> = {
+  "bagrut-1980r-q2": "marked \"Rehovot\" in the compilation: not confirmable as a national Ministry exam",
+};
 
 const repo = path.resolve(__dirname, "..");
 const outDir = path.join(repo, "export/v1");
@@ -43,9 +49,16 @@ async function main() {
   const questions: { q: ExchangeQuestion; figure: string | null }[] = [];
   const vars = new Set<string>(), classes = new Set<string>();
 
-  const checkDrawing = (svg: string, where: string) => {
+  const checkDrawing = (svg: string, where: string, prefix: string) => {
     const bad = checkSvg(svg);
     if (bad) problems.push(`${where}: ${bad}`);
+    // Every internal id carries the "<questionId>-<figIndex>-" prefix, and every reference points at an id of the same drawing.
+    const ids = new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    for (const id of ids) if (!id.startsWith(prefix)) problems.push(`${where}: id "${id}" is not scoped with "${prefix}"`);
+    for (const m of svg.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g)) {
+      const ref = m[1] ?? m[2];
+      if (!ids.has(ref)) problems.push(`${where}: reference #${ref} has no matching id in the drawing`);
+    }
     for (const v of svgVarsOf(svg)) {
       if ((SVG_VARS as readonly string[]).includes(v)) vars.add(v);
       else problems.push(`${where}: colour variable ${v} not in SVG_VARS`);
@@ -56,11 +69,12 @@ async function main() {
     }
   };
 
+  for (const id of Object.keys(ORIGIN_OTHER)) if (!exercises.some((x) => x.exercise.id === id)) problems.push(`ORIGIN_OTHER: no question "${id}"`);
   for (const { exercise: e, svg } of exercises) {
     if (e.status !== "published" || e.needsReview) continue;
     let animatedParts = LEGACY_ANIMATIONS[e.id] ?? 0;
     if (SPECS[e.id]) animatedParts = (await SPECS[e.id]()).spec.parts.length;
-    const q = toExchange(e, { animatedParts, reworded: REWORDED });
+    const q = toExchange(e, { animatedParts, reworded: REWORDED, originOther: e.id in ORIGIN_OTHER });
     const W = e.id;
 
     let figure: string | null = null;
@@ -68,11 +82,12 @@ async function main() {
       if (e.figure.type !== "svg" || !svg) problems.push(`${W}: figure must be SVG`);
       else {
         figure = exchangeFigure(e.id, svg);
-        checkDrawing(figure, `${W} figure`);
+        checkDrawing(figure, `${W} figure`, `${W}-1-`);
       }
       if (!e.figure.alt.trim()) problems.push(`${W}: figure needs alt text`);
     }
-    q.parts.forEach((p) => p.solution.forEach((s, i) => "draw" in s && checkDrawing(s.draw, `${W} part ${p.label} solution ${i}`)));
+    let figIndex = e.figure ? 1 : 0;
+    q.parts.forEach((p) => p.solution.forEach((s, i) => "draw" in s && checkDrawing(s.draw, `${W} part ${p.label} solution ${i}`, `${W}-${++figIndex}-`)));
 
     for (const u of unitsOf(q)) if (!(UNITS as readonly string[]).includes(u)) problems.push(`${W}: unit "${u}" not in UNITS`);
     let digitTexts = 0;
@@ -144,6 +159,7 @@ async function main() {
   const onDisk = readdirSync(path.join(outDir, "questions")).length;
   console.log(`✓ export/v1: ${questions.length} questions (${onDisk} files), ${manifest.files.filter((f) => f.path.startsWith("figures/")).length} figures, ${removed.length} removed · source ${sourceCommit.slice(0, 12)}`);
   console.log(`  svgVars: ${manifest.svgVars.join(" ")} · svgClasses: ${manifest.svgClasses.join(" ")}`);
+  console.log(`  reworded: ${REWORDED} · origin "other": ${Object.keys(ORIGIN_OTHER).join(", ") || "none"}`);
   if (warnings.length) console.log(`  ⚠ ${warnings.length} question(s) have digits outside $...$ in text (not blocking):\n    ` + warnings.slice(0, 5).join("\n    ") + (warnings.length > 5 ? "\n    ..." : ""));
 }
 
