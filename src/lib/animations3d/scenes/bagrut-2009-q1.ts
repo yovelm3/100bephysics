@@ -13,6 +13,7 @@ const P = (x: number, y: number) => at2(k, x, y);
 
 export const scene: Scene3D = {
   id: base.id,
+  world: "outdoor",
   base,
   k,
   // 1 m/s → 0.07 units (55 m/s ≈ 3.9 units); 1 m/s² → 0.12 units

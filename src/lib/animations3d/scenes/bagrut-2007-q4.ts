@@ -27,6 +27,7 @@ function onTrack(m: Model, key: string, t: number) {
 
 export const scene: Scene3D = {
   id: base.id,
+  world: "indoor",
   base,
   k,
   // 1 N → 0.5 units (m·g = 2 N ≈ 1 unit); 1 m/s → 0.3 units; 1 m/s² → 0.045 units

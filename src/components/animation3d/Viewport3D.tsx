@@ -7,6 +7,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { layoutLabels, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, View3 } from "@/lib/animations3d/types";
+import { background, HORIZON, starField } from "./environment";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
 
 export type ViewMode = { mode: "flat" | "persp"; nonce: number };
@@ -92,7 +93,18 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
     const pmrem = new THREE.PMREMGenerator(renderer);
     const studio = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
-    const graph = new SceneGraph(palette, unit, studio);
+    // the surroundings: sky and grass, a lab room with parquet, or space with stars (else the page's plain color)
+    const env = scene.world;
+    let bg: THREE.Texture | null = null;
+    const stars = env === "space" ? starField() : null;
+    if (stars) world.add(stars);
+    if (env) {
+      bg = background(env);
+      world.background = bg ?? new THREE.Color(HORIZON[env]);
+      if (env !== "space") world.fog = new THREE.Fog(HORIZON[env], 10, 100);
+      if (env === "space") { hemi.intensity = 0.35; sun.intensity = 2.4; }
+    }
+    const graph = new SceneGraph(palette, unit, studio, env === "outdoor" ? { surface: "grass", k: scene.k } : env === "indoor" ? { surface: "wood", k: scene.k } : null);
     world.add(graph.root);
     const setting = scene.setting(scene.base.formula());
 
@@ -118,6 +130,7 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
       const target = pose(scene.views[v.mode], camera.aspect, FOV[v.mode]);
       controls.minDistance = target.dist * 0.25; controls.maxDistance = target.dist * 4;
       camera.near = target.dist / 200; camera.far = target.dist * 20; camera.updateProjectionMatrix();
+      if (world.fog instanceof THREE.Fog) { world.fog.near = target.dist * 2.2; world.fog.far = target.dist * 9; }
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (instant || reduce) {
         camera.position.copy(target.pos); controls.target.copy(target.target); camera.fov = target.fov; camera.updateProjectionMatrix();
@@ -188,6 +201,7 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
       controls.enabled = !tween;
       controls.update();
       if (itemsRef.current !== lastItems) { lastItems = itemsRef.current; graph.sync([...setting, ...lastItems]); }
+      if (stars) { stars.position.copy(camera.position); stars.scale.setScalar(camera.far * 0.9); }
       renderer.render(world, camera);
       placeLabels([...setting, ...(lastItems ?? [])]);
     };
@@ -198,7 +212,7 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(el);
     // the host page may switch light/dark (data-theme on any ancestor): recolor
-    const recolor = () => { palette = readPalette(el); graph.setPalette(palette); world.background = palette.paper.clone(); };
+    const recolor = () => { palette = readPalette(el); graph.setPalette(palette); if (!env) world.background = palette.paper.clone(); };
     const mo = new MutationObserver(recolor);
     for (let n: Element | null = el; n; n = n.parentElement) mo.observe(n, { attributes: true, attributeFilter: ["data-theme", "class"] });
 
@@ -208,6 +222,8 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
       controls.dispose();
       graph.dispose();
       studio.dispose();
+      bg?.dispose();
+      if (stars) { stars.geometry.dispose(); (stars.material as THREE.Material).dispose(); }
       renderer.dispose();
       renderer.domElement.remove();
       for (const l of labels.values()) l.el.remove();

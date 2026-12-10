@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { floorTexture, TILE_M, type Surface } from "./environment";
 import { helixPoints } from "@/lib/animations3d/math";
 import type { Item, Tone3, V3 } from "@/lib/animations3d/types";
 
@@ -61,7 +62,21 @@ export class SceneGraph {
   /** `unit`: a hundredth of the scene's size, for line thickness, arrow heads and dashes. */
   /** Textured materials (crates, steel, station): not recolored by the theme. */
   private extra = new Map<string, THREE.Material>();
-  constructor(private palette: Palette, private unit: number, private envMap: THREE.Texture | null = null) {}
+  private floorMat: THREE.MeshStandardMaterial | null = null;
+  /** `floor`: a real surface for the ground (grass or parquet), with `k` world units per meter to size its tiles. */
+  constructor(private palette: Palette, private unit: number, private envMap: THREE.Texture | null = null, private floor: { surface: Surface; k: number } | null = null) {}
+
+  /** A ground plane whose texture repeats every tile of the surface (in meters). */
+  private floorPlane(w: number, d: number) {
+    const f = this.floor!;
+    if (!this.floorMat) this.floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(f.surface), roughness: f.surface === "wood" ? 0.55 : 1 });
+    const geo = new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2);
+    const uv = geo.getAttribute("uv"), tile = TILE_M[f.surface] * f.k;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * w) / tile, (uv.getY(i) * d) / tile);
+    const m = new THREE.Mesh(geo, this.floorMat);
+    m.receiveShadow = true;
+    return m;
+  }
 
   private mat(tone: Tone3, kind: "solid" | "glossy" | "matte" | "line" | "dash" | "ghost" = "solid"): THREE.Material {
     const key = `${tone}:${kind}`;
@@ -109,6 +124,7 @@ export class SceneGraph {
     for (const m of this.mats.values()) m.dispose();
     for (const m of this.extra.values()) { (m as THREE.MeshStandardMaterial).map?.dispose(); m.dispose(); }
     this.grain?.dispose();
+    this.floorMat?.map?.dispose(); this.floorMat?.dispose();
   }
 
   /** Screen obstacles for the labels: the bodies (center and a radius in world units). */
@@ -159,6 +175,14 @@ export class SceneGraph {
       }
       case "ground": {
         const g = new THREE.Group();
+        if (this.floor) {
+          // a real floor: the scene's area, and the same floor far around it (fog fades it into the horizon)
+          g.add(this.floorPlane(it.size[0], it.size[1]));
+          const far = this.floorPlane(Math.max(...it.size) * 30, Math.max(...it.size) * 30);
+          far.position.y = -u * 0.03;
+          g.add(far);
+          return g;
+        }
         const mat = it.rough ? (this.mat("ground", "matte") as THREE.MeshStandardMaterial).clone() : this.mat("ground", "glossy");
         if (it.rough) { (mat as THREE.MeshStandardMaterial).map = this.grainTexture(); mat.userData.tone = "ground"; this.mats.set(`ground:rough:${it.id}`, mat); }
         const plane = new THREE.Mesh(new THREE.PlaneGeometry(it.size[0], it.size[1]).rotateX(-Math.PI / 2), mat);

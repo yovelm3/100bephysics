@@ -63,8 +63,13 @@ export type View3 = { target: V3; dir: V3; span: [number, number] };
 /** One part (סעיף): the window, pace, caption and holds come from the 2D spec; the 3D scene may add holds. */
 export type Part3 = { holds?: (m: Model) => Hold[] };
 
+/** The world around the scene: a sky and grass outside, a lab room with a wooden floor, or space with stars. */
+export type World3 = "outdoor" | "indoor" | "space";
+
 export type Scene3D = {
   id: string;
+  /** The surroundings (default: a plain studio in the page's colors). */
+  world?: World3;
   /** The verified 2D spec: its model, its part windows, captions and key moments are used as they are. */
   base: AnimSpec;
   /** World units per meter (one scale for the whole scene). */

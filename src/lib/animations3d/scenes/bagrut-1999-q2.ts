@@ -19,6 +19,7 @@ const accel = (push: number) => (mB * g + push - mA * g) / (mA + mB); // B down 
 
 export const scene: Scene3D = {
   id: base.id,
+  world: "indoor",
   base,
   k,
   // 1 N → 0.045 units (33 N ≈ 1.5 m); 1 m/s → 0.6 units; 1 m/s² → 0.55 units

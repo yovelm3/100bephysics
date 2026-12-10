@@ -17,6 +17,7 @@ const beamY = H, figH = 5; // the figure is drawn 5 m tall (not to scale) so it 
 
 export const scene: Scene3D = {
   id: base.id,
+  world: "outdoor",
   base,
   k,
   // 1 N → 0.0016 units (3000 N ≈ 4.8 units ≈ 38 m); 1 m/s → 0.1 units
