@@ -43,8 +43,8 @@ export const scene: Scene3D = {
       // the string leaves the pulley's rim straight down on both sides
       { kind: "line", id: "strA", pts: [P(xA, yPulley), P(xA, topA)], tone: "text", width: 2 },
       { kind: "line", id: "strB", pts: [P(xB, yPulley), P(xB, topB)], tone: "text", width: 2 },
-      { kind: "box", id: "A", at: P(xA, cA), size: [0.55, hA, 0.55], tone: "body", label: tex("A", "text") },
-      { kind: "box", id: "B", at: P(xB, cB), size: [0.45, hB, 0.45], tone: "b2", label: tex("B", "text") },
+      { kind: "box", id: "A", at: P(xA, cA), size: [0.55, hA, 0.55], tone: "body", look: "crate", label: tex("A", "text") },
+      { kind: "box", id: "B", at: P(xB, cB), size: [0.45, hB, 0.45], tone: "b2", look: "crate", label: tex("B", "text") },
       { kind: "label", id: "mA", at: P(xA + 0.3, cA), label: tex("m_1 = 3\\,\\text{kg}", "data"), offsetPx: [52, 0] },
       { kind: "label", id: "mB", at: P(xB - 0.25, cB), label: tex("m_2 = 2\\,\\text{kg}", "data"), offsetPx: [-52, 0] },
       // the positive direction differs per body, by the system's motion: A up, B down

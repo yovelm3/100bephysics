@@ -4,6 +4,7 @@ import katex from "katex";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { layoutLabels, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, View3 } from "@/lib/animations3d/types";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
@@ -87,12 +88,17 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
     sun.shadow.normalBias = unit * 0.05;
     Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: span * 0.05, far: span * 4 });
     world.add(hemi, sun, sun.target);
-    const graph = new SceneGraph(palette, unit);
+    // a soft studio reflection for metal parts only (steel balls, the space station); colored surfaces keep their plain light
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const studio = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    const graph = new SceneGraph(palette, unit, studio);
     world.add(graph.root);
     const setting = scene.setting(scene.base.formula());
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
+    controls.zoomToCursor = true; // zoom toward what the student points at (a small body), not only the middle
     controls.dampingFactor = 0.08;
     controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 
@@ -201,6 +207,7 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
       ro.disconnect(); io.disconnect(); mo.disconnect();
       controls.dispose();
       graph.dispose();
+      studio.dispose();
       renderer.dispose();
       renderer.domElement.remove();
       for (const l of labels.values()) l.el.remove();

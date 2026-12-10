@@ -25,7 +25,7 @@ export const scene: Scene3D = {
   setting: () => [
     { kind: "ground", id: "ground", y: 0, center: [10 * k, 0], size: [210 * k, 90 * k], rough: true, grid: 10 * k },
     // the building (45 m), as in the question's drawing: A is thrown from its roof edge, B from its foot
-    { kind: "box", id: "building", at: P(45, 22.5), size: [50 * k, 45 * k, 30 * k], tone: "soft" },
+    { kind: "box", id: "building", at: P(45, 22.5), size: [50 * k, 45 * k, 30 * k], tone: "soft", look: "building" },
     { kind: "dim", id: "h45", from: P(76, 0), to: P(76, 45), text: "45\\,\\text{m}", tone: "data" },
     // the positive direction of the whole system: up
     { kind: "arrow", id: "plus", from: P(-70, 60), vec: [0, 30 * k, 0], tone: "text", label: tex("+", "text") },
@@ -36,8 +36,8 @@ export const scene: Scene3D = {
     const from = partFrom(scene, m, part);
     const named = part === 1 || part === 2;
     const items = compact([
-      { kind: "sphere", id: "A", at: P(a.x, a.y), r: 3 * k, tone: "body", label: tex("A", "text") },
-      { kind: "sphere", id: "B", at: P(b.x, b.y), r: 3 * k, tone: "b2", label: tex("B", "text") },
+      { kind: "sphere", id: "A", at: P(a.x, a.y), r: 3 * k, tone: "body", look: "ball", label: tex("A", "text") },
+      { kind: "sphere", id: "B", at: P(b.x, b.y), r: 3 * k, tone: "b2", look: "ball", label: tex("B", "text") },
       trail("trailA", m, "a", from, t, (x, y) => P(x, y)),
       trail("trailB", m, "b", from, t, (x, y) => P(x, y)),
       // the throw speeds are data: shown at the throw

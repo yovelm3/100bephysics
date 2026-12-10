@@ -17,10 +17,10 @@ export type Tone3 = "body" | "b2" | "ask" | "data" | "force" | "vel" | "acc" | "
 export type Label3 = { tex: string; tone?: Tone3 } | { heb: string; tone?: Tone3 };
 
 export type Item =
-  /** A ball (radius in world units). */
-  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3 }
+  /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
+  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "station"; dir?: V3 }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians). */
-  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number }
+  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" }
   /**
    * A helical spring between two points. The coil count and the wire thickness never change: only the pitch does,
    * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units).

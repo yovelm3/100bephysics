@@ -59,7 +59,9 @@ export class SceneGraph {
   private grain: THREE.CanvasTexture | null = null;
 
   /** `unit`: a hundredth of the scene's size, for line thickness, arrow heads and dashes. */
-  constructor(private palette: Palette, private unit: number) {}
+  /** Textured materials (crates, steel, station): not recolored by the theme. */
+  private extra = new Map<string, THREE.Material>();
+  constructor(private palette: Palette, private unit: number, private envMap: THREE.Texture | null = null) {}
 
   private mat(tone: Tone3, kind: "solid" | "glossy" | "matte" | "line" | "dash" | "ghost" = "solid"): THREE.Material {
     const key = `${tone}:${kind}`;
@@ -105,6 +107,7 @@ export class SceneGraph {
   dispose() {
     for (const id of [...this.nodes.keys()]) this.drop(id);
     for (const m of this.mats.values()) m.dispose();
+    for (const m of this.extra.values()) { (m as THREE.MeshStandardMaterial).map?.dispose(); m.dispose(); }
     this.grain?.dispose();
   }
 
@@ -119,12 +122,13 @@ export class SceneGraph {
     const u = this.unit;
     switch (it.kind) {
       case "sphere": {
-        const m = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), this.mat(it.tone));
+        if (it.look === "station") return this.station();
+        const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), it.look === "ball" ? this.steel(it.tone) : this.mat(it.tone));
         m.castShadow = true;
         return m;
       }
       case "box": {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
@@ -202,21 +206,14 @@ export class SceneGraph {
       }
       case "planet": {
         const g = new THREE.Group();
-        const sphere = new THREE.Mesh(new THREE.SphereGeometry(it.r, 64, 48), this.mat("soft"));
+        // the real Earth (NASA Blue Marble, public domain) with a thin glow of atmosphere
+        const earth = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0 });
+        new THREE.TextureLoader().load("/textures/earth-blue-marble.jpg", (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; earth.map = t; earth.needsUpdate = true; });
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(it.r, 96, 64), earth);
         sphere.receiveShadow = true;
         g.add(sphere);
-        const seg: number[] = [], eq: number[] = [], R = it.r * 1.002;
-        const circle = (f: (a: number) => V3, out: number[]) => { for (let i = 0; i < 96; i++) { const a = f((2 * Math.PI * i) / 96), b = f((2 * Math.PI * (i + 1)) / 96); out.push(...a, ...b); } };
-        for (let lat = -60; lat <= 60; lat += 30) {
-          const la = (lat * Math.PI) / 180;
-          circle((a) => [R * Math.cos(la) * Math.cos(a), R * Math.sin(la), R * Math.cos(la) * Math.sin(a)], lat === 0 ? eq : seg);
-        }
-        for (let lon = 0; lon < 180; lon += 30) {
-          const lo = (lon * Math.PI) / 180;
-          circle((a) => [R * Math.cos(a) * Math.cos(lo), R * Math.sin(a), R * Math.cos(a) * Math.sin(lo)], seg);
-        }
-        const mk = (arr: number[], tone: Tone3) => { const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(arr, 3)); return new THREE.LineSegments(geo, this.mat(tone, "line")); };
-        g.add(mk(seg, "line"), mk(eq, "b2"));
+        const air = new THREE.Mesh(new THREE.SphereGeometry(it.r * 1.025, 64, 48), new THREE.MeshBasicMaterial({ color: 0x7ab8ff, transparent: true, opacity: 0.16, side: THREE.BackSide, depthWrite: false }));
+        g.add(air);
         return g;
       }
       case "ring": {
@@ -246,7 +243,19 @@ export class SceneGraph {
   private update(n: Node, it: Item) {
     const o = n.obj, u = this.unit;
     switch (it.kind) {
-      case "sphere": o.position.set(...it.at); o.scale.setScalar(it.r); o.userData.r = it.r; break;
+      case "sphere": {
+        o.position.set(...it.at); o.scale.setScalar(it.r); o.userData.r = it.r;
+        if (it.look === "station" && it.dir) {
+          // modules along the velocity, the truss across it, "up" kept up
+          const x = v3(it.dir).setY(0);
+          if (x.lengthSq() > 1e-12) {
+            x.normalize();
+            const y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3().crossVectors(x, y);
+            o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+          }
+        }
+        break;
+      }
       case "box": o.position.set(...it.at); o.scale.set(...it.size); o.rotation.z = it.rotZ ?? 0; o.userData.r = Math.max(it.size[0], it.size[1]) / 2; break;
       case "spring": {
         const key = JSON.stringify([it.from, it.to, it.slack ?? 0, it.coils, it.radius, it.wire]);
@@ -335,6 +344,125 @@ export class SceneGraph {
         break;
       }
     }
+  }
+
+  /** A wooden crate: planks inside a darker frame, drawn once per tone (light pine, or darker walnut for the second body). */
+  private crate(tone: Tone3) {
+    const key = `crate:${tone}`;
+    const hit = this.extra.get(key);
+    if (hit) return hit;
+    const dark = tone === "b2";
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d")!;
+    const base = dark ? [120, 72, 40] : [196, 150, 92];
+    let s = dark ? 7 : 11;
+    const rnd = () => ((s = (s * 16807) % 2147483647) % 1000) / 1000;
+    for (let i = 0; i < 4; i++) {
+      const k = 0.88 + rnd() * 0.2;
+      g.fillStyle = `rgb(${base.map((v) => Math.round(v * k)).join(",")})`;
+      g.fillRect(0, i * 64, 256, 64);
+      for (let j = 0; j < 26; j++) {
+        // wood grain: thin wavy streaks along each plank
+        g.strokeStyle = `rgba(${dark ? "40,20,8" : "90,58,26"},${0.1 + rnd() * 0.18})`;
+        g.lineWidth = 0.6 + rnd() * 1.2;
+        const y0 = i * 64 + 4 + rnd() * 56, a = 1 + rnd() * 3, f = 0.01 + rnd() * 0.03;
+        g.beginPath();
+        for (let x = 0; x <= 256; x += 8) { const y = y0 + a * Math.sin(x * f + j); if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+        g.stroke();
+      }
+      g.fillStyle = "rgba(0,0,0,0.35)";
+      g.fillRect(0, i * 64, 256, 2);
+    }
+    // the frame and a diagonal brace, with nails
+    const frame = dark ? "#4a2a14" : "#8a5a2b";
+    g.fillStyle = frame;
+    g.fillRect(0, 0, 256, 26); g.fillRect(0, 230, 256, 26); g.fillRect(0, 0, 26, 256); g.fillRect(230, 0, 26, 256);
+    g.save(); g.translate(128, 128); g.rotate(-Math.PI / 4); g.fillRect(-170, -11, 340, 22); g.restore();
+    g.strokeStyle = "rgba(0,0,0,0.45)"; g.lineWidth = 2;
+    g.strokeRect(1, 1, 254, 254); g.strokeRect(26, 26, 204, 204);
+    g.fillStyle = "#2b2b2b";
+    for (const [x, y] of [[13, 13], [243, 13], [13, 243], [243, 243], [128, 13], [128, 243], [13, 128], [243, 128]]) { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fill(); }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.82, metalness: 0 });
+    this.extra.set(key, m);
+    return m;
+  }
+
+  /** A concrete building: floors of windows with frames and a darker roof edge. */
+  private building() {
+    const hit = this.extra.get("building"), top = this.extra.get("building:roof");
+    if (hit && top) return [hit, hit, top, top, hit, hit];
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#c9c4bb"; g.fillRect(0, 0, 256, 256);
+    let s = 5;
+    const rnd = () => ((s = (s * 16807) % 2147483647) % 1000) / 1000;
+    for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${0.02 + rnd() * 0.05})`; g.fillRect(rnd() * 256, rnd() * 256, 2, 2); }
+    g.fillStyle = "#8f8a82"; g.fillRect(0, 0, 256, 10);
+    for (let f = 0; f < 8; f++) {
+      g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, 14 + f * 30 + 24, 256, 3);
+      for (let w = 0; w < 7; w++) {
+        const x = 10 + w * 35, y = 18 + f * 30;
+        const lit = rnd() < 0.18;
+        const grad = g.createLinearGradient(x, y, x + 24, y + 20);
+        grad.addColorStop(0, lit ? "#f6e7b0" : "#5d7f99"); grad.addColorStop(1, lit ? "#e8cf86" : "#2f4a60");
+        g.fillStyle = grad; g.fillRect(x, y, 24, 20);
+        g.strokeStyle = "#6b665e"; g.lineWidth = 2; g.strokeRect(x, y, 24, 20);
+        g.beginPath(); g.moveTo(x + 12, y); g.lineTo(x + 12, y + 20); g.stroke();
+      }
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const wall = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 });
+    const roof = new THREE.MeshStandardMaterial({ color: 0x9c978f, roughness: 0.95 });
+    this.extra.set("building", wall); this.extra.set("building:roof", roof);
+    // box faces: +x, -x, +y (roof), -y, +z, -z
+    return [wall, wall, roof, roof, wall, wall];
+  }
+
+  /** Polished metal for balls: steel, or copper for the second body, so two balls stay apart. */
+  private steel(tone: Tone3) {
+    const copper = tone === "b2", key = copper ? "copper" : "steel";
+    let m = this.extra.get(key);
+    if (!m) { m = new THREE.MeshStandardMaterial({ color: copper ? 0xd08a58 : 0xd4dbe2, roughness: 0.22, metalness: 0.9, envMap: this.envMap }); this.extra.set(key, m); }
+    return m;
+  }
+
+  /** A space station, about 2 units wide: pressurised modules along x, a truss along z, four solar wings and radiators. */
+  private station() {
+    const g = new THREE.Group();
+    const env = this.envMap;
+    const hull = new THREE.MeshStandardMaterial({ color: 0xe6e8ea, roughness: 0.45, metalness: 0.35, envMap: env });
+    const metal = new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: 0.4, metalness: 0.7, envMap: env });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xc8a04a, roughness: 0.35, metalness: 0.8, envMap: env });
+    const c = document.createElement("canvas");
+    c.width = 64; c.height = 256;
+    const x = c.getContext("2d")!;
+    x.fillStyle = "#0b1f4d"; x.fillRect(0, 0, 64, 256);
+    x.strokeStyle = "#5b7bbf"; x.lineWidth = 1;
+    for (let i = 0; i <= 64; i += 8) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke(); }
+    for (let j = 0; j <= 256; j += 8) { x.beginPath(); x.moveTo(0, j); x.lineTo(64, j); x.stroke(); }
+    const cells = new THREE.CanvasTexture(c); cells.colorSpace = THREE.SRGBColorSpace;
+    const panel = new THREE.MeshStandardMaterial({ map: cells, roughness: 0.3, metalness: 0.6, envMap: env, side: THREE.DoubleSide });
+    const radiator = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.7, side: THREE.DoubleSide });
+    const add = (geo: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], rot?: [number, number, number]) => {
+      const o = new THREE.Mesh(geo, m); o.position.set(...p); if (rot) o.rotation.set(...rot); o.castShadow = true; g.add(o); return o;
+    };
+    const tube = (r: number, l: number) => new THREE.CylinderGeometry(r, r, l, 20).rotateZ(Math.PI / 2);
+    add(tube(0.16, 0.9), hull, [0, 0, 0]);
+    add(tube(0.13, 0.5), hull, [0.68, 0, 0]);
+    add(tube(0.13, 0.45), hull, [-0.64, 0, 0]);
+    add(new THREE.SphereGeometry(0.17, 20, 14), hull, [0.1, 0, 0]);
+    add(new THREE.CylinderGeometry(0.11, 0.11, 0.36, 16).rotateX(Math.PI / 2), hull, [0.1, 0, 0.24]);
+    add(tube(0.06, 0.12), gold, [0.96, 0, 0]);
+    add(new THREE.BoxGeometry(0.07, 0.07, 2.3), metal, [-0.05, 0.22, 0]);
+    add(new THREE.BoxGeometry(0.05, 0.22, 0.05), metal, [-0.05, 0.11, 0]);
+    for (const z of [-1, 1]) for (const dx of [-0.2, 0.2]) add(new THREE.BoxGeometry(0.3, 0.008, 0.95), panel, [-0.05 + dx, 0.22, z * 1.55]);
+    for (const z of [-1, 1]) add(new THREE.BoxGeometry(0.008, 0.26, 0.42), radiator, [-0.05, 0.05, z * 0.62]);
+    return g;
   }
 
   private grainTexture() {

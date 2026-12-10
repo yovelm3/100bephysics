@@ -39,8 +39,8 @@ export const scene: Scene3D = {
     if (t > from + 1e-9) for (let i = 0; i <= 120; i++) { const s = m.state(from + ((t - from) * i) / 120).b; pts.push(P(s.x, s.y)); }
     const toCenter: V3 = [-c[0], 0, -c[2]];
     const items: Item[] = compact([
-      { kind: "sphere", id: "station", at: c, r: 0.16, tone: "body" },
-      { kind: "box", id: "panels", at: c, size: [0.06, 0.04, 0.6], tone: "b2" },
+      // the station is drawn far larger than to scale, so it can be seen
+      { kind: "sphere", id: "station", at: c, r: 0.42, tone: "body", look: "station", dir: [b.vx, 0, -b.vy] },
       pts.length > 1 && { kind: "line", id: "trail", pts, tone: "body", dashed: true },
       exact(scene, "V", c, [b.vx, 0, -b.vy], "vel", "vel", "\\vec V"),
       // the axis of the station's angular velocity: through Earth's center, along the axis (north)

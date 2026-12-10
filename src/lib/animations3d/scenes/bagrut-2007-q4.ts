@@ -54,7 +54,7 @@ export const scene: Scene3D = {
     const c: V3 = P(b.x + rb * b.nx, b.y + rb * b.ny);
     const inLoop = part !== 4 && t >= ev("C") - 1e-9;
     const items: Item[] = compact([
-      { kind: "sphere", id: "body", at: c, r: rb * k, tone: "body" },
+      { kind: "sphere", id: "body", at: c, r: rb * k, tone: "body", look: "ball" },
       trail("trail", m, key, from, t, (x, y) => P(x, y, 0.07)),
       b.v > 0.05 && exact(scene, "V", c, [b.v * b.tx, b.v * b.ty, 0], "vel", "vel", "\\vec V"),
       t < 0.3 && part !== 4 && { kind: "label", id: "mass", at: c, label: tex("0.2\\,\\text{kg}", "data"), offsetPx: [0, -22] },
