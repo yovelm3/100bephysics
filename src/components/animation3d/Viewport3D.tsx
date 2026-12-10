@@ -7,7 +7,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { layoutLabels, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, View3 } from "@/lib/animations3d/types";
-import { background, HORIZON, starField } from "./environment";
+import { background, FLOOR, HORIZON, starField } from "./environment";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
 
 export type ViewMode = { mode: "flat" | "persp"; nonce: number };
@@ -45,7 +45,7 @@ function pose(v: View3, aspect: number, fov: number) {
  * KaTeX, left to right; Hebrew right to left), so they stay crisp and never overlap (see layoutLabels).
  * Colors come from the `--d-*` CSS variables of the page (light or dark). No auth, no database.
  */
-export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; items: Item[]; view: ViewMode; label: string }) {
+export function Viewport3D({ scene, views, items, view, label }: { scene: Scene3D; views: Scene3D["views"]; items: Item[]; view: ViewMode; label: string }) {
   const host = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const itemsRef = useRef(items);
@@ -64,7 +64,7 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
       queueMicrotask(() => setFailed(true));
       return;
     }
-    const unit = Math.max(...scene.views.flat.span) / 100;
+    const unit = Math.max(...views.flat.span) / 100;
     let palette = readPalette(el);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
@@ -79,8 +79,8 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
     const camera = new THREE.PerspectiveCamera(FOV.persp, 1, 0.01, 1000);
     const hemi = new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.25);
     const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-    const span = Math.max(...scene.views.flat.span);
-    const center = new THREE.Vector3(...scene.views.flat.target);
+    const span = Math.max(...views.flat.span);
+    const center = new THREE.Vector3(...views.flat.target);
     sun.position.copy(center).add(new THREE.Vector3(span * 0.5, span * 1.1, span * 0.8));
     sun.target.position.copy(center);
     sun.castShadow = true;
@@ -103,8 +103,10 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
       world.background = bg ?? new THREE.Color(HORIZON[env]);
       if (env !== "space") world.fog = new THREE.Fog(HORIZON[env], 10, 100);
       if (env === "space") { hemi.intensity = 0.35; sun.intensity = 2.4; }
+      if (env === "workshop") { hemi.intensity = 1.05; sun.intensity = 1.9; }
     }
-    const graph = new SceneGraph(palette, unit, studio, env === "outdoor" ? { surface: "grass", k: scene.k } : env === "indoor" ? { surface: "wood", k: scene.k } : null);
+    const surface = env ? FLOOR[env] : null;
+    const graph = new SceneGraph(palette, unit, studio, surface ? { surface, k: scene.k } : null);
     world.add(graph.root);
     const setting = scene.setting(scene.base.formula());
 
@@ -127,7 +129,7 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
     // camera moves: a short eased flight between the textbook view and the 3D view
     let tween: { from: { pos: THREE.Vector3; target: THREE.Vector3; fov: number }; to: ReturnType<typeof pose>; t0: number; ms: number } | null = null;
     const snap = (v: ViewMode, instant = false) => {
-      const target = pose(scene.views[v.mode], camera.aspect, FOV[v.mode]);
+      const target = pose(views[v.mode], camera.aspect, FOV[v.mode]);
       controls.minDistance = target.dist * 0.25; controls.maxDistance = target.dist * 4;
       camera.near = target.dist / 200; camera.far = target.dist * 20; camera.updateProjectionMatrix();
       if (world.fog instanceof THREE.Fog) { world.fog.near = target.dist * 2.2; world.fog.far = target.dist * 9; }
@@ -143,14 +145,21 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
     // labels: one HTML element per id
     const labels = new Map<string, { el: HTMLDivElement; key: string; w: number; h: number }>();
     const labelEl = (s: LabelSpec) => {
-      const key = `${s.tone}|${s.tex ?? ""}|${s.heb ?? ""}`;
+      const key = `${s.tone}|${s.tex ?? ""}|${s.heb ?? ""}|${s.texAfter ?? ""}`;
       let l = labels.get(s.id);
       if (!l || l.key !== key) {
         const div = l?.el ?? document.createElement("div");
-        div.className = `a3-label${(s.tex ?? s.heb ?? "").includes("?") && s.tone === "ask" ? " a3-ask" : ""}`;
-        div.style.color = `var(${TONE_VARS[s.tone][0]}, ${TONE_VARS[s.tone][1]})`;
+        div.className = `a3-label${(s.tex ?? s.heb ?? "").includes("?") && s.tone === "ask" ? " a3-ask" : ""}${s.body !== undefined ? " a3-name" : ""}`;
+        // the tone, a little toward the text color, so colored text on its pill stays readable (WCAG AA)
+        div.style.color = `color-mix(in srgb, var(${TONE_VARS[s.tone][0]}, ${TONE_VARS[s.tone][1]}) 74%, var(--d-label))`;
         if (s.tex !== undefined) div.innerHTML = `<span dir="ltr">${katex.renderToString(s.tex, { throwOnError: false })}</span>`;
-        else { div.textContent = ""; const span = document.createElement("span"); span.dir = "rtl"; span.lang = "he"; span.textContent = s.heb ?? ""; div.appendChild(span); }
+        else {
+          div.textContent = "";
+          const span = document.createElement("span"); span.dir = "rtl"; span.lang = "he"; span.textContent = s.heb ?? "";
+          div.appendChild(span);
+          // math after the Hebrew words: its own left-to-right span, placed at the end of the right-to-left line
+          if (s.texAfter) { span.append(" "); const m = document.createElement("span"); m.dir = "ltr"; m.innerHTML = katex.renderToString(s.texAfter, { throwOnError: false }); span.appendChild(m); }
+        }
         if (!l) ov.appendChild(div);
         l = { el: div, key, w: div.offsetWidth, h: div.offsetHeight };
         labels.set(s.id, l);
@@ -181,6 +190,14 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
       }
       // only small bodies (balls, blocks, the station) keep labels off; a building or a tower is not an obstacle
       const obstacles: Obstacle[] = graph.bodies().filter((b) => b.r <= unit * 6).map((b) => { const c = toScreen(b.at), e = toScreen(b.at.clone().add(camera.up.clone().multiplyScalar(b.r))); return { x: c.x, y: c.y, r: Math.hypot(e.x - c.x, e.y - c.y) }; });
+      // arrow shafts too: a label never lies on an arrow (its own arrow's label sits just past the tip)
+      for (const it of all) {
+        if (it.kind !== "arrow" || Math.hypot(...it.vec) < 1e-9) continue;
+        const a = toScreen(new THREE.Vector3(...it.from)), b = toScreen(new THREE.Vector3(it.from[0] + it.vec[0], it.from[1] + it.vec[1], it.from[2] + it.vec[2]));
+        if (a.behind || b.behind) continue;
+        const n = Math.min(10, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 14));
+        for (let i = 0; i <= n; i++) obstacles.push({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n, r: 5, owner: it.id });
+      }
       const pos = layoutLabels(boxes, obstacles, { w, h });
       for (const b of boxes) { const l = labels.get(b.id)!, [x, y] = pos[b.id]; l.el.style.transform = `translate(${Math.round(x - b.w / 2)}px, ${Math.round(y - b.h / 2)}px)`; }
       for (const [id, l] of labels) if (!seen.has(id)) { l.el.remove(); labels.delete(id); }
@@ -229,7 +246,7 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
       for (const l of labels.values()) l.el.remove();
       api.current = null;
     };
-  }, [scene]);
+  }, [scene, views]);
 
   useEffect(() => {
     viewRef.current = view;
@@ -238,7 +255,7 @@ export function Viewport3D({ scene, items, view, label }: { scene: Scene3D; item
 
   if (failed) return <p className="rounded-xl border border-line bg-surface p-4 text-sm">התצוגה התלת-ממדית לא נתמכת בדפדפן הזה.</p>;
   return (
-    <div ref={host} role="img" aria-label={label} className="anim3d relative h-full w-full overflow-hidden">
+    <div ref={host} role="img" aria-label={label} data-world={scene.world} className="anim3d relative h-full w-full overflow-hidden">
       <div ref={overlay} className="pointer-events-none absolute inset-0" />
     </div>
   );

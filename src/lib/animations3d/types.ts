@@ -10,22 +10,31 @@ import type { AnimSpec, Hold, Model } from "../animations/engine";
 
 export type V3 = [number, number, number];
 
-/** Colors come from CSS variables (`--d-*`), so the host page decides them (light and dark). */
-export type Tone3 = "body" | "b2" | "ask" | "data" | "force" | "vel" | "acc" | "line" | "soft" | "text" | "runner" | "ground";
+/**
+ * Colors come from CSS variables (`--d-*`), so the host page decides them (light and dark). A mature, high-contrast
+ * palette (owner, 2026-12-10): `force` crimson for applied and net forces, `weight` amber for gravity and its components,
+ * `contact` teal for normal, tension and spring forces, `vel` cobalt, `acc` violet, `ask` orange (asked arrows are also
+ * drawn segmented, so they never look like a known force).
+ */
+export type Tone3 = "body" | "b2" | "ask" | "data" | "force" | "weight" | "contact" | "vel" | "acc" | "line" | "soft" | "text" | "runner" | "ground";
 
-/** A label is math (KaTeX, always left to right) or Hebrew (right to left), never both in one string. */
-export type Label3 = { tex: string; tone?: Tone3 } | { heb: string; tone?: Tone3 };
+/**
+ * A label is math (KaTeX, always left to right) or Hebrew (right to left), never both in one string. A Hebrew label may
+ * end with a separate piece of math (`texAfter`), drawn after the words in its own left-to-right span.
+ */
+export type Label3 = { tex: string; tone?: Tone3 } | { heb: string; texAfter?: string; tone?: Tone3 };
 
 export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
-  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "station"; dir?: V3 }
+  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "station"; dir?: V3; opacity?: number }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians). */
-  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" }
+  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" }
   /**
    * A helical spring between two points. The coil count and the wire thickness never change: only the pitch does,
-   * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units).
+   * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units),
+   * toward `side` when given (e.g. down, so a loose spring sags).
    */
-  | { kind: "spring"; id: string; from: V3; to: V3; coils: number; radius: number; wire: number; tone: Tone3; slack?: number }
+  | { kind: "spring"; id: string; from: V3; to: V3; coils: number; radius: number; wire: number; tone: Tone3; slack?: number; side?: V3 }
   /** A polyline; dashed for trails and markers. */
   | { kind: "line"; id: string; pts: V3[]; tone: Tone3; dashed?: boolean; width?: number }
   /**
@@ -34,7 +43,7 @@ export type Item =
    * An arrow of a quantity that the question asks has the exact direction and a fixed length (no `per`, no `mag`),
    * so its length never gives the answer away.
    */
-  | { kind: "arrow"; id: string; from: V3; vec: V3; tone: Tone3; label?: Label3; per?: "force" | "vel" | "acc"; mag?: number }
+  | { kind: "arrow"; id: string; from: V3; vec: V3; tone: Tone3; label?: Label3; per?: "force" | "vel" | "acc"; mag?: number; fixed?: boolean }
   /** A floating label at a point (offset in screen pixels). */
   | { kind: "label"; id: string; at: V3; label: Label3; offsetPx?: [number, number] }
   /** A dimension line with end ticks and a data label (given data only, never a computed value). */
@@ -43,14 +52,31 @@ export type Item =
   | { kind: "ground"; id: string; y: number; center: [number, number]; size: [number, number]; rough: boolean; grid?: number }
   /** A pulley: a disk in the xy plane, turned by `angle` (it rolls with the string). */
   | { kind: "pulley"; id: string; at: V3; r: number; angle: number }
-  /** A track along a curve in the xy plane, `width` deep in z. Smooth tracks are glossy. */
-  | { kind: "track"; id: string; pts: V3[]; width: number; smooth: boolean }
+  /** A track along a curve in the xy plane, `width` deep in z. Smooth tracks are glossy; `floorY`: posts down to the floor. */
+  | { kind: "track"; id: string; pts: V3[]; width: number; smooth: boolean; floorY?: number }
+  /** A steel lattice tower (four legs and cross braces) from the ground up to `top`, `w` wide. */
+  | { kind: "tower"; id: string; at: V3; top: number; w: number }
   /** A planet with latitude and longitude lines; the equator is in the xz plane. */
   | { kind: "planet"; id: string; r: number; spin: number }
   /** A ring (circle) around a center, in the plane normal to `normal`. */
   | { kind: "ring"; id: string; center: V3; r: number; normal: "x" | "y" | "z"; tone: Tone3; dashed?: boolean }
-  /** A simplified person: feet at `at`, facing +x or −x; `reach` is where the hand is (or none). */
-  | { kind: "figure"; id: string; at: V3; facing: 1 | -1; reach?: V3; height: number; tone: Tone3 };
+  /**
+   * A character (see `CharacterActor` in the 3D components): feet at `at`, facing +x, −x or +z (toward the viewer of
+   * the side view), `height` tall.
+   * `pose`: standing, reaching with both hands to `hands` (it crouches when the hands are low), or falling.
+   * With `harness` (bungee) `at` is the harness ring at the waist, where the spring is tied, and `lean` turns the body
+   * forward about it. `character` picks the actor (default: a realistic person),
+   * so a site mascot can later play every role without changing the scenes.
+   */
+  | { kind: "actor"; id: string; at: V3; facing: 1 | -1 | "z"; height: number; pose: ActorPose; hands?: [V3, V3]; harness?: boolean; lean?: number; character?: string; label?: Label3 };
+
+export type ActorPose = "stand" | "reach" | "fall";
+
+/**
+ * Where a bungee harness ties to the spring, in the actor's own units (feet at the origin, facing +x, height 1): just in
+ * front of the waist. With a harness `at` is this point, and `lean` turns the whole body about it (radians, forward).
+ */
+export const ACTOR_WAIST: V3 = [0.1, 0.57, 0];
 
 export type Item3Kind = Item["kind"];
 
@@ -60,11 +86,38 @@ export type Item3Kind = Item["kind"];
  */
 export type View3 = { target: V3; dir: V3; span: [number, number] };
 
-/** One part (סעיף): the window, pace, caption and holds come from the 2D spec; the 3D scene may add holds. */
-export type Part3 = { holds?: (m: Model) => Hold[] };
+/** A row of the side panel: Hebrew words, then math (KaTeX, left to right), then more words; never mixed in one string. */
+export type Row3 = { heb?: string; tex?: string; then?: string };
+/** The side panel of a part: the question's data, and what this part asks. The 3D picture keeps only bodies and arrows. */
+export type Panel3 = { given: Row3[]; asked: Row3[] };
 
-/** The world around the scene: a sky and grass outside, a lab room with a wooden floor, or space with stars. */
-export type World3 = "outdoor" | "indoor" | "space";
+/**
+ * One part (סעיף). The window, pace and key moments come from the 2D spec; the 3D scene may:
+ * - `caption`: a fresh, plain explanation of the part above the play button (replaces the 2D one);
+ * - `still`: the bodies are at rest in this part: a fixed picture at this time (turn and zoom only, no playing);
+ * - `continuous`: drop the 2D key moments (the part asks about no single moment, so it plays without stopping); only
+ *   this part's own `holds`, if any, are kept;
+ * - `to`: a later end than the 2D window (more of the same verified motion, or the "what if" ghosts); `pace`: another pace;
+ * - `holds`: extra key moments; `panel`: the side panel; `note`: a reminder under the picture;
+ * - `views`: another camera for this part (e.g. a small experiment beside the main scene).
+ */
+export type Part3 = {
+  holds?: (m: Model) => Hold[];
+  caption?: string;
+  still?: number;
+  continuous?: boolean;
+  to?: (m: Model) => number;
+  pace?: number;
+  panel?: Panel3;
+  note?: string;
+  views?: Scene3D["views"];
+};
+
+/**
+ * The world around the scene: sky and grass outside, a workshop (dark concrete floor), a bright lab (light tiles),
+ * or space with stars. Floors never share the tone of the bodies, pulleys, tracks or springs on them.
+ */
+export type World3 = "outdoor" | "workshop" | "lab" | "space";
 
 export type Scene3D = {
   id: string;
@@ -84,6 +137,8 @@ export type Scene3D = {
   frame: (m: Model, t: number, part: number) => Item[];
   /** Extra key moments per part (added to the 2D spec's). */
   parts?: Part3[];
+  /** Where a key moment of the 2D spec (2D model coordinates) is marked in this scene (default: the same x and y). */
+  place?: (x: number, y: number) => V3;
   /** Numbers that labels may show beyond the question's own data (e.g. the origin of an axis, "y* = 0"). */
   allowNumbers?: string[];
 };

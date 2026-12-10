@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createActor, type CharacterActor } from "./actor";
 import { floorTexture, TILE_M, type Surface } from "./environment";
 import { helixPoints } from "@/lib/animations3d/math";
 import type { Item, Tone3, V3 } from "@/lib/animations3d/types";
@@ -9,18 +10,20 @@ import type { Item, Tone3, V3 } from "@/lib/animations3d/types";
  */
 
 export const TONE_VARS: Record<Tone3 | "paper", [string, string]> = {
-  body: ["--d-body", "#0f766e"],
-  b2: ["--d-b2", "#7c3aed"],
-  ask: ["--d-ask", "#c2410c"],
-  data: ["--d-dim", "#5f7d72"],
-  force: ["--d-force", "#1d4ed8"],
-  vel: ["--d-vel", "#047857"],
-  acc: ["--d-acc", "#be185d"],
-  line: ["--d-line", "#48665a"],
-  soft: ["--d-fill", "#e8f4ef"],
-  text: ["--d-label", "#133328"],
-  runner: ["--d-runner", "#2563eb"],
-  ground: ["--d-ground", "#dcefe6"],
+  body: ["--d-body", "#64748b"],
+  b2: ["--d-b2", "#6d28d9"],
+  ask: ["--d-ask", "#ea580c"],
+  data: ["--d-dim", "#475569"],
+  force: ["--d-force", "#dc2626"],
+  weight: ["--d-weight", "#d97706"],
+  contact: ["--d-contact", "#0d9488"],
+  vel: ["--d-vel", "#1d4ed8"],
+  acc: ["--d-acc", "#7c3aed"],
+  line: ["--d-line", "#334155"],
+  soft: ["--d-fill", "#e2e8f0"],
+  text: ["--d-label", "#0f172a"],
+  runner: ["--d-runner", "#1e3a8a"],
+  ground: ["--d-ground", "#cbd5e1"],
   paper: ["--d-paper", "#ffffff"],
 };
 
@@ -69,7 +72,7 @@ export class SceneGraph {
   /** A ground plane whose texture repeats every tile of the surface (in meters). */
   private floorPlane(w: number, d: number) {
     const f = this.floor!;
-    if (!this.floorMat) this.floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(f.surface), roughness: f.surface === "wood" ? 0.55 : 1 });
+    if (!this.floorMat) this.floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(f.surface), roughness: f.surface === "tile" ? 0.5 : f.surface === "concrete" ? 0.85 : 1 });
     const geo = new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2);
     const uv = geo.getAttribute("uv"), tile = TILE_M[f.surface] * f.k;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * w) / tile, (uv.getY(i) * d) / tile);
@@ -115,7 +118,9 @@ export class SceneGraph {
     const n = this.nodes.get(id);
     if (!n) return;
     this.root.remove(n.obj);
-    n.obj.traverse((o) => { const g = (o as THREE.Mesh).geometry; if (g) g.dispose(); });
+    const actor = n.obj.userData.actor as CharacterActor | undefined;
+    if (actor) actor.dispose();
+    else n.obj.traverse((o) => { const g = (o as THREE.Mesh).geometry; if (g) g.dispose(); });
     this.nodes.delete(id);
   }
 
@@ -139,17 +144,18 @@ export class SceneGraph {
     switch (it.kind) {
       case "sphere": {
         if (it.look === "station") return this.station();
-        const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), it.look === "ball" ? this.steel(it.tone) : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), it.opacity ? this.ghost(it.opacity) : it.look === "ball" ? this.steel(it.tone) : this.mat(it.tone));
         m.castShadow = true;
         return m;
       }
       case "box": {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
       case "spring": {
-        const m = new THREE.Mesh(new THREE.BufferGeometry(), this.mat(it.tone, "glossy"));
+        // spring steel: polished metal with the studio reflection
+        const m = new THREE.Mesh(new THREE.BufferGeometry(), this.metal("chrome"));
         m.castShadow = true;
         return m;
       }
@@ -160,7 +166,12 @@ export class SceneGraph {
       }
       case "arrow": {
         const g = new THREE.Group();
-        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(u * 0.32, u * 0.32, 1, 12).translate(0, 0.5, 0), this.mat(it.tone));
+        let shaft: THREE.Object3D;
+        if (it.fixed) {
+          // an asked quantity (fixed length, never in proportion): a segmented shaft, so it never looks like a known size
+          shaft = new THREE.Group();
+          for (let i = 0; i < 5; i++) shaft.add(new THREE.Mesh(new THREE.CylinderGeometry(u * 0.34, u * 0.34, 0.13, 12).translate(0, 0.065 + i * 0.2175, 0), this.mat(it.tone)));
+        } else shaft = new THREE.Mesh(new THREE.CylinderGeometry(u * 0.32, u * 0.32, 1, 12).translate(0, 0.5, 0), this.mat(it.tone));
         const head = new THREE.Mesh(new THREE.ConeGeometry(u * 0.95, 1, 18).translate(0, -0.5, 0), this.mat(it.tone));
         shaft.name = "shaft"; head.name = "head";
         g.add(shaft, head);
@@ -199,32 +210,82 @@ export class SceneGraph {
         return g;
       }
       case "pulley": {
-        const g = new THREE.Group();
-        const disk = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.22, 48).rotateX(Math.PI / 2), this.mat("line", "glossy"));
-        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.34, 16).rotateX(Math.PI / 2), this.mat("text"));
-        g.add(disk, hub);
-        for (let i = 0; i < 3; i++) {
-          const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.7, 0.26), this.mat("soft"));
+        // a dark anodized wheel with a V groove for the string, six spokes and a steel hub, in a steel fork bracket
+        const g = new THREE.Group(), wheel = new THREE.Group();
+        wheel.name = "wheel";
+        const prof: [number, number][] = [[0.84, -0.11], [1.0, -0.11], [1.0, -0.06], [0.88, 0], [1.0, 0.06], [1.0, 0.11], [0.84, 0.11], [0.84, -0.11]];
+        const rim = new THREE.Mesh(new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 64).rotateX(Math.PI / 2), this.metal("anodized"));
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.3, 24).rotateX(Math.PI / 2), this.metal("chrome"));
+        rim.castShadow = true;
+        wheel.add(rim, hub);
+        for (let i = 0; i < 6; i++) {
+          const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.7, 0.07).translate(0, 0.5, 0), this.metal("anodized"));
           spoke.rotation.z = (i * Math.PI) / 3;
-          g.add(spoke);
+          wheel.add(spoke);
         }
-        disk.castShadow = true;
+        // a white mark on the rim, so the turning shows
+        const mark = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.225).translate(0, 0.93, 0), this.mat("soft"));
+        wheel.add(mark);
+        const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.62, 16).rotateX(Math.PI / 2), this.metal("chrome"));
+        g.add(wheel, axle);
+        for (const z of [-0.26, 0.26]) {
+          const plate = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.55, 0.05).translate(0, 0.62, 0), this.metal("galv"));
+          plate.position.z = z; plate.castShadow = true;
+          g.add(plate);
+        }
         return g;
       }
       case "track": {
+        // a dark graphite running surface between two polished rails, on posts down to the floor
         const g = new THREE.Group();
         const pts = it.pts.map(v3), half = it.width / 2;
         const pos: number[] = [], idx: number[] = [];
         pts.forEach((p, i) => { pos.push(p.x, p.y, -half, p.x, p.y, half); if (i > 0) { const a = 2 * (i - 1); idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
         const geo = new THREE.BufferGeometry();
         geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-        const ribbon = new THREE.Mesh(geo, it.smooth ? this.mat("soft", "glossy") : this.mat("soft", "matte"));
+        const ribbon = new THREE.Mesh(geo, this.metal(it.smooth ? "graphite" : "galv"));
         ribbon.receiveShadow = true;
         g.add(ribbon);
         for (const z of [-half, half]) {
-          const rail = new THREE.Mesh(new THREE.TubeGeometry(new PolyCurve(pts.map((p) => new THREE.Vector3(p.x, p.y, z))), pts.length * 2, u * 0.25, 8), this.mat("line", "glossy"));
+          const rail = new THREE.Mesh(new THREE.TubeGeometry(new PolyCurve(pts.map((p) => new THREE.Vector3(p.x, p.y, z))), pts.length * 2, u * 0.3, 8), this.metal("chrome"));
           rail.castShadow = true;
           g.add(rail);
+        }
+        if (it.floorY !== undefined) {
+          // posts every so often, only under the track (never inside the loop)
+          let last = -Infinity;
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i], below = pts.some((q, j) => Math.abs(j - i) > 6 && Math.abs(q.x - p.x) < u * 1.2 && q.y < p.y - u);
+            if (p.x - last < u * 12 || below || p.y - it.floorY < u * 2) continue;
+            last = p.x;
+            for (const z of [-half, half]) {
+              const post = new THREE.Mesh(new THREE.CylinderGeometry(u * 0.28, u * 0.28, 1, 10).translate(0, 0.5, 0), this.metal("galv"));
+              post.position.set(p.x, it.floorY, z); post.scale.y = p.y - it.floorY;
+              post.castShadow = true;
+              g.add(post);
+            }
+          }
+        }
+        return g;
+      }
+      case "tower": {
+        // a steel lattice tower: four legs, horizontal rings and X braces on every face
+        const g = new THREE.Group(), w = it.w / 2, H = it.top, bay = it.w * 1.1, n = Math.max(1, Math.round(H / bay)), m = this.metal("galv");
+        const bar = (a: THREE.Vector3, b: THREE.Vector3, r: number) => {
+          const d = b.clone().sub(a), L = d.length();
+          const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 6).translate(0, 0.5, 0), m);
+          o.position.copy(a); o.scale.y = L; o.quaternion.setFromUnitVectors(Y, d.normalize()); o.castShadow = true;
+          g.add(o);
+        };
+        const c = [[-w, -w], [w, -w], [w, w], [-w, w]];
+        for (const [x, z] of c) bar(new THREE.Vector3(x, 0, z), new THREE.Vector3(x, H, z), it.w * 0.05);
+        for (let i = 0; i <= n; i++) {
+          const y0 = (H * i) / n, y1 = (H * (i + 1)) / n;
+          for (let k = 0; k < 4; k++) {
+            const [x0, z0] = c[k], [x1, z1] = c[(k + 1) % 4];
+            bar(new THREE.Vector3(x0, y0, z0), new THREE.Vector3(x1, y0, z1), it.w * 0.025);
+            if (i < n) { bar(new THREE.Vector3(x0, y0, z0), new THREE.Vector3(x1, y1, z1), it.w * 0.018); bar(new THREE.Vector3(x1, y0, z1), new THREE.Vector3(x0, y1, z0), it.w * 0.018); }
+          }
         }
         return g;
       }
@@ -236,7 +297,12 @@ export class SceneGraph {
         const sphere = new THREE.Mesh(new THREE.SphereGeometry(it.r, 96, 64), earth);
         sphere.receiveShadow = true;
         g.add(sphere);
-        const air = new THREE.Mesh(new THREE.SphereGeometry(it.r * 1.025, 64, 48), new THREE.MeshBasicMaterial({ color: 0x7ab8ff, transparent: true, opacity: 0.16, side: THREE.BackSide, depthWrite: false }));
+        // the atmosphere: a thin blue rim that glows brighter toward the edge of the disk (a Fresnel glow)
+        const air = new THREE.Mesh(new THREE.SphereGeometry(it.r * 1.035, 64, 48), new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+          vertexShader: "varying vec3 vN; varying vec3 vV; void main(){ vec4 p = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p; }",
+          fragmentShader: "varying vec3 vN; varying vec3 vV; void main(){ float f = pow(clamp(1.0 + dot(vN, vV), 0.0, 1.0), 3.0); gl_FragColor = vec4(0.35, 0.62, 1.0, 1.0) * f * 1.4; }",
+        }));
         g.add(air);
         return g;
       }
@@ -247,19 +313,10 @@ export class SceneGraph {
         const l = new THREE.Line(geo, this.mat(it.tone, it.dashed ? "dash" : "line"));
         return l;
       }
-      case "figure": {
-        // a simple person, 1 unit tall, feet at the origin, scaled to its height
-        const g = new THREE.Group(), m = this.mat(it.tone, "matte");
-        const add = (geo: THREE.BufferGeometry, x: number, y: number) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, 0); o.castShadow = true; g.add(o); return o; };
-        add(new THREE.CylinderGeometry(0.045, 0.04, 0.48, 10), -0.06, 0.24);
-        add(new THREE.CylinderGeometry(0.045, 0.04, 0.48, 10), 0.06, 0.24);
-        add(new THREE.CapsuleGeometry(0.11, 0.26, 6, 12), 0, 0.64);
-        add(new THREE.SphereGeometry(0.1, 20, 14), 0, 0.92);
-        add(new THREE.CylinderGeometry(0.035, 0.03, 0.36, 8), -0.15, 0.62).name = "armRest";
-        const arm = add(new THREE.CylinderGeometry(0.035, 0.03, 1, 8).translate(0, 0.5, 0), 0, 0.8); arm.name = "arm";
-        const rod = add(new THREE.CylinderGeometry(0.014, 0.014, 1, 8).translate(0, 0.5, 0), 0, 0); rod.name = "rod";
-        rod.material = this.mat("line", "glossy");
-        return g;
+      case "actor": {
+        const a = createActor(it.character);
+        a.root.userData.actor = a;
+        return a.root;
       }
     }
   }
@@ -282,10 +339,10 @@ export class SceneGraph {
       }
       case "box": o.position.set(...it.at); o.scale.set(...it.size); o.rotation.z = it.rotZ ?? 0; o.userData.r = Math.max(it.size[0], it.size[1]) / 2; break;
       case "spring": {
-        const key = JSON.stringify([it.from, it.to, it.slack ?? 0, it.coils, it.radius, it.wire]);
+        const key = JSON.stringify([it.from, it.to, it.slack ?? 0, it.coils, it.radius, it.wire, it.side ?? 0]);
         if (n.key === key) break;
         n.key = key;
-        const pts = helixPoints(it.from, it.to, { coils: it.coils, radius: it.radius, slack: it.slack }).map(v3);
+        const pts = helixPoints(it.from, it.to, { coils: it.coils, radius: it.radius, slack: it.slack, side: it.side }).map(v3);
         const mesh = o as THREE.Mesh;
         mesh.geometry.dispose();
         mesh.geometry = new THREE.TubeGeometry(new PolyCurve(pts), pts.length * 2, it.wire, 8);
@@ -333,7 +390,8 @@ export class SceneGraph {
         break;
       }
       case "ground": o.position.set(it.center[0], it.y, it.center[1]); break;
-      case "pulley": o.position.set(...it.at); o.scale.setScalar(it.r); o.rotation.z = it.angle; break;
+      case "pulley": o.position.set(...it.at); o.scale.setScalar(it.r); o.getObjectByName("wheel")!.rotation.z = it.angle; break;
+      case "tower": o.position.set(...it.at); break;
       case "track": break;
       case "planet": o.rotation.y = it.spin; break;
       case "ring": {
@@ -348,29 +406,34 @@ export class SceneGraph {
         }
         break;
       }
-      case "figure": {
-        o.position.set(...it.at); o.scale.setScalar(it.height); o.rotation.y = it.facing === 1 ? 0 : Math.PI;
-        const arm = o.getObjectByName("arm")!, rod = o.getObjectByName("rod")!, rest = o.getObjectByName("armRest")!;
-        arm.visible = !!it.reach; rest.visible = !it.reach; rod.visible = false;
-        if (it.reach) {
-          // the hand reaches toward the point; a longer reach is made with a rod held in the hand
-          const target = v3(it.reach).sub(v3(it.at)).divideScalar(it.height);
-          target.x *= it.facing; target.z *= it.facing;
-          const d = target.clone().sub(new THREE.Vector3(0.12, 0.8, 0)), dist = d.length(), armL = Math.min(dist, 0.4);
-          const dir = d.normalize();
-          arm.position.set(0.12, 0.8, 0); arm.scale.set(1, armL, 1); arm.quaternion.setFromUnitVectors(Y, dir);
-          if (dist > armL + 1e-6) {
-            rod.visible = true;
-            rod.position.set(0.12 + dir.x * armL, 0.8 + dir.y * armL, dir.z * armL);
-            rod.scale.set(1, dist - armL, 1); rod.quaternion.setFromUnitVectors(Y, dir);
-          }
-        }
-        break;
-      }
+      case "actor": (o.userData.actor as CharacterActor).update(it); break;
     }
   }
 
-  /** A wooden crate: planks inside a darker frame, drawn once per tone (light pine, or darker walnut for the second body). */
+  /**
+   * Metals (not recolored by the theme, and never the floor's tone): polished chrome (springs, rails, axles), brushed
+   * galvanized steel (platforms, towers, brackets), dark anodized aluminium (the pulley wheel), graphite (a track's surface).
+   */
+  private metal(kind: "chrome" | "galv" | "anodized" | "graphite") {
+    const key = `metal:${kind}`;
+    let m = this.extra.get(key);
+    if (!m) {
+      const p = { chrome: [0xe3e7ec, 0.16, 1], galv: [0xaab2bb, 0.42, 0.75], anodized: [0x2a3442, 0.32, 0.8], graphite: [0x2f3640, 0.55, 0.35] }[kind];
+      m = new THREE.MeshStandardMaterial({ color: p[0], roughness: p[1], metalness: p[2], envMap: this.envMap, envMapIntensity: kind === "graphite" ? 0.6 : 1, side: kind === "graphite" ? THREE.DoubleSide : THREE.FrontSide });
+      this.extra.set(key, m);
+    }
+    return m;
+  }
+
+  /** A see-through copy of a body (the "what if" outcomes): every copy looks the same, so none is hinted as the right one. */
+  private ghost(opacity: number) {
+    const key = `ghost:${opacity}`;
+    let m = this.extra.get(key);
+    if (!m) { m = new THREE.MeshStandardMaterial({ color: 0xd4dbe2, roughness: 0.3, metalness: 0.6, envMap: this.envMap, transparent: true, opacity, depthWrite: false }); this.extra.set(key, m); }
+    return m;
+  }
+
+  /** A wooden crate: planks inside a darker frame with iron corner brackets (warm oak, or darker walnut for the second body). */
   private crate(tone: Tone3) {
     const key = `crate:${tone}`;
     const hit = this.extra.get(key);
@@ -379,7 +442,7 @@ export class SceneGraph {
     const c = document.createElement("canvas");
     c.width = c.height = 256;
     const g = c.getContext("2d")!;
-    const base = dark ? [120, 72, 40] : [196, 150, 92];
+    const base = dark ? [112, 66, 36] : [190, 132, 70];
     let s = dark ? 7 : 11;
     const rnd = () => ((s = (s * 16807) % 2147483647) % 1000) / 1000;
     for (let i = 0; i < 4; i++) {
@@ -406,7 +469,17 @@ export class SceneGraph {
     g.strokeStyle = "rgba(0,0,0,0.45)"; g.lineWidth = 2;
     g.strokeRect(1, 1, 254, 254); g.strokeRect(26, 26, 204, 204);
     g.fillStyle = "#2b2b2b";
-    for (const [x, y] of [[13, 13], [243, 13], [13, 243], [243, 243], [128, 13], [128, 243], [13, 128], [243, 128]]) { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fill(); }
+    for (const [x, y] of [[128, 13], [128, 243], [13, 128], [243, 128]]) { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fill(); }
+    // iron corner brackets with bolts
+    for (const [cx, cy, sx, sy] of [[0, 0, 1, 1], [256, 0, -1, 1], [0, 256, 1, -1], [256, 256, -1, -1]]) {
+      const grad = g.createLinearGradient(cx, cy, cx + sx * 46, cy + sy * 46);
+      grad.addColorStop(0, "#4b5058"); grad.addColorStop(1, "#2c3036");
+      g.fillStyle = grad;
+      g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + sx * 50, cy); g.lineTo(cx + sx * 50, cy + sy * 16); g.lineTo(cx + sx * 16, cy + sy * 16); g.lineTo(cx + sx * 16, cy + sy * 50); g.lineTo(cx, cy + sy * 50); g.closePath(); g.fill();
+      g.strokeStyle = "rgba(0,0,0,0.5)"; g.lineWidth = 1.5; g.stroke();
+      g.fillStyle = "#9aa1a9";
+      for (const [bx, by] of [[8, 8], [38, 8], [8, 38]]) { g.beginPath(); g.arc(cx + sx * bx, cy + sy * by, 3, 0, 7); g.fill(); }
+    }
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.82, metalness: 0 });
@@ -510,7 +583,7 @@ export class SceneGraph {
 }
 
 /** Where each label sits: its anchor in the world, the direction it prefers (world), or a pixel offset. */
-export type LabelSpec = { id: string; tex?: string; heb?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3] };
+export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3] };
 
 export function labelSpecs(items: Item[]): LabelSpec[] {
   const out: LabelSpec[] = [];
@@ -518,8 +591,9 @@ export function labelSpecs(items: Item[]): LabelSpec[] {
     if (it.kind === "dim") { out.push({ id: it.id, tex: it.text, tone: it.tone ?? "data", anchor: [(it.from[0] + it.to[0]) / 2, (it.from[1] + it.to[1]) / 2, (it.from[2] + it.to[2]) / 2], perp: [it.from, it.to] }); continue; }
     if (!("label" in it) || !it.label) continue;
     const L = it.label, tone = L.tone ?? ("tone" in it ? it.tone : "text");
-    const base = { id: it.id, tone, ...("tex" in L ? { tex: L.tex } : { heb: L.heb }) };
-    if (it.kind === "arrow") out.push({ ...base, anchor: [it.from[0] + it.vec[0], it.from[1] + it.vec[1], it.from[2] + it.vec[2]], dir: it.vec });
+    const base = { id: it.id, tone, ...("tex" in L ? { tex: L.tex } : { heb: L.heb, texAfter: L.texAfter }) };
+    // an arrow too short to draw has no label either
+    if (it.kind === "arrow") { if (Math.hypot(...it.vec) > 1e-9) out.push({ ...base, anchor: [it.from[0] + it.vec[0], it.from[1] + it.vec[1], it.from[2] + it.vec[2]], dir: it.vec }); }
     else if (it.kind === "label") out.push({ ...base, anchor: it.at, offsetPx: it.offsetPx ?? [0, 0] });
     else if (it.kind === "sphere") out.push({ ...base, anchor: it.at, body: it.r });
     else if (it.kind === "box") out.push({ ...base, anchor: it.at, body: Math.max(it.size[0], it.size[1]) / 2 });

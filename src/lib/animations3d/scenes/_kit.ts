@@ -1,4 +1,4 @@
-import type { Model } from "../../animations/engine";
+import type { Hold, Model } from "../../animations/engine";
 import { len, mul, unit } from "../math";
 import type { Item, Label3, Scene3D, Tone3, V3 } from "../types";
 
@@ -19,7 +19,7 @@ export function exact(sc: Pick<Scene3D, "scale">, id: string, from: V3, phys: V3
 
 /** An arrow of an asked quantity: exact direction, fixed length (never the answer), orange when this part asks it. */
 export function asked(id: string, from: V3, dir: V3, length: number, label?: string, tone: Tone3 = "ask"): Item {
-  return { kind: "arrow", id, from, vec: mul(unit(dir), length), tone, label: label ? tex(label, tone) : undefined };
+  return { kind: "arrow", id, from, vec: mul(unit(dir), length), tone, fixed: true, label: label ? tex(label, tone) : undefined };
 }
 
 /** What a part asks, in orange, next to a point (offset in screen pixels). */
@@ -34,4 +34,25 @@ export function trail(id: string, m: Model, key: string, from: number, t: number
 }
 
 export const partFrom = (sc: Scene3D, m: Model, part: number) => sc.base.parts[part].from?.(m) ?? 0;
+
+/** The time window of a part: the 2D spec's, unless the 3D scene plays longer (`to`), or a single moment (`still`). */
+export function partWindow(sc: Scene3D, m: Model, part: number): [number, number] {
+  const P3 = sc.parts?.[part];
+  if (P3?.still !== undefined) return [P3.still, P3.still];
+  return [partFrom(sc, m, part), P3?.to ? P3.to(m) : sc.base.parts[part].to(m)];
+}
+
+/** The key moments of a part: the 2D spec's (unless the part plays without stopping) and the scene's own. */
+export function partHolds(sc: Scene3D, m: Model, part: number): Hold[] {
+  const P3 = sc.parts?.[part];
+  if (P3?.still !== undefined) return [];
+  return [...(P3?.continuous ? [] : sc.base.parts[part].holds?.(m) ?? []), ...(P3?.holds?.(m) ?? [])];
+}
+
+/** The camera of a part, and its pace (real seconds per story second). */
+export const partViews = (sc: Scene3D, part: number) => sc.parts?.[part]?.views ?? sc.views;
+export const partPace = (sc: Scene3D, part: number) => sc.parts?.[part]?.pace ?? sc.base.parts[part].pace;
+
+/** A body's name, written large on the body itself (m₁, A, …). */
+export const name = (s: string): Label3 => ({ tex: s, tone: "text" });
 export const compact = (xs: (Item | null | false | undefined)[]): Item[] => xs.filter(Boolean) as Item[];

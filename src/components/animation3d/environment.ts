@@ -5,10 +5,13 @@ import type { World3 } from "@/lib/animations3d/types";
  * The world around a scene: a real sky with clouds (outdoors), a lab room (indoors) or stars (space),
  * and real floors (grass, wooden parquet). Everything is drawn once on a canvas: no image files except the Earth.
  */
-export type Surface = "grass" | "wood";
+export type Surface = "grass" | "concrete" | "tile";
 
 /** The color where the sky meets the ground (fog fades the far floor into it). */
-export const HORIZON: Record<World3, number> = { outdoor: 0xd7e9f5, indoor: 0xe8e2d8, space: 0x02040a };
+export const HORIZON: Record<World3, number> = { outdoor: 0xd7e9f5, workshop: 0x4a4e54, lab: 0xe9ecef, space: 0x02040a };
+
+/** The floor of each world: never the tone of the bodies, pulleys, tracks or springs that stand on it. */
+export const FLOOR: Record<World3, Surface | null> = { outdoor: "grass", workshop: "concrete", lab: "tile", space: null };
 
 /** Seeded random numbers, so the sky and floors look the same every time. */
 function rng(seed: number) {
@@ -51,20 +54,48 @@ function sky() {
   return equirect(c);
 }
 
-/** A bright lab room: light walls, a darker band at the floor. */
-function room() {
-  const [c, g] = canvas(1024, 512);
-  const grad = g.createLinearGradient(0, 0, 0, 512);
-  grad.addColorStop(0, "#f4f1ec"); grad.addColorStop(0.45, "#ebe5dc"); grad.addColorStop(0.5, "#cfc6b8"); grad.addColorStop(1, "#e8e2d8");
-  g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
-  // a few tall windows of soft light
-  for (let i = 0; i < 6; i++) {
-    const x = 60 + i * 170;
-    const w = g.createLinearGradient(0, 110, 0, 230);
-    w.addColorStop(0, "rgba(255,255,255,0.9)"); w.addColorStop(1, "rgba(220,235,245,0.7)");
-    g.fillStyle = w; g.fillRect(x, 110, 70, 120);
-    g.strokeStyle = "rgba(150,140,125,0.6)"; g.lineWidth = 3; g.strokeRect(x, 110, 70, 120);
-    g.beginPath(); g.moveTo(x + 35, 110); g.lineTo(x + 35, 230); g.stroke();
+/** A workshop hall: dark brick-red walls with tall steel-framed windows high up, a darker band at the floor. */
+function workshop() {
+  const [c, g] = canvas(2048, 1024);
+  const grad = g.createLinearGradient(0, 0, 0, 1024);
+  grad.addColorStop(0, "#3a3f46"); grad.addColorStop(0.3, "#5a4a42"); grad.addColorStop(0.5, "#4f433d"); grad.addColorStop(0.52, "#3c3f44"); grad.addColorStop(1, "#4a4e54");
+  g.fillStyle = grad; g.fillRect(0, 0, 2048, 1024);
+  const r = rng(41);
+  // brick courses on the wall
+  for (let y = 300; y < 512; y += 14) for (let x = (y / 14) % 2 ? 0 : 20; x < 2048; x += 40) { g.fillStyle = `rgba(${90 + r() * 40},${55 + r() * 20},${45 + r() * 15},0.35)`; g.fillRect(x + 1, y + 1, 38, 12); }
+  // tall windows with steel frames (soft daylight)
+  for (let i = 0; i < 9; i++) {
+    const x = 40 + i * 225, w = g.createLinearGradient(0, 160, 0, 330);
+    w.addColorStop(0, "rgba(235,242,248,0.95)"); w.addColorStop(1, "rgba(190,205,218,0.85)");
+    g.fillStyle = w; g.fillRect(x, 160, 120, 170);
+    g.strokeStyle = "#23272c"; g.lineWidth = 5; g.strokeRect(x, 160, 120, 170);
+    g.lineWidth = 3;
+    for (let k = 1; k < 3; k++) { g.beginPath(); g.moveTo(x + k * 40, 160); g.lineTo(x + k * 40, 330); g.stroke(); }
+    for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(x, 160 + k * 42.5); g.lineTo(x + 120, 160 + k * 42.5); g.stroke(); }
+  }
+  // roof trusses
+  g.strokeStyle = "rgba(20,22,26,0.6)"; g.lineWidth = 4;
+  for (let x = 0; x < 2048; x += 128) { g.beginPath(); g.moveTo(x, 40); g.lineTo(x + 64, 120); g.lineTo(x + 128, 40); g.stroke(); }
+  g.beginPath(); g.moveTo(0, 120); g.lineTo(2048, 120); g.moveTo(0, 40); g.lineTo(2048, 40); g.stroke();
+  return equirect(c);
+}
+
+/** A bright physics lab: pale walls, a green chalkboard band and shelves, a light floor at the bottom. */
+function lab() {
+  const [c, g] = canvas(2048, 1024);
+  const grad = g.createLinearGradient(0, 0, 0, 1024);
+  grad.addColorStop(0, "#f7f8fa"); grad.addColorStop(0.48, "#eceff3"); grad.addColorStop(0.5, "#c9ced6"); grad.addColorStop(0.53, "#e2e6eb"); grad.addColorStop(1, "#e9ecef");
+  g.fillStyle = grad; g.fillRect(0, 0, 2048, 1024);
+  // a chalkboard with faint chalk lines, and shelves
+  for (const x0 of [180, 1200]) {
+    g.fillStyle = "#2f4a3c"; g.fillRect(x0, 300, 560, 170);
+    g.strokeStyle = "#8b6b45"; g.lineWidth = 8; g.strokeRect(x0, 300, 560, 170);
+    g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 2;
+    for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(x0 + 40, 340 + k * 30); g.lineTo(x0 + 200 + k * 60, 340 + k * 30); g.stroke(); }
+  }
+  for (const x0 of [860, 1880]) {
+    g.fillStyle = "#b9c0c9";
+    for (let k = 0; k < 3; k++) g.fillRect(x0, 300 + k * 60, 260, 6);
   }
   return equirect(c);
 }
@@ -88,10 +119,10 @@ export function starField() {
 
 /** The background picture (space has a black background and a separate star field). */
 export function background(w: World3) {
-  return w === "outdoor" ? sky() : w === "indoor" ? room() : null;
+  return w === "outdoor" ? sky() : w === "workshop" ? workshop() : w === "lab" ? lab() : null;
 }
 
-/** A floor texture that repeats every `tile` meters (grass: 2 m, parquet: 1 m). */
+/** A floor texture that repeats every `tile` meters (grass: 2 m, concrete slabs: 2 m, lab tiles: 0.6 m). */
 export function floorTexture(s: Surface) {
   const [c, g] = canvas(512, 512);
   const r = rng(s === "grass" ? 13 : 17);
@@ -111,29 +142,31 @@ export function floorTexture(s: Surface) {
       g.lineWidth = 1;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - 3 - r() * 5); g.stroke();
     }
-  } else {
-    // parquet: rows of planks with grain and seams
-    const rows = 8, ph = 512 / rows;
-    for (let row = 0; row < rows; row++) {
-      let x = -r() * 200;
-      while (x < 512) {
-        const len = 140 + r() * 120, k = 0.85 + r() * 0.25;
-        g.fillStyle = `rgb(${Math.round(176 * k)},${Math.round(128 * k)},${Math.round(82 * k)})`;
-        g.fillRect(x, row * ph, len, ph);
-        for (let j = 0; j < 9; j++) {
-          g.strokeStyle = `rgba(90,55,25,${0.08 + r() * 0.15})`; g.lineWidth = 0.8 + r();
-          const y0 = row * ph + 4 + r() * (ph - 8);
-          g.beginPath(); g.moveTo(x, y0); g.bezierCurveTo(x + len / 3, y0 + (r() - 0.5) * 6, x + (2 * len) / 3, y0 + (r() - 0.5) * 6, x + len, y0); g.stroke();
-        }
-        g.fillStyle = "rgba(60,35,15,0.55)"; g.fillRect(x, row * ph, 1.5, ph);
-        x += len;
-      }
-      g.fillStyle = "rgba(60,35,15,0.55)"; g.fillRect(0, row * ph, 512, 1.5);
+  } else if (s === "concrete") {
+    // dark polished concrete: mottled slate grey, fine specks and a joint line at the edge of each slab
+    g.fillStyle = "#4b4f55"; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 220; i++) {
+      const x = r() * 512, y = r() * 512, rad = 18 + r() * 70, light = r() > 0.5;
+      const p = g.createRadialGradient(x, y, 0, x, y, rad);
+      p.addColorStop(0, light ? "rgba(120,124,130,0.22)" : "rgba(30,32,36,0.22)"); p.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = p; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
     }
+    for (let i = 0; i < 9000; i++) { const k = r(); g.fillStyle = k > 0.5 ? `rgba(170,175,182,${0.08 + k * 0.12})` : `rgba(20,22,25,${0.1 + k * 0.2})`; g.fillRect(r() * 512, r() * 512, 1.2, 1.2); }
+    g.fillStyle = "rgba(20,22,25,0.75)"; g.fillRect(0, 0, 512, 3); g.fillRect(0, 0, 3, 512);
+  } else {
+    // light grey vinyl lab tiles with a faint fleck and thin dark seams
+    for (let row = 0; row < 2; row++) for (let col = 0; col < 2; col++) {
+      const k = 0.96 + r() * 0.05;
+      g.fillStyle = `rgb(${Math.round(214 * k)},${Math.round(218 * k)},${Math.round(223 * k)})`;
+      g.fillRect(col * 256, row * 256, 256, 256);
+    }
+    for (let i = 0; i < 7000; i++) { const k = r(); g.fillStyle = k > 0.5 ? `rgba(255,255,255,${0.2 * k})` : `rgba(80,88,98,${0.12 * k})`; g.fillRect(r() * 512, r() * 512, 1.5, 1.5); }
+    g.fillStyle = "rgba(70,78,88,0.55)";
+    for (const v of [0, 256]) { g.fillRect(v, 0, 2, 512); g.fillRect(0, v, 512, 2); }
   }
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
 
-export const TILE_M: Record<Surface, number> = { grass: 2, wood: 1 };
+export const TILE_M: Record<Surface, number> = { grass: 2, concrete: 4, tile: 1.2 };

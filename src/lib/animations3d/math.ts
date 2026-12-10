@@ -15,13 +15,14 @@ export const unit = (a: V3): V3 => { const l = len(a); return l > 1e-12 ? mul(a,
  * (a quadratic curve in the plane of the axis and z). The number of coils and the radius never change, so stretching
  * changes only the pitch: the wire keeps its thickness. Starts and ends exactly at the two points (short straight leads).
  */
-export function helixPoints(from: V3, to: V3, o: { coils: number; radius: number; slack?: number; perCoil?: number; lead?: number }): V3[] {
+export function helixPoints(from: V3, to: V3, o: { coils: number; radius: number; slack?: number; perCoil?: number; lead?: number; side?: V3 }): V3[] {
   const axis = sub(to, from), L = len(axis);
   if (L < 1e-9) return [from, to];
   const t0 = unit(axis);
-  // sideways direction for the bend: in the xy plane, perpendicular to the axis (for a vertical spring: +x)
-  let side = cross(t0, [0, 0, 1]);
-  if (len(side) < 1e-6) side = [1, 0, 0];
+  // sideways direction for the bend: `side` without its part along the axis, else in the xy plane, perpendicular to
+  // the axis (for a vertical spring: +x)
+  let side: V3 = o.side ? sub(o.side, mul(t0, dot(o.side, t0))) : cross(t0, [0, 0, 1]);
+  if (len(side) < 1e-6) side = len(cross(t0, [0, 0, 1])) > 1e-6 ? cross(t0, [0, 0, 1]) : [1, 0, 0];
   side = unit(side);
   const lead = Math.min(o.lead ?? 0.06 * L, 0.2 * L);
   const a = add(from, mul(t0, lead)), b = sub(to, mul(t0, lead));
@@ -44,9 +45,29 @@ export function helixPoints(from: V3, to: V3, o: { coils: number; radius: number
   return pts;
 }
 
+/**
+ * How far the middle control point of a loose spring's bend must be from the straight line, so that the bent center
+ * line (a quadratic curve over `chord`) is exactly `length` long. Found by halving the interval.
+ */
+export function slackFor(chord: number, length: number): number {
+  if (chord >= length) return 0;
+  const arc = (s: number) => {
+    let L = 0, px = 0, py = 0;
+    for (let i = 1; i <= 200; i++) {
+      const u = i / 200, x = chord * u, y = 2 * s * u * (1 - u);
+      L += Math.hypot(x - px, y - py); px = x; py = y;
+    }
+    return L;
+  };
+  let lo = 0, hi = length;
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (arc(mid) < length) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+
 /** A screen rectangle of a label, and where it would like to be: on the outside of its arrow's tip. */
 export type LabelBox = { id: string; ax: number; ay: number; w: number; h: number; dir: [number, number]; gap?: number };
-export type Obstacle = { x: number; y: number; r: number };
+/** A round obstacle on the screen; `owner` is the label that may touch it (an arrow's own label at its tip). */
+export type Obstacle = { x: number; y: number; r: number; owner?: string };
 
 /**
  * Places labels on the screen so they never cover each other or the bodies: each label starts just outside its anchor
@@ -77,6 +98,7 @@ export function layoutLabels(boxes: LabelBox[], obstacles: Obstacle[] = [], boun
       }
       for (const o of obstacles) {
         const B = boxes[i];
+        if (o.owner === B.id) continue;
         // nearest point of the box to the circle's center
         const nx = Math.max(pos[i][0] - B.w / 2, Math.min(o.x, pos[i][0] + B.w / 2));
         const ny = Math.max(pos[i][1] - B.h / 2, Math.min(o.y, pos[i][1] + B.h / 2));

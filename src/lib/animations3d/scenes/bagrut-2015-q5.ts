@@ -1,16 +1,25 @@
 import { spec as base } from "../../animations/q/bagrut-2015-q5";
-import type { Item, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, tex } from "./_kit";
+import type { Item, Panel3, Row3, Scene3D, V3 } from "../types";
+import { asked, compact, exact, tex } from "./_kit";
 
 /**
  * 2015 q5 in 3D: the space station in a circular orbit 400 km above the equator (M = 5.98·10²⁴ kg, R = 6.37·10⁶ m).
- * Earth and the orbit are to the same scale (6.37 : 6.77). The orbit lies in the equator's plane (xz); the 2D model's
- * plane (x, y) maps to (x, −z), so seen from above the north pole the station moves counterclockwise, like Earth turns.
- * Earth is not turning in the picture: part ד says to neglect it. The angular velocity ω points along Earth's axis.
- * The station's acceleration is asked (א): exact direction (to the center), fixed length.
+ * Earth (NASA Blue Marble) and the orbit are to the same scale (6.37 : 6.77). The orbit lies in the equator's plane (xz);
+ * the 2D model's plane (x, y) maps to (x, −z), so seen from above the north pole the station moves counterclockwise.
+ * Earth is not turning in the picture: part ד says to neglect it. The station is drawn far larger than to scale.
+ * The question's data is in the side panel; the picture keeps Earth, the orbit, the station and its two arrows.
+ * The station's acceleration is asked (א): exact direction (to the center), fixed length, in every part.
  */
 const k = 1e-6, R = 6.37e6, r = 6.77e6;
 const P = (x: number, y: number): V3 => [x * k, 0, -y * k];
+
+const given: Row3[] = [
+  { heb: "מסת כדור הארץ:", tex: "M = 5.98\\cdot10^{24}\\,\\text{kg}" },
+  { heb: "רדיוס כדור הארץ:", tex: "R = 6.37\\cdot10^{6}\\,\\text{m}" },
+  { heb: "גובה המסלול מעל פני כדור הארץ:", tex: "400\\,\\text{km}" },
+  { heb: "מסלול מעגלי מעל קו המשווה, והכוח היחיד הוא הכבידה." },
+];
+const panel = (asked: Row3[], extra: Row3[] = []): Panel3 => ({ given: [...given, ...extra], asked });
 
 export const scene: Scene3D = {
   id: base.id,
@@ -27,10 +36,8 @@ export const scene: Scene3D = {
   setting: () => [
     { kind: "planet", id: "earth", r: R * k, spin: 0 },
     { kind: "ring", id: "orbit", center: [0, 0, 0], r: r * k, normal: "y", tone: "line", dashed: true },
-    { kind: "label", id: "M", at: [0, -R * k, 0], label: tex("M = 5.98\\cdot10^{24}\\,\\text{kg}", "data"), offsetPx: [0, 22] },
-    // Earth's radius (data) at its surface, and the height of the orbit (data) from the surface out to the orbit
-    { kind: "label", id: "R", at: [-R * k * 0.7071, R * k * 0.7071, 0], label: tex("R = 6.37\\cdot10^6\\,\\text{m}", "data"), offsetPx: [-70, -14] },
-    { kind: "dim", id: "hdim", from: [-R * k, 0, 0], to: [-r * k, 0, 0], text: "400\\,\\text{km}", tone: "data" },
+    // the equator, where the orbit lies
+    { kind: "ring", id: "equator", center: [0, 0, 0], r: R * k * 1.004, normal: "y", tone: "soft" },
   ],
   frame: (m, t, part) => {
     const b = m.state(t).b;
@@ -40,24 +47,38 @@ export const scene: Scene3D = {
     if (t > from + 1e-9) for (let i = 0; i <= 120; i++) { const s = m.state(from + ((t - from) * i) / 120).b; pts.push(P(s.x, s.y)); }
     const toCenter: V3 = [-c[0], 0, -c[2]];
     const items: Item[] = compact([
-      // the station is drawn far larger than to scale, so it can be seen
       { kind: "sphere", id: "station", at: c, r: 0.42, tone: "body", look: "station", dir: [b.vx, 0, -b.vy] },
-      pts.length > 1 && { kind: "line", id: "trail", pts, tone: "body", dashed: true },
+      pts.length > 1 && { kind: "line", id: "trail", pts, tone: "line", dashed: true },
       exact(scene, "V", c, [b.vx, 0, -b.vy], "vel", "vel", "\\vec V"),
-      // the axis of the station's angular velocity: through Earth's center, along the axis (north)
-      { kind: "arrow", id: "omega", from: [0, R * k + 0.15, 0], vec: [0, 1.6, 0], tone: "acc", label: tex("\\vec\\omega", "acc") },
-      { kind: "line", id: "axis", pts: [[0, -R * k - 0.5, 0], [0, R * k + 0.15, 0]], tone: "line", dashed: true },
     ]);
-    items.push(asked("a", c, toCenter, 1.1, "\\vec a", part === 0 ? "ask" : "force"));
-    if (part === 0) items.push(ask("askA", c, "a = ?", [26, -26]));
-    if (part === 1) items.push(ask("askS", c, "?", [26, -26]));
-    if (part === 2) items.push(ask("askW", c, "?", [26, -26]));
+    items.push(asked("a", c, toCenter, 1.1, part === 0 ? "\\vec a = ?" : "\\vec a", part === 0 ? "ask" : "acc"));
     if (part === 3) {
       // the point on the equator that the station passed over at t = 0 (Earth's turning neglected)
       items.push({ kind: "sphere", id: "spot", at: [R * k, 0, 0], r: 0.09, tone: "ask" });
-      items.push(ask("askN", [R * k, 0, 0], "N = ?", [30, 24]));
+      items.push({ kind: "label", id: "askN", at: [R * k, 0, 0], label: tex("N = ?", "ask"), offsetPx: [30, 24] });
     }
-    if (part === 4) items.push(ask("askE", c, "E = \\text{const}\\;?", [30, -26]));
     return items;
   },
+  parts: [
+    {
+      caption: "התחנה מקיפה את כדור הארץ במעגל, תמיד באותו גובה מעל קו המשווה. הכיוון שלה משתנה כל הזמן, כלומר היא לא נעה בקו ישר. מה התאוצה שלה?",
+      panel: panel([{ heb: "התאוצה של התחנה במסלול:", tex: "a = ?" }]),
+    },
+    {
+      caption: "עקבו אחרי חץ המהירות לאורך הסיבוב: מה קורה לאורך שלו, ומה קורה לכיוון שלו? בדקו כל אחד מארבעת ההיגדים מול מה שאתם רואים.",
+      panel: panel([{ heb: "איזה מההיגדים נכון?", tex: "(i),\\ (ii),\\ (iii),\\ (iv)" }]),
+    },
+    {
+      caption: "בגובה של התחנה הכובד כמעט כמו על הקרקע, ובכל זאת האסטרונאוטים מרחפים בתוכה. מה באמת קורה להם ולתחנה כל הזמן?",
+      panel: panel([{ heb: "איך מסבירים שהאסטרונאוטים נראים חסרי משקל?" }], [{ heb: "בגובה התחנה תאוצת הכובד היא בערך", tex: "90\\%", then: "מזו שעל הקרקע." }]),
+    },
+    {
+      caption: "התחנה עוברת מעל נקודה מסומנת על קו המשווה. כאן כדור הארץ לא מסתובב, כך אומרת השאלה. כמה פעמים נוספות היא תעבור מעל הנקודה ביממה אחת?",
+      panel: panel([{ heb: "כמה פעמים נוספות ביממה היא עוברת מעל הנקודה:", tex: "N = ?" }]),
+    },
+    {
+      caption: "התחנה טסה במעגל, תמיד באותו גובה ובאותו קצב. האם האנרגיה המכנית שלה נשמרת? חשבו על הכוח שפועל עליה ועל הכיוון שבו היא נעה.",
+      panel: panel([{ heb: "האם האנרגיה המכנית נשמרת? הסבירו." }]),
+    },
+  ],
 };
