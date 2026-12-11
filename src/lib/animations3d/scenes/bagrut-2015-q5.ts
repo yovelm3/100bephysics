@@ -28,6 +28,8 @@ export const scene: Scene3D = {
   k,
   // the speed is the same all the way round: 1 m/s → 0.00022 units (7.7 km/s ≈ 1.7 units)
   scale: { vel: 0.00022 },
+  // the whole orbit is the case: a fixed view of the Earth and the orbit
+  follow: false,
   views: {
     flat: { target: [0, 0, 0], dir: [0, 1, 0.002], span: [2.5 * r * k, 2.5 * r * k] },
     persp: { target: [0, 0, 0], dir: [0.25, 1.5, 0.8], span: [2.4 * r * k, 2.2 * r * k] },

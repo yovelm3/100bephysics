@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { layoutLabels, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
+import { followFit, followPoints, layoutLabels, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
@@ -45,7 +45,12 @@ function pose(v: View3, aspect: number, fov: number) {
  * KaTeX, left to right; Hebrew right to left), so they stay crisp and never overlap (see layoutLabels).
  * Colors come from the `--d-*` CSS variables of the page (light or dark). No auth, no database.
  */
-export function Viewport3D({ scene, views, items, view, label }: { scene: Scene3D; views: Scene3D["views"]; items: Item[]; view: ViewMode; label: string }) {
+/**
+ * `follow`: the smallest picture (world units) of the camera that follows the whole case, keeping every moving body
+ * and its arrows in view; null for a fixed view. Turning the view keeps following; zooming or panning by hand stops it,
+ * and the view buttons start it again.
+ */
+export function Viewport3D({ scene, views, items, view, label, follow = null }: { scene: Scene3D; views: Scene3D["views"]; items: Item[]; view: ViewMode; label: string; follow?: number | null }) {
   const host = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const itemsRef = useRef(items);
@@ -64,7 +69,8 @@ export function Viewport3D({ scene, views, items, view, label }: { scene: Scene3
       queueMicrotask(() => setFailed(true));
       return;
     }
-    const unit = Math.max(...views.flat.span) / 100;
+    // the size of marks, arrow shafts and labels' room: between the closest following picture and the whole side view
+    const unit = (follow === null ? Math.max(...views.flat.span) : (follow + Math.max(...views.flat.span)) / 2) / 100;
     let palette = readPalette(el);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
@@ -128,11 +134,21 @@ export function Viewport3D({ scene, views, items, view, label }: { scene: Scene3
 
     // camera moves: a short eased flight between the textbook view and the 3D view
     let tween: { from: { pos: THREE.Vector3; target: THREE.Vector3; fov: number }; to: ReturnType<typeof pose>; t0: number; ms: number } | null = null;
+    let following = follow !== null;
+    const fit = (dir: THREE.Vector3, fov: number) =>
+      follow === null ? null : followFit(followPoints(itemsRef.current), [dir.x, dir.y, dir.z], camera.aspect, fov, follow);
+    const depth = (dist: number) => {
+      camera.near = dist / 200; camera.far = dist * 20; camera.updateProjectionMatrix();
+      if (world.fog instanceof THREE.Fog) { world.fog.near = dist * 2.2; world.fog.far = dist * 9; }
+    };
     const snap = (v: ViewMode, instant = false) => {
       const target = pose(views[v.mode], camera.aspect, FOV[v.mode]);
-      controls.minDistance = target.dist * 0.25; controls.maxDistance = target.dist * 4;
-      camera.near = target.dist / 200; camera.far = target.dist * 20; camera.updateProjectionMatrix();
-      if (world.fog instanceof THREE.Fog) { world.fog.near = target.dist * 2.2; world.fog.far = target.dist * 9; }
+      controls.minDistance = target.dist * (follow === null ? 0.25 : 0.04); controls.maxDistance = target.dist * 4;
+      // following: the same direction as the view, but looking at the bodies, from as close as they allow
+      following = follow !== null;
+      const f = fit(new THREE.Vector3(...views[v.mode].dir).normalize(), FOV[v.mode]);
+      if (f) { target.target.set(...f.target); target.dist = f.dist; target.pos = target.target.clone().add(new THREE.Vector3(...views[v.mode].dir).normalize().multiplyScalar(f.dist)); }
+      depth(target.dist);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (instant || reduce) {
         camera.position.copy(target.pos); controls.target.copy(target.target); camera.fov = target.fov; camera.updateProjectionMatrix();
@@ -203,10 +219,32 @@ export function Viewport3D({ scene, views, items, view, label }: { scene: Scene3
       for (const [id, l] of labels) if (!seen.has(id)) { l.el.remove(); labels.delete(id); }
     };
 
-    let raf = 0, visible = true, lastItems: Item[] | null = null;
+    // zooming or panning by hand: the student takes the camera (the view buttons give it back to the follower)
+    const stop = () => { following = false; };
+    const onPointer = (e: PointerEvent) => { if (e.button === 2 || e.shiftKey || e.ctrlKey || e.metaKey) stop(); };
+    const onTouch = (e: TouchEvent) => { if (e.touches.length > 1) stop(); };
+    renderer.domElement.addEventListener("wheel", stop, { passive: true });
+    renderer.domElement.addEventListener("pointerdown", onPointer);
+    renderer.domElement.addEventListener("touchstart", onTouch, { passive: true });
+
+    let raf = 0, visible = true, lastItems: Item[] | null = null, last = 0;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+      last = now;
       if (!visible) return;
+      if (following && !tween) {
+        // ease toward the picture that holds the whole case, keeping the student's direction of view: the aim follows
+        // quickly (0.12 s, so a falling body never leaves the picture), the zoom changes slowly (0.5 s, no jumps)
+        const off = camera.position.clone().sub(controls.target), dir = off.clone().normalize();
+        const f = fit(dir, camera.fov);
+        if (f) {
+          const e = 1 - Math.exp(-dt / 0.5), dist = off.length() + (f.dist - off.length()) * e;
+          controls.target.lerp(new THREE.Vector3(...f.target), 1 - Math.exp(-dt / 0.12));
+          camera.position.copy(controls.target).add(dir.multiplyScalar(dist));
+          depth(dist);
+        }
+      }
       if (tween) {
         const f = Math.min(1, (now - tween.t0) / tween.ms), e = ease(f);
         camera.position.lerpVectors(tween.from.pos, tween.to.pos, e);
@@ -235,6 +273,9 @@ export function Viewport3D({ scene, views, items, view, label }: { scene: Scene3
 
     return () => {
       cancelAnimationFrame(raf);
+      renderer.domElement.removeEventListener("wheel", stop);
+      renderer.domElement.removeEventListener("pointerdown", onPointer);
+      renderer.domElement.removeEventListener("touchstart", onTouch);
       ro.disconnect(); io.disconnect(); mo.disconnect();
       controls.dispose();
       graph.dispose();
@@ -246,7 +287,7 @@ export function Viewport3D({ scene, views, items, view, label }: { scene: Scene3
       for (const l of labels.values()) l.el.remove();
       api.current = null;
     };
-  }, [scene, views]);
+  }, [scene, views, follow]);
 
   useEffect(() => {
     viewRef.current = view;

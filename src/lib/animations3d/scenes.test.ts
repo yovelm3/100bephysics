@@ -2,10 +2,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { verifySpec, type Model } from "../animations/engine";
-import { helixPoints, layoutLabels, len, slackFor, startPlayback, stepPlayback, sub, windowHolds } from "./math";
+import { followFit, followPoints, helixPoints, layoutLabels, len, slackFor, startPlayback, stepPlayback, sub, windowHolds } from "./math";
 import katex from "katex";
 import { SCENES3D } from "./scenes";
-import { partHolds, partPace, partWindow } from "./scenes/_kit";
+import { partFollow, partHolds, partPace, partWindow } from "./scenes/_kit";
 import type { Item, Row3, Scene3D, V3 } from "./types";
 
 type Arrow = Extract<Item, { kind: "arrow" }>;
@@ -213,7 +213,7 @@ describe("3D scenes: the physics of each pilot, checked against the question's d
     // the platform is under his feet at the start, and its edge is behind him once he falls
     const mod = await import("./scenes/bagrut-2005-q5");
     expect(mod.DECK_TOP).toBeLessThan(77);
-    expect(mod.DECK_EDGE).toBeLessThan(-0.4);
+    expect(mod.DECK_EDGE).toBeLessThan(-0.3);
     // the center of the oscillation is the answer of ד: it is marked only in ה
     for (let p = 0; p < 4; p++) expect(byId(sc.frame(m, m.events.low, p), "eqLine")).toBeUndefined();
     close((byId(sc.frame(m, b, 4), "eqLine") as { pts: V3[] }).pts[0][1], 26 * sc.k);
@@ -231,6 +231,51 @@ describe("3D scenes: the physics of each pilot, checked against the question's d
     for (const t of samples(0, T, 20)) close(len((byId(sc.frame(m, t, 0), "station") as { at: V3 }).at), 6.77, 1e-9);
     expect((byId(sc.setting(m), "earth") as { r: number }).r).toBeCloseTo(6.37, 12);
     expect((byId(sc.frame(m, 100, 0), "a") as Arrow).tone).toBe("ask");
+  });
+});
+
+describe("3D camera: it follows the whole case", () => {
+  it("every followed part has bodies to follow at every moment, and the picture holds all of them", async () => {
+    for (const id of Object.keys(SCENES3D)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (let p = 0; p < sc.base.parts.length; p++) {
+        const min = partFollow(sc, p);
+        if (min === null) continue;
+        expect(min).toBeGreaterThan(0);
+        const [a, b] = window(sc, m, p);
+        for (const t of samples(a, b, 12)) {
+          const pts = followPoints(sc.frame(m, t, p));
+          expect(pts.length, `${id} part ${p} t ${t}`).toBeGreaterThan(0);
+          for (const dir of [sc.views.flat.dir, sc.views.persp.dir]) {
+            const f = followFit(pts, dir, 4 / 3, 38, min)!;
+            // every point is inside the picture (camera at target + dir·dist, looking at the target)
+            const d = [dir[0], dir[1], dir[2]] as V3, l = len(d), u = [d[0] / l, d[1] / l, d[2] / l] as V3;
+            const cam: V3 = [f.target[0] + u[0] * f.dist, f.target[1] + u[1] * f.dist, f.target[2] + u[2] * f.dist];
+            const tan = Math.tan((19 * Math.PI) / 180);
+            for (const q of pts) {
+              const v = sub(q, cam), depth = -(v[0] * u[0] + v[1] * u[1] + v[2] * u[2]);
+              expect(depth).toBeGreaterThan(0);
+              const off = Math.sqrt(Math.max(0, len(v) ** 2 - depth ** 2));
+              expect(off / depth, `${id} part ${p}: a body is out of the picture`).toBeLessThan(tan * (4 / 3) * 1.01);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it("the picture is never narrower than the scene's smallest span, and grows with the case", () => {
+    const one = followFit([[0, 0, 0]], [0, 0, 1], 1, 38, 10)!, tan = Math.tan((19 * Math.PI) / 180);
+    close(one.dist, (5 / tan) * 1.3, 1e-9);
+    const wide = followFit([[-40, 0, 0], [40, 0, 0]], [0, 0, 1], 1, 38, 10)!;
+    close(wide.dist, (40 / tan) * 1.3, 1e-9);
+    expect(wide.target).toEqual([0, 0, 0]);
+  });
+
+  it("the orbit around the Earth keeps its fixed view; K's experiment in 2005 too", async () => {
+    expect(partFollow(await load("bagrut-2015-q5"), 0)).toBeNull();
+    expect(partFollow(await load("bagrut-2005-q5"), 0)).toBeNull();
+    expect(partFollow(await load("bagrut-2005-q5"), 1)).not.toBeNull();
   });
 });
 

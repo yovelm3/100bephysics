@@ -1,5 +1,5 @@
 import type { Hold } from "../animations/engine";
-import type { V3 } from "./types";
+import type { Item, V3 } from "./types";
 
 /** Small vector helpers (no three.js, so tests run in node). */
 export const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -147,4 +147,48 @@ export function stepPlayback(p: Playback, dt: number, w: PlayWindow, slow = fals
   if (i >= 0) return { ...p, t: w.holds[i].at, passed: [...p.passed, w.holds[i].at], holdLeft: (w.holds[i].secs ?? 1.4) * (slow ? 1.5 : 1), holding: i };
   if (next >= w.end) return { ...p, t: w.end, playing: false };
   return { ...p, t: next };
+}
+
+// ───────────── the camera that follows the whole case ─────────────
+
+/**
+ * The points the camera keeps in the picture: every moving body (balls, blocks, people, pulleys) and both ends of
+ * every arrow. Lines, springs, labels and the fixed setting (ground, building, track) are not followed.
+ */
+export function followPoints(items: Item[]): V3[] {
+  const out: V3[] = [];
+  for (const it of items) {
+    if (it.kind === "sphere") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1] + s * it.r, it.at[2]]);
+    else if (it.kind === "box") for (const s of [-1, 1]) out.push([it.at[0] + (s * it.size[0]) / 2, it.at[1] + (s * it.size[1]) / 2, it.at[2]]);
+    else if (it.kind === "pulley") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1] + s * it.r, it.at[2]]);
+    else if (it.kind === "actor") out.push([it.at[0], it.at[1] - it.height, it.at[2]], [it.at[0], it.at[1] + it.height, it.at[2]]);
+    // arrows of forces and motion; the fixed "+" direction marks are not followed
+    else if (it.kind === "arrow" && it.tone !== "text" && len(it.vec) > 1e-12) out.push(it.from, add(it.from, it.vec));
+  }
+  return out;
+}
+
+/**
+ * Where the camera looks and how far it stands, seen from direction `dir` (from the target toward the camera), so all
+ * the points are in the picture with room around them; the picture is never smaller than `minSpan` across, so the
+ * camera does not dive onto a single body.
+ */
+export function followFit(points: V3[], dir: V3, aspect: number, fovDeg: number, minSpan: number, pad = 1.3): { target: V3; dist: number } | null {
+  if (!points.length) return null;
+  const d = unit(dir);
+  let right = cross([0, 1, 0], d);
+  if (len(right) < 1e-9) right = [1, 0, 0];
+  right = unit(right);
+  const up = unit(cross(d, right));
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const p of points) {
+    const c = [dot(p, right), dot(p, up), dot(p, d)];
+    for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], c[i]); hi[i] = Math.max(hi[i], c[i]); }
+  }
+  const mid = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
+  const target = add(add(mul(right, mid[0]), mul(up, mid[1])), mul(d, mid[2]));
+  const hw = Math.max((hi[0] - lo[0]) / 2, minSpan / 2), hh = Math.max((hi[1] - lo[1]) / 2, minSpan / 2);
+  const tan = Math.tan(((fovDeg / 2) * Math.PI) / 180);
+  const dist = Math.max(hh / tan, hw / (tan * aspect)) * pad + (hi[2] - lo[2]) / 2;
+  return { target, dist };
 }

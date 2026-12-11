@@ -111,6 +111,8 @@ export type Part3 = {
   panel?: Panel3;
   note?: string;
   views?: Scene3D["views"];
+  /** false: this part keeps its fixed view (e.g. an experiment set up on its own) instead of following the bodies. */
+  follow?: false;
 };
 
 /**
@@ -139,6 +141,11 @@ export type Scene3D = {
   parts?: Part3[];
   /** Where a key moment of the 2D spec (2D model coordinates) is marked in this scene (default: the same x and y). */
   place?: (x: number, y: number) => V3;
+  /**
+   * The camera follows the whole case: it keeps every moving body and its arrows in the picture, never narrower than
+   * `min` (world units). false: a fixed view (e.g. a whole orbit around the Earth). Default: a third of the side view.
+   */
+  follow?: { min: number } | false;
   /** Numbers that labels may show beyond the question's own data (e.g. the origin of an axis, "y* = 0"). */
   allowNumbers?: string[];
 };

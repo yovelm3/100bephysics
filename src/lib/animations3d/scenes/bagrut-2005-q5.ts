@@ -18,8 +18,8 @@ import { ask, asked, at2, compact, exact, heb, partFrom, tex, trail } from "./_k
  */
 const k = 1 / 8, g = 10, mass = 60, K = 100, H = 77, L0 = 45;
 const P = (x: number, y: number, z = 0) => at2(k, x, y, z);
-/** Yitzhak: a little taller than life (2.6 m), so he is easy to see; the platform's edge and height follow from him. */
-const person = 2.6, lean0 = 0.2;
+/** Yitzhak: a real person's height (1.85 m), in proportion to the tower; the platform's edge and height follow from him. */
+const person = 1.85, lean0 = 0.2;
 const feetOff = (lean: number): [number, number] => [
   (-ACTOR_WAIST[0] * Math.cos(lean) - ACTOR_WAIST[1] * Math.sin(lean)) * person,
   (ACTOR_WAIST[0] * Math.sin(lean) - ACTOR_WAIST[1] * Math.cos(lean)) * person,
@@ -51,8 +51,10 @@ export const scene: Scene3D = {
   world: "outdoor",
   base,
   k,
-  // 1 N → 0.0016 units (600 N ≈ 1 unit ≈ 7.7 m); 1 m/s → 0.1 units
-  scale: { force: 0.0016, vel: 0.1 },
+  // 1 N → 0.00035 units (600 N ≈ 1.7 m, about his height; 3000 N ≈ 8.4 m); 1 m/s → 0.025 units (30 m/s ≈ 6 m): sized for the following camera
+  scale: { force: 0.00035, vel: 0.025 },
+  // the camera follows Yitzhak down and up (never closer than 9 m across); the spring runs out of the picture to the deck
+  follow: { min: 9 * k },
   views: {
     flat: { target: P(2, 40), dir: [0, 0, 1], span: [100 * k, 86 * k] },
     persp: { target: P(0, 38), dir: [0.8, 0.28, 1], span: [96 * k, 86 * k] },
@@ -111,7 +113,7 @@ export const scene: Scene3D = {
       items.push({ kind: "line", id: "L0span", pts: [P(-6, H), P(-6, yT)], tone: "ask", dashed: true });
       items.push(ask("askL0", P(-6, (H + yT) / 2), "L_0 = ?", [-40, 0]));
     }
-    if (part === 2 && low) items.push(asked("Fnet", P(0, y - 2.5), [0, Math.sign(Fe - mass * g) || 1, 0], 2.2, "\\Sigma\\vec F = ?"));
+    if (part === 2 && low) items.push(asked("Fnet", P(0, y - 2.5), [0, Math.sign(Fe - mass * g) || 1, 0], 1.0, "\\Sigma\\vec F = ?"));
     if (part === 4) {
       // the center of the oscillation (the answer of ד, so it is marked only here, with no value)
       items.push({ kind: "line", id: "eqLine", pts: [P(-10, yEq), P(10, yEq)], tone: "line", dashed: true });
@@ -121,7 +123,7 @@ export const scene: Scene3D = {
   },
   parts: [
     {
-      to: () => 3.6, pace: 1.4, views: {
+      to: () => 3.6, pace: 1.4, follow: false, views: {
         flat: { target: P(demoX - 1.2, 4.6), dir: [0, 0, 1], span: [9 * k, 9.5 * k] },
         persp: { target: P(demoX - 1.2, 4.4), dir: [0.7, 0.3, 1], span: [9 * k, 9.5 * k] },
       },

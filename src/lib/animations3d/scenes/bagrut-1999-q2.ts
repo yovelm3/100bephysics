@@ -40,6 +40,8 @@ export const scene: Scene3D = {
   k,
   // 1 N → 0.045 units (30 N ≈ 1.35 m); 1 m/s → 0.5 units; 1 m/s² → 0.45 units
   scale: { force: 0.045, vel: 0.5, acc: 0.45 },
+  // the camera follows the two crates, the person and the pulley (never closer than 4 m across)
+  follow: { min: 4 * k },
   views: {
     flat: { target: P(0, 4.75), dir: [0, 0, 1], span: [6.6, 9.9] },
     persp: { target: P(-0.1, 4.6), dir: [0.8, 0.32, 1], span: [6.4, 9.4] },

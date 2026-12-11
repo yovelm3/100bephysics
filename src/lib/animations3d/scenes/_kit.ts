@@ -51,6 +51,9 @@ export function partHolds(sc: Scene3D, m: Model, part: number): Hold[] {
 
 /** The camera of a part, and its pace (real seconds per story second). */
 export const partViews = (sc: Scene3D, part: number) => sc.parts?.[part]?.views ?? sc.views;
+/** The smallest picture the following camera keeps for this part, or null for a fixed view. */
+export const partFollow = (sc: Scene3D, part: number): number | null =>
+  sc.follow === false || sc.parts?.[part]?.follow === false ? null : (sc.follow?.min ?? Math.max(...sc.views.flat.span) / 3);
 export const partPace = (sc: Scene3D, part: number) => sc.parts?.[part]?.pace ?? sc.base.parts[part].pace;
 
 /** A body's name, written large on the body itself (m₁, A, …). */

@@ -103,6 +103,8 @@ export const scene: Scene3D = {
   k,
   // 1 N → 0.5 units (m·g = 2 N ≈ 1 unit); 1 m/s → 0.3 units
   scale: { force: 0.5, vel: 0.3 },
+  // the camera follows the body along the track (never closer than 1.1 m across, about the whole loop)
+  follow: { min: 1.1 * k },
   views: {
     // from A to the loop, close enough to read the forces at E, F and D (G is at the right edge)
     flat: { target: P(-0.5, 0.58), dir: [0, 0, 1], span: [2.3 * k, 1.3 * k] },

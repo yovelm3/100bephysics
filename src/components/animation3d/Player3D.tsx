@@ -3,7 +3,7 @@
 import katex from "katex";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { startPlayback, stepPlayback, windowHolds, type Playback } from "@/lib/animations3d/math";
-import { partHolds, partPace, partViews, partWindow } from "@/lib/animations3d/scenes/_kit";
+import { partFollow, partHolds, partPace, partViews, partWindow } from "@/lib/animations3d/scenes/_kit";
 import type { Item, Row3, Scene3D } from "@/lib/animations3d/types";
 import { Viewport3D, type ViewMode } from "./Viewport3D";
 
@@ -36,7 +36,7 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
     const uniq = all.filter((h, i) => all.findIndex((x) => Math.abs(x.at - h.at) < 1e-9) === i);
     return windowHolds(uniq, start, end);
   }, [scene, p, model, start, end]);
-  const pace = partPace(scene, p), views = partViews(scene, p);
+  const pace = partPace(scene, p), views = partViews(scene, p), follow = partFollow(scene, p);
   const win = useMemo(() => ({ start, end, pace, holds }), [start, end, pace, holds]);
   const [pb, setPb] = useState<Playback>(() => startPlayback(win));
   const [slow, setSlow] = useState(false);
@@ -82,7 +82,7 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
     <div className="anim3d flex flex-col gap-2">
       <div className="flex flex-col gap-2 lg:flex-row">
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-line bg-surface sm:aspect-[4/3] lg:flex-1">
-          <Viewport3D scene={scene} views={views} items={items} view={view} label={caption} />
+          <Viewport3D scene={scene} views={views} items={items} view={view} label={caption} follow={follow} />
           {hold && (
             <p dir="rtl" className="a3-hold pointer-events-none absolute inset-x-0 top-3 mx-auto w-fit max-w-[90%] rounded-lg px-3 py-1 text-center text-sm font-bold">
               {hold.label}
@@ -120,7 +120,9 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
         <p className="text-xs text-muted">הגופים במנוחה, לכן זה ציור קבוע. גוררים כדי לסובב, צובטים או גוללים כדי להתקרב.</p>
       ) : (
         <>
-          <p className="text-xs text-muted">גוררים כדי לסובב, צובטים או גוללים כדי להתקרב.</p>
+          <p className="text-xs text-muted">
+            {follow === null ? "גוררים כדי לסובב, צובטים או גוללים כדי להתקרב." : "המצלמה עוקבת אחרי הגופים. גוררים כדי לסובב. התקרבות ביד עוצרת את המעקב, וכפתורי המבט מחזירים אותו."}
+          </p>
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => (pb.playing ? setPb((q) => ({ ...q, playing: false })) : play())} className="min-h-11 rounded-lg bg-cta px-4 text-sm font-bold text-on-cta">
               {pb.playing ? "⏸ עצירה" : t >= end - 1e-9 ? "↺ שוב" : t > start ? "▶ המשך" : "▶ הפעלת ההנפשה"}

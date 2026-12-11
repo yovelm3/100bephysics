@@ -30,10 +30,13 @@ export const scene: Scene3D = {
   base,
   k,
   // 1 m/s → 0.07 units (55 m/s ≈ 3.9 units); 1 m/s² → 0.12 units
-  scale: { vel: 0.07, acc: 0.12 },
+  // 1 m/s → 0.016 units (55 m/s ≈ 14 m); 1 m/s² → 0.03 units (g ≈ 5 m): arrows in proportion, sized for the following camera
+  scale: { vel: 0.016, acc: 0.03 },
+  // the camera follows both balls together (never closer than 30 m across)
+  follow: { min: 30 * k },
   views: {
     flat: { target: P(10, 82), dir: [0, 0, 1], span: [190 * k, 180 * k] },
-    persp: { target: P(10, 70), dir: [0.75, 0.32, 1], span: [180 * k, 170 * k] },
+    persp: { target: P(10, 70), dir: [0.3, 0.06, 1], span: [180 * k, 170 * k] }, // almost level and almost from the front: balls at the same height look the same height
   },
   allowNumbers: ["0", "10"],
   setting: () => [
@@ -48,8 +51,8 @@ export const scene: Scene3D = {
     const from = partFrom(scene, m, part);
     const throwMoment = t < 1e-9;
     const items = compact([
-      { kind: "sphere", id: "A", at: P(a.x, a.y), r: 3 * k, tone: "body", look: "ball", label: tex("A", "text") },
-      { kind: "sphere", id: "B", at: P(b.x, b.y), r: 3 * k, tone: "b2", look: "ball", label: tex("B", "text") },
+      { kind: "sphere", id: "A", at: P(a.x, a.y), r: 1.5 * k, tone: "body", look: "ball", label: tex("A", "text") },
+      { kind: "sphere", id: "B", at: P(b.x, b.y), r: 1.5 * k, tone: "b2", look: "ball", label: tex("B", "text") },
       trail("trailA", m, "a", from, t, (x, y) => P(x, y)),
       trail("trailB", m, "b", from, t, (x, y) => P(x, y)),
       // velocity arrows in proportion (no part asks a velocity relative to the ground): beside each ball, vertical only
