@@ -193,6 +193,73 @@ The owner reviewed all 5 pilot scenes and approved everything except 3 targeted 
 - **2005 ד in the full-tower picture:** the force arrows are about 6 m long in a frame about 85 m tall. They clearly dominate the velocity arrow, but on screen they are still modest, about 25 px on a desktop. This follows the owner's instruction ("the current length of the velocity arrow"). Making them larger still would need a new decision from the owner.
 - **The full 3-mode screenshot pass from step 4 was stopped,** because the owner reviewed the scenes directly and sent these tweaks. Phone (375 px) screenshots were not taken for these 3 tweaks; the owner asked for light and dark only.
 
+## Step 6: retroactive audit, all 8 rules in every part of all 5 pilots (2026-12-13)
+
+The owner clarified that every visual improvement since the start of the pilot must apply to every part of all 5 pilot
+questions, including parts that were already approved, and must be mandatory for the 193 upcoming questions.
+
+**Two urgent 1999-q2 fixes:**
+1. **A/B on the crates, in every part (א, ב1, ב2, ג, ד).**
+   - Why they did not show properly before: the step-5 names were small italic HTML labels placed over the crate's
+     center. The orange ring and the arrows crossed them, and they were set only in ב1; the other parts still used
+     side labels "A (m₁)".
+   - Now: `onBody: true` on a box is painted on its front face as a real texture (`SceneGraph.stamp()` in
+     `primitives.ts`): a light plate with a dark frame and a bold black letter, unlit (`MeshBasicMaterial`), so it stays
+     high-contrast from any side. Colors come from `--d-stamp`, `--d-stamp-ink`. `labelSpecs` no longer makes an HTML
+     label for it.
+   - The crates are a little larger (A 0.8 m, B 0.66 m), so the letter can be read on a phone. A at its highest
+     (6.5 m) still clears the pulley, and the person still reaches B.
+2. **The 3D rope blinks; "T = ?" is steady.**
+   - The `pop` animation was removed from the label type, CSS and viewport.
+   - `SceneGraph.tick()` now alternates the rope between crimson and a bright white-amber flash (`--d-flash`). It uses
+     a sharpened wave at 1.5 Hz, half the time in each color, with glow 0.45→1.2 and thickness ×2.2→×3.8. Under reduced
+     motion it stays crimson and thick.
+   - Applied in ב2 and also in א, which asks the tension at rest.
+   - Measured in a paused frame: the rope switches between crimson and the flash, while the badge's position and style
+     stay identical.
+
+**Audit, per rule:**
+1. **Static, level, front camera (`fit`):**
+   - 1999 א moved from its tilted, following view to `fit`.
+   - 2015 moved from `follow: false` to `fit`, seen from above (persp dir [0, 1, 0.3]). `structurePoints` now holds
+     rings and planets.
+   - 2005 א keeps its own experiment view, now level and from the front ([0.3, 0.06, 1]).
+   - Following camera only in 2009 ב and all of 2007, as approved.
+2. **64 px bottom strip:** now kept free for every camera mode (fit, follow, authored views) via `stripped()` and
+   `lowered()` in `Viewport3D.tsx`. Before, it covered only `fit`.
+3. **Arrows toggle:** present in every part (unchanged).
+4. **Highlight in every part:**
+   - New rings in all of 2007 and 2015.
+   - New "=?" badges: 2009 ב and ג, 2005 ד (h at the stop) and ה (t).
+   - Orange test spring in 2005 א; orange N with "?" in 2007 ב.
+   - Pure explanation parts (2007 ג, 2015 ב, ג, ה) have the ring but no "=?" badge (judgment call).
+5. **Names on bodies:** 1999, every part. Balls and the station stay labeled beside them, because they are too small.
+6. **One "+" per scene:** 1999 א no longer has a "+" beside each crate. A test checks there is at most one "+" in any
+   frame of any scene.
+7. **Equilibrium scaling:** 2005 ד (unchanged). 1999 א is at rest with no velocity.
+8. **Light/dark/standalone:** `engine.ts` has no browser globals (now tested).
+
+**CLAUDE.md:** the old "6 global rules" and "3 patterns" sections are replaced by "8 mandatory rules for every scene and
+every part, retroactive in all pilots and in the 193 upcoming questions", plus a section on the blinking string.
+
+**Verification:**
+- New "retroactive audit" tests:
+  - every part of every scene marks what it asks (ring, blinking string or orange spring);
+  - at most one "+";
+  - no `pop`;
+  - `engine.ts` free of the browser.
+- Existing tests updated: camera modes, top-down check for the orbit, names in every part, blink in א and ב2.
+- 3D suite 27/27. `npm test`: **1229/1229**. `npm run build`: **passed**.
+- Screenshots of **every part of all 5 scenes** (before and after play), in desktop light, desktop dark and phone 375 px:
+  132 images, all reviewed as contact sheets.
+
+**Honest notes:**
+- In 2007, the ring at F (ד) and at E (ה) appears only once the body gets there. The screenshots were taken earlier in
+  the play, so they show these rings only in the unit tests, not in the images.
+- 2015's 3D view is now almost top-down, so it looks close to the 2D button's view.
+- In the whole-case 1999 picture, the crates are still small on a phone (the plates are about 20 px). They are clearly
+  readable, but not large.
+
 ## Next
 
 Batch 1 of the remaining 193 questions: about 10 questions from kinematics, in topic order, under all the rules in `CLAUDE.md`. Work stays on the branch. Nothing is merged to `main` without the owner's approval.

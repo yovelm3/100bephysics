@@ -147,27 +147,42 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     // camera moves: a short eased flight between the textbook view and the 3D view
     let tween: { from: { pos: THREE.Vector3; target: THREE.Vector3; fov: number }; to: ReturnType<typeof pose>; t0: number; ms: number } | null = null;
     let following = follow !== null;
-    const followAt = (dir: THREE.Vector3, fov: number) =>
-      follow === null ? null : followFit(followPoints(itemsRef.current), [dir.x, dir.y, dir.z], camera.aspect, fov, follow);
+    /**
+     * Every camera keeps the bottom strip (64 px, at most a fifth of the height) free for the view buttons: the case is
+     * fitted into the picture above it (a narrower field of view and a wider shape), and the aim is moved down by half
+     * the strip, so nothing that moves ever goes under the buttons.
+     */
+    const stripped = (fov: number) => {
+      const strip = Math.min(64, h * 0.2), tanF = Math.tan(((fov / 2) * Math.PI) / 180), tanE = (tanF * (h - strip)) / h;
+      return { strip, tanF, aspect: w / (h - strip), fov: (2 * Math.atan(tanE) * 180) / Math.PI };
+    };
+    const lowered = (target: THREE.Vector3, dir: THREE.Vector3, dist: number, fov: number) => {
+      const { strip, tanF } = stripped(fov), d = dir.clone().normalize();
+      const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), d);
+      if (right.lengthSq() < 1e-9) right.set(1, 0, 0);
+      const up = new THREE.Vector3().crossVectors(d, right.normalize()).normalize();
+      return target.clone().add(up.multiplyScalar(-(strip * dist * tanF) / h));
+    };
+    const followAt = (dir: THREE.Vector3, fov: number) => {
+      if (follow === null) return null;
+      const e = stripped(fov), f = followFit(followPoints(itemsRef.current), [dir.x, dir.y, dir.z], e.aspect, e.fov, follow);
+      return f && { target: lowered(new THREE.Vector3(...f.target), dir, f.dist, fov).toArray() as V3, dist: f.dist };
+    };
     const depth = (dist: number) => {
       camera.near = dist / 200; camera.far = dist * 20; camera.updateProjectionMatrix();
       if (world.fog instanceof THREE.Fog) { world.fog.near = dist * 2.2; world.fog.far = dist * 9; }
     };
     const snap = (v: ViewMode, instant = false) => {
       touched = false;
-      const target = pose(views[v.mode], camera.aspect, FOV[v.mode]);
+      // an authored view (with the bottom strip kept free), as it is, in the camera's own field of view
+      const e = stripped(FOV[v.mode]), dirV = new THREE.Vector3(...views[v.mode].dir).normalize();
+      const target = { ...pose(views[v.mode], e.aspect, e.fov), fov: FOV[v.mode] };
+      target.target = lowered(target.target, dirV, target.dist, FOV[v.mode]);
+      target.pos = target.target.clone().add(dirV.clone().multiplyScalar(target.dist));
       // the fixed picture of the whole case: the same direction as the view, standing where it holds every point
-      // it keeps the bottom strip free for the view buttons: the case is fitted into the picture above them
       const whole = fit && follow === null ? (() => {
-        const strip = Math.min(64, h * 0.2), tanF = Math.tan(((FOV[v.mode] / 2) * Math.PI) / 180), tanE = (tanF * (h - strip)) / h;
-        const f = followFit(fit, views[v.mode].dir, w / (h - strip), (2 * Math.atan(tanE) * 180) / Math.PI, 0, 1.1);
-        if (!f) return null;
-        const d = new THREE.Vector3(...views[v.mode].dir).normalize();
-        const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), d);
-        if (right.lengthSq() < 1e-9) right.set(1, 0, 0);
-        const up = new THREE.Vector3().crossVectors(d, right.normalize()).normalize();
-        const t = new THREE.Vector3(...f.target).add(up.multiplyScalar(-(strip * f.dist * tanF) / h));
-        return { target: t, dist: f.dist };
+        const f = followFit(fit, views[v.mode].dir, e.aspect, e.fov, 0, 1.1);
+        return f && { target: lowered(new THREE.Vector3(...f.target), dirV, f.dist, FOV[v.mode]), dist: f.dist };
       })() : null;
       if (whole) { target.target.copy(whole.target); target.dist = whole.dist; target.pos = target.target.clone().add(new THREE.Vector3(...views[v.mode].dir).normalize().multiplyScalar(whole.dist)); }
       controls.minDistance = target.dist * (follow !== null ? 0.04 : whole ? 0.08 : 0.25); controls.maxDistance = target.dist * 4;
@@ -189,11 +204,11 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     // labels: one HTML element per id
     const labels = new Map<string, { el: HTMLDivElement; key: string; w: number; h: number }>();
     const labelEl = (s: LabelSpec) => {
-      const key = `${s.tone}|${s.tex ?? ""}|${s.heb ?? ""}|${s.texAfter ?? ""}|${s.pop ? 1 : 0}`;
+      const key = `${s.tone}|${s.tex ?? ""}|${s.heb ?? ""}|${s.texAfter ?? ""}`;
       let l = labels.get(s.id);
       if (!l || l.key !== key) {
         const div = l?.el ?? document.createElement("div");
-        div.className = `a3-label${(s.tex ?? s.heb ?? "").includes("?") && s.tone === "ask" ? " a3-ask" : ""}${s.body !== undefined || s.pin ? " a3-name" : ""}${s.pop ? " a3-pop" : ""}`;
+        div.className = `a3-label${(s.tex ?? s.heb ?? "").includes("?") && s.tone === "ask" ? " a3-ask" : ""}${s.body !== undefined ? " a3-name" : ""}`;
         // the tone, a little toward the text color, so colored text on its pill stays readable (WCAG AA)
         div.style.color = `color-mix(in srgb, var(${TONE_VARS[s.tone][0]}, ${TONE_VARS[s.tone][1]}) 74%, var(--d-label))`;
         if (s.tex !== undefined) div.innerHTML = `<span dir="ltr">${katex.renderToString(s.tex, { throwOnError: false })}</span>`;
@@ -244,15 +259,13 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
 
     const placeLabels = (all: Item[]) => {
       const specs = labelSpecs(all);
-      const boxes: LabelBox[] = [], seen = new Set<string>(), pinned: { x: number; y: number; r: number }[] = [];
+      const boxes: LabelBox[] = [], seen = new Set<string>();
       for (const s of specs) {
         const l = labelEl(s); seen.add(s.id);
         if (!l.w) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
         const a = toScreen(new THREE.Vector3(...s.anchor));
         l.el.style.visibility = a.behind ? "hidden" : "visible";
         if (a.behind) continue;
-        // a name written on the body: exactly at its anchor (the middle of the front face); the others keep off it
-        if (s.pin) { l.el.style.transform = `translate(${Math.round(a.x - l.w / 2)}px, ${Math.round(a.y - l.h / 2)}px)`; pinned.push({ x: a.x, y: a.y, r: Math.max(l.w, l.h) / 2 }); continue; }
         let dir: [number, number] = [0.7, -0.7], gap = 6;
         if (s.dir) { const b = toScreen(new THREE.Vector3(...s.anchor).add(new THREE.Vector3(...s.dir).normalize().multiplyScalar(unit * 2))); dir = [b.x - a.x, b.y - a.y]; if (Math.hypot(...dir) < 1e-3) dir = [0.7, -0.7]; }
         else if (s.body !== undefined) { const e = toScreen(new THREE.Vector3(...s.anchor).add(camera.up.clone().multiplyScalar(s.body))); gap = Math.hypot(e.x - a.x, e.y - a.y) + 4; }
@@ -274,7 +287,6 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
         const n = Math.min(10, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 14));
         for (let i = 0; i <= n; i++) obstacles.push({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n, r: 5, owner: it.id });
       }
-      obstacles.push(...pinned);
       const pos = layoutLabels(boxes, obstacles, { w, h });
       for (const b of boxes) { const l = labels.get(b.id)!, [x, y] = pos[b.id]; l.el.style.transform = `translate(${Math.round(x - b.w / 2)}px, ${Math.round(y - b.h / 2)}px)`; }
       for (const [id, l] of labels) if (!seen.has(id)) { l.el.remove(); labels.delete(id); }

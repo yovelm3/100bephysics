@@ -23,7 +23,7 @@ export type Tone3 = "body" | "b2" | "ask" | "data" | "force" | "weight" | "conta
  * end with a separate piece of math (`texAfter`), drawn after the words in its own left-to-right span.
  */
 /** `onBody`: a body's name written on the body itself (the front face of a box), not beside it. */
-export type Label3 = { tex: string; tone?: Tone3; pop?: boolean; onBody?: boolean } | { heb: string; texAfter?: string; tone?: Tone3; pop?: boolean; onBody?: boolean };
+export type Label3 = { tex: string; tone?: Tone3; onBody?: boolean } | { heb: string; texAfter?: string; tone?: Tone3; onBody?: boolean };
 
 export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */

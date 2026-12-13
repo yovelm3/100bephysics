@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2015-q5";
 import type { Item, Panel3, Row3, Scene3D, V3 } from "../types";
-import { asked, compact, exact, tex } from "./_kit";
+import { asked, compact, exact, halo, tex } from "./_kit";
 
 /**
  * 2015 q5 in 3D: the space station in a circular orbit 400 km above the equator (M = 5.98·10²⁴ kg, R = 6.37·10⁶ m).
@@ -28,11 +28,11 @@ export const scene: Scene3D = {
   k,
   // the speed is the same all the way round: 1 m/s → 0.00022 units (7.7 km/s ≈ 1.7 units)
   scale: { vel: 0.00022 },
-  // the whole orbit is the case: a fixed view of the Earth and the orbit
-  follow: false,
+  // the whole orbit is the case: the fixed picture holds the Earth and the whole orbit, seen from above (the orbit lies in
+  // a plane), in every part (owner, 2026-12-13); the 3D view is tilted a little, so the Earth still looks round
   views: {
     flat: { target: [0, 0, 0], dir: [0, 1, 0.002], span: [2.5 * r * k, 2.5 * r * k] },
-    persp: { target: [0, 0, 0], dir: [0.25, 1.5, 0.8], span: [2.4 * r * k, 2.2 * r * k] },
+    persp: { target: [0, 0, 0], dir: [0, 1, 0.3], span: [2.4 * r * k, 2.4 * r * k] },
     flatLabel: "מבט מלמעלה (2D)",
   },
   setting: () => [
@@ -54,6 +54,9 @@ export const scene: Scene3D = {
       exact(scene, "V", c, [b.vx, 0, -b.vy], "vel", "vel", "\\vec V"),
     ]);
     items.push(asked("a", c, toCenter, 1.1, part === 0 ? "\\vec a = ?" : "\\vec a", part === 0 ? "ask" : "acc"));
+    // what the part asks about: the station (its acceleration, its speed, the people in it, its energy), or in ד the
+    // point on the equator it passes over
+    items.push(part === 3 ? halo("haloSpot", [R * k, 0, 0], 0.09) : halo("haloStation", c, 0.42));
     if (part === 3) {
       // the point on the equator that the station passed over at t = 0 (Earth's turning neglected)
       items.push({ kind: "sphere", id: "spot", at: [R * k, 0, 0], r: 0.09, tone: "ask" });

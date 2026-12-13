@@ -26,14 +26,42 @@ export const TONE_VARS: Record<Tone3 | "paper", [string, string]> = {
   ground: ["--d-ground", "#cbd5e1"],
   paper: ["--d-paper", "#ffffff"],
 };
+/**
+ * Colors that are not tones: the name plate painted on a crate's front face (a light plate with dark ink, the same on a
+ * light or dark page, because the wooden crate is the same), and the bright flash of a blinking string.
+ */
+export const EXTRA_VARS = {
+  stamp: ["--d-stamp", "#fbf6e9"],
+  stampInk: ["--d-stamp-ink", "#1a1008"],
+  flash: ["--d-flash", "#fff1b8"],
+} as const;
 
-export type Palette = Record<Tone3 | "paper", THREE.Color>;
+export type Palette = Record<Tone3 | "paper" | keyof typeof EXTRA_VARS, THREE.Color>;
 
 /** Reads the `--d-*` colors from the element (light or dark, as the host page sets them). */
 export function readPalette(el: Element): Palette {
   const cs = getComputedStyle(el);
-  return Object.fromEntries(Object.entries(TONE_VARS).map(([k, [v, d]]) => [k, new THREE.Color(cs.getPropertyValue(v).trim() || d)])) as Palette;
+  return Object.fromEntries([...Object.entries(TONE_VARS), ...Object.entries(EXTRA_VARS)].map(([k, [v, d]]) => [k, new THREE.Color(cs.getPropertyValue(v).trim() || d)])) as Palette;
 }
+
+/** A body's name on its front face: a canvas with a light plate, a dark frame and a bold letter (colors from the palette). */
+function stampCanvas(text: string, p: Palette): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const g = c.getContext("2d")!;
+  const css = (col: THREE.Color) => `#${col.getHexString()}`;
+  const rr = (x: number, y: number, w: number, h: number, r: number) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  rr(6, 6, 244, 244, 34); g.fillStyle = css(p.stampInk); g.fill();
+  rr(20, 20, 216, 216, 24); g.fillStyle = css(p.stamp); g.fill();
+  g.fillStyle = css(p.stampInk);
+  g.textAlign = "center"; g.textBaseline = "middle";
+  const size = text.length > 1 ? 150 / Math.sqrt(text.length) : 190;
+  g.font = `900 ${Math.round(size)}px Arial, Helvetica, sans-serif`;
+  g.fillText(text, 128, 138);
+  return c;
+}
+/** The plain text of a simple TeX name ("A", "m_1"): letters and digits only. */
+const plainName = (tex: string) => tex.replace(/\\[a-zA-Z]+/g, "").replace(/[^A-Za-z0-9]/g, "");
 
 const Y = new THREE.Vector3(0, 1, 0);
 const v3 = (p: V3) => new THREE.Vector3(p[0], p[1], p[2]);
@@ -68,6 +96,8 @@ export class SceneGraph {
   private floorMat: THREE.MeshStandardMaterial | null = null;
   /** Strings that pulse (an asked tension): glow and thickness change smoothly with time. */
   private pulsing = new Set<THREE.Mesh>();
+  /** The names painted on boxes (one material per name), redrawn when the theme changes. */
+  private stamps = new Map<string, THREE.MeshBasicMaterial>();
   /** `floor`: a real surface for the ground (grass or parquet), with `k` world units per meter to size its tiles. */
   constructor(private palette: Palette, private unit: number, private envMap: THREE.Texture | null = null, private floor: { surface: Surface; k: number } | null = null) {}
 
@@ -101,6 +131,19 @@ export class SceneGraph {
   setPalette(p: Palette) {
     this.palette = p;
     for (const m of this.mats.values()) (m as THREE.MeshStandardMaterial).color?.copy(p[m.userData.tone as Tone3]);
+    for (const [text, m] of this.stamps) { const t = m.map as THREE.CanvasTexture; t.image = stampCanvas(text, p); t.needsUpdate = true; }
+  }
+
+  private stamp(text: string) {
+    let m = this.stamps.get(text);
+    if (!m) {
+      const t = new THREE.CanvasTexture(stampCanvas(text, this.palette));
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      // not shaded by the light: the name stays crisp and high-contrast from any side the student turns to
+      m = new THREE.MeshBasicMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      this.stamps.set(text, m);
+    }
+    return m;
   }
 
   /** Makes the objects match the items: creates new ones, updates the others, removes the ones that are gone. */
@@ -117,17 +160,20 @@ export class SceneGraph {
   }
 
   /**
-   * Called every frame: the pulsing strings glow and swell smoothly (about once a second), also while the animation is
-   * paused. With reduced motion they stay bright and thick, without moving.
+   * Called every frame: the blinking strings (an asked tension) flash from crimson to a bright white-amber and back, glowing
+   * and swelling, about 1.5 times a second, also while the animation is paused. With reduced motion they stay crimson and
+   * thick, without blinking.
    */
   tick(now: number, still = false) {
-    const s = still ? 1 : 0.5 + 0.5 * Math.sin((now / 1000) * 2 * Math.PI * 0.95);
+    // about 1.5 times a second: crimson ⇄ a bright white-amber flash, with the glow and the thickness
+    // half the time crimson, half the time the flash, with short soft changes between them (not a slow fade)
+    const s = still ? 0 : 0.5 + 0.5 * Math.tanh(3 * Math.sin((now / 1000) * 2 * Math.PI * 1.5));
     for (const m of this.pulsing) {
       const mat = m.material as THREE.MeshStandardMaterial, c = this.palette[m.userData.pulse as Tone3];
-      mat.color.copy(c); mat.emissive.copy(c);
-      mat.emissiveIntensity = 0.15 + 0.85 * s;
-      mat.opacity = 1;
-      const w = 1.9 + 1.1 * s;
+      mat.color.copy(c).lerp(this.palette.flash, s);
+      mat.emissive.copy(c).lerp(this.palette.flash, s);
+      mat.emissiveIntensity = 0.45 + 0.75 * s;
+      const w = 2.2 + 1.6 * s;
       m.scale.x = w; m.scale.z = w;
     }
   }
@@ -148,6 +194,7 @@ export class SceneGraph {
     for (const m of this.mats.values()) m.dispose();
     for (const m of this.extra.values()) { (m as THREE.MeshStandardMaterial).map?.dispose(); m.dispose(); }
     this.grain?.dispose();
+    for (const m of this.stamps.values()) { m.map?.dispose(); m.dispose(); }
     this.floorMat?.map?.dispose(); this.floorMat?.dispose();
   }
 
@@ -368,7 +415,24 @@ export class SceneGraph {
         }
         break;
       }
-      case "box": o.position.set(...it.at); o.scale.set(...it.size); o.rotation.z = it.rotZ ?? 0; o.userData.r = Math.max(it.size[0], it.size[1]) / 2; break;
+      case "box": {
+        o.position.set(...it.at); o.scale.set(...it.size); o.rotation.z = it.rotZ ?? 0; o.userData.r = Math.max(it.size[0], it.size[1]) / 2;
+        // its name painted in the middle of the front face (a square plate, whatever the box's proportions)
+        const name = it.label && "tex" in it.label && it.label.onBody ? plainName(it.label.tex) : "";
+        let plate = o.getObjectByName("name") as THREE.Mesh | undefined;
+        if (plate && plate.userData.text !== name) { o.remove(plate); plate.geometry.dispose(); plate = undefined; }
+        if (name && !plate) {
+          plate = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.stamp(name));
+          plate.name = "name"; plate.userData.text = name;
+          o.add(plate);
+        }
+        if (plate) {
+          const side = 0.8 * Math.min(it.size[0], it.size[1]);
+          plate.scale.set(side / it.size[0], side / it.size[1], 1);
+          plate.position.set(0, 0, 0.5 + 0.004 / it.size[2]);
+        }
+        break;
+      }
       case "spring": {
         const key = JSON.stringify([it.from, it.to, it.slack ?? 0, it.coils, it.radius, it.wire, it.side ?? 0]);
         if (n.key === key) break;
@@ -615,7 +679,7 @@ export class SceneGraph {
 }
 
 /** Where each label sits: its anchor in the world, the direction it prefers (world), or a pixel offset. */
-export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3]; pop?: boolean; pin?: boolean };
+export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3] };
 
 export function labelSpecs(items: Item[]): LabelSpec[] {
   const out: LabelSpec[] = [];
@@ -623,13 +687,13 @@ export function labelSpecs(items: Item[]): LabelSpec[] {
     if (it.kind === "dim") { out.push({ id: it.id, tex: it.text, tone: it.tone ?? "data", anchor: [(it.from[0] + it.to[0]) / 2, (it.from[1] + it.to[1]) / 2, (it.from[2] + it.to[2]) / 2], perp: [it.from, it.to] }); continue; }
     if (!("label" in it) || !it.label) continue;
     const L = it.label, tone = L.tone ?? ("tone" in it ? it.tone : "text");
-    const base = { id: it.id, tone, pop: L.pop, ...("tex" in L ? { tex: L.tex } : { heb: L.heb, texAfter: L.texAfter }) };
+    const base = { id: it.id, tone, ...("tex" in L ? { tex: L.tex } : { heb: L.heb, texAfter: L.texAfter }) };
     // an arrow too short to draw has no label either
     if (it.kind === "arrow") { if (Math.hypot(...it.vec) > 1e-9) out.push({ ...base, anchor: [it.from[0] + it.vec[0], it.from[1] + it.vec[1], it.from[2] + it.vec[2]], dir: it.vec }); }
     else if (it.kind === "label") out.push({ ...base, anchor: it.at, offsetPx: it.offsetPx ?? [0, 0] });
     else if (it.kind === "sphere") out.push({ ...base, anchor: it.at, body: it.r });
-    // a name on the body: centered on the middle of the box's front face, never moved off it
-    else if (it.kind === "box" && L.onBody) out.push({ ...base, anchor: [it.at[0], it.at[1], it.at[2] + it.size[2] / 2], pin: true });
+    // a name on the body is painted on the box's front face (see SceneGraph), not an HTML label
+    else if (it.kind === "box" && L.onBody) continue;
     else if (it.kind === "box") out.push({ ...base, anchor: it.at, body: Math.max(it.size[0], it.size[1]) / 2 });
   }
   return out;

@@ -7,6 +7,7 @@ import katex from "katex";
 import { SCENES3D } from "./scenes";
 import { fitPoints, isVector, partCamera, partHolds, partPace, partScale, partWindow } from "./scenes/_kit";
 import type { Item, Row3, Scene3D, V3 } from "./types";
+import { labelSpecs } from "../../components/animation3d/primitives";
 
 type Arrow = Extract<Item, { kind: "arrow" }>;
 const files = Object.fromEntries(
@@ -138,7 +139,7 @@ describe("3D scenes: the physics of each pilot, checked against the question's d
       for (const t of samples(a, b, 25)) {
         const person = byId(sc.frame(m, t, part), "person") as Extract<Item, { kind: "actor" }>;
         expect(person, `person at t = ${t}`).toBeTruthy();
-        if (t >= 2) { expect(person.pose).toBe("reach"); close(person.hands![0][1], (m.state(t).B.y + 0.52 + 0.015) * sc.k, 1e-9); }
+        if (t >= 2) { expect(person.pose).toBe("reach"); close(person.hands![0][1], (m.state(t).B.y + 0.62 + 0.015) * sc.k, 1e-9); }
       }
       expect(byId(sc.frame(m, 4, part), "F")).toBeTruthy();
     }
@@ -254,10 +255,14 @@ describe("3D camera: a fixed picture of the whole case (owner, 2026-12-13)", () 
   it("each part's camera: fixed whole-case picture by default; following only where the owner approved it", async () => {
     const mode = async (id: string) => { const sc = await load(id); return sc.base.parts.map((_, p) => partCamera(sc, p).mode); };
     expect(await mode("bagrut-2009-q1")).toEqual(["fit", "follow", "fit", "fit", "fit", "fit"]);
-    expect(await mode("bagrut-1999-q2")).toEqual(["follow", "fit", "fit", "fit", "fit"]); // א: approved as it is (a still picture)
+    expect(await mode("bagrut-1999-q2")).toEqual(["fit", "fit", "fit", "fit", "fit"]); // א too (owner: every rule in every part)
     expect(await mode("bagrut-2005-q5")).toEqual(["fixed", "fit", "fit", "fit", "fit"]); // א: the experiment's own view
     expect(await mode("bagrut-2007-q4")).not.toContain("fit"); // approved as it is: its following camera and ד's own view
-    expect(new Set(await mode("bagrut-2015-q5"))).toEqual(new Set(["fixed"])); // the whole orbit, seen from above
+    expect(new Set(await mode("bagrut-2015-q5"))).toEqual(new Set(["fit"])); // the whole orbit, seen from above
+    // an authored fixed view (2005 א) is level and from the front too
+    const s05 = await load("bagrut-2005-q5"), d = s05.parts![0].views!.persp.dir, l = len(d);
+    expect(Math.abs(d[1]) / l).toBeLessThan(0.12);
+    expect(d[2] / l).toBeGreaterThan(0.9);
   });
 
   it("the fixed picture holds every body, arrow and structure at every moment, on a phone and on a computer", async () => {
@@ -272,10 +277,14 @@ describe("3D camera: a fixed picture of the whole case (owner, 2026-12-13)", () 
           const f = followFit(fit, dir, aspect, 38, 0, 1.1)!;
           inPicture([...fit, ...moving], f, dir, aspect, `${id} part ${p} aspect ${aspect.toFixed(2)}`);
         }
-        // a level, front-facing camera: it looks almost straight at the side of the case, never from far above
+        // a level, front-facing camera: it looks almost straight at the side of the case, never from far above;
+        // an orbit (it lies in a plane) is seen from above
         const d = sc.views.persp.dir, l = len(d);
-        expect(Math.abs(d[1]) / l, `${id}: level`).toBeLessThan(0.12);
-        expect(d[2] / l, `${id}: from the front`).toBeGreaterThan(0.9);
+        if (sc.world === "space") expect(d[1] / l, `${id}: from above`).toBeGreaterThan(0.9);
+        else {
+          expect(Math.abs(d[1]) / l, `${id}: level`).toBeLessThan(0.12);
+          expect(d[2] / l, `${id}: from the front`).toBeGreaterThan(0.9);
+        }
       }
     }
   });
@@ -315,12 +324,12 @@ describe("3D camera: a fixed picture of the whole case (owner, 2026-12-13)", () 
 });
 
 describe("3D owner's fixes (2026-12-13)", () => {
-  it("1999: ב2 paints the string red and pops up T = ?; ג plays on after B turns back; ד keeps only the motion", async () => {
+  it("1999: ב2 paints the string red with a steady T = ?; ג plays on after B turns back; ד keeps only the motion", async () => {
     const sc = await load("bagrut-1999-q2"), m = sc.base.formula();
     const f = sc.frame(m, 3, 2);
     expect((byId(f, "strA") as { tone: string }).tone).toBe("force");
     const badge = byId(f, "askT") as Extract<Item, { kind: "label" }>;
-    expect(badge.label).toMatchObject({ tex: "T = ?", tone: "ask", pop: true });
+    expect(badge.label).toEqual({ tex: "T = ?", tone: "ask" }); // steady: no animation of its own
     expect((byId(sc.frame(m, 3, 3), "strA") as { tone: string }).tone).toBe("soft");
     // ג: the window ends 2.2 s after B stops; at the end B moves up, faster and faster
     const [, end] = window(sc, m, 3);
@@ -331,10 +340,11 @@ describe("3D owner's fixes (2026-12-13)", () => {
     // ד: no weights and no tensions, only the motion (velocities and the acceleration)
     const d = sc.frame(m, 4.5, 4);
     for (const id of ["WA", "WB", "TA", "TB"]) expect(byId(d, id)).toBeUndefined();
-    // the system's positive direction is drawn once over the pulley (not beside each body), except in א as approved
-    expect(byId(sc.frame(m, 3, 1), "plusA")).toBeUndefined();
-    expect(byId(sc.frame(m, 3, 1), "plusArcTip")).toBeDefined();
-    expect(byId(sc.frame(m, 1, 0), "plusA")).toBeDefined();
+    // the system's positive direction is drawn once over the pulley (not beside each body), in every part, א too
+    for (const [t, p] of [[1, 0], [3, 1], [3, 2], [4.5, 3], [4.5, 4]]) {
+      expect(byId(sc.frame(m, t, p), "plusA")).toBeUndefined();
+      expect(byId(sc.frame(m, t, p), "plusArcTip")).toBeDefined();
+    }
     // the asked bodies have a ring: both crates in ב1 and ג, B in ד
     expect(byId(sc.frame(m, 3, 1), "haloA")).toBeDefined();
     expect(byId(sc.frame(m, 4.5, 4), "haloA")).toBeUndefined();
@@ -355,16 +365,20 @@ describe("3D owner's fixes (2026-12-13)", () => {
     expect((byId(sc.frame(m, 1, 1), "spring") as { tone: string }).tone).toBe("ask");
   });
 
-  it("final tweaks: names on the crates in ב1, a pulsing red string in ב2, big equal forces and a small V in 2005 ד", async () => {
+  it("final tweaks: names on the crates in every part, a blinking red string wherever T is asked, big equal forces and a small V in 2005 ד", async () => {
     const s99 = await load("bagrut-1999-q2"), m99 = s99.base.formula();
-    for (const id of ["A", "B"]) {
-      expect((byId(s99.frame(m99, 3, 1), id) as { label: object }).label).toMatchObject({ tex: id, onBody: true });
-      for (const p of [0, 2, 3, 4]) expect((byId(s99.frame(m99, 3, p), id) as { label: { onBody?: boolean } }).label.onBody).toBeUndefined();
+    for (const id of ["A", "B"]) for (const p of [0, 1, 2, 3, 4]) {
+      expect((byId(s99.frame(m99, 3, p), id) as { label: object }).label).toEqual({ tex: id, tone: "text", onBody: true });
+      // painted on the crate, not an HTML label beside it
+      expect(labelSpecs(s99.frame(m99, 3, p)).map((l) => l.id)).not.toContain(id);
     }
     for (const id of ["strA", "strB"]) {
-      expect(byId(s99.frame(m99, 3, 2), id)).toMatchObject({ tone: "force", pulse: true });
-      for (const p of [0, 1, 3, 4]) expect((byId(s99.frame(m99, 3, p), id) as { pulse?: boolean }).pulse).toBe(false);
+      for (const p of [0, 2]) expect(byId(s99.frame(m99, p === 0 ? 1 : 3, p), id)).toMatchObject({ tone: "force", pulse: true });
+      for (const p of [1, 3, 4]) expect((byId(s99.frame(m99, 3, p), id) as { pulse?: boolean }).pulse).toBe(false);
     }
+    // א asks T at rest: the same steady badge, and the arrows keep only their names
+    expect((byId(s99.frame(m99, 1, 0), "askT") as Extract<Item, { kind: "label" }>).label).toEqual({ tex: "T = ?", tone: "ask" });
+    expect((byId(s99.frame(m99, 1, 0), "TA") as Arrow).label).toMatchObject({ tex: "\\vec T" });
     const s05 = await load("bagrut-2005-q5"), m05 = s05.base.formula(), mod = await import("./scenes/bagrut-2005-q5");
     const eq = m05.events.eq;
     close(Math.abs(m05.state(eq).b.vy), Math.sqrt(960), 1e-6); // the speed the swap is built on
@@ -464,4 +478,42 @@ describe("3D helpers", () => {
     expect(p.t).toBe(b);
     expect(stops).toEqual(holds.map((h) => h.at));
 });
+});
+
+describe("3D retroactive audit: every global rule in every part of every pilot (owner, 2026-12-13)", () => {
+  it("every part marks what it asks about in the picture: an orange ring, a blinking string or an orange spring", async () => {
+    for (const id of Object.keys(SCENES3D)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (let p = 0; p < sc.base.parts.length; p++) {
+        const [a, b] = window(sc, m, p);
+        const marked = samples(a, b, 40).some((t) => sc.frame(m, t, p).some((it) =>
+          it.kind === "halo" || (it.kind === "line" && it.pulse) || (it.kind === "spring" && it.tone === "ask")));
+        expect(marked, `${id} part ${p}`).toBe(true);
+      }
+    }
+  });
+
+  it("the positive direction is drawn once: never a "+" beside each body", async () => {
+    for (const id of Object.keys(SCENES3D)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (let p = 0; p < sc.base.parts.length; p++) {
+        const [a, b] = window(sc, m, p);
+        for (const t of samples(a, b, 12)) {
+          const plus = [...sc.setting(m), ...sc.frame(m, t, p)].filter((it) => "label" in it && it.label && "tex" in it.label && it.label.tex === "+");
+          expect(plus.length, `${id} part ${p}`).toBeLessThanOrEqual(1);
+        }
+      }
+    }
+  });
+
+  it("an asked badge never animates (no pop), and the engine stays free of the browser", async () => {
+    for (const id of Object.keys(SCENES3D)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (let p = 0; p < sc.base.parts.length; p++) for (const it of sc.frame(m, window(sc, m, p)[1], p)) if ("label" in it && it.label) expect(Object.keys(it.label)).not.toContain("pop");
+    }
+    const engine = readFileSync(join(__dirname, "../animations/engine.ts"), "utf8");
+    // code only (comments may say "window" for a time window)
+    const code = engine.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+    expect(code).not.toMatch(/\b(window|document|requestAnimationFrame|localStorage|navigator)\b/);
+  });
 });

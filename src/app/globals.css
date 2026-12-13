@@ -129,6 +129,11 @@ header :focus-visible {
   --d-pill: rgb(255 255 255 / 0.9);
   --d-pill-edge: rgb(15 23 42 / 0.14);
   --d-halo: rgb(255 255 255 / 0.96);
+  /* a name painted on a wooden crate (a light plate, dark ink: the crate is the same in both themes), and the flash of
+     a blinking string (an asked tension) */
+  --d-stamp: #fbf6e9;
+  --d-stamp-ink: #1a1008;
+  --d-flash: #fff1b8;
 }
 [data-theme="dark"] .anim3d,
 .anim3d[data-theme="dark"] {
@@ -183,11 +188,6 @@ header :focus-visible {
 .a3-name .katex { font-size: 1.1em; font-weight: 700; }
 /* the asked unknown: the only colored pill on the picture */
 .a3-ask { font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--d-pill); border: 2px solid var(--d-ask); box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); filter: none; }
-/* a badge that pops up, larger, to mark the asked quantity on the part it belongs to (e.g. T = ? on the string) */
-.a3-pop { font-size: 19px; }
-.a3-pop > span { display: inline-block; animation: a3-pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
-@keyframes a3-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .a3-pop > span { animation: none; } }
 /* the ring around what the part asks about: orange, with a halo so it shows on any background */
 .a3-halo {
   position: absolute; left: 0; top: 0; border-radius: 999px;

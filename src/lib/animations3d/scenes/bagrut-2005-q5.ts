@@ -120,7 +120,8 @@ export const scene: Scene3D = {
     if (part === 0) {
       // the experiment: the test spring stretches one ruler mark for each equal weight; its force grows by equal steps
       const st = demoStretch(t), n = demoWeights(t), hook = demoTop - demoL - st;
-      items.push({ kind: "spring", id: "dSpring", from: P(demoX, demoTop), to: P(demoX, hook), coils: 10, radius: 0.22 * k, wire: 0.05 * k, tone: "body" });
+      // א asks what K means: the test spring itself is orange (as the jump's spring is in ב)
+      items.push({ kind: "spring", id: "dSpring", from: P(demoX, demoTop), to: P(demoX, hook), coils: 10, radius: 0.22 * k, wire: 0.05 * k, tone: "ask" });
       for (let i = 0; i < n; i++) items.push({ kind: "box", id: `dW${i}`, at: P(demoX, hook - 0.25 - i * 0.32), size: [0.9 * k, 0.26 * k, 0.9 * k], tone: "line", look: "steel" });
       if (st > 1e-6) items.push(exact(scene, "dFe", P(demoX + 0.75, hook), [0, K * st, 0], "force", "contact", "\\vec F_e"));
       // the ruler: one mark for every meter, starting at the spring's own end (no numbers)
@@ -135,6 +136,13 @@ export const scene: Scene3D = {
       items.push(ask("askL0", P(-6, (H + yT) / 2), "L_0 = ?", [-40, 0]));
     }
     if (part === 2 && low) items.push(asked("Fnet", P(0, y - 2.5), [0, Math.sign(Fe - mass * g) || 1, 0], 1.0, "\\Sigma\\vec F = ?"));
+    // ד: where it stops (the forces balance), the asked height from the ground, with no value
+    if (part === 3 && tj >= m.events.eq - 1e-9) {
+      items.push({ kind: "line", id: "hSpan", pts: [P(-6, 0), P(-6, y)], tone: "ask", dashed: true });
+      items.push(ask("askH", P(-6, y / 2), "h = ?", [-40, 0]));
+    }
+    // ה: the asked time of the way up, beside his path
+    if (part === 4) items.push(ask("askT", P(10, yEq), "t = ?", [40, 0]));
     if (part === 4) {
       // the center of the oscillation (the answer of ד, so it is marked only here, with no value)
       items.push({ kind: "line", id: "eqLine", pts: [P(-10, yEq), P(10, yEq)], tone: "line", dashed: true });
@@ -144,9 +152,10 @@ export const scene: Scene3D = {
   },
   parts: [
     {
+      // its own fixed picture of the experiment, level and from the front like every part (owner, 2026-12-13)
       to: () => 3.6, pace: 1.4, follow: false, views: {
         flat: { target: P(demoX - 1.2, 4.6), dir: [0, 0, 1], span: [9 * k, 9.5 * k] },
-        persp: { target: P(demoX - 1.2, 4.4), dir: [0.7, 0.3, 1], span: [9 * k, 9.5 * k] },
+        persp: { target: P(demoX - 1.2, 4.4), dir: [0.3, 0.06, 1], span: [9 * k, 9.5 * k] },
       },
       caption: "K אומר כמה קשה למתוח את הקפיץ. בניסוי שלידכם תולים על קפיץ משקולות זהות, אחת אחרי השנייה. תסתכלו כמה הוא מתארך עם כל משקולת, ומה קורה לכוח שלו. מה המספר 100 N/m מספר לנו?",
       panel: panel(false, [{ heb: "מה המשמעות של הנתון", tex: "K = 100\\,\\text{N/m}\\;?" }], [{ heb: "בניסוי: כל המשקולות זהות, וכל שנת על הסרגל היא מטר אחד." }]),

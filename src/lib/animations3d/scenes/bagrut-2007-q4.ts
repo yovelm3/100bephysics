@@ -1,7 +1,7 @@
 import { hA, loop, r, riseToG, spec as base, start, xA } from "../../animations/q/bagrut-2007-q4";
 import type { Model } from "../../animations/engine";
 import type { Item, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, at2, compact, exact, partFrom, tex, trail } from "./_kit";
+import { ask, asked, at2, compact, exact, halo, partFrom, tex, trail } from "./_kit";
 
 /**
  * 2007 q4 in 3D, in a physics lab: a frictionless track; a 0.2 kg body released at A, 1.2 m above C, enters a loop of
@@ -141,6 +141,9 @@ export const scene: Scene3D = {
       { kind: "sphere", id: "body", at: c, r: rb * k, tone: "body", look: "ball", label: tex("m", "text") },
       trail("trail", m, key, from, Math.min(t, tEnd), (x, y) => P(x, y, 0.07)),
       b.v > 0.05 && exact(scene, "V", c, [b.v * b.tx, b.v * b.ty, 0], "vel", "vel", "\\vec V"),
+      // what the part asks about (owner, 2026-12-13: an orange ring in every part): the body at E (א), the body all the
+      // way (ב, ג), the point where the body presses on the track at F (ד), the top point E (ה)
+      ((part === 0 && t >= ev("E") - 1e-9) || part === 1 || part === 2) && halo("haloBody", c, rb * k * 1.25),
     ]);
     // inside the loop: unit vector from the body to the loop's center (0, r)
     const ux = -b.x, uy = r - b.y, ul = Math.hypot(ux, uy) || 1;
@@ -153,7 +156,8 @@ export const scene: Scene3D = {
     if (part === 1 && b.v > 0.05) {
       // N is always across the motion: the right-angle mark between N and V
       const n: V3 = [b.nx, b.ny, 0], tt: V3 = [b.tx, b.ty, 0], q = 0.045;
-      items.push(asked("N", c, inLoop ? toCenter : n, 1.1, "\\vec N", "contact"));
+      // the force the part asks about (its role): orange, with the question mark
+      items.push(asked("N", c, inLoop ? toCenter : n, 1.1, "\\vec N\\;?", "ask"));
       items.push({ kind: "line", id: "square", pts: [P(c[0] / k + q * n[0], c[1] / k + q * n[1], 0.02), P(c[0] / k + q * (n[0] + tt[0]), c[1] / k + q * (n[1] + tt[1]), 0.02), P(c[0] / k + q * tt[0], c[1] / k + q * tt[1], 0.02)], tone: "text", width: 1 });
     }
     if (part === 2) {
@@ -171,6 +175,7 @@ export const scene: Scene3D = {
       items.push(asked("N", c, toCenter, 0.8, "\\vec N", "contact"));
       // the force of the body on the track, at the touching point: away from the center (Newton's third law)
       items.push(asked("Nt", P(b.x, b.y, 0), [-toCenter[0], -toCenter[1], 0], 1.1, "\\vec N' = ?"));
+      items.push(halo("haloF", P(b.x, b.y, 0), rb * k * 1.25));
     }
     if (part === 4 && tau > 0) {
       // the two options: the same see-through copy, the same trail, the same kind of label
@@ -189,6 +194,7 @@ export const scene: Scene3D = {
         items.push({ kind: "label", id: "opt2L", at: P(o.leave[0], o.leave[1], 0.09), label: { heb: "אפשרות ב: עוזב את המסילה", tone: "text" }, offsetPx: [0, -26] });
       }
       items.push(ask("askE", P(0, 2 * r), "E\\;?", [20, -18]));
+      items.push(halo("haloE", P(0, 2 * r, 0.13), rb * k * 1.25));
     }
     return items;
   },

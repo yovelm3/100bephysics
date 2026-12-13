@@ -63,6 +63,8 @@ export const scene: Scene3D = {
       part !== 3 && part !== 5 && Math.abs(a.vy) > 1e-6 && exact(scene, "VA", P(a.x + 5, a.y), [0, a.vy, 0], "vel", "vel", "\\vec V_A"),
       part !== 3 && part !== 5 && Math.abs(b.vy) > 1e-6 && exact(scene, "VB", P(b.x - 5, b.y), [0, b.vy, 0], "vel", "vel", "\\vec V_B"),
     ]);
+    // ב and ג ask about the two velocity arrows: one steady badge between the balls
+    if (part === 1 || part === 2) items.push(ask("askV", P((a.x + b.x) / 2, (a.y + b.y) / 2), part === 1 ? "\\vec V_A = \\vec V_B\\;?" : "|\\vec V_A| = |\\vec V_B|\\;?", [0, 0]));
     if (part === 0 && t >= m.events.pass - 1e-9) {
       // the asked height: from the ground to where they pass
       items.push({ kind: "line", id: "hSpan", pts: [P(-12, 0), P(-12, a.y)], tone: "ask", dashed: true });

@@ -170,13 +170,16 @@ export function followPoints(items: Item[]): V3[] {
 
 /**
  * The points the fixed picture holds: the moving bodies and arrows (as above) and the structures of the setting
- * (buildings, beams, towers, tracks, pulleys). The ground, the planet and the labels are not held.
+ * (buildings, beams, towers, tracks, pulleys, an orbit and its planet). The ground and the labels are not held.
  */
 export function structurePoints(items: Item[]): V3[] {
   const out = followPoints(items);
   for (const it of items) {
     if (it.kind === "tower") for (const s of [-1, 1]) out.push([it.at[0] + (s * it.w) / 2, it.at[1], it.at[2]], [it.at[0] + (s * it.w) / 2, it.at[1] + it.top, it.at[2]]);
     else if (it.kind === "track") out.push(...it.pts);
+    // an orbit (a ring) and the planet: their edge all around, in their plane
+    else if (it.kind === "ring") for (let i = 0; i < 16; i++) { const u = (i / 16) * 2 * Math.PI, c = Math.cos(u) * it.r, s = Math.sin(u) * it.r; out.push(it.normal === "y" ? [it.center[0] + c, it.center[1], it.center[2] + s] : it.normal === "x" ? [it.center[0], it.center[1] + c, it.center[2] + s] : [it.center[0] + c, it.center[1] + s, it.center[2]]); }
+    else if (it.kind === "planet") for (const p of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) out.push([p[0] * it.r, p[1] * it.r, p[2] * it.r]);
   }
   return out;
 }
