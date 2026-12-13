@@ -58,7 +58,7 @@ The current work is a **3D animation pilot on 5 questions**: 2009 q1, 1999 q2, 2
   - The standalone 3D player has only a short paragraph there.
   - The owner confirmed that the file they hold matches this contract, so there is no new spec file.
 
-## Step 4: the owner's final pilot fixes (current round, NOT committed, NOT pushed)
+## Step 4: the owner's final pilot fixes (current round: committed and pushed as `bbb417a`, work in progress)
 
 The owner asked for 6 global rules, which also apply to the remaining 193 questions, plus fixes to each question. All of the code below is written and is in the working tree.
 
@@ -135,7 +135,7 @@ The owner asked for 6 global rules, which also apply to the remaining 193 questi
   - The phone (375 px) screenshots were partly captured, and the run was interrupted by the user.
   - None of the screenshots include the button-strip fix yet.
 - **Full test suite and build:** `npm test` (all files) and `npm run build` were not run after these changes.
-- **Commit and push:** not done. All changes are uncommitted on `claude/3d-animations-pilot`.
+- **Commit and push:** done as a work-in-progress commit `bbb417a` on `claude/3d-animations-pilot` (typecheck and the 3D test suite passed before it). The full test suite, the build and the visual check were not run before that commit.
 
 ### Open points and judgment calls the owner should know about
 
@@ -151,5 +151,5 @@ The owner asked for 6 global rules, which also apply to the remaining 193 questi
 
 1. Re-capture and review screenshots in all three modes: desktop light, dark, and phone at 375 px.
 2. Run `npm test` and `npm run build`.
-3. Commit and push to `claude/3d-animations-pilot` only. No merge to `main`.
+3. Commit and push the results of steps 1 and 2 to `claude/3d-animations-pilot` only. No merge to `main`.
 4. Owner review. After approval, continue with the other 193 questions in batches of about 10, in topic order.
