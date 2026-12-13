@@ -78,10 +78,12 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "pulley", id: "pulley", at: P(0, yPulley), r, angle: (A.y - H) / r },
       // the string leaves the pulley's rim straight down on both sides
-      { kind: "line", id: "strA", pts: [P(xA, yPulley), P(xA, topA)], tone: rope, width: 2 },
-      { kind: "line", id: "strB", pts: [P(xB, yPulley), P(xB, topB)], tone: rope, width: 2 },
-      { kind: "box", id: "A", at: P(xA, cA), size: [0.66, hA, 0.66], tone: "body", look: "crate", label: tex("A\\,(m_1)", "text") },
-      { kind: "box", id: "B", at: P(xB, cB), size: [wB, hB, wB], tone: "b2", look: "crate", label: tex("B\\,(m_2)", "text") },
+      // and it pulses (glows and swells about once a second), so the question's focus on the tension is seen at once
+      { kind: "line", id: "strA", pts: [P(xA, yPulley), P(xA, topA)], tone: rope, width: 2, pulse: part === 2 },
+      { kind: "line", id: "strB", pts: [P(xB, yPulley), P(xB, topB)], tone: rope, width: 2, pulse: part === 2 },
+      // ב1: the names are written on the crates' front faces (owner, 2026-12-13); the masses are in the side panel
+      { kind: "box", id: "A", at: P(xA, cA), size: [0.66, hA, 0.66], tone: "body", look: "crate", label: part === 1 ? { tex: "A", tone: "text", onBody: true } : tex("A\\,(m_1)", "text") },
+      { kind: "box", id: "B", at: P(xB, cB), size: [wB, hB, wB], tone: "b2", look: "crate", label: part === 1 ? { tex: "B", tone: "text", onBody: true } : tex("B\\,(m_2)", "text") },
       // א (approved as it is) keeps a "+" beside each body; the other parts draw the system's direction once, over the pulley
       part === 0 && { kind: "arrow", id: "plusA", from: P(xA + 0.95, cA - 0.25), vec: [0, 0.5, 0], tone: "text", label: tex("+", "text") },
       part === 0 && { kind: "arrow", id: "plusB", from: P(xB - 0.95, cB + 0.25), vec: [0, -0.5, 0], tone: "text", label: tex("+", "text") },

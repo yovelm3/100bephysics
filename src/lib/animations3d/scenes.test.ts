@@ -5,7 +5,7 @@ import { verifySpec, type Model } from "../animations/engine";
 import { followFit, followPoints, helixPoints, layoutLabels, len, slackFor, startPlayback, stepPlayback, sub, windowHolds } from "./math";
 import katex from "katex";
 import { SCENES3D } from "./scenes";
-import { fitPoints, isVector, partCamera, partHolds, partPace, partWindow } from "./scenes/_kit";
+import { fitPoints, isVector, partCamera, partHolds, partPace, partScale, partWindow } from "./scenes/_kit";
 import type { Item, Row3, Scene3D, V3 } from "./types";
 
 type Arrow = Extract<Item, { kind: "arrow" }>;
@@ -58,7 +58,7 @@ describe("3D scenes: built on the verified 2D model, same parts, exact arrows, n
             if (ar.per) {
               // in proportion: length = scale × physical size, exactly
               expect(ar.mag).toBeGreaterThan(0);
-              close(len(ar.vec), (sc.scale[ar.per] ?? NaN) * ar.mag!, 1e-9);
+              close(len(ar.vec), (partScale(sc, p)[ar.per] ?? NaN) * ar.mag!, 1e-9);
             } else {
               // an asked quantity (or a marker): fixed length, never a size in proportion
               expect(ar.mag).toBeUndefined();
@@ -353,6 +353,31 @@ describe("3D owner's fixes (2026-12-13)", () => {
     close(len((byId(f, "W") as Arrow).vec), len((byId(f, "Fe") as Arrow).vec), 1e-9); // equal arrows
     expect(byId(f, "haloJ")).toBeDefined();
     expect((byId(sc.frame(m, 1, 1), "spring") as { tone: string }).tone).toBe("ask");
+  });
+
+  it("final tweaks: names on the crates in ב1, a pulsing red string in ב2, big equal forces and a small V in 2005 ד", async () => {
+    const s99 = await load("bagrut-1999-q2"), m99 = s99.base.formula();
+    for (const id of ["A", "B"]) {
+      expect((byId(s99.frame(m99, 3, 1), id) as { label: object }).label).toMatchObject({ tex: id, onBody: true });
+      for (const p of [0, 2, 3, 4]) expect((byId(s99.frame(m99, 3, p), id) as { label: { onBody?: boolean } }).label.onBody).toBeUndefined();
+    }
+    for (const id of ["strA", "strB"]) {
+      expect(byId(s99.frame(m99, 3, 2), id)).toMatchObject({ tone: "force", pulse: true });
+      for (const p of [0, 1, 3, 4]) expect((byId(s99.frame(m99, 3, p), id) as { pulse?: boolean }).pulse).toBe(false);
+    }
+    const s05 = await load("bagrut-2005-q5"), m05 = s05.base.formula(), mod = await import("./scenes/bagrut-2005-q5");
+    const eq = m05.events.eq;
+    close(Math.abs(m05.state(eq).b.vy), Math.sqrt(960), 1e-6); // the speed the swap is built on
+    const d = s05.frame(m05, eq, 3), c = s05.frame(m05, eq, 2);
+    const L = (f: Item[], id: string) => len((byId(f, id) as Arrow).vec);
+    close(L(d, "W"), L(d, "Fe"), 1e-9); // equal
+    close(L(d, "W"), L(c, "V"), 1e-9); // the forces as long as V is elsewhere
+    close(L(d, "V"), L(c, "W"), 1e-9); // V as short as the forces are elsewhere
+    expect(L(d, "W")).toBeGreaterThan(3 * L(d, "V"));
+    expect(partScale(s05, 3)).toEqual(mod.SCALE_D);
+    for (const p of [1, 2, 4]) expect(partScale(s05, p)).toEqual(s05.scale);
+    // after the balance point ד draws no arrows (its window ends there; the fixed picture is the same as in ב, ג, ה)
+    expect(arrows(s05.frame(m05, m05.events.low, 3))).toEqual([]);
   });
 
   it("the arrows button hides every force, velocity and acceleration, and keeps axes and marks", async () => {

@@ -193,7 +193,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       let l = labels.get(s.id);
       if (!l || l.key !== key) {
         const div = l?.el ?? document.createElement("div");
-        div.className = `a3-label${(s.tex ?? s.heb ?? "").includes("?") && s.tone === "ask" ? " a3-ask" : ""}${s.body !== undefined ? " a3-name" : ""}${s.pop ? " a3-pop" : ""}`;
+        div.className = `a3-label${(s.tex ?? s.heb ?? "").includes("?") && s.tone === "ask" ? " a3-ask" : ""}${s.body !== undefined || s.pin ? " a3-name" : ""}${s.pop ? " a3-pop" : ""}`;
         // the tone, a little toward the text color, so colored text on its pill stays readable (WCAG AA)
         div.style.color = `color-mix(in srgb, var(${TONE_VARS[s.tone][0]}, ${TONE_VARS[s.tone][1]}) 74%, var(--d-label))`;
         if (s.tex !== undefined) div.innerHTML = `<span dir="ltr">${katex.renderToString(s.tex, { throwOnError: false })}</span>`;
@@ -244,13 +244,15 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
 
     const placeLabels = (all: Item[]) => {
       const specs = labelSpecs(all);
-      const boxes: LabelBox[] = [], seen = new Set<string>();
+      const boxes: LabelBox[] = [], seen = new Set<string>(), pinned: { x: number; y: number; r: number }[] = [];
       for (const s of specs) {
         const l = labelEl(s); seen.add(s.id);
         if (!l.w) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
         const a = toScreen(new THREE.Vector3(...s.anchor));
         l.el.style.visibility = a.behind ? "hidden" : "visible";
         if (a.behind) continue;
+        // a name written on the body: exactly at its anchor (the middle of the front face); the others keep off it
+        if (s.pin) { l.el.style.transform = `translate(${Math.round(a.x - l.w / 2)}px, ${Math.round(a.y - l.h / 2)}px)`; pinned.push({ x: a.x, y: a.y, r: Math.max(l.w, l.h) / 2 }); continue; }
         let dir: [number, number] = [0.7, -0.7], gap = 6;
         if (s.dir) { const b = toScreen(new THREE.Vector3(...s.anchor).add(new THREE.Vector3(...s.dir).normalize().multiplyScalar(unit * 2))); dir = [b.x - a.x, b.y - a.y]; if (Math.hypot(...dir) < 1e-3) dir = [0.7, -0.7]; }
         else if (s.body !== undefined) { const e = toScreen(new THREE.Vector3(...s.anchor).add(camera.up.clone().multiplyScalar(s.body))); gap = Math.hypot(e.x - a.x, e.y - a.y) + 4; }
@@ -272,6 +274,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
         const n = Math.min(10, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 14));
         for (let i = 0; i <= n; i++) obstacles.push({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n, r: 5, owner: it.id });
       }
+      obstacles.push(...pinned);
       const pos = layoutLabels(boxes, obstacles, { w, h });
       for (const b of boxes) { const l = labels.get(b.id)!, [x, y] = pos[b.id]; l.el.style.transform = `translate(${Math.round(x - b.w / 2)}px, ${Math.round(y - b.h / 2)}px)`; }
       for (const [id, l] of labels) if (!seen.has(id)) { l.el.remove(); labels.delete(id); }
@@ -285,6 +288,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     renderer.domElement.addEventListener("pointerdown", onPointer);
     renderer.domElement.addEventListener("touchstart", onTouch, { passive: true });
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, visible = true, lastItems: Item[] | null = null, last = 0;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
@@ -314,6 +318,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       controls.enabled = !tween;
       controls.update();
       if (itemsRef.current !== lastItems) { lastItems = itemsRef.current; graph.sync([...setting, ...lastItems].filter((i) => i.kind !== "halo")); }
+      graph.tick(now, reduceMotion);
       if (stars) { stars.position.copy(camera.position); stars.scale.setScalar(camera.far * 0.9); }
       renderer.render(world, camera);
       placeLabels([...setting, ...(lastItems ?? [])]);

@@ -83,6 +83,8 @@ export const isVector = (it: Item) => it.kind === "arrow" && (it.per !== undefin
 
 /** An orange ring around what this part asks about (a body, or a point of it), `r` in world units. */
 export const halo = (id: string, at: V3, r: number): Item => ({ kind: "halo", id, at, r });
+/** The scales of a part's arrows in proportion: its own (`Part3.scale`), else the scene's. */
+export const partScale = (sc: Scene3D, part: number): Scene3D["scale"] => sc.parts?.[part]?.scale ?? sc.scale;
 export const partPace = (sc: Scene3D, part: number) => sc.parts?.[part]?.pace ?? sc.base.parts[part].pace;
 
 /** A body's name, written large on the body itself (m₁, A, …). */

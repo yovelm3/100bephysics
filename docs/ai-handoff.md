@@ -153,3 +153,47 @@ The owner asked for 6 global rules, which also apply to the remaining 193 questi
 2. Run `npm test` and `npm run build`.
 3. Commit and push the results of steps 1 and 2 to `claude/3d-animations-pilot` only. No merge to `main`.
 4. Owner review. After approval, continue with the other 193 questions in batches of about 10, in topic order.
+
+---
+
+## Step 5: the owner's last 3 tweaks, and pilot approval (2026-12-13)
+
+The owner reviewed all 5 pilot scenes and approved everything except 3 targeted tweaks. The owner also approved the judgment calls from step 4:
+- "Sub-question e" in 1999 means the last part, ד.
+- The halo labels and the arrows button apply to all scenes.
+- The 2005 jumper is 3.3 m tall, with an orange ring around him.
+
+**What was done (only these 3 changes; every other part is untouched):**
+1. **1999 ב1: names on the crates.**
+   - A new label flag, `onBody: true`, on a `box` label.
+   - The label is pinned to the center of the box's front face. It is never moved by the layout, and other labels keep clear of it.
+   - The text is `A` and `B`. The masses stay in the side panel.
+2. **1999 ב2: pulsing red rope.**
+   - A new line flag, `pulse: true`.
+   - The rope gets its own glowing material. `SceneGraph.tick()` animates its glow and thickness every frame, at about 1 Hz, also while the animation is paused.
+   - With reduced motion, the rope stays bright without moving.
+   - The rope pulses together with the "T = ?" badge.
+3. **2005 ד: arrow scales swapped.**
+   - A new per-part option, `Part3.scale`, read through `partScale()`. The arrows are still drawn exactly in proportion.
+   - In part ד, the two forces are drawn at the length the velocity arrow had at the balance point: 600 N maps to about 6.2 m, and the two forces stay exactly equal.
+   - The velocity is drawn at the length the forces had: about 1.85 m. The speed it is built on is the exact speed at the balance point, √960 m/s.
+   - Part ד draws no arrows after its window ends, so its fixed picture matches parts ב, ג and ה.
+
+**CLAUDE.md** now has these 3 rules as reusable patterns for the coming batches, and records that the pilot is approved.
+
+**Verification:**
+- New unit test for the 3 tweaks. 3D suite: 24/24. `npm test`: **1226/1226**.
+- `npm run build`: **passed**.
+- Screenshots in light and dark mode of 1999 ב1, 1999 ב2 and 2005 ד:
+  - The names sit on the crates.
+  - The rope pulses. Measured across 6 frames, 170 ms apart: the bright-red pixel count goes between 216 and 524.
+  - In 2005 ד, the force arrows are clearly longer than the velocity arrow.
+
+**Honest notes:**
+- **2005 ד in the full-tower picture:** the force arrows are about 6 m long in a frame about 85 m tall. They clearly dominate the velocity arrow, but on screen they are still modest, about 25 px on a desktop. This follows the owner's instruction ("the current length of the velocity arrow"). Making them larger still would need a new decision from the owner.
+- **The full 3-mode screenshot pass from step 4 was stopped,** because the owner reviewed the scenes directly and sent these tweaks. Phone (375 px) screenshots were not taken for these 3 tweaks; the owner asked for light and dark only.
+
+## Next
+
+Batch 1 of the remaining 193 questions: about 10 questions from kinematics, in topic order, under all the rules in `CLAUDE.md`. Work stays on the branch. Nothing is merged to `main` without the owner's approval.
+

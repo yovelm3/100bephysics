@@ -66,6 +66,8 @@ export class SceneGraph {
   /** Textured materials (crates, steel, station): not recolored by the theme. */
   private extra = new Map<string, THREE.Material>();
   private floorMat: THREE.MeshStandardMaterial | null = null;
+  /** Strings that pulse (an asked tension): glow and thickness change smoothly with time. */
+  private pulsing = new Set<THREE.Mesh>();
   /** `floor`: a real surface for the ground (grass or parquet), with `k` world units per meter to size its tiles. */
   constructor(private palette: Palette, private unit: number, private envMap: THREE.Texture | null = null, private floor: { surface: Surface; k: number } | null = null) {}
 
@@ -114,9 +116,26 @@ export class SceneGraph {
     for (const id of [...this.nodes.keys()]) if (!seen.has(id)) this.drop(id);
   }
 
+  /**
+   * Called every frame: the pulsing strings glow and swell smoothly (about once a second), also while the animation is
+   * paused. With reduced motion they stay bright and thick, without moving.
+   */
+  tick(now: number, still = false) {
+    const s = still ? 1 : 0.5 + 0.5 * Math.sin((now / 1000) * 2 * Math.PI * 0.95);
+    for (const m of this.pulsing) {
+      const mat = m.material as THREE.MeshStandardMaterial, c = this.palette[m.userData.pulse as Tone3];
+      mat.color.copy(c); mat.emissive.copy(c);
+      mat.emissiveIntensity = 0.15 + 0.85 * s;
+      mat.opacity = 1;
+      const w = 1.9 + 1.1 * s;
+      m.scale.x = w; m.scale.z = w;
+    }
+  }
+
   private drop(id: string) {
     const n = this.nodes.get(id);
     if (!n) return;
+    if (n.obj instanceof THREE.Mesh && this.pulsing.has(n.obj)) { this.pulsing.delete(n.obj); (n.obj.material as THREE.Material).dispose(); }
     this.root.remove(n.obj);
     const actor = n.obj.userData.actor as CharacterActor | undefined;
     if (actor) actor.dispose();
@@ -162,7 +181,17 @@ export class SceneGraph {
         return m;
       }
       case "line": {
-        if ((it.width ?? 1) >= 2 && it.pts.length === 2) return new THREE.Mesh(new THREE.CylinderGeometry(u * 0.12, u * 0.12, 1, 8).translate(0, 0.5, 0), this.mat(it.tone));
+        if ((it.width ?? 1) >= 2 && it.pts.length === 2) {
+          if (it.pulse) {
+            // its own glowing material, animated in tick(); a little thicker than a plain string
+            const c = this.palette[it.tone].clone();
+            const m = new THREE.Mesh(new THREE.CylinderGeometry(u * 0.12, u * 0.12, 1, 10).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.6, roughness: 0.4 }));
+            m.userData.pulse = it.tone;
+            this.pulsing.add(m);
+            return m;
+          }
+          return new THREE.Mesh(new THREE.CylinderGeometry(u * 0.12, u * 0.12, 1, 8).translate(0, 0.5, 0), this.mat(it.tone));
+        }
         const l = new THREE.Line(new THREE.BufferGeometry(), this.mat(it.tone, it.dashed ? "dash" : "line"));
         return l;
       }
@@ -353,7 +382,8 @@ export class SceneGraph {
       case "line": {
         if (o instanceof THREE.Mesh) {
           const a = v3(it.pts[0]), b = v3(it.pts[1]), d = b.clone().sub(a);
-          o.position.copy(a); o.scale.set(1, Math.max(d.length(), 1e-6), 1);
+          o.position.copy(a); o.scale.y = Math.max(d.length(), 1e-6);
+          if (!this.pulsing.has(o)) { o.scale.x = 1; o.scale.z = 1; }
           o.quaternion.setFromUnitVectors(Y, d.normalize());
           break;
         }
@@ -585,7 +615,7 @@ export class SceneGraph {
 }
 
 /** Where each label sits: its anchor in the world, the direction it prefers (world), or a pixel offset. */
-export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3]; pop?: boolean };
+export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3]; pop?: boolean; pin?: boolean };
 
 export function labelSpecs(items: Item[]): LabelSpec[] {
   const out: LabelSpec[] = [];
@@ -598,6 +628,8 @@ export function labelSpecs(items: Item[]): LabelSpec[] {
     if (it.kind === "arrow") { if (Math.hypot(...it.vec) > 1e-9) out.push({ ...base, anchor: [it.from[0] + it.vec[0], it.from[1] + it.vec[1], it.from[2] + it.vec[2]], dir: it.vec }); }
     else if (it.kind === "label") out.push({ ...base, anchor: it.at, offsetPx: it.offsetPx ?? [0, 0] });
     else if (it.kind === "sphere") out.push({ ...base, anchor: it.at, body: it.r });
+    // a name on the body: centered on the middle of the box's front face, never moved off it
+    else if (it.kind === "box" && L.onBody) out.push({ ...base, anchor: [it.at[0], it.at[1], it.at[2] + it.size[2] / 2], pin: true });
     else if (it.kind === "box") out.push({ ...base, anchor: it.at, body: Math.max(it.size[0], it.size[1]) / 2 });
   }
   return out;

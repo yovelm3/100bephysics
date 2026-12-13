@@ -1,7 +1,7 @@
 import { spec as base, yEq, yT } from "../../animations/q/bagrut-2005-q5";
 import { slackFor } from "../math";
 import { ACTOR_WAIST, type Item, type Panel3, type Row3, type Scene3D, type V3 } from "../types";
-import { ask, asked, at2, compact, exact, halo, heb, partFrom, tex, trail } from "./_kit";
+import { ask, asked, at2, compact, exact, halo, heb, partFrom, partScale, tex, trail } from "./_kit";
 
 /**
  * 2005 q5 in 3D: a bungee jump from a platform 77 m above the ground; 60 kg, K = 100 N/m, a spring 45 m long.
@@ -33,6 +33,14 @@ const feetOff = (lean: number): [number, number] => [
 export const DECK_TOP = H + feetOff(lean0)[1];
 export const DECK_EDGE = feetOff(lean0)[0] + 0.05;
 const deckT = 1.2, anchorZ = -0.9;
+/** His speed at the point where the forces balance (energy: 30² + 2·g·6 − K·6²/m = 960 m²/s²). */
+const V_EQ = Math.sqrt(960);
+/**
+ * ד is about the two equal forces (owner, 2026-12-13): their arrows are drawn as long as the velocity arrow is in the
+ * other parts at that moment, and the velocity as short as the forces are there (the two scales swapped, still exact).
+ */
+const SCALE = { force: 0.000385, vel: 0.025 };
+export const SCALE_D = { force: (SCALE.vel * V_EQ) / (mass * g), vel: (SCALE.force * mass * g) / V_EQ };
 /** He leans out at the start and is upright after the first few centimeters of the fall (his feet leave the edge). */
 const leanAt = (drop: number) => lean0 * Math.max(0, 1 - drop / 0.12);
 
@@ -59,7 +67,7 @@ export const scene: Scene3D = {
   k,
   // 1 N → 0.000385 units (600 N ≈ 1.85 m, so the weight stays above the ground at the lowest point; 3000 N ≈ 9.2 m);
   // 1 m/s → 0.025 units (30 m/s ≈ 6 m)
-  scale: { force: 0.000385, vel: 0.025 },
+  scale: SCALE,
   // one fixed picture for ב to ה: the whole tower and the whole jump, from the deck down to the lowest point
   fitWindow: (m) => [0, m.events.low],
   unframed: ["dPost", "dArm"],
@@ -85,6 +93,8 @@ export const scene: Scene3D = {
     // in part א the jump has not started: he stands on the edge while the experiment runs
     const tj = part === 0 ? 0 : t;
     const s = m.state(tj).b, y = s.y, from = partFrom(scene, m, part);
+    // this part's arrow scales; ד's window ends where the forces balance, and its arrows are not drawn after it
+    const sc = { scale: partScale(scene, part) }, shown = part !== 3 || tj <= m.events.eq + 1e-9;
     const taut = tj >= m.events.taut - 1e-9;
     const drop = H - y;
     // a loose spring (before it is taut) sags so that its bent center line stays exactly 45 m long
@@ -98,14 +108,14 @@ export const scene: Scene3D = {
       part !== 0 && trail("trail", m, "b", from, t, (x, yy) => P(x + 6, yy)),
       // ג to ה ask about Yitzhak himself (the net force on him, where it is zero, his time up): a ring around him
       part >= 2 && halo("haloJ", P(0, y), person * k * 0.62),
-      part !== 0 && Math.abs(s.vy) > 0.3 && exact(scene, "V", P(4.5, y), [0, s.vy, 0], "vel", "vel", "\\vec V"),
+      part !== 0 && shown && Math.abs(s.vy) > 0.3 && exact(sc, "V", P(4.5, y), [0, s.vy, 0], "vel", "vel", "\\vec V"),
     ]);
     // forces on Yitzhak, from his waist: the weight always; the spring's force K·(yT − y) from the moment it is taut
     const Fe = taut ? K * (yT - y) : 0;
-    if (part >= 1) {
+    if (part >= 1 && shown) {
       // side by side (both can point down, near the top), so they never cover each other
-      items.push(exact(scene, "W", P(-1.6, y), [0, -mass * g, 0], "force", "weight", "m\\vec g"));
-      if (Math.abs(Fe) > 1) items.push(exact(scene, "Fe", P(1.6, y), [0, Fe, 0], "force", "contact", "\\vec F_e"));
+      items.push(exact(sc, "W", P(-1.6, y), [0, -mass * g, 0], "force", "weight", "m\\vec g"));
+      if (Math.abs(Fe) > 1) items.push(exact(sc, "Fe", P(1.6, y), [0, Fe, 0], "force", "contact", "\\vec F_e"));
     }
     if (part === 0) {
       // the experiment: the test spring stretches one ruler mark for each equal weight; its force grows by equal steps
@@ -153,6 +163,7 @@ export const scene: Scene3D = {
       continuous: true,
       // the owner: it stops at the point where the weight and the spring's force are equal (equal arrows)
       to: (m) => m.events.eq,
+      scale: SCALE_D,
       caption: "בדרך למטה הקפיץ מושך חזק יותר ויותר. עקבו אחרי שני החצים: ההנפשה נעצרת בדיוק כשהם באותו אורך ומאזנים זה את זה. באיזה גובה זה קורה?",
       panel: panel(true, [{ heb: "הגובה שבו הכוח השקול אפס:", tex: "h = ?" }]),
     },

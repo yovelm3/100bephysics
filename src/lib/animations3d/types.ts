@@ -22,7 +22,8 @@ export type Tone3 = "body" | "b2" | "ask" | "data" | "force" | "weight" | "conta
  * A label is math (KaTeX, always left to right) or Hebrew (right to left), never both in one string. A Hebrew label may
  * end with a separate piece of math (`texAfter`), drawn after the words in its own left-to-right span.
  */
-export type Label3 = { tex: string; tone?: Tone3; pop?: boolean } | { heb: string; texAfter?: string; tone?: Tone3; pop?: boolean };
+/** `onBody`: a body's name written on the body itself (the front face of a box), not beside it. */
+export type Label3 = { tex: string; tone?: Tone3; pop?: boolean; onBody?: boolean } | { heb: string; texAfter?: string; tone?: Tone3; pop?: boolean; onBody?: boolean };
 
 export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
@@ -35,8 +36,11 @@ export type Item =
    * toward `side` when given (e.g. down, so a loose spring sags).
    */
   | { kind: "spring"; id: string; from: V3; to: V3; coils: number; radius: number; wire: number; tone: Tone3; slack?: number; side?: V3 }
-  /** A polyline; dashed for trails and markers. */
-  | { kind: "line"; id: string; pts: V3[]; tone: Tone3; dashed?: boolean; width?: number }
+  /**
+   * A polyline; dashed for trails and markers. `pulse` (a string of width 2 whose tension is asked): it glows and swells
+   * smoothly, about once a second, so the student sees at once that the question is about this string.
+   */
+  | { kind: "line"; id: string; pts: V3[]; tone: Tone3; dashed?: boolean; width?: number; pulse?: boolean }
   /**
    * An arrow from a point; `vec` is in world units. An arrow in proportion has `per` (which scale of the scene) and
    * `mag`, the physical size it stands for (N, m/s, m/s²): its length is exactly scale × mag, in the exact direction.
@@ -108,6 +112,11 @@ export type Panel3 = { given: Row3[]; asked: Row3[] };
  */
 export type Part3 = {
   holds?: (m: Model) => Hold[];
+  /**
+   * Other scales for this part's arrows in proportion (still exact: length = scale × size). E.g. a part about equal
+   * forces draws the forces large and the velocity small, so the two equal force arrows stand out.
+   */
+  scale?: Scene3D["scale"];
   caption?: string;
   still?: number;
   continuous?: boolean;
