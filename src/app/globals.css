@@ -126,8 +126,9 @@ header :focus-visible {
   --d-acc: #7c3aed;
   --d-runner: #1e3a8a;
   --d-ground: #cbd5e1;
-  --d-pill: rgb(255 255 255 / 0.86);
+  --d-pill: rgb(255 255 255 / 0.9);
   --d-pill-edge: rgb(15 23 42 / 0.14);
+  --d-halo: rgb(255 255 255 / 0.96);
 }
 [data-theme="dark"] .anim3d,
 .anim3d[data-theme="dark"] {
@@ -146,8 +147,9 @@ header :focus-visible {
   --d-acc: #a78bfa;
   --d-runner: #93c5fd;
   --d-ground: #1e293b;
-  --d-pill: rgb(11 18 32 / 0.82);
+  --d-pill: rgb(11 18 32 / 0.86);
   --d-pill-edge: rgb(241 245 249 / 0.16);
+  --d-halo: rgb(11 18 32 / 0.94);
 }
 /* in space (a black sky) the arrows take the bright variants, whatever the page's theme */
 .anim3d[data-world="space"] {
@@ -159,7 +161,9 @@ header :focus-visible {
   --d-ask: #fb923c;
   --d-line: #94a3b8;
 }
-/* labels over the 3D picture: math left to right (KaTeX), Hebrew right to left; never cover each other (laid out in JS) */
+/* labels over the 3D picture: math left to right (KaTeX), Hebrew right to left; never cover each other (laid out in JS).
+   Compact and see-through, with a high-contrast halo in the page's color (owner, 2026-12-13): only what is asked
+   ("= ?") keeps a colored pill. The halo is a stack of tight shadows, so it also outlines KaTeX's rules and accents. */
 .a3-label {
   position: absolute;
   left: 0;
@@ -167,21 +171,35 @@ header :focus-visible {
   white-space: nowrap;
   font-size: 15px;
   line-height: 1.15;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--d-pill);
-  border: 1px solid var(--d-pill-edge);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
-  backdrop-filter: blur(3px);
-  font-weight: 600;
+  padding: 1px 3px;
+  font-weight: 700;
+  filter: drop-shadow(0 0 0.6px var(--d-halo)) drop-shadow(0 0 0.8px var(--d-halo)) drop-shadow(0 0 1.6px var(--d-halo)) drop-shadow(0 0 2.4px var(--d-halo));
   will-change: transform;
 }
 .a3-label .katex { font-size: 1.08em; }
 .a3-label [dir="rtl"] { font-family: var(--font-hebrew), Arial, sans-serif; font-weight: 700; font-size: 14px; }
 /* a body's name (m₁, A, B…): large and crisp, on the body */
-.a3-name { font-size: 16px; padding: 1px 7px; border-width: 1.5px; }
+.a3-name { font-size: 16px; }
 .a3-name .katex { font-size: 1.1em; font-weight: 700; }
-.a3-ask { font-weight: 700; border: 2px solid var(--d-ask); }
+/* the asked unknown: the only colored pill on the picture */
+.a3-ask { font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--d-pill); border: 2px solid var(--d-ask); box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); filter: none; }
+/* a badge that pops up, larger, to mark the asked quantity on the part it belongs to (e.g. T = ? on the string) */
+.a3-pop { font-size: 19px; }
+.a3-pop > span { display: inline-block; animation: a3-pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes a3-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .a3-pop > span { animation: none; } }
+/* the ring around what the part asks about: orange, with a halo so it shows on any background */
+.a3-halo {
+  position: absolute; left: 0; top: 0; border-radius: 999px;
+  border: 2.5px solid var(--d-ask);
+  box-shadow: 0 0 0 2px var(--d-halo), 0 0 12px color-mix(in srgb, var(--d-ask) 55%, transparent), inset 0 0 0 1px var(--d-halo);
+  will-change: transform;
+}
+/* the positive direction, once, in the side margin */
+.a3-axis { display: flex; align-items: center; gap: 2px; color: var(--d-label); filter: drop-shadow(0 0 1px var(--d-halo)) drop-shadow(0 0 2px var(--d-halo)); }
+.a3-axis svg { transition: transform 0.2s; }
+.a3-axis-plus { font-size: 22px; font-weight: 800; line-height: 1; }
+.a3-fine { color: var(--d-dim); }
 .a3-hold { color: var(--d-runner); background: var(--d-pill); border: 2px solid var(--d-runner); backdrop-filter: blur(3px); }
 .a3-panel h3 { color: var(--d-label); }
 .a3-panel-ask { border: 2px solid var(--d-ask); }

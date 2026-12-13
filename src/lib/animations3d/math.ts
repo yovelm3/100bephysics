@@ -169,6 +169,26 @@ export function followPoints(items: Item[]): V3[] {
 }
 
 /**
+ * The points the fixed picture holds: the moving bodies and arrows (as above) and the structures of the setting
+ * (buildings, beams, towers, tracks, pulleys). The ground, the planet and the labels are not held.
+ */
+export function structurePoints(items: Item[]): V3[] {
+  const out = followPoints(items);
+  for (const it of items) {
+    if (it.kind === "tower") for (const s of [-1, 1]) out.push([it.at[0] + (s * it.w) / 2, it.at[1], it.at[2]], [it.at[0] + (s * it.w) / 2, it.at[1] + it.top, it.at[2]]);
+    else if (it.kind === "track") out.push(...it.pts);
+  }
+  return out;
+}
+
+/** The size of a set of points across (the larger of its width and height), for marks and the key-moment ring. */
+export function extentOf(points: V3[]): number {
+  if (!points.length) return 0;
+  const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
+  return Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+}
+
+/**
  * Where the camera looks and how far it stands, seen from direction `dir` (from the target toward the camera), so all
  * the points are in the picture with room around them; the picture is never smaller than `minSpan` across, so the
  * camera does not dive onto a single body.

@@ -1,0 +1,155 @@
+# Handoff for Gemini: 3D animations pilot, "100 בפיזיקה"
+
+Written by Claude Code on 2026-12-13. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
+
+## Project in one paragraph
+
+This is a Hebrew physics-practice site for the Israeli bagrut exam (mechanics). The stack is Next.js 16, TypeScript, Supabase and three.js. The content (198 questions) is delivered to students through a partner site, B-Master, from the export in `export/v1/`. The contract for that export is `docs/exchange-format-v1.md`. The owner is a physics teacher, not a developer.
+
+The current work is a **3D animation pilot on 5 questions**: 2009 q1, 1999 q2, 2007 q4, 2005 q5 and 2015 q5. It is shown on `/demo/3d/<id>`.
+
+- The pure scene layer is in `src/lib/animations3d/` and has no DOM.
+- The rendering is in `src/components/animation3d/`.
+- Every 3D scene takes its physics from the verified 2D model of the same question. The 3D layer never invents motion or timing.
+- All owner rules are written down (in Hebrew) in `CLAUDE.md`, in the bullet "הנפשות תלת-ממד".
+
+**Nothing is merged to `main`.** The owner has not given final approval for the pilot.
+
+---
+
+## Step 1: full pilot upgrade (commit `7633363`, pushed)
+
+**What was done:**
+- **Site mascot:** postponed by the owner. In its place there is a realistic person (`actor.ts`), behind a swappable `CharacterActor` interface.
+- **Look:**
+  - A fixed palette: crimson for applied and net force, cobalt for velocity, teal for normal, tension and spring force, amber for weight, violet for acceleration, orange for what is asked.
+  - Floors and backgrounds never share a color with the bodies.
+  - Worlds: outdoor, workshop, lab and space.
+- **11 fixed rules.** These include:
+  - The animation never shows an answer.
+  - Known quantities are drawn as arrows in proportion; asked quantities as dashed arrows of fixed length.
+  - A still picture for parts where the bodies are at rest.
+  - A side panel with the data and with "what is asked".
+  - A different caption for every part.
+- **Per-question fixes** to all 5 questions.
+
+**Result:** tests and build passed (1217 tests).
+
+## Step 2: following camera and real proportions (commit `f5da9ee`, pushed)
+
+**What was done:**
+- The camera followed all the moving bodies and their arrows (`followPoints`, `followFit`).
+- Bodies were drawn in real proportion. For example, the bungee jumper was 1.85 m.
+
+**Result:** passed `tsc`, eslint, `npm test` (1221 tests), katex-check, content:check and the build.
+
+**Visual issues found and left open:**
+- The jumper in 2005 was small.
+- The velocity arrow in 2005 left the picture early in the fall.
+- In 2009, ball B looked slightly higher at the "same height" moment.
+- The ring that marks a key moment was too large.
+- Dark mode and the phone layout were not checked.
+
+## Step 3: read-only reports (no file changes)
+
+- A sync report in Hebrew for the owner's advisor.
+- A check that the B-Master spec is in the repo. Result:
+  - `docs/exchange-format-v1.md` covers `export/v1` and `manifest.json`, and `CLAUDE.md` links to it.
+  - The standalone 3D player has only a short paragraph there.
+  - The owner confirmed that the file they hold matches this contract, so there is no new spec file.
+
+## Step 4: the owner's final pilot fixes (current round, NOT committed, NOT pushed)
+
+The owner asked for 6 global rules, which also apply to the remaining 193 questions, plus fixes to each question. All of the code below is written and is in the working tree.
+
+### Done and passing automated tests
+
+**Rules recorded:**
+- The 6 rules are in `CLAUDE.md`.
+- A "round 13" section was added to `docs/3d-status.md`.
+
+**1. Fixed full-trajectory camera.** This is the new default camera mode, `fit`.
+- `partCamera()` and `fitPoints()` are in `scenes/_kit.ts`, and `structurePoints()` is in `math.ts`.
+- The camera looks level and from the front, and holds every body, arrow and structure from start to end.
+- It never pans or zooms by itself.
+- It refits when the screen changes shape, until the student touches the camera.
+- The following camera stays only where the owner approved it: 2009 part ב and all of 2007.
+
+**2. Phone first.**
+- The fit uses the real aspect ratio (4:5 on a phone).
+- In 2005 the jumper is enlarged to 3.3 m. That is the largest size that keeps his feet above the ground at the lowest point.
+
+**3. "Hide/show arrows" button.** It hides every force, velocity and acceleration arrow and its label (`isVector`). Axes and "+" marks stay.
+
+**4. Highlight what is asked.**
+- A new `halo` item: an orange HTML ring with a minimum size of 30 px.
+- The rope in 1999 part ב2 turns bright red, and a "T = ?" badge pops up on it (`pop: true` on the label).
+- The spring in 2005 part ב turns orange.
+
+**5. Labels with a halo instead of pills.**
+- Labels have a see-through background with a high-contrast halo (`--d-halo`).
+- Only the asked unknown keeps a colored pill.
+- The positive direction is drawn once:
+  - In 2009, as an arrow in the side margin (`axis`).
+  - In 1999, as one curved arrow over the pulley. A single straight axis cannot show "A up, B down".
+
+**6. Per-question fixes:**
+- **2009:**
+  - Every part except ב frames both balls' whole paths in the story, including A's peak and the building.
+  - Part ב keeps the zoom-in, and a small line under it says the animation is for understanding only.
+- **1999:**
+  - Part ב1 has no velocity arrows.
+  - Part ב2 has the red rope and the "T = ?" badge.
+  - Part ג now runs 2.2 s after B turns back. It was 1.2 s.
+  - The last part (ד) has no weight or tension arrows.
+  - Part א is unchanged, as approved, and keeps its old camera and "+" marks.
+- **2005:**
+  - Parts ב to ה show the whole tower and the whole jump.
+  - Part ג's caption now explains the net force.
+  - Part ד stops at the equilibrium point, where the two arrows are equal.
+  - Part ה no longer has the sentence about the hidden clock.
+  - Part א is unchanged.
+- **2007 and 2015:** the scene files were not touched.
+
+**Tests:**
+- The camera tests in `scenes.test.ts` were rewritten. They now check:
+  - the camera mode of each part;
+  - every body inside the fixed picture on 4:5 and 4:3 screens;
+  - that the camera is level and from the front;
+  - the jumper's on-screen size on a phone;
+  - the arrows button;
+  - each owner fix.
+- 3D suite: **23/23 passed**. `tsc` and eslint on the 3D files are clean.
+
+### Bugs found and fixed in this round
+
+- `tween` was used before it was initialized in `resize`, which crashed the page. Fixed.
+- The halo radius in 2005 was missing the scale factor `k`, so the ring was huge. Fixed.
+- **In the fixed view, the lowest point of the 2005 jump was hidden behind the view buttons at the bottom of the picture.** Fix written: the fit now keeps a 64 px strip at the bottom free. This fix is **not yet checked by screenshots**.
+
+### NOT done yet
+
+- **Visual check, not complete:**
+  - The desktop light screenshots were reviewed for 2009, 1999, 2005 and 2007.
+  - The dark-mode screenshots were captured but not reviewed.
+  - The phone (375 px) screenshots were partly captured, and the run was interrupted by the user.
+  - None of the screenshots include the button-strip fix yet.
+- **Full test suite and build:** `npm test` (all files) and `npm run build` were not run after these changes.
+- **Commit and push:** not done. All changes are uncommitted on `claude/3d-animations-pilot`.
+
+### Open points and judgment calls the owner should know about
+
+- **The owner said "sub-question e" for 1999,** but 1999 has only parts א, ב1, ב2, ג, ד. I treated "e" as the last part (ד).
+- **Global label styling also changes the approved scenes.** The halo labels and the arrows button apply to 2007, 2015, 1999 א and 2005 א too. Their content, camera and marks are unchanged.
+- **2005:** in the full-tower picture the jumper and the force arrows are still small. The orange ring is what makes him easy to find on a phone. A real person's weight arrow cannot be longer than about 1.85 m, or it goes under the ground at the 2 m lowest point.
+- **2009:** the 2D story ends at 4.75 s, before ball B reaches its peak at 5.5 s. So the frame holds everything that is shown, but not B's true peak.
+- **Still open from step 2:**
+  - In 2009, ball B can still look slightly higher at the "same height" moment.
+  - The key-moment ring size is now based on the fixed picture, but this was not checked by eye.
+
+## Next steps
+
+1. Re-capture and review screenshots in all three modes: desktop light, dark, and phone at 375 px.
+2. Run `npm test` and `npm run build`.
+3. Commit and push to `claude/3d-animations-pilot` only. No merge to `main`.
+4. Owner review. After approval, continue with the other 193 questions in batches of about 10, in topic order.

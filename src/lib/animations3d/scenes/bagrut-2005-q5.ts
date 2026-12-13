@@ -1,7 +1,7 @@
 import { spec as base, yEq, yT } from "../../animations/q/bagrut-2005-q5";
 import { slackFor } from "../math";
 import { ACTOR_WAIST, type Item, type Panel3, type Row3, type Scene3D, type V3 } from "../types";
-import { ask, asked, at2, compact, exact, heb, partFrom, tex, trail } from "./_kit";
+import { ask, asked, at2, compact, exact, halo, heb, partFrom, tex, trail } from "./_kit";
 
 /**
  * 2005 q5 in 3D: a bungee jump from a platform 77 m above the ground; 60 kg, K = 100 N/m, a spring 45 m long.
@@ -18,8 +18,14 @@ import { ask, asked, at2, compact, exact, heb, partFrom, tex, trail } from "./_k
  */
 const k = 1 / 8, g = 10, mass = 60, K = 100, H = 77, L0 = 45;
 const P = (x: number, y: number, z = 0) => at2(k, x, y, z);
-/** Yitzhak: a real person's height (1.85 m), in proportion to the tower; the platform's edge and height follow from him. */
-const person = 1.85, lean0 = 0.2;
+/**
+ * Yitzhak is drawn 3.3 m tall, larger than a real person (1.85 m) next to a 77 m tower (owner, 2026-12-13: the whole
+ * tower and the whole jump are in the first picture, and he must stay clearly visible on a phone). 3.3 m is the most
+ * that keeps his feet above the ground at the lowest point (his harness ring, the model's point, is 2 m high there).
+ * The platform's edge and height follow from him.
+ */
+export const PERSON = 3.3;
+const person = PERSON, lean0 = 0.2;
 const feetOff = (lean: number): [number, number] => [
   (-ACTOR_WAIST[0] * Math.cos(lean) - ACTOR_WAIST[1] * Math.sin(lean)) * person,
   (ACTOR_WAIST[0] * Math.sin(lean) - ACTOR_WAIST[1] * Math.cos(lean)) * person,
@@ -51,13 +57,15 @@ export const scene: Scene3D = {
   world: "outdoor",
   base,
   k,
-  // 1 N → 0.00035 units (600 N ≈ 1.7 m, about his height; 3000 N ≈ 8.4 m); 1 m/s → 0.025 units (30 m/s ≈ 6 m): sized for the following camera
-  scale: { force: 0.00035, vel: 0.025 },
-  // the camera follows Yitzhak down and up (never closer than 9 m across); the spring runs out of the picture to the deck
-  follow: { min: 9 * k },
+  // 1 N → 0.000385 units (600 N ≈ 1.85 m, so the weight stays above the ground at the lowest point; 3000 N ≈ 9.2 m);
+  // 1 m/s → 0.025 units (30 m/s ≈ 6 m)
+  scale: { force: 0.000385, vel: 0.025 },
+  // one fixed picture for ב to ה: the whole tower and the whole jump, from the deck down to the lowest point
+  fitWindow: (m) => [0, m.events.low],
+  unframed: ["dPost", "dArm"],
   views: {
     flat: { target: P(2, 40), dir: [0, 0, 1], span: [100 * k, 86 * k] },
-    persp: { target: P(0, 38), dir: [0.8, 0.28, 1], span: [96 * k, 86 * k] },
+    persp: { target: P(0, 38), dir: [0.3, 0.06, 1], span: [96 * k, 86 * k] },
   },
   allowNumbers: ["10"],
   setting: () => [
@@ -84,9 +92,12 @@ export const scene: Scene3D = {
     const slack = taut ? 0 : slackFor(chordLen, L0) * k;
     const sag: V3 = [Math.min(1, drop / 20), -Math.max(0, 1 - drop / 20), 0];
     const items: Item[] = compact([
-      { kind: "spring", id: "spring", from: P(0, H, anchorZ), to: P(0, y), coils: 18, radius: 0.45 * k, wire: 0.09 * k, tone: "body", slack, side: sag },
+      // ב asks the spring's own length: the spring is orange in that part
+      { kind: "spring", id: "spring", from: P(0, H, anchorZ), to: P(0, y), coils: 18, radius: 0.45 * k, wire: 0.09 * k, tone: part === 1 ? "ask" : "body", slack, side: sag },
       { kind: "actor", id: "jumper", at: P(0, y), facing: 1, height: person * k, pose: tj < 1e-9 ? "stand" : "fall", harness: true, lean: leanAt(drop) },
       part !== 0 && trail("trail", m, "b", from, t, (x, yy) => P(x + 6, yy)),
+      // ג to ה ask about Yitzhak himself (the net force on him, where it is zero, his time up): a ring around him
+      part >= 2 && halo("haloJ", P(0, y), person * k * 0.62),
       part !== 0 && Math.abs(s.vy) > 0.3 && exact(scene, "V", P(4.5, y), [0, s.vy, 0], "vel", "vel", "\\vec V"),
     ]);
     // forces on Yitzhak, from his waist: the weight always; the spring's force K·(yT − y) from the moment it is taut
@@ -135,17 +146,19 @@ export const scene: Scene3D = {
       panel: panel(true, [{ heb: "האורך של הקפיץ הרפוי:", tex: "L_0 = ?" }]),
     },
     {
-      caption: "בנקודה הכי נמוכה יצחק עוצר לרגע. הכובד מושך אותו למטה, והקפיץ מושך למעלה. מי חזק יותר, ובכמה? זה הכוח השקול.",
+      caption: "בנקודה הכי נמוכה יצחק עוצר לרגע. הכובד מושך אותו למטה, והקפיץ מושך למעלה. הכוח השקול הוא הסכום של כל הכוחות שפועלים על הגוף לאורך ציר התנועה, כאן הציר האנכי. אז מי חזק יותר, ובכמה?",
       panel: panel(true, [{ heb: "הכוח השקול בגובה 2 m (גודל וכיוון):", tex: "\\Sigma\\vec F = ?" }]),
     },
     {
       continuous: true,
-      caption: "בדרך למטה הקפיץ מושך חזק יותר ויותר. עקבו אחרי שני החצים: באיזה גובה הם בדיוק מאזנים זה את זה?",
+      // the owner: it stops at the point where the weight and the spring's force are equal (equal arrows)
+      to: (m) => m.events.eq,
+      caption: "בדרך למטה הקפיץ מושך חזק יותר ויותר. עקבו אחרי שני החצים: ההנפשה נעצרת בדיוק כשהם באותו אורך ומאזנים זה את זה. באיזה גובה זה קורה?",
       panel: panel(true, [{ heb: "הגובה שבו הכוח השקול אפס:", tex: "h = ?" }]),
     },
     {
       continuous: true,
-      caption: "מהנקודה הכי נמוכה הקפיץ זורק את יצחק חזרה למעלה, עד הנקודה הכי גבוהה. כמה זמן לוקחת העלייה הזו? השעון מוסתר בכוונה.",
+      caption: "מהנקודה הכי נמוכה הקפיץ זורק את יצחק חזרה למעלה, עד הנקודה הכי גבוהה. כמה זמן לוקחת העלייה הזו?",
       panel: panel(true, [{ heb: "זמן העלייה מהנקודה הנמוכה לגבוהה:", tex: "t = ?" }]),
     },
   ],

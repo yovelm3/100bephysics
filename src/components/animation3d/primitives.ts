@@ -142,6 +142,8 @@ export class SceneGraph {
   private create(it: Item): THREE.Object3D {
     const u = this.unit;
     switch (it.kind) {
+      // drawn over the picture as HTML (see Viewport3D), never in the 3D scene
+      case "halo": return new THREE.Group();
       case "sphere": {
         if (it.look === "station") return this.station();
         const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), it.opacity ? this.ghost(it.opacity) : it.look === "ball" ? this.steel(it.tone) : this.mat(it.tone));
@@ -154,8 +156,8 @@ export class SceneGraph {
         return m;
       }
       case "spring": {
-        // spring steel: polished metal with the studio reflection
-        const m = new THREE.Mesh(new THREE.BufferGeometry(), this.metal("chrome"));
+        // spring steel: polished metal with the studio reflection; orange enamel when the part asks about the spring itself
+        const m = new THREE.Mesh(new THREE.BufferGeometry(), it.tone === "ask" ? this.mat("ask", "glossy") : this.metal("chrome"));
         m.castShadow = true;
         return m;
       }
@@ -583,7 +585,7 @@ export class SceneGraph {
 }
 
 /** Where each label sits: its anchor in the world, the direction it prefers (world), or a pixel offset. */
-export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3] };
+export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3]; pop?: boolean };
 
 export function labelSpecs(items: Item[]): LabelSpec[] {
   const out: LabelSpec[] = [];
@@ -591,7 +593,7 @@ export function labelSpecs(items: Item[]): LabelSpec[] {
     if (it.kind === "dim") { out.push({ id: it.id, tex: it.text, tone: it.tone ?? "data", anchor: [(it.from[0] + it.to[0]) / 2, (it.from[1] + it.to[1]) / 2, (it.from[2] + it.to[2]) / 2], perp: [it.from, it.to] }); continue; }
     if (!("label" in it) || !it.label) continue;
     const L = it.label, tone = L.tone ?? ("tone" in it ? it.tone : "text");
-    const base = { id: it.id, tone, ...("tex" in L ? { tex: L.tex } : { heb: L.heb, texAfter: L.texAfter }) };
+    const base = { id: it.id, tone, pop: L.pop, ...("tex" in L ? { tex: L.tex } : { heb: L.heb, texAfter: L.texAfter }) };
     // an arrow too short to draw has no label either
     if (it.kind === "arrow") { if (Math.hypot(...it.vec) > 1e-9) out.push({ ...base, anchor: [it.from[0] + it.vec[0], it.from[1] + it.vec[1], it.from[2] + it.vec[2]], dir: it.vec }); }
     else if (it.kind === "label") out.push({ ...base, anchor: it.at, offsetPx: it.offsetPx ?? [0, 0] });

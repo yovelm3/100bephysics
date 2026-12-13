@@ -2,8 +2,8 @@
 
 import katex from "katex";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { startPlayback, stepPlayback, windowHolds, type Playback } from "@/lib/animations3d/math";
-import { partFollow, partHolds, partPace, partViews, partWindow } from "@/lib/animations3d/scenes/_kit";
+import { extentOf, startPlayback, stepPlayback, windowHolds, type Playback } from "@/lib/animations3d/math";
+import { fitPoints, isVector, partCamera, partHolds, partPace, partViews, partWindow } from "@/lib/animations3d/scenes/_kit";
 import type { Item, Row3, Scene3D } from "@/lib/animations3d/types";
 import { Viewport3D, type ViewMode } from "./Viewport3D";
 
@@ -36,7 +36,12 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
     const uniq = all.filter((h, i) => all.findIndex((x) => Math.abs(x.at - h.at) < 1e-9) === i);
     return windowHolds(uniq, start, end);
   }, [scene, p, model, start, end]);
-  const pace = partPace(scene, p), views = partViews(scene, p), follow = partFollow(scene, p);
+  const pace = partPace(scene, p), views = partViews(scene, p), cam = partCamera(scene, p);
+  const follow = cam.mode === "follow" ? cam.min : null;
+  // the fixed picture of the whole case (default): every point of the trajectory and of the structures, start to end
+  const fit = useMemo(() => (cam.mode === "fit" ? fitPoints(scene, model, p) : null), [scene, model, p, cam.mode]);
+  const size = fit ? extentOf(fit) : Math.max(...views.flat.span);
+  const [vectors, setVectors] = useState(true);
   const win = useMemo(() => ({ start, end, pace, holds }), [start, end, pace, holds]);
   const [pb, setPb] = useState<Playback>(() => startPlayback(win));
   const [slow, setSlow] = useState(false);
@@ -60,21 +65,29 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
   const t = pb.t;
   const hold = pb.holding !== null ? holds[pb.holding] : holds.find((h) => Math.abs(t - h.at) < 1e-9 && !pb.playing);
   const items = useMemo<Item[]>(() => {
-    const out = scene.frame(model, t, p);
+    const all = scene.frame(model, t, p);
+    // the student may hide every vector (and its label) to see the motion alone
+    const out = vectors ? all : all.filter((it) => !isVector(it));
     // the key moment: a dashed ring at the place (or its short mark), as in the 2D player
     if (hold?.where) {
       const at: [number, number, number] = scene.place ? scene.place(hold.where[0], hold.where[1]) : [hold.where[0] * scene.k, hold.where[1] * scene.k, 0];
       if (hold.mark) out.push({ kind: "label", id: "holdMark", at, label: { tex: `\\text{${hold.mark}}`, tone: "runner" }, offsetPx: [0, -30] });
-      else out.push({ kind: "ring", id: "holdRing", center: at, r: Math.max(...views.flat.span) * 0.035, normal: "z", tone: "runner", dashed: true });
+      else out.push({ kind: "ring", id: "holdRing", center: at, r: size * 0.035, normal: "z", tone: "runner", dashed: true });
     }
     return out;
-  }, [scene, model, t, p, hold, views]);
+  }, [scene, model, t, p, hold, size, vectors]);
 
   const play = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setPb({ ...startPlayback(win), t: end }); return; }
     setPb((q) => (q.t >= end - 1e-9 ? { ...startPlayback(win), playing: true } : { ...q, playing: true }));
   };
   const flatLabel = views.flatLabel ?? "מבט צד (2D)";
+  const vecButton = (
+    <button type="button" aria-pressed={!vectors} onClick={() => setVectors((v) => !v)}
+      className={`min-h-11 rounded-lg border px-4 text-sm font-bold ${vectors ? "border-line" : "border-accent bg-accent-soft text-accent"}`}>
+      {vectors ? "הסתרת החצים" : "הצגת החצים"}
+    </button>
+  );
   const caption = P3?.caption ?? P.caption;
   const panel = P3?.panel;
 
@@ -82,7 +95,7 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
     <div className="anim3d flex flex-col gap-2">
       <div className="flex flex-col gap-2 lg:flex-row">
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-line bg-surface sm:aspect-[4/3] lg:flex-1">
-          <Viewport3D scene={scene} views={views} items={items} view={view} label={caption} follow={follow} />
+          <Viewport3D scene={scene} views={views} items={items} view={view} label={caption} follow={follow} fit={fit} axis={scene.axis?.dir ?? null} />
           {hold && (
             <p dir="rtl" className="a3-hold pointer-events-none absolute inset-x-0 top-3 mx-auto w-fit max-w-[90%] rounded-lg px-3 py-1 text-center text-sm font-bold">
               {hold.label}
@@ -116,8 +129,12 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
       </div>
       <p className="leading-relaxed">{caption}</p>
       {P3?.note && <p className="a3-note rounded-lg px-3 py-2 text-sm font-bold">{P3.note}</p>}
+      {P3?.fine && <p className="a3-fine text-xs">{P3.fine}</p>}
       {still ? (
-        <p className="text-xs text-muted">הגופים במנוחה, לכן זה ציור קבוע. גוררים כדי לסובב, צובטים או גוללים כדי להתקרב.</p>
+        <>
+          <p className="text-xs text-muted">הגופים במנוחה, לכן זה ציור קבוע. גוררים כדי לסובב, צובטים או גוללים כדי להתקרב.</p>
+          <div className="flex flex-wrap items-center gap-2">{vecButton}</div>
+        </>
       ) : (
         <>
           <p className="text-xs text-muted">
@@ -131,6 +148,7 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
               className={`min-h-11 rounded-lg border px-4 text-sm font-bold ${slow ? "border-accent bg-accent-soft text-accent" : "border-line"}`}>
               הילוך איטי
             </button>
+            {vecButton}
             {!P.hideClock && <span className="ltr ms-auto rounded-md bg-accent-soft px-2.5 py-1 font-mono text-sm">t = {t.toFixed(2)} s</span>}
           </div>
         </>

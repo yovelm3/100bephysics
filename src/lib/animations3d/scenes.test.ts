@@ -5,7 +5,7 @@ import { verifySpec, type Model } from "../animations/engine";
 import { followFit, followPoints, helixPoints, layoutLabels, len, slackFor, startPlayback, stepPlayback, sub, windowHolds } from "./math";
 import katex from "katex";
 import { SCENES3D } from "./scenes";
-import { partFollow, partHolds, partPace, partWindow } from "./scenes/_kit";
+import { fitPoints, isVector, partCamera, partHolds, partPace, partWindow } from "./scenes/_kit";
 import type { Item, Row3, Scene3D, V3 } from "./types";
 
 type Arrow = Extract<Item, { kind: "arrow" }>;
@@ -234,48 +234,140 @@ describe("3D scenes: the physics of each pilot, checked against the question's d
   });
 });
 
-describe("3D camera: it follows the whole case", () => {
-  it("every followed part has bodies to follow at every moment, and the picture holds all of them", async () => {
+/** Is every point inside the picture of a camera at `target + dir·dist` looking at `target` (fov 38°, this aspect)? */
+function inPicture(pts: V3[], f: { target: V3; dist: number }, dir: V3, aspect: number, where: string) {
+  const l = len(dir), u = [dir[0] / l, dir[1] / l, dir[2] / l] as V3;
+  const cam: V3 = [f.target[0] + u[0] * f.dist, f.target[1] + u[1] * f.dist, f.target[2] + u[2] * f.dist];
+  let right = [u[2], 0, -u[0]] as V3; const rl = len(right) || 1; right = [right[0] / rl, 0, right[2] / rl];
+  const up: V3 = [u[1] * right[2] - u[2] * right[1], u[2] * right[0] - u[0] * right[2], u[0] * right[1] - u[1] * right[0]];
+  const tan = Math.tan((19 * Math.PI) / 180);
+  for (const q of pts) {
+    const v = sub(q, cam), depth = -(v[0] * u[0] + v[1] * u[1] + v[2] * u[2]);
+    expect(depth, where).toBeGreaterThan(0);
+    const x = v[0] * right[0] + v[1] * right[1] + v[2] * right[2], y = v[0] * up[0] + v[1] * up[1] + v[2] * up[2];
+    expect(Math.abs(y) / depth, `${where}: out of the picture (height)`).toBeLessThanOrEqual(tan * 1.0001);
+    expect(Math.abs(x) / depth, `${where}: out of the picture (width)`).toBeLessThanOrEqual(tan * aspect * 1.0001);
+  }
+}
+
+describe("3D camera: a fixed picture of the whole case (owner, 2026-12-13)", () => {
+  it("each part's camera: fixed whole-case picture by default; following only where the owner approved it", async () => {
+    const mode = async (id: string) => { const sc = await load(id); return sc.base.parts.map((_, p) => partCamera(sc, p).mode); };
+    expect(await mode("bagrut-2009-q1")).toEqual(["fit", "follow", "fit", "fit", "fit", "fit"]);
+    expect(await mode("bagrut-1999-q2")).toEqual(["follow", "fit", "fit", "fit", "fit"]); // א: approved as it is (a still picture)
+    expect(await mode("bagrut-2005-q5")).toEqual(["fixed", "fit", "fit", "fit", "fit"]); // א: the experiment's own view
+    expect(await mode("bagrut-2007-q4")).not.toContain("fit"); // approved as it is: its following camera and ד's own view
+    expect(new Set(await mode("bagrut-2015-q5"))).toEqual(new Set(["fixed"])); // the whole orbit, seen from above
+  });
+
+  it("the fixed picture holds every body, arrow and structure at every moment, on a phone and on a computer", async () => {
     for (const id of Object.keys(SCENES3D)) {
       const sc = await load(id), m = sc.base.formula();
       for (let p = 0; p < sc.base.parts.length; p++) {
-        const min = partFollow(sc, p);
-        if (min === null) continue;
-        expect(min).toBeGreaterThan(0);
+        if (partCamera(sc, p).mode !== "fit") continue;
+        const fit = fitPoints(sc, m, p);
         const [a, b] = window(sc, m, p);
-        for (const t of samples(a, b, 12)) {
-          const pts = followPoints(sc.frame(m, t, p));
-          expect(pts.length, `${id} part ${p} t ${t}`).toBeGreaterThan(0);
-          for (const dir of [sc.views.flat.dir, sc.views.persp.dir]) {
-            const f = followFit(pts, dir, 4 / 3, 38, min)!;
-            // every point is inside the picture (camera at target + dir·dist, looking at the target)
-            const d = [dir[0], dir[1], dir[2]] as V3, l = len(d), u = [d[0] / l, d[1] / l, d[2] / l] as V3;
-            const cam: V3 = [f.target[0] + u[0] * f.dist, f.target[1] + u[1] * f.dist, f.target[2] + u[2] * f.dist];
-            const tan = Math.tan((19 * Math.PI) / 180);
-            for (const q of pts) {
-              const v = sub(q, cam), depth = -(v[0] * u[0] + v[1] * u[1] + v[2] * u[2]);
-              expect(depth).toBeGreaterThan(0);
-              const off = Math.sqrt(Math.max(0, len(v) ** 2 - depth ** 2));
-              expect(off / depth, `${id} part ${p}: a body is out of the picture`).toBeLessThan(tan * (4 / 3) * 1.01);
-            }
-          }
+        const moving = samples(a, b, 25).flatMap((t) => followPoints(sc.frame(m, t, p)));
+        for (const dir of [sc.views.flat.dir, sc.views.persp.dir]) for (const aspect of [4 / 5, 4 / 3]) {
+          const f = followFit(fit, dir, aspect, 38, 0, 1.1)!;
+          inPicture([...fit, ...moving], f, dir, aspect, `${id} part ${p} aspect ${aspect.toFixed(2)}`);
         }
+        // a level, front-facing camera: it looks almost straight at the side of the case, never from far above
+        const d = sc.views.persp.dir, l = len(d);
+        expect(Math.abs(d[1]) / l, `${id}: level`).toBeLessThan(0.12);
+        expect(d[2] / l, `${id}: from the front`).toBeGreaterThan(0.9);
       }
     }
   });
 
-  it("the picture is never narrower than the scene's smallest span, and grows with the case", () => {
-    const one = followFit([[0, 0, 0]], [0, 0, 1], 1, 38, 10)!, tan = Math.tan((19 * Math.PI) / 180);
-    close(one.dist, (5 / tan) * 1.3, 1e-9);
-    const wide = followFit([[-40, 0, 0], [40, 0, 0]], [0, 0, 1], 1, 38, 10)!;
-    close(wide.dist, (40 / tan) * 1.3, 1e-9);
-    expect(wide.target).toEqual([0, 0, 0]);
+  it("2009: the first picture holds both balls' whole paths in the story, A's highest point included (א, ג, ד)", async () => {
+    const sc = await load("bagrut-2009-q1"), m = sc.base.formula();
+    const last = Math.max(...sc.base.parts.map((_, p) => window(sc, m, p)[1]));
+    for (const p of [0, 2, 3]) {
+      const fit = fitPoints(sc, m, p), ys = fit.map((q) => q[1] / sc.k);
+      expect(Math.max(...ys)).toBeGreaterThanOrEqual(125); // A's highest point: 45 + 40²/20
+      expect(Math.min(...ys)).toBeLessThanOrEqual(0);
+      // every position of both balls in every part's window is inside this one picture's box
+      for (let q = 0; q < sc.base.parts.length; q++) for (const t of samples(0, last, 30)) {
+        const s = m.state(t);
+        for (const b of [s.a, s.b]) expect(b.y).toBeLessThanOrEqual(Math.max(...ys) + 1e-6);
+      }
+    }
+    const s = sc.base.parts[1] && sc.parts![1];
+    expect(s.fine).toContain("להמחשה");
+    expect(sc.axis?.dir).toEqual([0, 1, 0]);
+    expect(byId(sc.setting(m), "plus")).toBeUndefined(); // the "+" is drawn once, in the margin
   });
 
-  it("the orbit around the Earth keeps its fixed view; K's experiment in 2005 too", async () => {
-    expect(partFollow(await load("bagrut-2015-q5"), 0)).toBeNull();
-    expect(partFollow(await load("bagrut-2005-q5"), 0)).toBeNull();
-    expect(partFollow(await load("bagrut-2005-q5"), 1)).not.toBeNull();
+  it("2005: the whole tower and the whole jump are in one picture, and Yitzhak is still clearly visible on a phone", async () => {
+    const sc = await load("bagrut-2005-q5"), m = sc.base.formula(), mod = await import("./scenes/bagrut-2005-q5");
+    for (const p of [1, 2, 3, 4]) {
+      const fit = fitPoints(sc, m, p), ys = fit.map((q) => q[1] / sc.k);
+      expect(Math.min(...ys)).toBeLessThanOrEqual(2);
+      expect(Math.max(...ys)).toBeGreaterThan(77);
+      // on a 375 px wide phone (a 4:5 picture, 469 px high), he is at least 15 px tall
+      const f = followFit(fit, sc.views.persp.dir, 4 / 5, 38, 0, 1.1)!, tan = Math.tan((19 * Math.PI) / 180);
+      expect((mod.PERSON * sc.k) / (2 * f.dist * tan) * 469).toBeGreaterThan(15);
+    }
+    // his feet stay above the ground at the lowest point (harness ring 2 m high)
+    expect(2 - 0.57 * mod.PERSON).toBeGreaterThan(0);
+  });
+});
+
+describe("3D owner's fixes (2026-12-13)", () => {
+  it("1999: ב2 paints the string red and pops up T = ?; ג plays on after B turns back; ד keeps only the motion", async () => {
+    const sc = await load("bagrut-1999-q2"), m = sc.base.formula();
+    const f = sc.frame(m, 3, 2);
+    expect((byId(f, "strA") as { tone: string }).tone).toBe("force");
+    const badge = byId(f, "askT") as Extract<Item, { kind: "label" }>;
+    expect(badge.label).toMatchObject({ tex: "T = ?", tone: "ask", pop: true });
+    expect((byId(sc.frame(m, 3, 3), "strA") as { tone: string }).tone).toBe("soft");
+    // ג: the window ends 2.2 s after B stops; at the end B moves up, faster and faster
+    const [, end] = window(sc, m, 3);
+    close(end, m.events.lowest + 2.2, 1e-9);
+    expect(m.state(end).B.vy).toBeGreaterThan(m.state(end - 0.5).B.vy);
+    expect(m.state(end - 0.5).B.vy).toBeGreaterThan(0);
+    expect(m.state(end).A.y).toBeGreaterThan(0); // A never reaches the floor in the window
+    // ד: no weights and no tensions, only the motion (velocities and the acceleration)
+    const d = sc.frame(m, 4.5, 4);
+    for (const id of ["WA", "WB", "TA", "TB"]) expect(byId(d, id)).toBeUndefined();
+    // the system's positive direction is drawn once over the pulley (not beside each body), except in א as approved
+    expect(byId(sc.frame(m, 3, 1), "plusA")).toBeUndefined();
+    expect(byId(sc.frame(m, 3, 1), "plusArcTip")).toBeDefined();
+    expect(byId(sc.frame(m, 1, 0), "plusA")).toBeDefined();
+    // the asked bodies have a ring: both crates in ב1 and ג, B in ד
+    expect(byId(sc.frame(m, 3, 1), "haloA")).toBeDefined();
+    expect(byId(sc.frame(m, 4.5, 4), "haloA")).toBeUndefined();
+    expect(byId(sc.frame(m, 4.5, 4), "haloB")).toBeDefined();
+  });
+
+  it("2005: ג explains the net force; ד stops where the two forces are equal; ה no longer mentions the hidden clock", async () => {
+    const sc = await load("bagrut-2005-q5"), m = sc.base.formula();
+    expect(sc.parts![2].caption).toContain("הסכום של כל הכוחות");
+    expect(sc.parts![2].caption).toContain("ציר התנועה");
+    expect(sc.parts![4].caption).not.toContain("השעון");
+    const [, end] = window(sc, m, 3);
+    close(end, m.events.eq, 1e-12);
+    const f = sc.frame(m, end, 3);
+    close((byId(f, "W") as Arrow).mag!, (byId(f, "Fe") as Arrow).mag!, 1e-6);
+    close(len((byId(f, "W") as Arrow).vec), len((byId(f, "Fe") as Arrow).vec), 1e-9); // equal arrows
+    expect(byId(f, "haloJ")).toBeDefined();
+    expect((byId(sc.frame(m, 1, 1), "spring") as { tone: string }).tone).toBe("ask");
+  });
+
+  it("the arrows button hides every force, velocity and acceleration, and keeps axes and marks", async () => {
+    for (const id of Object.keys(SCENES3D)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (let p = 0; p < sc.base.parts.length; p++) {
+        const [a, b] = window(sc, m, p);
+        for (const t of samples(a, b, 6)) for (const it of [...sc.setting(m), ...sc.frame(m, t, p)]) {
+          if (it.kind !== "arrow") continue;
+          // every arrow in proportion or asked is a vector; the others are axes and "+" marks, always shown
+          expect(isVector(it), `${id} ${it.id}`).toBe(it.per !== undefined || it.fixed === true);
+          if (!isVector(it)) expect(it.tone === "text" || it.tone === "b2" || it.id.startsWith("plus") || it.id === "yStar", `${id} ${it.id} is an axis`).toBe(true);
+        }
+      }
+    }
   });
 });
 

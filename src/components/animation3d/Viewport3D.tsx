@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { followFit, followPoints, layoutLabels, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
-import type { Item, Scene3D, View3 } from "@/lib/animations3d/types";
+import { extentOf, followFit, followPoints, layoutLabels, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
+import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
 
@@ -46,13 +46,19 @@ function pose(v: View3, aspect: number, fov: number) {
  * Colors come from the `--d-*` CSS variables of the page (light or dark). No auth, no database.
  */
 /**
- * `follow`: the smallest picture (world units) of the camera that follows the whole case, keeping every moving body
- * and its arrows in view; null for a fixed view. Turning the view keeps following; zooming or panning by hand stops it,
- * and the view buttons start it again.
+ * The camera (owner, 2026-12-13):
+ * - `fit` (the default for every part): the points of the whole case from start to end (see `fitPoints`). The camera
+ *   stands still, level and in front, and holds all of them, fitted to the screen's shape (a phone too); it is fitted
+ *   again when the screen changes shape, until the student turns or zooms by hand.
+ * - `follow`: the smallest picture (world units) of a camera that follows every moving body and its arrows, only where
+ *   the owner asked for it. Turning keeps following; zooming or panning by hand stops it; the view buttons restart it.
+ * - neither: the authored views as they are.
+ * `axis`: the positive direction, drawn once in the side margin.
  */
-export function Viewport3D({ scene, views, items, view, label, follow = null }: { scene: Scene3D; views: Scene3D["views"]; items: Item[]; view: ViewMode; label: string; follow?: number | null }) {
+export function Viewport3D({ scene, views, items, view, label, follow = null, fit = null, axis = null }: { scene: Scene3D; views: Scene3D["views"]; items: Item[]; view: ViewMode; label: string; follow?: number | null; fit?: V3[] | null; axis?: V3 | null }) {
   const host = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
+  const axisEl = useRef<HTMLDivElement>(null);
   const itemsRef = useRef(items);
   const viewRef = useRef(view);
   const api = useRef<{ snap: (v: ViewMode, instant?: boolean) => void } | null>(null);
@@ -70,7 +76,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null }: 
       return;
     }
     // the size of marks, arrow shafts and labels' room: between the closest following picture and the whole side view
-    const unit = (follow === null ? Math.max(...views.flat.span) : (follow + Math.max(...views.flat.span)) / 2) / 100;
+    const unit = (fit && follow === null ? extentOf(fit) || Math.max(...views.flat.span) : follow === null ? Math.max(...views.flat.span) : (follow + Math.max(...views.flat.span)) / 2) / 100;
     let palette = readPalette(el);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
@@ -123,30 +129,51 @@ export function Viewport3D({ scene, views, items, view, label, follow = null }: 
     controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 
     let w = 1, h = 1;
+    // the student turned or zoomed by hand: the picture is theirs (a new screen shape no longer refits it)
+    let touched = false;
+    controls.addEventListener("start", () => { touched = true; });
+    let snapRef: ((v: ViewMode, instant?: boolean) => void) | null = null;
     const resize = () => {
-      w = el.clientWidth || 1; h = el.clientHeight || 1;
+      const nw = el.clientWidth || 1, nh = el.clientHeight || 1, changed = Math.abs(nw / nh - w / h) > 1e-3;
+      w = nw; h = nh;
       renderer.setSize(w, h, false);
       renderer.domElement.style.width = `${w}px`; renderer.domElement.style.height = `${h}px`;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      if (snapRef && changed && !touched && !tween) snapRef(viewRef.current, true);
     };
     resize();
 
     // camera moves: a short eased flight between the textbook view and the 3D view
     let tween: { from: { pos: THREE.Vector3; target: THREE.Vector3; fov: number }; to: ReturnType<typeof pose>; t0: number; ms: number } | null = null;
     let following = follow !== null;
-    const fit = (dir: THREE.Vector3, fov: number) =>
+    const followAt = (dir: THREE.Vector3, fov: number) =>
       follow === null ? null : followFit(followPoints(itemsRef.current), [dir.x, dir.y, dir.z], camera.aspect, fov, follow);
     const depth = (dist: number) => {
       camera.near = dist / 200; camera.far = dist * 20; camera.updateProjectionMatrix();
       if (world.fog instanceof THREE.Fog) { world.fog.near = dist * 2.2; world.fog.far = dist * 9; }
     };
     const snap = (v: ViewMode, instant = false) => {
+      touched = false;
       const target = pose(views[v.mode], camera.aspect, FOV[v.mode]);
-      controls.minDistance = target.dist * (follow === null ? 0.25 : 0.04); controls.maxDistance = target.dist * 4;
+      // the fixed picture of the whole case: the same direction as the view, standing where it holds every point
+      // it keeps the bottom strip free for the view buttons: the case is fitted into the picture above them
+      const whole = fit && follow === null ? (() => {
+        const strip = Math.min(64, h * 0.2), tanF = Math.tan(((FOV[v.mode] / 2) * Math.PI) / 180), tanE = (tanF * (h - strip)) / h;
+        const f = followFit(fit, views[v.mode].dir, w / (h - strip), (2 * Math.atan(tanE) * 180) / Math.PI, 0, 1.1);
+        if (!f) return null;
+        const d = new THREE.Vector3(...views[v.mode].dir).normalize();
+        const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), d);
+        if (right.lengthSq() < 1e-9) right.set(1, 0, 0);
+        const up = new THREE.Vector3().crossVectors(d, right.normalize()).normalize();
+        const t = new THREE.Vector3(...f.target).add(up.multiplyScalar(-(strip * f.dist * tanF) / h));
+        return { target: t, dist: f.dist };
+      })() : null;
+      if (whole) { target.target.copy(whole.target); target.dist = whole.dist; target.pos = target.target.clone().add(new THREE.Vector3(...views[v.mode].dir).normalize().multiplyScalar(whole.dist)); }
+      controls.minDistance = target.dist * (follow !== null ? 0.04 : whole ? 0.08 : 0.25); controls.maxDistance = target.dist * 4;
       // following: the same direction as the view, but looking at the bodies, from as close as they allow
       following = follow !== null;
-      const f = fit(new THREE.Vector3(...views[v.mode].dir).normalize(), FOV[v.mode]);
+      const f = followAt(new THREE.Vector3(...views[v.mode].dir).normalize(), FOV[v.mode]);
       if (f) { target.target.set(...f.target); target.dist = f.dist; target.pos = target.target.clone().add(new THREE.Vector3(...views[v.mode].dir).normalize().multiplyScalar(f.dist)); }
       depth(target.dist);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -156,16 +183,17 @@ export function Viewport3D({ scene, views, items, view, label, follow = null }: 
       } else tween = { from: { pos: camera.position.clone(), target: controls.target.clone(), fov: camera.fov }, to: target, t0: performance.now(), ms: 700 };
     };
     api.current = { snap };
+    snapRef = snap;
     snap(viewRef.current, true);
 
     // labels: one HTML element per id
     const labels = new Map<string, { el: HTMLDivElement; key: string; w: number; h: number }>();
     const labelEl = (s: LabelSpec) => {
-      const key = `${s.tone}|${s.tex ?? ""}|${s.heb ?? ""}|${s.texAfter ?? ""}`;
+      const key = `${s.tone}|${s.tex ?? ""}|${s.heb ?? ""}|${s.texAfter ?? ""}|${s.pop ? 1 : 0}`;
       let l = labels.get(s.id);
       if (!l || l.key !== key) {
         const div = l?.el ?? document.createElement("div");
-        div.className = `a3-label${(s.tex ?? s.heb ?? "").includes("?") && s.tone === "ask" ? " a3-ask" : ""}${s.body !== undefined ? " a3-name" : ""}`;
+        div.className = `a3-label${(s.tex ?? s.heb ?? "").includes("?") && s.tone === "ask" ? " a3-ask" : ""}${s.body !== undefined ? " a3-name" : ""}${s.pop ? " a3-pop" : ""}`;
         // the tone, a little toward the text color, so colored text on its pill stays readable (WCAG AA)
         div.style.color = `color-mix(in srgb, var(${TONE_VARS[s.tone][0]}, ${TONE_VARS[s.tone][1]}) 74%, var(--d-label))`;
         if (s.tex !== undefined) div.innerHTML = `<span dir="ltr">${katex.renderToString(s.tex, { throwOnError: false })}</span>`;
@@ -183,6 +211,36 @@ export function Viewport3D({ scene, views, items, view, label, follow = null }: 
       return l;
     };
     const toScreen = (p: THREE.Vector3) => { const v = p.clone().project(camera); return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, behind: v.z > 1 }; };
+
+    // halos: an orange ring around what the part asks about, never smaller than a fingertip on a phone
+    const halos = new Map<string, HTMLDivElement>();
+    const placeHalos = (all: Item[]) => {
+      const seen = new Set<string>();
+      for (const it of all) {
+        if (it.kind !== "halo") continue;
+        seen.add(it.id);
+        let d = halos.get(it.id);
+        if (!d) { d = document.createElement("div"); d.className = "a3-halo"; ov.prepend(d); halos.set(it.id, d); }
+        const c = toScreen(new THREE.Vector3(...it.at)), e = toScreen(new THREE.Vector3(...it.at).add(camera.up.clone().multiplyScalar(it.r)));
+        const r = Math.max(15, Math.hypot(e.x - c.x, e.y - c.y) + 5);
+        d.style.visibility = c.behind ? "hidden" : "visible";
+        d.style.width = d.style.height = `${Math.round(2 * r)}px`;
+        d.style.transform = `translate(${Math.round(c.x - r)}px, ${Math.round(c.y - r)}px)`;
+      }
+      for (const [id, d] of halos) if (!seen.has(id)) { d.remove(); halos.delete(id); }
+    };
+    // the positive direction, once, in the side margin: its screen direction follows the camera
+    let axisAngle = NaN;
+    const placeAxis = () => {
+      const ae = axisEl.current;
+      if (!ae || !axis) return;
+      const c = toScreen(controls.target.clone()), e = toScreen(controls.target.clone().add(new THREE.Vector3(...axis).normalize().multiplyScalar(unit * 10)));
+      const ang = Math.atan2(e.y - c.y, e.x - c.x);
+      if (Math.abs(ang - axisAngle) < 1e-3) return;
+      axisAngle = ang;
+      const arrow = ae.firstElementChild as HTMLElement | null;
+      if (arrow) arrow.style.transform = `rotate(${ang + Math.PI / 2}rad)`;
+    };
 
     const placeLabels = (all: Item[]) => {
       const specs = labelSpecs(all);
@@ -237,7 +295,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null }: 
         // ease toward the picture that holds the whole case, keeping the student's direction of view: the aim follows
         // quickly (0.12 s, so a falling body never leaves the picture), the zoom changes slowly (0.5 s, no jumps)
         const off = camera.position.clone().sub(controls.target), dir = off.clone().normalize();
-        const f = fit(dir, camera.fov);
+        const f = followAt(dir, camera.fov);
         if (f) {
           const e = 1 - Math.exp(-dt / 0.5), dist = off.length() + (f.dist - off.length()) * e;
           controls.target.lerp(new THREE.Vector3(...f.target), 1 - Math.exp(-dt / 0.12));
@@ -255,10 +313,12 @@ export function Viewport3D({ scene, views, items, view, label, follow = null }: 
       }
       controls.enabled = !tween;
       controls.update();
-      if (itemsRef.current !== lastItems) { lastItems = itemsRef.current; graph.sync([...setting, ...lastItems]); }
+      if (itemsRef.current !== lastItems) { lastItems = itemsRef.current; graph.sync([...setting, ...lastItems].filter((i) => i.kind !== "halo")); }
       if (stars) { stars.position.copy(camera.position); stars.scale.setScalar(camera.far * 0.9); }
       renderer.render(world, camera);
       placeLabels([...setting, ...(lastItems ?? [])]);
+      placeHalos(lastItems ?? []);
+      placeAxis();
     };
     raf = requestAnimationFrame(tick);
 
@@ -285,9 +345,10 @@ export function Viewport3D({ scene, views, items, view, label, follow = null }: 
       renderer.dispose();
       renderer.domElement.remove();
       for (const l of labels.values()) l.el.remove();
+      for (const d of halos.values()) d.remove();
       api.current = null;
     };
-  }, [scene, views, follow]);
+  }, [scene, views, follow, fit, axis]);
 
   useEffect(() => {
     viewRef.current = view;
@@ -298,6 +359,12 @@ export function Viewport3D({ scene, views, items, view, label, follow = null }: 
   return (
     <div ref={host} role="img" aria-label={label} data-world={scene.world} className="anim3d relative h-full w-full overflow-hidden">
       <div ref={overlay} className="pointer-events-none absolute inset-0" />
+      {axis && (
+        <div ref={axisEl} className="a3-axis pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">
+          <svg viewBox="-14 -30 28 60" width="28" height="60"><path d="M0 26 V-20 M-7 -12 L0 -24 L7 -12" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span className="a3-axis-plus">+</span>
+        </div>
+      )}
     </div>
   );
 }

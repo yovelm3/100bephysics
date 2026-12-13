@@ -1,5 +1,5 @@
 import type { Hold, Model } from "../../animations/engine";
-import { len, mul, unit } from "../math";
+import { followPoints, len, mul, structurePoints, unit } from "../math";
 import type { Item, Label3, Scene3D, Tone3, V3 } from "../types";
 
 /** Helpers shared by the 3D scenes. A point of the 2D model (meters, y up) is placed at z = 0 in the scene. */
@@ -51,9 +51,38 @@ export function partHolds(sc: Scene3D, m: Model, part: number): Hold[] {
 
 /** The camera of a part, and its pace (real seconds per story second). */
 export const partViews = (sc: Scene3D, part: number) => sc.parts?.[part]?.views ?? sc.views;
-/** The smallest picture the following camera keeps for this part, or null for a fixed view. */
-export const partFollow = (sc: Scene3D, part: number): number | null =>
-  sc.follow === false || sc.parts?.[part]?.follow === false ? null : (sc.follow?.min ?? Math.max(...sc.views.flat.span) / 3);
+/**
+ * The camera of a part (owner, 2026-12-13): "fit" is the default, a fixed picture that holds the whole case from start to
+ * end; "follow" only where the owner asked for it (the smallest picture, in world units); "fixed": the authored views.
+ */
+export type PartCamera = { mode: "fit" } | { mode: "follow"; min: number } | { mode: "fixed" };
+export function partCamera(sc: Scene3D, part: number): PartCamera {
+  const P3 = sc.parts?.[part];
+  if (P3?.follow) return { mode: "follow", min: P3.follow.min };
+  if (P3?.follow === false || P3?.views || sc.follow === false) return { mode: "fixed" };
+  if (sc.follow) return { mode: "follow", min: sc.follow.min };
+  return { mode: "fit" };
+}
+/** The smallest picture the following camera keeps for this part, or null when it does not follow. */
+export const partFollow = (sc: Scene3D, part: number): number | null => { const c = partCamera(sc, part); return c.mode === "follow" ? c.min : null; };
+
+/**
+ * Every point the fixed picture of a part must hold: the structures of the setting, and the bodies and arrows at every
+ * moment of the window (the scene's `fitWindow`, else the part's own), sampled finely enough for a smooth motion.
+ */
+export function fitPoints(sc: Scene3D, m: Model, part: number, n = 60): V3[] {
+  const [a, b] = sc.fitWindow?.(m) ?? partWindow(sc, m, part);
+  const pts = structurePoints(sc.setting(m).filter((i) => !sc.unframed?.includes(i.id)));
+  const steps = b > a ? n : 0;
+  for (let i = 0; i <= steps; i++) pts.push(...followPoints(sc.frame(m, steps ? a + ((b - a) * i) / steps : a, part)));
+  return pts;
+}
+
+/** The vectors that the "hide the arrows" button hides: forces, velocities, accelerations (in proportion or asked), not axes or marks. */
+export const isVector = (it: Item) => it.kind === "arrow" && (it.per !== undefined || it.fixed === true);
+
+/** An orange ring around what this part asks about (a body, or a point of it), `r` in world units. */
+export const halo = (id: string, at: V3, r: number): Item => ({ kind: "halo", id, at, r });
 export const partPace = (sc: Scene3D, part: number) => sc.parts?.[part]?.pace ?? sc.base.parts[part].pace;
 
 /** A body's name, written large on the body itself (m₁, A, …). */

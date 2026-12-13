@@ -22,7 +22,7 @@ export type Tone3 = "body" | "b2" | "ask" | "data" | "force" | "weight" | "conta
  * A label is math (KaTeX, always left to right) or Hebrew (right to left), never both in one string. A Hebrew label may
  * end with a separate piece of math (`texAfter`), drawn after the words in its own left-to-right span.
  */
-export type Label3 = { tex: string; tone?: Tone3 } | { heb: string; texAfter?: string; tone?: Tone3 };
+export type Label3 = { tex: string; tone?: Tone3; pop?: boolean } | { heb: string; texAfter?: string; tone?: Tone3; pop?: boolean };
 
 export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
@@ -68,7 +68,12 @@ export type Item =
    * forward about it. `character` picks the actor (default: a realistic person),
    * so a site mascot can later play every role without changing the scenes.
    */
-  | { kind: "actor"; id: string; at: V3; facing: 1 | -1 | "z"; height: number; pose: ActorPose; hands?: [V3, V3]; harness?: boolean; lean?: number; character?: string; label?: Label3 };
+  | { kind: "actor"; id: string; at: V3; facing: 1 | -1 | "z"; height: number; pose: ActorPose; hands?: [V3, V3]; harness?: boolean; lean?: number; character?: string; label?: Label3 }
+  /**
+   * The body (or part of it) that this part asks about: an orange ring around it, drawn over the picture, never smaller
+   * than a finger's width on a phone, so the student sees at once what the question is about (it shows no value).
+   */
+  | { kind: "halo"; id: string; at: V3; r: number };
 
 export type ActorPose = "stand" | "reach" | "fall";
 
@@ -111,8 +116,14 @@ export type Part3 = {
   panel?: Panel3;
   note?: string;
   views?: Scene3D["views"];
-  /** false: this part keeps its fixed view (e.g. an experiment set up on its own) instead of following the bodies. */
-  follow?: false;
+  /**
+   * The camera of this part. Default: a fixed picture that holds the whole case (see `Scene3D.follow`).
+   * `{ min }`: the camera follows the bodies, only where the owner asked for it (e.g. 2009 ב's zoom on the balls);
+   * false: this part keeps its own authored view (`views`, e.g. an experiment set up on its own).
+   */
+  follow?: false | { min: number };
+  /** A short line outside the picture, in small print (e.g. that the animation explains and never gives the answer). */
+  fine?: string;
 };
 
 /**
@@ -142,10 +153,19 @@ export type Scene3D = {
   /** Where a key moment of the 2D spec (2D model coordinates) is marked in this scene (default: the same x and y). */
   place?: (x: number, y: number) => V3;
   /**
-   * The camera follows the whole case: it keeps every moving body and its arrows in the picture, never narrower than
-   * `min` (world units). false: a fixed view (e.g. a whole orbit around the Earth). Default: a third of the side view.
+   * The camera (owner, 2026-12-13). Default: a fixed, level, front-facing picture that holds the whole trajectory and
+   * every structure from the start to the end (no panning or zooming by itself while it plays; the student may still turn
+   * and zoom). It is fitted to the screen's shape, so on a phone the whole case is in the first picture too.
+   * `{ min }`: the camera follows every moving body and its arrows, never narrower than `min` (world units), only where
+   * the owner approved it (2007 q4). false: the authored views as they are (e.g. a whole orbit seen from above).
    */
   follow?: { min: number } | false;
+  /** The story times the fixed picture holds (default: the part's own window), e.g. both balls up to their highest points. */
+  fitWindow?: (m: Model) => [number, number];
+  /** Setting items that the fixed picture does not need to hold (e.g. an experiment's stand seen only in one part). */
+  unframed?: string[];
+  /** The positive direction, drawn once in the side margin of the picture (never on every body). */
+  axis?: { dir: V3 };
   /** Numbers that labels may show beyond the question's own data (e.g. the origin of an axis, "y* = 0"). */
   allowNumbers?: string[];
 };
