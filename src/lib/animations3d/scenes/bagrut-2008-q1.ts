@@ -76,6 +76,8 @@ export const scene: Scene3D = {
     if (part === 0) items.push(ask("askA", P(mo.x, moTop, Z_MOTO), "a_M = ?", [0, -64]));
     if (part === 1 && t >= 5 - 1e-9) items.push(ask("askA", P(c.x, carTop, Z_CAR), "a_c = ?", [0, -64]));
     if (part === 2 && t >= 15 - 1e-9) items.push({ kind: "label", id: "askWho", at: P((c.x + mo.x) / 2, moTop + 30, 0), label: heb("מי לפני מי?", "ask"), offsetPx: [0, -20] });
+    if (part === 3) items.push({ kind: "label", id: "askCount", at: P(130, moTop + 30, 0), label: heb("כמה פעמים חולפים?", "ask"), offsetPx: [0, -20] });
+    if (part === 4 && t >= 15 - 1e-9) items.push(ask("askAvg", P((c.x + mo.x) / 2, moTop + 30, 0), "\\bar v_M \\;?\\; \\bar v_c", [0, -20]));
     if (part === 5) items.push(ask("askV", P((c.x + mo.x) / 2, moTop + 36, 0), "v_c = v_M\\;?", [0, -20]));
     return items;
   },

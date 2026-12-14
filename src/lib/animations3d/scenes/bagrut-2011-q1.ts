@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2011-q1";
 import { add, mul } from "../math";
 import type { Item, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, measure, tex } from "./_kit";
+import { ask, heb, asked, compact, measure, tex } from "./_kit";
 
 /**
  * 2011 q1 in 3D: a cart runs down an incline in the lab, pulling a paper tape through a ticker timer that marks a dot
@@ -86,6 +86,7 @@ export const scene: Scene3D = {
       if (nm) items.push({ kind: "label", id: `dot${i}L`, at, label: tex(nm, "text"), offsetPx: [0, -16] });
     }
     const pt = (tk: number, h: number) => onSlope(dotAt(x, tk, t), h);
+    if (part === 0 && t >= 0.06 - 1e-9) items.push({ kind: "label", id: "askKind", at: onSlope(0.05, 0.06), label: heb("קצובה או מואצת?", "ask"), offsetPx: [0, -16] });
     if (part === 1 && t >= 0.14 - 1e-9) items.push(...measure("mMN", pt(0, 0.04), pt(0.14, 0.04), "\\bar v = ?", [0, -16]));
     if (part === 2 && t >= 0.1 - 1e-9) items.push(ask("askVA", pt(0.1, 0), "v_A = ?", [0, 40]));
     if (part === 3) items.push(ask("askA", onSlope(back + CART / 2, 0.24), "a = ?", [0, -18]));

@@ -596,3 +596,177 @@ describe("3D owner's fixes (2026-12-14)", () => {
     }
   });
 });
+
+/** Batch 1 (2026-12-14): the first ten kinematics questions, in the order of the topics. */
+const BATCH1 = ["bagrut-2015-q1", "bagrut-2002-q1", "bagrut-2008-q1", "bagrut-2011-q1", "bagrut-2016-q1",
+  "bagrut-1980w-q2", "bagrut-1984c-q2", "bagrut-1981-q1", "bagrut-1984-q1", "bagrut-1988-q1"];
+type At = { at: V3 };
+const at = (items: Item[], id: string) => (byId(items, id) as unknown as At | undefined)?.at;
+const allParts = (sc: Scene3D) => sc.base.parts.map((_, p) => p);
+/** For each scene: the moving bodies, and where the verified model puts them (scene units). */
+const TRACKED: Record<string, (m: Model, t: number, k: number) => [string, number, number][]> = {
+  "bagrut-2015-q1": (m, t, k) => { const s = m.state(t); return [["truckA", 0, s.A.x * k], ["truckB", 0, s.B.x * k]]; },
+  "bagrut-2002-q1": (m, t, k) => { const s = m.state(t); return [["car", 0, s.c.x * k], ["moto", 0, s.m.x * k]]; },
+  "bagrut-2008-q1": (m, t, k) => { const s = m.state(t); return [["car", 0, s.c.x * k], ["moto", 0, s.m.x * k]]; },
+  "bagrut-2016-q1": (m, t, k) => { const s = m.state(t); return [["cat", 0, s["base.cat"].x * k], ["toy", 0, s["base.toy"].x * k], ["toy2", 0, s["double.toy"].x * k]]; },
+  "bagrut-1980w-q2": (m, t, k) => [["ball", 0, m.state(t).b.x * k]],
+  "bagrut-1984c-q2": (m, t, k) => [["cart", 0, m.state(t).b.x * k]],
+  "bagrut-1981-q1": (m, t, k) => [["rocket", 1, m.state(t).b.x * k]],
+  "bagrut-1984-q1": (m, t, k) => [["rocket", 1, m.state(t).b.x * k]],
+  "bagrut-1988-q1": (m, t, k) => [["cart", 0, m.state(t).b.x * k]],
+};
+
+describe("3D batch 1: the first ten kinematics questions (2026-12-14)", () => {
+  it("every batch question has a registered scene on its verified 2D model, with the same parts", async () => {
+    for (const id of BATCH1) {
+      expect(SCENES3D[id], id).toBeDefined();
+      const sc = await load(id);
+      expect(verifySpec(sc.base).problems, id).toEqual([]);
+      expect(sc.parts?.length, id).toBe(sc.base.parts.length);
+    }
+  });
+
+  it("every moving body is exactly where the verified model puts it, in every part, at every moment", async () => {
+    for (const [id, where] of Object.entries(TRACKED)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const [a, b] = window(sc, m, p);
+        for (const t of samples(a, b, 25)) {
+          const items = sc.frame(m, t, p);
+          for (const [body, axis, want] of where(m, t, sc.k)) {
+            const got = at(items, body);
+            if (got) close(got[axis], want, 1e-9);
+          }
+        }
+      }
+    }
+  });
+
+  it("the meetings, stops and highest points are the question's numbers", async () => {
+    const ev = async (id: string) => { const sc = await load(id); return { sc, m: sc.base.formula() }; };
+    // 2002: the motorcycle catches the car at 17.5 s, 612.5 m from the start; both are drawn there
+    { const { sc, m } = await ev("bagrut-2002-q1"); close(m.events.catch, 17.5); close(m.values.xCatch, 612.5);
+      const f = sc.frame(m, m.events.catch, 3); close(at(f, "car")![0], 612.5 * sc.k); close(at(f, "moto")![0], 612.5 * sc.k); }
+    // 2008: at 15 s the car has stopped at 250 m and the motorcycle is at 255 m
+    { const { sc, m } = await ev("bagrut-2008-q1"); close(m.events.stop, 15); close(m.values.xc, 250, 1e-9); close(m.values.xm, 255);
+      const f = sc.frame(m, 15, 2); close(at(f, "car")![0], 250 * sc.k, 1e-9); close(at(f, "moto")![0], 255 * sc.k);
+      expect(byId(f, "vc")).toBeUndefined(); }
+    // 2015: the dots of A are where the table puts them, every half hour; 180 km after 3 h
+    { const { sc, m } = await ev("bagrut-2015-q1"); const f = sc.frame(m, m.events.dot6, 0);
+      [45.5, 90, 133.6, 149.8, 180].forEach((x, i) => close(at(f, `dotA${i + 1}`)![0], x * sc.k, 1e-9));
+      expect(byId(f, "dotA6")).toBeUndefined(); close(at(f, "dotB6")![0], m.state(3).B.x * sc.k); }
+    // 2011: every 0.02 s a dot; the tape carries each dot with the cart: its distance from the newest dot is the model's
+    { const { sc, m } = await ev("bagrut-2011-q1"); close(m.events.P, 0.16); close(m.values["x@P"], 0.096); close(m.values["a@0"], 5);
+      const f = sc.frame(m, 0.16, 4), x = (t: number) => m.state(t).b.x;
+      for (let i = 1; i <= 8; i++) {
+        const d = sub(at(f, `dot${i - 1}`)!, at(f, `dot${i}`)!);
+        close(len(d), (x(i * 0.02) - x((i - 1) * 0.02)) * sc.k, 1e-9);
+      }
+      expect(byId(sc.frame(m, 0.16, 0), "dot8")).toBeUndefined(); }
+    // 2016: the cat stops at B, 13 m from A, at 8 s; the toy stops at 13 m at 6.5 s; the rougher toy stops at 3.25 s
+    { const { sc, m } = await ev("bagrut-2016-q1"); close(m.events["base.catStop"], 8); close(m.events["base.toyStop"], 6.5); close(m.events["double.toyStop"], 3.25);
+      close(m.values["base.xB"], 13); close(m.values["base.xToy"], 13);
+      close(at(sc.frame(m, 8, 1), "cat")![0], 13 * sc.k); close(at(sc.frame(m, 6.5, 2), "toy")![0], 13 * sc.k);
+      expect(byId(sc.frame(m, 4, 3), "cat"), "ד: the toy alone").toBeUndefined(); }
+    // 1980w: 500 m/s, then 0.002 s in the plank, out at 100 m/s; the plank's thickness is 0.6 m
+    { const { m } = await ev("bagrut-1980w-q2"); close(m.values["v@brakeStart"], 500); close(m.values["v@brakeEnd"], 100);
+      close(m.values["x@brakeEnd"] - m.values["x@brakeStart"], 0.6, 1e-9); }
+    // 1984c: from rest, speeds up, steady, slows down to a stop
+    { const { m } = await ev("bagrut-1984c-q2"); close(m.values["v@start"], 0); close(m.values["v@end"], 0, 1e-9); expect(m.values["v@a1"]).toBeGreaterThan(0); }
+    // 1981: engines out at 10 s, 900 m up; highest point 9000 m at 100 s; the flame only while they work
+    { const { sc, m } = await ev("bagrut-1981-q1"); close(m.events.burnout, 10); close(m.values["x@burnout"], 900); close(m.events.turn0, 100); close(m.values["x@turn0"], 9000);
+      close(at(sc.frame(m, 100, 4), "rocket")![1], 9000 * sc.k);
+      expect((byId(sc.frame(m, 5, 0), "rocket") as { flame?: boolean }).flame).toBe(true);
+      expect((byId(sc.frame(m, 50, 0), "rocket") as { flame?: boolean }).flame).toBe(false); }
+    // 1984: out of fuel at 10 s, highest 3000 m at 30 s, back on the ground at 376.4 s; the flame with the main and the helper engine
+    { const { sc, m } = await ev("bagrut-1984-q1"); close(m.events.burnout, 10); close(m.events.top, 30); close(m.values["x@top"], 3000); close(m.events.land, 376.41, 0.01);
+      close(at(sc.frame(m, 30, 2), "rocket")![1], 3000 * sc.k); close(at(sc.frame(m, m.events.land, 3), "rocket")![1], 0, 1e-9);
+      const flame = (t: number) => (byId(sc.frame(m, t, 3), "rocket") as { flame?: boolean }).flame;
+      expect([flame(5), flame(20), flame(200)]).toEqual([true, false, true]);
+      // ה: the body's weight is the data, 5 N, in proportion; the scale's force is asked (fixed)
+      const f = sc.frame(m, 5, 4), W = byId(f, "W") as Arrow, T = byId(f, "T") as Arrow;
+      close(W.mag!, 5); close(len(W.vec), 5 * sc.scale!.force!); expect(T.fixed).toBe(true); }
+    // 1988: farthest right at 7 s (22 m), farthest left at 16 s (5 m left of A)
+    { const { sc, m } = await ev("bagrut-1988-q1"); close(m.events.turn0, 7); close(m.values["x@turn0"], 22); close(m.events.turn1, 16); close(m.values["x@turn1"], -5);
+      close(at(sc.frame(m, 7, 1), "cart")![0], 22 * sc.k); close(at(sc.frame(m, 16, 3), "cart")![0], -5 * sc.k); }
+  });
+
+  it("a known speed is drawn in proportion to the model's; an asked one has a fixed length", async () => {
+    const speed: Record<string, Record<string, (m: Model, t: number) => number>> = {
+      "bagrut-2002-q1": { vc: (m, t) => m.state(t).c.vx },
+      "bagrut-2008-q1": { vc: (m, t) => m.state(t).c.vx, vm: (m, t) => m.state(t).m.vx },
+      "bagrut-1980w-q2": { v: (m, t) => m.state(t).b.vx },
+      "bagrut-1984c-q2": { v: (m, t) => m.state(t).b.vx, a: (m, t) => m.state(t).b.a },
+      "bagrut-1984-q1": { v: (m, t) => m.state(t).b.vx, a: (m, t) => m.state(t).b.a },
+      "bagrut-1988-q1": { v: (m, t) => m.state(t).b.vx },
+    };
+    for (const [id, arrowsOf] of Object.entries(speed)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const [a, b] = window(sc, m, p);
+        for (const t of samples(a, b, 21)) {
+          const items = sc.frame(m, t, p);
+          for (const [aid, f] of Object.entries(arrowsOf)) {
+            const ar = byId(items, aid) as Arrow | undefined;
+            if (!ar || ar.fixed) continue;
+            close(ar.mag!, Math.abs(f(m, t)), 1e-9);
+            close(Math.sign(ar.vec[0] + ar.vec[1]), Math.sign(f(m, t)));
+          }
+        }
+      }
+    }
+    // the asked ones: 2015 both trucks, 2002 the motorcycle, 2016 the cat and the toy, 1981 the rocket, 2011 v and a
+    const fixedIds: Record<string, string[]> = {
+      "bagrut-2015-q1": ["vA", "vB"], "bagrut-2002-q1": ["vm"], "bagrut-2016-q1": ["vCat", "vToy"], "bagrut-1981-q1": ["v"], "bagrut-2011-q1": ["v"],
+    };
+    for (const [id, ids] of Object.entries(fixedIds)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const [a, b] = window(sc, m, p);
+        const lens = new Set<string>();
+        for (const t of samples(a, b, 21)) for (const aid of ids) {
+          const ar = byId(sc.frame(m, t, p), aid) as Arrow | undefined;
+          if (ar) { expect(ar.fixed, `${id} ${aid}`).toBe(true); lens.add(len(ar.vec).toFixed(9)); }
+        }
+        expect(lens.size, `${id} part ${p}: one fixed length`).toBeLessThanOrEqual(ids.length);
+      }
+    }
+  });
+
+  it("every part opens on the fixed whole-case picture (no following camera, no zoom)", async () => {
+    for (const id of BATCH1) {
+      const sc = await load(id);
+      for (const p of allParts(sc)) expect(partCamera(sc, p).mode, `${id} part ${p}`).toBe("fit");
+      expect(sc.parts!.some((q) => q.follow), id).toBe(false);
+    }
+  });
+
+  it("rings only between several bodies, never around one body; one '+' per scene; every part marks what it asks", async () => {
+    const single = ["bagrut-2011-q1", "bagrut-1980w-q2", "bagrut-1984c-q2", "bagrut-1981-q1", "bagrut-1984-q1", "bagrut-1988-q1"];
+    for (const id of BATCH1) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const [a, b] = window(sc, m, p);
+        let asks = false;
+        for (const t of samples(a, b, 30)) {
+          const items = [...sc.setting(m), ...sc.frame(m, t, p)];
+          if (single.includes(id)) expect(items.some((i) => i.kind === "halo"), `${id} part ${p}`).toBe(false);
+          expect(items.filter((i) => i.kind === "label" && /^\+$/.test("tex" in i.label ? i.label.tex : "")).length).toBeLessThanOrEqual(1);
+          asks ||= items.some((i) => (i.kind === "label" && i.label.tone === "ask") || (i.kind === "arrow" && i.tone === "ask"));
+        }
+        expect(asks, `${id} part ${p}: something in orange says what is asked`).toBe(true);
+      }
+    }
+  });
+
+  it("the question's graph in the side panel prints only the question's own numbers", async () => {
+    for (const id of BATCH1) {
+      const sc = await load(id), nums = new Set([...numbersIn(questionText(id)), ...(sc.allowNumbers ?? [])]);
+      for (const part of sc.parts!) {
+        const g = part.panel?.graph;
+        if (!g) continue;
+        for (const v of [...(g.x.ticks ?? []), ...(g.y.ticks ?? [])]) expect(nums.has(String(v)) || nums.has(String(Math.abs(v))), `${id}: ${v}`).toBe(true);
+      }
+    }
+  });
+});

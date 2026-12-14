@@ -68,6 +68,8 @@ export const scene: Scene3D = {
         { kind: "arrow", id: "xAxis", from: P(0, -34, 30), vec: [160 * k, 0, 0], tone: "text", label: tex("x", "text") },
       );
     }
+    // א asks what a steady 4 m/s² means: the badge sits on the (given, proportional) acceleration arrow
+    if (part === 0) items.push(ask("askMean", P(mo.x, moTop + 6, Z_MOTO), "a = 4\\,\\text{m/s}^2\\;?", [0, -56]));
     if (part === 1) items.push(ask("askXm", P(mo.x, moTop, Z_MOTO), "x_M(t) = ?", [0, -56]));
     if (part === 2) items.push(ask("askXc", P(c.x, carTop, Z_CAR), "x_c(t) = ?", [0, -56]));
     if (part === 3 && caught) items.push(...measure("tCatch", P(c.x, -14, 30), P(c.x, carTop + 60, 30), "t = ?", [44, 0]));

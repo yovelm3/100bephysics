@@ -70,6 +70,7 @@ export const scene: Scene3D = {
         ask("askMu", [c, top, Z_TOY], "\\mu = ?", [70, -60]),
       );
     }
+    if (part === 4 && t >= m.events["double.toyStop"] - 1e-9) items.push({ kind: "label", id: "askSame", at: [AB / 2, 1.3, Z_TOY2], label: heb("מה לא משתנה?", "ask"), offsetPx: [0, -16] });
     return items;
   },
   parts: [

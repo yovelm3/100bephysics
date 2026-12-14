@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-1980w-q2";
 import type { Graph3, Item, Panel3, Row3, Scene3D } from "../types";
-import { ask, compact, exact, trail } from "./_kit";
+import { ask, heb, compact, exact, trail } from "./_kit";
 
 /**
  * 1980 winter q2 in 3D: a 20 g body moves by the question's velocity graph: 500 m/s for 0.02 s, a sharp slow-down to
@@ -48,6 +48,8 @@ export const scene: Scene3D = {
       trail("path", m, "b", 0, t, (x) => [x, H, 0]),
       b.vx > 1e-6 && exact(scene, "v", [b.x, H + 0.45, 0], [b.vx, 0, 0], "vel", "vel", "\\vec v"),
     ]);
+    // א: the student invents the story; the picture only asks what happened where the ball slowed down
+    if (part === 0 && t >= m.events.brakeEnd - 1e-9) items.push({ kind: "label", id: "askWhat", at: [(m.values["x@brakeStart"] + m.values["x@brakeEnd"]) / 2, H, 0], label: heb("מה קרה כאן?", "ask"), offsetPx: [0, 46] });
     if (part === 1) items.push(ask("askF", [b.x, H, 0], "\\Sigma F = ?", [0, 46]));
     return items;
   },
