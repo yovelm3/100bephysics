@@ -29,7 +29,7 @@ export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
   | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "station"; dir?: V3; opacity?: number }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians). */
-  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" }
+  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "road" | "marking" | "paper" }
   /**
    * A helical spring between two points. The coil count and the wire thickness never change: only the pitch does,
    * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units),
@@ -77,7 +77,30 @@ export type Item =
    * The body (or part of it) that this part asks about: an orange ring around it, drawn over the picture, never smaller
    * than a finger's width on a phone, so the student sees at once what the question is about (it shows no value).
    */
-  | { kind: "halo"; id: string; at: V3; r: number };
+  | { kind: "halo"; id: string; at: V3; r: number }
+  /**
+   * A vehicle or animal that moves along the ground (or a rocket that flies straight up). `at` is the model's point: the
+   * middle of the base, where the wheels (or feet, or the nozzle) touch, so meetings, stops and heights are the model's.
+   * `len` is its drawn length (a rocket: its height); the other sizes follow from it (see `vehicleBox`). On a road of
+   * hundreds of meters a real car would be a few pixels on a phone, so scenes draw vehicles larger than life (owner's
+   * rule 2) and say so in the scene; the point that moves is still exactly the model's. `facing`: +1 right, −1 left.
+   * `flame`: a rocket's engines are on. `tone`: the color of its paint (never a force or velocity color).
+   */
+  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number };
+
+export type VehicleLook = "car" | "motorcycle" | "truck" | "cart" | "rocket" | "cat";
+
+/** The drawn size of a vehicle of length `len` (a rocket: height): [length along x, height, depth along z]. */
+export function vehicleBox(look: VehicleLook, len: number): V3 {
+  switch (look) {
+    case "car": return [len, 0.36 * len, 0.42 * len];
+    case "truck": return [len, 0.34 * len, 0.24 * len];
+    case "motorcycle": return [len, 0.78 * len, 0.3 * len];
+    case "cart": return [len, 0.38 * len, 0.5 * len];
+    case "cat": return [len, 0.62 * len, 0.26 * len];
+    case "rocket": return [0.16 * len, len, 0.16 * len];
+  }
+}
 
 export type ActorPose = "stand" | "reach" | "fall";
 
@@ -98,7 +121,20 @@ export type View3 = { target: V3; dir: V3; span: [number, number] };
 /** A row of the side panel: Hebrew words, then math (KaTeX, left to right), then more words; never mixed in one string. */
 export type Row3 = { heb?: string; tex?: string; then?: string };
 /** The side panel of a part: the question's data, and what this part asks. The 3D picture keeps only bodies and arrows. */
-export type Panel3 = { given: Row3[]; asked: Row3[] };
+export type Panel3 = { given: Row3[]; asked: Row3[]; graph?: Graph3 };
+
+/**
+ * A graph that the question itself gives (velocity, acceleration…), drawn in the side panel as data, with a thin line
+ * at the current moment. Only the question's own graph and the numbers printed on it (`ticks`), never a graph that a
+ * part asks the student to draw. `x` is the story time (or `tScale` × story time).
+ */
+export type Graph3 = {
+  x: { label: string; max: number; ticks?: number[]; tScale?: number };
+  y: { label: string; min: number; max: number; ticks?: number[] };
+  lines: { pts: [number, number][]; tone: Tone3; name?: string }[];
+  /** Hebrew words under the graph (e.g. which graph it is in the question). */
+  title?: string;
+};
 
 /**
  * One part (סעיף). The window, pace and key moments come from the 2D spec; the 3D scene may:
@@ -137,9 +173,9 @@ export type Part3 = {
 
 /**
  * The world around the scene: sky and grass outside, a workshop (dark concrete floor), a bright lab (light tiles),
- * or space with stars. Floors never share the tone of the bodies, pulleys, tracks or springs on them.
+ * space with stars, or a bare planet (a dusty rock plain under a dark sky with stars, e.g. a rocket on another planet). Floors never share the tone of the bodies, pulleys, tracks or springs on them.
  */
-export type World3 = "outdoor" | "workshop" | "lab" | "space";
+export type World3 = "outdoor" | "workshop" | "lab" | "space" | "planet";
 
 export type Scene3D = {
   id: string;

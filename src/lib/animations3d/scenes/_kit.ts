@@ -90,3 +90,25 @@ export const partPace = (sc: Scene3D, part: number) => sc.parts?.[part]?.pace ??
 /** A body's name, written large on the body itself (m₁, A, …). */
 export const name = (s: string): Label3 => ({ tex: s, tone: "text" });
 export const compact = (xs: (Item | null | false | undefined)[]): Item[] => xs.filter(Boolean) as Item[];
+
+/**
+ * A straight asphalt road along x (world units), its top at y = `y`, between z0 and z1, with a dashed white line between
+ * the two lanes. Set the road's ids in the scene's `unframed`, so the fixed picture holds the motion, not the asphalt.
+ */
+export function road(id: string, x0: number, x1: number, z0: number, z1: number, y = 0, dash?: number): Item[] {
+  const th = (z1 - z0) * 0.02, zm = (z0 + z1) / 2, out: Item[] = [{ kind: "box", id, at: [(x0 + x1) / 2, y - th / 2, zm], size: [x1 - x0, th, z1 - z0], tone: "soft", look: "road" }];
+  const d = dash ?? (z1 - z0) * 0.6;
+  for (let x = x0 + d / 2, i = 0; x + d < x1; x += 2 * d, i++) out.push({ kind: "box", id: `${id}Dash${i}`, at: [x + d / 2, y + th * 0.05, zm], size: [d, th * 0.2, (z1 - z0) * 0.03], tone: "soft", look: "marking" });
+  return out;
+}
+
+/** What a part asks about a distance: an orange dashed line between two points and its badge ("d = ?"). */
+export function measure(id: string, from: V3, to: V3, text: string, offsetPx: [number, number] = [0, -16]): Item[] {
+  return [
+    { kind: "line", id, pts: [from, to], tone: "ask", dashed: true },
+    { kind: "label", id: `${id}L`, at: [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2], label: tex(text, "ask"), offsetPx },
+  ];
+}
+
+/** Ids of the road pieces made by `road` (for the scene's `unframed`). */
+export const roadIds = (items: Item[], id: string) => items.filter((i) => i.id === id || i.id.startsWith(`${id}Dash`)).map((i) => i.id);

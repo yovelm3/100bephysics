@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InlineText } from "@/components/SolutionSteps";
 import { Card, Page } from "@/components/ui";
-import { PILOT } from "../content";
+import { QUESTIONS3D } from "../content";
 import { Demo3D } from "./Demo3D";
 
 export const metadata: Metadata = {
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
 };
 
 export function generateStaticParams() {
-  return PILOT.map((q) => ({ id: q.id }));
+  return QUESTIONS3D.map((q) => ({ id: q.id }));
 }
 
 /** One pilot question: the stem, the part tabs and the 3D figure of each part. No answers and no solutions. */
 export default async function Demo3DPage({ params }: PageProps<"/demo/3d/[id]">) {
   const { id } = await params;
-  const q = PILOT.find((x) => x.id === id);
+  const q = QUESTIONS3D.find((x) => x.id === id);
   if (!q) notFound();
   return (
     <Page title={q.label} narrow={false}>
@@ -31,7 +31,7 @@ export default async function Demo3DPage({ params }: PageProps<"/demo/3d/[id]">)
         </p>
       </Card>
       <Demo3D id={q.id} parts={q.parts} />
-      <Link href="/demo/3d" className="self-start text-accent underline">לכל שאלות הפיילוט</Link>
+      <Link href="/demo/3d" className="self-start text-accent underline">לכל השאלות בתלת-ממד</Link>
     </Page>
   );
 }

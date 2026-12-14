@@ -1,5 +1,5 @@
 import type { Hold } from "../animations/engine";
-import type { Item, V3 } from "./types";
+import { vehicleBox, type Item, type V3 } from "./types";
 
 /** Small vector helpers (no three.js, so tests run in node). */
 export const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -161,6 +161,10 @@ export function followPoints(items: Item[]): V3[] {
     if (it.kind === "sphere") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1] + s * it.r, it.at[2]]);
     else if (it.kind === "box") for (const s of [-1, 1]) out.push([it.at[0] + (s * it.size[0]) / 2, it.at[1] + (s * it.size[1]) / 2, it.at[2]]);
     else if (it.kind === "pulley") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1] + s * it.r, it.at[2]]);
+    else if (it.kind === "vehicle") {
+      const [L, H] = vehicleBox(it.look, it.len), flame = it.look === "rocket" && it.flame ? 0.35 * it.len : 0;
+      for (const s of [-1, 1]) out.push([it.at[0] + (s * L) / 2, it.at[1] - flame, it.at[2]], [it.at[0] + (s * L) / 2, it.at[1] + H, it.at[2]]);
+    }
     else if (it.kind === "actor") out.push([it.at[0], it.at[1] - it.height, it.at[2]], [it.at[0], it.at[1] + it.height, it.at[2]]);
     // arrows of forces and motion; the fixed "+" direction marks are not followed
     else if (it.kind === "arrow" && it.tone !== "text" && len(it.vec) > 1e-12) out.push(it.from, add(it.from, it.vec));

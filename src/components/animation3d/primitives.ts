@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { createActor, type CharacterActor } from "./actor";
 import { floorTexture, TILE_M, type Surface } from "./environment";
 import { helixPoints } from "@/lib/animations3d/math";
-import type { Item, Tone3, V3 } from "@/lib/animations3d/types";
+import { vehicleBox, type Item, type Tone3, type V3, type VehicleLook } from "@/lib/animations3d/types";
 
 /**
  * three.js objects for the items of a 3D scene. Each item id keeps one object; every frame only its transform (or, for
@@ -201,7 +201,11 @@ export class SceneGraph {
   /** Screen obstacles for the labels: the bodies (center and a radius in world units). */
   bodies(): { at: THREE.Vector3; r: number }[] {
     const out: { at: THREE.Vector3; r: number }[] = [];
-    for (const n of this.nodes.values()) if ((n.kind === "sphere" || n.kind === "box") && n.obj.visible) out.push({ at: n.obj.position.clone(), r: n.obj.userData.r ?? 0 });
+    for (const n of this.nodes.values()) {
+      if ((n.kind === "sphere" || n.kind === "box") && n.obj.visible) out.push({ at: n.obj.position.clone(), r: n.obj.userData.r ?? 0 });
+      // a vehicle: its middle (half its height above the ground point)
+      else if (n.kind === "vehicle") out.push({ at: n.obj.position.clone().add(new THREE.Vector3(0, n.obj.userData.r ?? 0, 0)), r: n.obj.userData.r ?? 0 });
+    }
     return out;
   }
 
@@ -217,7 +221,7 @@ export class SceneGraph {
         return m;
       }
       case "box": {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "road" || it.look === "marking" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
@@ -391,6 +395,7 @@ export class SceneGraph {
         const l = new THREE.Line(geo, this.mat(it.tone, it.dashed ? "dash" : "line"));
         return l;
       }
+      case "vehicle": return this.vehicle(it.look, it.tone, it.opacity);
       case "actor": {
         const a = createActor(it.character);
         a.root.userData.actor = a;
@@ -503,7 +508,112 @@ export class SceneGraph {
         break;
       }
       case "actor": (o.userData.actor as CharacterActor).update(it); break;
+      case "vehicle": {
+        const f = it.facing ?? 1, H = vehicleBox(it.look, it.len)[1];
+        o.position.set(...it.at); o.scale.set(it.len * f, it.len, it.len); o.userData.r = H / 2;
+        // the wheels roll with the distance driven (no slipping), the flame shows only while the engines work
+        o.traverse((c) => { if (c.name === "wheel") c.rotation.z = -(it.at[0] / it.len) / (c.userData.r as number) * f; });
+        const flame = o.getObjectByName("flame");
+        if (flame) flame.visible = !!it.flame;
+        break;
+      }
     }
+  }
+
+  /**
+   * A vehicle of length 1 (scaled by its `len`), facing +x, standing on y = 0, centered in x and z (see `vehicleBox`):
+   * a car, a police motorcycle with its rider, a truck, a lab cart, a rocket (height 1) or a cat. The paint is the
+   * item's tone (recolored with the theme); tyres, glass, chrome and the rider are fixed realistic materials.
+   */
+  private vehicle(look: VehicleLook, tone: Tone3, opacity?: number): THREE.Object3D {
+    const g = new THREE.Group();
+    const paint = opacity ? this.ghost(opacity) : this.mat(tone, "glossy");
+    const fixed = (key: string, color: number, rough: number, metal = 0, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => {
+      if (opacity) return this.ghost(opacity);
+      let m = this.extra.get(`veh:${key}`);
+      if (!m) { m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, envMap: metal > 0.3 ? this.envMap : null, ...extra }); this.extra.set(`veh:${key}`, m); }
+      return m;
+    };
+    const tyre = fixed("tyre", 0x1c1d20, 0.9), rim = fixed("rim", 0xc9ced4, 0.25, 0.9), glass = fixed("glass", 0x1f2d3a, 0.1, 0.6);
+    const dark = fixed("dark", 0x2b2f35, 0.7), white = fixed("white", 0xf3f4f6, 0.45), light = fixed("light", 0xfff6d6, 0.3, 0, { emissive: 0xfff2c0, emissiveIntensity: 0.4 });
+    const add = (geo: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], parent: THREE.Object3D = g) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.castShadow = true; parent.add(o); return o; };
+    const wheel = (x: number, z: number, r: number, w: number) => {
+      const wh = new THREE.Group(); wh.name = "wheel"; wh.userData.r = r; wh.position.set(x, r, z);
+      add(new THREE.CylinderGeometry(r, r, w, 28).rotateX(Math.PI / 2), tyre, [0, 0, 0], wh);
+      add(new THREE.CylinderGeometry(r * 0.55, r * 0.55, w * 1.04, 20).rotateX(Math.PI / 2), rim, [0, 0, 0], wh);
+      // a spoke mark, so the turning shows
+      add(new THREE.BoxGeometry(r * 0.16, r * 1.0, w * 1.08), dark, [0, 0, 0], wh);
+      g.add(wh);
+    };
+    if (look === "car") {
+      for (const x of [-0.31, 0.31]) for (const z of [-0.18, 0.18]) wheel(x, z, 0.085, 0.07);
+      add(new THREE.BoxGeometry(1, 0.15, 0.42), paint, [0, 0.135, 0]);
+      add(new THREE.BoxGeometry(0.5, 0.13, 0.38), glass, [-0.04, 0.27, 0]);
+      add(new THREE.BoxGeometry(0.46, 0.025, 0.39), paint, [-0.05, 0.345, 0]);
+      for (const x of [-0.27, 0.19]) add(new THREE.BoxGeometry(0.035, 0.13, 0.385), paint, [x, 0.27, 0]);
+      for (const z of [-0.14, 0.14]) add(new THREE.BoxGeometry(0.02, 0.04, 0.08), light, [0.5, 0.15, z]);
+      add(new THREE.BoxGeometry(1.02, 0.03, 0.43), dark, [0, 0.07, 0]);
+    } else if (look === "truck") {
+      for (const x of [-0.4, -0.28, 0.12, 0.38]) for (const z of [-0.1, 0.1]) wheel(x, z, 0.05, 0.05);
+      add(new THREE.BoxGeometry(0.74, 0.25, 0.24), paint, [-0.13, 0.215, 0]);
+      add(new THREE.BoxGeometry(0.22, 0.24, 0.23), white, [0.39, 0.17, 0]);
+      add(new THREE.BoxGeometry(0.02, 0.1, 0.2), glass, [0.5, 0.23, 0]);
+      add(new THREE.BoxGeometry(1, 0.03, 0.22), dark, [0, 0.075, 0]);
+      for (const z of [-0.08, 0.08]) add(new THREE.BoxGeometry(0.015, 0.03, 0.04), light, [0.505, 0.1, z]);
+    } else if (look === "motorcycle") {
+      // a police motorcycle and its rider (dark uniform, white helmet)
+      for (const x of [-0.33, 0.33]) wheel(x, 0, 0.16, 0.07);
+      add(new THREE.BoxGeometry(0.56, 0.12, 0.14), paint, [0, 0.3, 0]);
+      add(new THREE.BoxGeometry(0.2, 0.1, 0.16), paint, [0.12, 0.38, 0]);
+      add(new THREE.BoxGeometry(0.22, 0.05, 0.16), dark, [-0.12, 0.38, 0]);
+      add(new THREE.BoxGeometry(0.06, 0.14, 0.2), white, [0.34, 0.47, 0]);
+      add(new THREE.BoxGeometry(0.02, 0.02, 0.3), rim, [0.27, 0.5, 0]);
+      add(new THREE.BoxGeometry(0.04, 0.04, 0.05), light, [0.38, 0.37, 0]);
+      const uniform = fixed("uniform", 0x26324a, 0.8);
+      const torso = add(new THREE.CylinderGeometry(0.075, 0.09, 0.3, 14), uniform, [-0.06, 0.55, 0]); torso.rotation.z = -0.35;
+      add(new THREE.SphereGeometry(0.075, 20, 14), white, [0.0, 0.74, 0]);
+      add(new THREE.BoxGeometry(0.07, 0.03, 0.12), glass, [0.06, 0.73, 0]);
+      for (const z of [-0.06, 0.06]) {
+        const arm = add(new THREE.CylinderGeometry(0.025, 0.025, 0.26, 8), uniform, [0.12, 0.56, z]); arm.rotation.z = -1.05;
+        const leg = add(new THREE.CylinderGeometry(0.035, 0.03, 0.3, 8), uniform, [0.0, 0.33, z * 1.5]); leg.rotation.z = 0.6;
+      }
+    } else if (look === "cart") {
+      for (const x of [-0.33, 0.33]) for (const z of [-0.2, 0.2]) wheel(x, z, 0.08, 0.05);
+      add(new THREE.BoxGeometry(1, 0.2, 0.46), paint, [0, 0.2, 0]);
+      add(new THREE.BoxGeometry(0.96, 0.02, 0.42), dark, [0, 0.31, 0]);
+      add(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 10).rotateZ(Math.PI / 2), rim, [-0.54, 0.22, 0]);
+    } else if (look === "rocket") {
+      add(new THREE.CylinderGeometry(0.065, 0.07, 0.68, 28), white, [0, 0.43, 0]);
+      add(new THREE.ConeGeometry(0.065, 0.22, 28), paint, [0, 0.88, 0]);
+      add(new THREE.CylinderGeometry(0.066, 0.066, 0.04, 28), paint, [0, 0.62, 0]);
+      add(new THREE.CylinderGeometry(0.045, 0.06, 0.09, 20), dark, [0, 0.045, 0]);
+      for (let i = 0; i < 4; i++) {
+        const fin = add(new THREE.BoxGeometry(0.1, 0.16, 0.012).translate(0.09, 0, 0), paint, [0, 0.17, 0]);
+        fin.rotation.y = (i * Math.PI) / 2 + Math.PI / 4;
+      }
+      add(new THREE.CylinderGeometry(0.02, 0.02, 0.01, 16).rotateX(Math.PI / 2), glass, [0, 0.55, 0.068]);
+      // the engines' flame: bright yellow-white (never the orange of what is asked), shown only while they work
+      const flame = new THREE.Group(); flame.name = "flame";
+      const hot = opacity ? this.ghost(opacity) : fixed("flame", 0xffe9a8, 0.5, 0, { emissive: 0xffd36b, emissiveIntensity: 1.2 });
+      const core = opacity ? this.ghost(opacity) : fixed("flameCore", 0xffffff, 0.5, 0, { emissive: 0xfff6dd, emissiveIntensity: 1.5 });
+      add(new THREE.ConeGeometry(0.05, 0.34, 20).rotateX(Math.PI), hot, [0, -0.17, 0], flame);
+      add(new THREE.ConeGeometry(0.028, 0.18, 16).rotateX(Math.PI), core, [0, -0.09, 0], flame);
+      g.add(flame);
+    } else {
+      // a cat: dark grey fur, a white chest, legs, ears and a raised tail
+      const fur = fixed("fur", 0x4d4a47, 0.95), chest = fixed("chest", 0xece8e2, 0.95);
+      const body = add(new THREE.SphereGeometry(1, 24, 16), fur, [-0.02, 0.33, 0]); body.scale.set(0.34, 0.14, 0.12);
+      add(new THREE.SphereGeometry(0.11, 22, 16), fur, [0.36, 0.47, 0]);
+      add(new THREE.SphereGeometry(0.07, 16, 12), chest, [0.27, 0.34, 0]);
+      for (const z of [-0.055, 0.055]) {
+        add(new THREE.ConeGeometry(0.035, 0.08, 10), fur, [0.36, 0.59, z]);
+        add(new THREE.SphereGeometry(0.016, 10, 8), glass, [0.455, 0.49, z * 0.8]);
+      }
+      for (const x of [-0.24, 0.2]) for (const z of [-0.06, 0.06]) add(new THREE.CylinderGeometry(0.032, 0.028, 0.26, 10), fur, [x, 0.13, z]);
+      const tail = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.32, 0.36, 0), new THREE.Vector3(-0.46, 0.44, 0), new THREE.Vector3(-0.5, 0.58, 0), new THREE.Vector3(-0.45, 0.62, 0)]);
+      add(new THREE.TubeGeometry(tail, 20, 0.025, 8), fur, [0, 0, 0]);
+    }
+    return g;
   }
 
   /**
@@ -516,6 +626,18 @@ export class SceneGraph {
     if (!m) {
       const p = { chrome: [0xe3e7ec, 0.16, 1], galv: [0xaab2bb, 0.42, 0.75], anodized: [0x2a3442, 0.32, 0.8], graphite: [0x2f3640, 0.55, 0.35] }[kind];
       m = new THREE.MeshStandardMaterial({ color: p[0], roughness: p[1], metalness: p[2], envMap: this.envMap, envMapIntensity: kind === "graphite" ? 0.6 : 1, side: kind === "graphite" ? THREE.DoubleSide : THREE.FrontSide });
+      this.extra.set(key, m);
+    }
+    return m;
+  }
+
+  /** Fixed surfaces that are not bodies: dark asphalt, white road paint, a paper tape (the same in both themes). */
+  private surface(kind: "road" | "marking" | "paper") {
+    const key = `surface:${kind}`;
+    let m = this.extra.get(key);
+    if (!m) {
+      const p = { road: [0x3a3d43, 0.95], marking: [0xf4f4f0, 0.6], paper: [0xfbf8ef, 0.85] }[kind];
+      m = new THREE.MeshStandardMaterial({ color: p[0], roughness: p[1], metalness: 0 });
       this.extra.set(key, m);
     }
     return m;
@@ -695,6 +817,8 @@ export function labelSpecs(items: Item[]): LabelSpec[] {
     // a name on the body is painted on the box's front face (see SceneGraph), not an HTML label
     else if (it.kind === "box" && L.onBody) continue;
     else if (it.kind === "box") out.push({ ...base, anchor: it.at, body: Math.max(it.size[0], it.size[1]) / 2 });
+    // a vehicle's name: just above its roof (or a rocket's nose)
+    else if (it.kind === "vehicle") { const H = vehicleBox(it.look, it.len)[1]; out.push({ ...base, anchor: [it.at[0], it.at[1] + H, it.at[2]], body: H * 0.08 }); }
   }
   return out;
 }

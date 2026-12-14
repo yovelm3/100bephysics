@@ -156,8 +156,9 @@ header :focus-visible {
   --d-pill-edge: rgb(241 245 249 / 0.16);
   --d-halo: rgb(11 18 32 / 0.94);
 }
-/* in space (a black sky) the arrows take the bright variants, whatever the page's theme */
-.anim3d[data-world="space"] {
+/* in space or on a bare planet (a black sky) the arrows take the bright variants, whatever the page's theme */
+.anim3d[data-world="space"],
+.anim3d[data-world="planet"] {
   --d-force: #ef4444;
   --d-weight: #f59e0b;
   --d-contact: #14b8a6;

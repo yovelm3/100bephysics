@@ -108,13 +108,14 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     // the surroundings: sky and grass, a lab room with parquet, or space with stars (else the page's plain color)
     const env = scene.world;
     let bg: THREE.Texture | null = null;
-    const stars = env === "space" ? starField() : null;
+    const stars = env === "space" || env === "planet" ? starField() : null;
     if (stars) world.add(stars);
     if (env) {
       bg = background(env);
       world.background = bg ?? new THREE.Color(HORIZON[env]);
       if (env !== "space") world.fog = new THREE.Fog(HORIZON[env], 10, 100);
       if (env === "space") { hemi.intensity = 0.35; sun.intensity = 2.4; }
+      if (env === "planet") { hemi.intensity = 0.8; sun.intensity = 2.2; }
       if (env === "workshop") { hemi.intensity = 1.05; sun.intensity = 1.9; }
     }
     const surface = env ? FLOOR[env] : null;
@@ -377,7 +378,9 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     <div ref={host} role="img" aria-label={label} data-world={scene.world} className="anim3d relative h-full w-full overflow-hidden">
       <div ref={overlay} className="pointer-events-none absolute inset-0" />
       {axis && (
-        <div ref={axisEl} className="a3-axis pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">
+        // a horizontal positive direction sits in the top corner (the motion runs across the middle of the picture, from
+        // edge to edge); an up or down direction in the side margin, as approved in the pilot
+        <div ref={axisEl} className={`a3-axis pointer-events-none absolute left-3 ${Math.abs(axis[0]) > Math.abs(axis[1]) ? "top-3" : "top-1/2 -translate-y-1/2"}`} aria-hidden="true">
           <svg viewBox="-14 -30 28 60" width="28" height="60"><path d="M0 26 V-20 M-7 -12 L0 -24 L7 -12" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <span className="a3-axis-plus">+</span>
         </div>

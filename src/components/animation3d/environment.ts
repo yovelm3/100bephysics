@@ -5,13 +5,13 @@ import type { World3 } from "@/lib/animations3d/types";
  * The world around a scene: a real sky with clouds (outdoors), a lab room (indoors) or stars (space),
  * and real floors (grass, wooden parquet). Everything is drawn once on a canvas: no image files except the Earth.
  */
-export type Surface = "grass" | "concrete" | "tile";
+export type Surface = "grass" | "concrete" | "tile" | "rock";
 
 /** The color where the sky meets the ground (fog fades the far floor into it). */
-export const HORIZON: Record<World3, number> = { outdoor: 0xd7e9f5, workshop: 0x4a4e54, lab: 0xe9ecef, space: 0x02040a };
+export const HORIZON: Record<World3, number> = { outdoor: 0xd7e9f5, workshop: 0x4a4e54, lab: 0xe9ecef, space: 0x02040a, planet: 0x141018 };
 
 /** The floor of each world: never the tone of the bodies, pulleys, tracks or springs that stand on it. */
-export const FLOOR: Record<World3, Surface | null> = { outdoor: "grass", workshop: "concrete", lab: "tile", space: null };
+export const FLOOR: Record<World3, Surface | null> = { outdoor: "grass", workshop: "concrete", lab: "tile", space: null, planet: "rock" };
 
 /** Seeded random numbers, so the sky and floors look the same every time. */
 function rng(seed: number) {
@@ -153,6 +153,21 @@ export function floorTexture(s: Surface) {
     }
     for (let i = 0; i < 9000; i++) { const k = r(); g.fillStyle = k > 0.5 ? `rgba(170,175,182,${0.08 + k * 0.12})` : `rgba(20,22,25,${0.1 + k * 0.2})`; g.fillRect(r() * 512, r() * 512, 1.2, 1.2); }
     g.fillStyle = "rgba(20,22,25,0.75)"; g.fillRect(0, 0, 512, 3); g.fillRect(0, 0, 3, 512);
+  } else if (s === "rock") {
+    // a bare planet: dusty grey-brown regolith with pebbles and small craters (never the tone of a rocket or an arrow)
+    g.fillStyle = "#6e665c"; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 240; i++) {
+      const x = r() * 512, y = r() * 512, rad = 16 + r() * 70, light = r() > 0.5;
+      const p = g.createRadialGradient(x, y, 0, x, y, rad);
+      p.addColorStop(0, light ? "rgba(150,140,126,0.25)" : "rgba(40,36,32,0.25)"); p.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = p; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+    for (let i = 0; i < 18; i++) {
+      const x = r() * 512, y = r() * 512, rad = 6 + r() * 16;
+      g.strokeStyle = "rgba(30,26,22,0.45)"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = "rgba(170,160,146,0.35)"; g.lineWidth = 1.5; g.beginPath(); g.arc(x + 1.5, y + 1.5, rad, 0, Math.PI * 2); g.stroke();
+    }
+    for (let i = 0; i < 6000; i++) { const k = r(); g.fillStyle = k > 0.5 ? `rgba(190,180,165,${0.1 + k * 0.15})` : `rgba(25,22,20,${0.1 + k * 0.2})`; g.fillRect(r() * 512, r() * 512, 1.5, 1.5); }
   } else {
     // light grey vinyl lab tiles with a faint fleck and thin dark seams
     for (let row = 0; row < 2; row++) for (let col = 0; col < 2; col++) {
@@ -169,4 +184,4 @@ export function floorTexture(s: Surface) {
   return t;
 }
 
-export const TILE_M: Record<Surface, number> = { grass: 2, concrete: 4, tile: 1.2 };
+export const TILE_M: Record<Surface, number> = { grass: 2, concrete: 4, tile: 1.2, rock: 400 };

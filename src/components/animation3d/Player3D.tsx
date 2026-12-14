@@ -4,8 +4,60 @@ import katex from "katex";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { extentOf, startPlayback, stepPlayback, windowHolds, type Playback } from "@/lib/animations3d/math";
 import { fitPoints, isVector, partCamera, partHolds, partPace, partViews, partWindow } from "@/lib/animations3d/scenes/_kit";
-import type { Item, Row3, Scene3D } from "@/lib/animations3d/types";
+import type { Graph3, Item, Row3, Scene3D } from "@/lib/animations3d/types";
+import { TONE_VARS } from "./primitives";
 import { Viewport3D, type ViewMode } from "./Viewport3D";
+
+const tex = (s: string) => katex.renderToString(s, { throwOnError: false });
+const num = (n: number) => String(Math.round(n * 1e6) / 1e6).replace("-", "−");
+
+/**
+ * The graph that the question gives (data), in the side panel: axes, the printed numbers only, its lines, and a thin
+ * line at the current moment of the animation. Colors from the page's `--d-*` variables (light and dark).
+ */
+function GraphPanel({ g, t }: { g: Graph3; t: number }) {
+  const W = 236, H = 150, l = 40, r = 10, top = 12, b = 28;
+  const X = (x: number) => l + (x / g.x.max) * (W - l - r);
+  const Yv = (y: number) => top + ((g.y.max - y) / (g.y.max - g.y.min)) * (H - top - b);
+  const col = (tone: keyof typeof TONE_VARS) => `var(${TONE_VARS[tone][0]}, ${TONE_VARS[tone][1]})`;
+  const tc = Math.min(Math.max(t * (g.x.tScale ?? 1), 0), g.x.max), y0 = Yv(Math.min(Math.max(0, g.y.min), g.y.max));
+  return (
+    <figure className="flex flex-col gap-1">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={g.title ?? "הגרף מהשאלה"} style={{ direction: "ltr" }}>
+        <line x1={l} y1={y0} x2={W - r + 4} y2={y0} stroke="var(--d-line)" strokeWidth="1.4" />
+        <line x1={l} y1={H - b + 4} x2={l} y2={top - 6} stroke="var(--d-line)" strokeWidth="1.4" />
+        <path d={`M${W - r - 1} ${y0 - 4} L${W - r + 5} ${y0} L${W - r - 1} ${y0 + 4}`} fill="none" stroke="var(--d-line)" strokeWidth="1.4" />
+        <path d={`M${l - 4} ${top - 1} L${l} ${top - 7} L${l + 4} ${top - 1}`} fill="none" stroke="var(--d-line)" strokeWidth="1.4" />
+        {(g.x.ticks ?? []).map((x, i) => (
+          <g key={`x${i}`}>
+            <line x1={X(x)} y1={y0 - 3} x2={X(x)} y2={y0 + 3} stroke="var(--d-line)" />
+            <text x={X(x)} y={Math.max(y0, Yv(g.y.min)) + 13 + (i % 2) * 0} textAnchor="middle" fontSize="9.5" fill="var(--d-dim)">{num(x)}</text>
+          </g>
+        ))}
+        {(g.y.ticks ?? []).map((y, i) => (
+          <g key={`y${i}`}>
+            <line x1={l - 3} y1={Yv(y)} x2={l + 3} y2={Yv(y)} stroke="var(--d-line)" />
+            <text x={l - 6} y={Yv(y) + 3.5} textAnchor="end" fontSize="9.5" fill="var(--d-dim)">{num(y)}</text>
+          </g>
+        ))}
+        {g.lines.map((ln, i) => (
+          <polyline key={i} points={ln.pts.map(([x, y]) => `${X(x)},${Yv(y)}`).join(" ")} fill="none" stroke={col(ln.tone)} strokeWidth="2.4" strokeLinejoin="round" />
+        ))}
+        <line x1={X(tc)} y1={top - 4} x2={X(tc)} y2={H - b + 4} stroke="var(--d-runner)" strokeWidth="1.2" strokeDasharray="3 3" />
+        <foreignObject x={l + 4} y={0} width={W - l} height={18}><div style={{ fontSize: 10, color: "var(--d-label)" }} dangerouslySetInnerHTML={{ __html: tex(g.y.label) }} /></foreignObject>
+        <foreignObject x={W - 62} y={H - 16} width={62} height={16}><div style={{ fontSize: 10, color: "var(--d-label)", textAlign: "right" }} dangerouslySetInnerHTML={{ __html: tex(g.x.label) }} /></foreignObject>
+      </svg>
+      {(g.title || g.lines.some((ln) => ln.name)) && (
+        <figcaption className="flex flex-wrap gap-x-3 text-xs">
+          {g.title && <span>{g.title}</span>}
+          {g.lines.filter((ln) => ln.name).map((ln, i) => (
+            <span key={i} className="inline-flex items-center gap-1"><span aria-hidden="true" style={{ display: "inline-block", width: 14, height: 3, background: col(ln.tone) }} />{ln.name}</span>
+          ))}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 /** One row of the side panel: Hebrew right to left, math left to right (KaTeX), never in one string. */
 function PanelRow({ row }: { row: Row3 }) {
@@ -120,6 +172,7 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
                 <ul className="flex flex-col gap-1">{panel.given.map((r, i) => <PanelRow key={i} row={r} />)}</ul>
               </section>
             )}
+            {panel.graph && <GraphPanel g={panel.graph} t={t} />}
             <section className="a3-panel-ask rounded-lg p-2">
               <h3 className="mb-1 font-bold">מה מחפשים</h3>
               <ul className="flex flex-col gap-1">{panel.asked.map((r, i) => <PanelRow key={i} row={r} />)}</ul>

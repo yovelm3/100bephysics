@@ -7,4 +7,6 @@ export const SCENES3D: Record<string, () => Promise<{ scene: Scene3D }>> = {
   "bagrut-2007-q4": () => import("./bagrut-2007-q4"),
   "bagrut-2005-q5": () => import("./bagrut-2005-q5"),
   "bagrut-2015-q5": () => import("./bagrut-2015-q5"),
+  // batch 1: the first 10 kinematics questions, in the order of the topics
+  "bagrut-2002-q1": () => import("./bagrut-2002-q1"),
 };
