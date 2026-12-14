@@ -558,4 +558,30 @@ describe("3D owner's fixes (2026-12-14)", () => {
     // the other parts keep the larger drawing (approved)
     for (const p of [1, 3, 4]) close((byId(sc.frame(m, window(sc, m, p)[0], p), "jumper") as Extract<Item, { kind: "actor" }>).height, mod.PERSON * sc.k, 1e-12);
   });
+
+  it("2005 ג: starts with him already inside the close view (no empty frame), on the same clock", async () => {
+    const sc = await load("bagrut-2005-q5"), m = sc.base.formula(), mod = await import("./scenes/bagrut-2005-q5");
+    const [start, end] = window(sc, m, 2);
+    // the start comes from the model: his harness ring passes G_ENTER then, on the way down, before the stop
+    close(m.state(start).b.y, mod.G_ENTER, 1e-9);
+    expect(m.state(start).b.vy).toBeLessThan(0);
+    expect(start).toBeGreaterThan(m.events.taut);
+    expect(end - start).toBeGreaterThan(0.5);
+    const v = sc.parts![2].views!.flat, top = v.target[1] + v.span[1] / 2;
+    for (const t of samples(start, end, 60)) {
+      const f = sc.frame(m, t, 2);
+      const j = byId(f, "jumper") as Extract<Item, { kind: "actor" }>;
+      // his whole body (feet to head) is inside the close view at every moment, from the first frame
+      expect(mod.feetY(j.at[1] / sc.k, mod.PERSON_REAL)).toBeGreaterThan(0);
+      expect(j.at[1] + (1 - 0.57) * j.height).toBeLessThan(top - 1 * sc.k);
+      // and every arrow drawn stays inside it (the forces are drawn at the stop, the velocity on the way)
+      for (const a of arrows(f)) {
+        expect(Math.min(a.from[1], a.from[1] + a.vec[1]), a.id).toBeGreaterThan(0);
+        expect(Math.max(a.from[1], a.from[1] + a.vec[1]), a.id).toBeLessThanOrEqual(top);
+      }
+    }
+    // the stop still shows both forces and the asked net force
+    const f = sc.frame(m, end, 2);
+    for (const id of ["W", "Fe", "Fnet"]) expect(byId(f, id), id).toBeTruthy();
+  });
 });

@@ -309,6 +309,22 @@ The owner approved 1999-q2, 2009-q1, 2015-q5 and parts א, ב, ד, ה of 2005-q5
 - In 2005 ג, the close view starts while Yitzhak is still above it. For roughly the first second only sky and grass are visible, until he falls into the frame. The owner asked for a clear close stop. If the empty first second bothers the owner, the part's window could start later, but that changes the shared clock, so it was not done without asking.
 - The jumper is drawn smaller in ג (real size) than in the other parts (enlarged). This is intentional and documented.
 
+## Step 8: 2005-q5 ג starts with the jumper already in the close view (2026-12-14)
+
+The owner approved the suggestion from Step 7.
+
+**What changed.**
+- `Part3.from` (new, optional): a 3D part may start later than its 2D window, on the same clock. `partFrom` and `partWindow` in `_kit.ts` use it.
+- 2005 ג's start is `gStart(m)`: a bisection on the verified model for the moment his harness ring passes `G_ENTER = G_TOP - 3 = 9.5 m` on the way down. That is t ≈ 3.78 s; the stop is at 4.41 s.
+- In ג, his forces (`m g`, `F_e`) are drawn at the stop, together with the asked `ΣF = ?`. On the way down only his velocity is drawn. The reason: on the way down the spring's arrow is longer than the close view is tall, so it would be cut off at the top edge.
+- The steel step on the deck (only ever seen at ג's old start) was removed.
+- CLAUDE.md has a new rule for later batches: a close camera on a moving body starts the part where the body is already inside the frame. The start time comes from the model and is tested.
+
+**Verification.**
+- New test: the start time comes from the model and is on the way down, after the spring is taut. His whole body and every arrow are inside the close view at every moment. The forces and `ΣF = ?` are drawn at the stop.
+- `tsc` and eslint: clean. `npm test`: 1231/1231. `npm run build`: passed.
+- Screenshots (light, dark, phone 375 px): the first frame shows him in the view with his velocity arrow. The stop shows the `2 m` marker and the forces.
+
 ## Next
 
 Batch 1 of the remaining 193 questions: about 10 questions from kinematics, in topic order, under all the rules in `CLAUDE.md`. Work stays on the branch. Nothing is merged to `main` without the owner's approval.

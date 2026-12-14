@@ -1,5 +1,6 @@
 import { spec as base, yEq, yT } from "../../animations/q/bagrut-2005-q5";
 import { slackFor } from "../math";
+import type { Model } from "../../animations/engine";
 import { ACTOR_WAIST, type Item, type Panel3, type Row3, type Scene3D, type V3 } from "../types";
 import { ask, asked, at2, compact, exact, halo, heb, partFrom, partScale, tex, trail } from "./_kit";
 
@@ -33,6 +34,20 @@ export const PERSON = 3.3;
 export const PERSON_REAL = 1.85;
 /** The top of ג's close view (m): the spring's force at the lowest point (3000 N ≈ 9.2 m) starts at 2 m and fits. */
 export const G_TOP = 12.5;
+/**
+ * ג starts when his harness ring passes this height (m), so he is inside the close view from the first frame, head and
+ * all (owner, 2026-12-14: no empty frame before he enters). The time is found on the verified model, not chosen by eye.
+ */
+export const G_ENTER = G_TOP - 3;
+/** The moment (s) he falls through `G_ENTER`: bisection on the model, where y only goes down (from the jump to the lowest point). */
+export function gStart(m: Model): number {
+  let a = 0, b = m.events.low;
+  for (let i = 0; i < 80; i++) {
+    const c = (a + b) / 2;
+    if (m.state(c).b.y > G_ENTER) a = c; else b = c;
+  }
+  return (a + b) / 2;
+}
 const person = PERSON, lean0 = 0.2;
 const sizeOf = (part: number) => (part === 2 ? PERSON_REAL : PERSON);
 const feetOff = (lean: number, size = person): [number, number] => [
@@ -105,8 +120,10 @@ export const scene: Scene3D = {
     const tj = part === 0 ? 0 : t;
     const s = m.state(tj).b, y = s.y, from = partFrom(scene, m, part);
     // this part's arrow scales; ד's window ends where the forces balance, and its arrows are not drawn after it
-    // ג's close view: his arrows only once he is inside it (no label left alone at the picture's edge)
-    const sc = { scale: partScale(scene, part) }, shown = (part !== 3 || tj <= m.events.eq + 1e-9) && (part !== 2 || y <= G_TOP - 1);
+    // ג asks about the moment he stops: his forces are drawn there (on the way down the spring's arrow is longer than
+    // the close view is tall); his velocity is drawn as he falls into it
+    const low = tj >= m.events.low - 1e-9;
+    const sc = { scale: partScale(scene, part) }, shown = part !== 3 || tj <= m.events.eq + 1e-9;
     const taut = tj >= m.events.taut - 1e-9;
     const drop = H - y;
     // a loose spring (before it is taut) sags so that its bent center line stays exactly 45 m long
@@ -114,10 +131,7 @@ export const scene: Scene3D = {
     const slack = taut ? 0 : slackFor(chordLen, L0) * k;
     const sag: V3 = [Math.min(1, drop / 20), -Math.max(0, 1 - drop / 20), 0];
     const size = sizeOf(part);
-    // ג: on the deck, a real-size man stands on a low step (the deck is built for the larger drawing of the other parts)
-    const step = DECK_TOP - (H + feetOff(lean0, size)[1]);
     const items: Item[] = compact([
-      part === 2 && step < -1e-6 && { kind: "box", id: "step", at: P((DECK_EDGE - 1.2) / 2, DECK_TOP - step / 2), size: [(1.2 + DECK_EDGE) * k, -step * k, 1.6 * k], tone: "line", look: "steel" },
       // ב asks the spring's own length: the spring is orange in that part
       { kind: "spring", id: "spring", from: P(0, H, anchorZ), to: P(0, y), coils: 18, radius: 0.45 * k, wire: 0.09 * k, tone: part === 1 ? "ask" : "body", slack, side: sag },
       { kind: "actor", id: "jumper", at: P(0, y), facing: 1, height: size * k, pose: tj < 1e-9 ? "stand" : "fall", harness: true, lean: leanAt(drop) },
@@ -128,7 +142,7 @@ export const scene: Scene3D = {
     ]);
     // forces on Yitzhak, from his waist: the weight always; the spring's force K·(yT − y) from the moment it is taut
     const Fe = taut ? K * (yT - y) : 0;
-    if (part >= 1 && shown) {
+    if (part >= 1 && shown && (part !== 2 || low)) {
       // side by side (both can point down, near the top), so they never cover each other
       items.push(exact(sc, "W", P(-1.6, y), [0, -mass * g, 0], "force", "weight", "m\\vec g"));
       if (Math.abs(Fe) > 1) items.push(exact(sc, "Fe", P(1.6, y), [0, Fe, 0], "force", "contact", "\\vec F_e"));
@@ -146,7 +160,6 @@ export const scene: Scene3D = {
       items.push({ kind: "line", id: "hookLevel", pts: [P(demoX - 1.4, hook), P(demoX, hook)], tone: "ask", dashed: true });
       items.push({ kind: "label", id: "dK", at: P(demoX - 1.1, demoTop - demoL + 0.6), label: tex("K = 100\\,\\text{N/m}\\;?", "ask"), offsetPx: [-40, -6] });
     }
-    const low = tj >= m.events.low - 1e-9;
     if (part === 1 && low) {
       items.push({ kind: "line", id: "L0span", pts: [P(-6, H), P(-6, yT)], tone: "ask", dashed: true });
       items.push(ask("askL0", P(-6, (H + yT) / 2), "L_0 = ?", [-40, 0]));
@@ -188,7 +201,9 @@ export const scene: Scene3D = {
       panel: panel(true, [{ heb: "האורך של הקפיץ הרפוי:", tex: "L_0 = ?" }]),
     },
     {
-      // a close, level, front view of the end of the fall: the 2 m between him and the ground are clearly seen
+      // a close, level, front view of the end of the fall: the 2 m between him and the ground are clearly seen;
+      // the part starts once he is already inside it (the same clock: the time comes from the model)
+      from: gStart,
       views: {
         flat: { target: P(0.3, G_TOP / 2), dir: [0, 0, 1], span: [10.5 * k, G_TOP * k] },
         persp: { target: P(0.3, G_TOP / 2), dir: [0.3, 0.06, 1], span: [10.5 * k, G_TOP * k] },

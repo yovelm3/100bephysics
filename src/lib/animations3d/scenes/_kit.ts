@@ -33,9 +33,9 @@ export function trail(id: string, m: Model, key: string, from: number, t: number
   return { kind: "line", id, pts, tone, dashed: true };
 }
 
-export const partFrom = (sc: Scene3D, m: Model, part: number) => sc.base.parts[part].from?.(m) ?? 0;
+export const partFrom = (sc: Scene3D, m: Model, part: number) => sc.parts?.[part]?.from?.(m) ?? sc.base.parts[part].from?.(m) ?? 0;
 
-/** The time window of a part: the 2D spec's, unless the 3D scene plays longer (`to`), or a single moment (`still`). */
+/** The time window of a part: the 2D spec's, unless the 3D scene starts later (`from`), plays longer (`to`), or is a single moment (`still`). */
 export function partWindow(sc: Scene3D, m: Model, part: number): [number, number] {
   const P3 = sc.parts?.[part];
   if (P3?.still !== undefined) return [P3.still, P3.still];

@@ -106,6 +106,7 @@ export type Panel3 = { given: Row3[]; asked: Row3[] };
  * - `still`: the bodies are at rest in this part: a fixed picture at this time (turn and zoom only, no playing);
  * - `continuous`: drop the 2D key moments (the part asks about no single moment, so it plays without stopping); only
  *   this part's own `holds`, if any, are kept;
+ * - `from`: a later start than the 2D window, on the same clock (e.g. a close view starts once the body is inside it);
  * - `to`: a later end than the 2D window (more of the same verified motion, or the "what if" ghosts); `pace`: another pace;
  * - `holds`: extra key moments; `panel`: the side panel; `note`: a reminder under the picture;
  * - `views`: another camera for this part (e.g. a small experiment beside the main scene).
@@ -120,6 +121,7 @@ export type Part3 = {
   caption?: string;
   still?: number;
   continuous?: boolean;
+  from?: (m: Model) => number;
   to?: (m: Model) => number;
   pace?: number;
   panel?: Panel3;
