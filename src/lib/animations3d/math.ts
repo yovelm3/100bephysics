@@ -163,7 +163,8 @@ export function followPoints(items: Item[]): V3[] {
     else if (it.kind === "pulley") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1] + s * it.r, it.at[2]]);
     else if (it.kind === "vehicle") {
       const [L, H] = vehicleBox(it.look, it.len), flame = it.look === "rocket" && it.flame ? 0.35 * it.len : 0;
-      for (const s of [-1, 1]) out.push([it.at[0] + (s * L) / 2, it.at[1] - flame, it.at[2]], [it.at[0] + (s * L) / 2, it.at[1] + H, it.at[2]]);
+      const c = Math.cos(it.tilt ?? 0), sn = Math.sin(it.tilt ?? 0);
+      for (const s of [-1, 1]) for (const y of [-flame, H]) { const x = (s * L) / 2; out.push([it.at[0] + x * c - y * sn, it.at[1] + x * sn + y * c, it.at[2]]); }
     }
     else if (it.kind === "actor") out.push([it.at[0], it.at[1] - it.height, it.at[2]], [it.at[0], it.at[1] + it.height, it.at[2]]);
     // arrows of forces and motion; the fixed "+" direction marks are not followed

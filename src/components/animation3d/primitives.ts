@@ -510,7 +510,7 @@ export class SceneGraph {
       case "actor": (o.userData.actor as CharacterActor).update(it); break;
       case "vehicle": {
         const f = it.facing ?? 1, H = vehicleBox(it.look, it.len)[1];
-        o.position.set(...it.at); o.scale.set(it.len * f, it.len, it.len); o.userData.r = H / 2;
+        o.position.set(...it.at); o.scale.set(it.len * f, it.len, it.len); o.rotation.z = it.tilt ?? 0; o.userData.r = H / 2;
         // the wheels roll with the distance driven (no slipping), the flame shows only while the engines work
         o.traverse((c) => { if (c.name === "wheel") c.rotation.z = -(it.at[0] / it.len) / (c.userData.r as number) * f; });
         const flame = o.getObjectByName("flame");

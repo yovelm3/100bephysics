@@ -84,9 +84,9 @@ export type Item =
    * `len` is its drawn length (a rocket: its height); the other sizes follow from it (see `vehicleBox`). On a road of
    * hundreds of meters a real car would be a few pixels on a phone, so scenes draw vehicles larger than life (owner's
    * rule 2) and say so in the scene; the point that moves is still exactly the model's. `facing`: +1 right, −1 left.
-   * `flame`: a rocket's engines are on. `tone`: the color of its paint (never a force or velocity color).
+   * `flame`: a rocket's engines are on. `tilt`: turned about z around `at` (radians; a cart on an incline). `tone`: the color of its paint (never a force or velocity color).
    */
-  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number };
+  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number; tilt?: number };
 
 export type VehicleLook = "car" | "motorcycle" | "truck" | "cart" | "rocket" | "cat";
 
