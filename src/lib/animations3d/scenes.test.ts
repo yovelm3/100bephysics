@@ -256,16 +256,13 @@ describe("3D camera: a fixed picture of the whole case (owner, 2026-12-13)", () 
     const mode = async (id: string) => { const sc = await load(id); return sc.base.parts.map((_, p) => partCamera(sc, p).mode); };
     expect(await mode("bagrut-2009-q1")).toEqual(["fit", "follow", "fit", "fit", "fit", "fit"]);
     expect(await mode("bagrut-1999-q2")).toEqual(["fit", "fit", "fit", "fit", "fit"]); // א too (owner: every rule in every part)
-    expect(await mode("bagrut-2005-q5")).toEqual(["fixed", "fit", "fixed", "fit", "fit"]); // א: the experiment; ג: close to the 2 m stop
+    expect(await mode("bagrut-2005-q5")).toEqual(["fixed", "fit", "fit", "fit", "fit"]); // א: the experiment's own view
     expect(await mode("bagrut-2007-q4")).not.toContain("fit"); // approved as it is: its following camera and ד's own view
     expect(new Set(await mode("bagrut-2015-q5"))).toEqual(new Set(["fit"])); // the whole orbit, seen from above
     // an authored fixed view (2005 א) is level and from the front too
-    const s05 = await load("bagrut-2005-q5");
-    for (const p of [0, 2]) {
-      const d = s05.parts![p].views!.persp.dir, l = len(d);
-      expect(Math.abs(d[1]) / l).toBeLessThan(0.12);
-      expect(d[2] / l).toBeGreaterThan(0.9);
-    }
+    const s05 = await load("bagrut-2005-q5"), d = s05.parts![0].views!.persp.dir, l = len(d);
+    expect(Math.abs(d[1]) / l).toBeLessThan(0.12);
+    expect(d[2] / l).toBeGreaterThan(0.9);
   });
 
   it("the fixed picture holds every body, arrow and structure at every moment, on a phone and on a computer", async () => {
@@ -531,57 +528,55 @@ describe("3D retroactive audit: every global rule in every part of every pilot (
 });
 
 describe("3D owner's fixes (2026-12-14)", () => {
-  it("2005 ג: he stops 2 m above the ground, clearly above it, with a 2 m mark, in a close level view", async () => {
+  it("2005 ג: the whole-tower picture from the jump, forces all the way, his feet stop 2 m above the ground", async () => {
     const sc = await load("bagrut-2005-q5"), m = sc.base.formula(), mod = await import("./scenes/bagrut-2005-q5");
-    const [, end] = window(sc, m, 2);
+    expect(mod.FEET_PART).toBe(2);
+    // the same fixed whole-tower picture as ב, ד, ה (no close view of its own), from the jump itself (t = 0)
+    expect(sc.parts![2].views).toBeUndefined();
+    expect(partCamera(sc, 2).mode).toBe("fit");
+    const [start, end] = window(sc, m, 2);
+    expect(start).toBe(0);
     close(end, m.events.low, 1e-12);
-    // the stop is the model's lowest point, exactly 2 m (the question's data), never below it during the part
+    // the stop is the model's lowest point, exactly 2 m (the question's data), never below it
     close(m.state(end).b.y, 2, 1e-6);
-    for (const t of samples(0, end, 200)) expect(m.state(t).b.y).toBeGreaterThanOrEqual(2 - 1e-6);
+    for (const t of samples(0, end, 200)) {
+      const f = sc.frame(m, t, 2), y = m.state(t).b.y;
+      const j = byId(f, "jumper") as Extract<Item, { kind: "actor" }>;
+      // the same enlarged drawing as ב, ד, ה; in ג his feet are the model's point, so they never go below 2 m
+      close(j.height, mod.PERSON * sc.k, 1e-12);
+      close(mod.feetOf(j), y, 1e-9);
+      expect(mod.feetOf(j)).toBeGreaterThanOrEqual(2 - 1e-6);
+      // the spring is tied at his harness, above his feet, and keeps the model's length (H − y) once he is upright
+      const sp = byId(f, "spring") as Extract<Item, { kind: "spring" }>;
+      close(sp.to[1], j.at[1], 1e-12);
+      expect(j.at[1]).toBeGreaterThan(y * sc.k + 1.5 * sc.k);
+      if (t > 0.3) close((sp.from[1] - sp.to[1]) / sc.k, 77 - y, 1e-9);
+      // the forces and the asked net force all the way, every arrow above the ground
+      expect(byId(f, "W"), `W at ${t}`).toBeTruthy();
+      expect(byId(f, "Fnet"), `Fnet at ${t}`).toMatchObject({ tone: "ask", fixed: true });
+      if (t > m.events.taut + 0.01) expect(byId(f, "Fe"), `Fe at ${t}`).toBeTruthy();
+      for (const a of arrows(f)) expect(Math.min(a.from[1], a.from[1] + a.vec[1]), a.id).toBeGreaterThan(0);
+    }
+    // at the start he stands on the platform's edge, raised to 77 m, his feet on it
+    const f0 = sc.frame(m, 0, 2), j0 = byId(f0, "jumper") as Extract<Item, { kind: "actor" }>;
+    close(mod.feetOf(j0), 77, 1e-9);
+    const step = byId(f0, "step") as Extract<Item, { kind: "box" }>;
+    close((step.at[1] + step.size[1] / 2) / sc.k, 77, 1e-9);
+    // his head stays under the arm that holds the spring
+    const arm = byId(f0, "arm") as Extract<Item, { kind: "box" }>;
+    expect(j0.at[1] + (1 - 0.57) * j0.height).toBeLessThan(arm.at[1] - arm.size[1] / 2);
+    // the stop: the dashed 2 m mark from the ground to his feet, with the given 2 m; the net force points up
     const f = sc.frame(m, end, 2);
-    const jumper = byId(f, "jumper") as Extract<Item, { kind: "actor" }>;
-    close(jumper.at[1], 2 * sc.k, 1e-12);
-    close(jumper.height, mod.PERSON_REAL * sc.k, 1e-12);
-    // his feet stay clearly above the grass (about a meter)
-    expect(mod.feetY(2, mod.PERSON_REAL)).toBeGreaterThan(0.8);
-    // the height mark: from the ground to his harness ring, labeled with the given 2 m
     const h = byId(f, "hLow") as Extract<Item, { kind: "line" }>;
     close(h.pts[0][1], 0, 1e-12);
     close(h.pts[1][1], 2 * sc.k, 1e-12);
     expect((byId(f, "hLowL") as Extract<Item, { kind: "label" }>).label).toMatchObject({ tex: "2\\,\\text{m}" });
-    // every arrow starts above the ground
-    for (const a of arrows(f)) expect(a.from[1], a.id).toBeGreaterThan(0);
-    // the part's own view holds the ground, him and his arrows
-    const v = sc.parts![2].views!.flat;
-    expect(v.target[1] - v.span[1] / 2).toBeLessThanOrEqual(0);
-    for (const a of arrows(f)) expect(a.from[1] + a.vec[1]).toBeLessThanOrEqual(v.target[1] + v.span[1] / 2);
-    // the other parts keep the larger drawing (approved)
-    for (const p of [1, 3, 4]) close((byId(sc.frame(m, window(sc, m, p)[0], p), "jumper") as Extract<Item, { kind: "actor" }>).height, mod.PERSON * sc.k, 1e-12);
-  });
-
-  it("2005 ג: starts with him already inside the close view (no empty frame), on the same clock", async () => {
-    const sc = await load("bagrut-2005-q5"), m = sc.base.formula(), mod = await import("./scenes/bagrut-2005-q5");
-    const [start, end] = window(sc, m, 2);
-    // the start comes from the model: his harness ring passes G_ENTER then, on the way down, before the stop
-    close(m.state(start).b.y, mod.G_ENTER, 1e-9);
-    expect(m.state(start).b.vy).toBeLessThan(0);
-    expect(start).toBeGreaterThan(m.events.taut);
-    expect(end - start).toBeGreaterThan(0.5);
-    const v = sc.parts![2].views!.flat, top = v.target[1] + v.span[1] / 2;
-    for (const t of samples(start, end, 60)) {
-      const f = sc.frame(m, t, 2);
-      const j = byId(f, "jumper") as Extract<Item, { kind: "actor" }>;
-      // his whole body (feet to head) is inside the close view at every moment, from the first frame
-      expect(mod.feetY(j.at[1] / sc.k, mod.PERSON_REAL)).toBeGreaterThan(0);
-      expect(j.at[1] + (1 - 0.57) * j.height).toBeLessThan(top - 1 * sc.k);
-      // and every arrow drawn stays inside it (the forces are drawn at the stop, the velocity on the way)
-      for (const a of arrows(f)) {
-        expect(Math.min(a.from[1], a.from[1] + a.vec[1]), a.id).toBeGreaterThan(0);
-        expect(Math.max(a.from[1], a.from[1] + a.vec[1]), a.id).toBeLessThanOrEqual(top);
-      }
+    expect((byId(f, "Fnet") as Arrow).vec[1]).toBeGreaterThan(0);
+    // the other parts keep the drawing that was approved: the harness ring at the model's point
+    for (const p of [1, 3, 4]) {
+      const t = window(sc, m, p)[1], j = byId(sc.frame(m, t, p), "jumper") as Extract<Item, { kind: "actor" }>;
+      close(j.at[1], m.state(t).b.y * sc.k, 1e-12);
+      close(j.height, mod.PERSON * sc.k, 1e-12);
     }
-    // the stop still shows both forces and the asked net force
-    const f = sc.frame(m, end, 2);
-    for (const id of ["W", "Fe", "Fnet"]) expect(byId(f, id), id).toBeTruthy();
   });
 });

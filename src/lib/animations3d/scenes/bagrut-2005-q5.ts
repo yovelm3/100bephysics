@@ -1,6 +1,5 @@
 import { spec as base, yEq, yT } from "../../animations/q/bagrut-2005-q5";
 import { slackFor } from "../math";
-import type { Model } from "../../animations/engine";
 import { ACTOR_WAIST, type Item, type Panel3, type Row3, type Scene3D, type V3 } from "../types";
 import { ask, asked, at2, compact, exact, halo, heb, partFrom, partScale, tex, trail } from "./_kit";
 
@@ -28,36 +27,26 @@ const P = (x: number, y: number, z = 0) => at2(k, x, y, z);
 export const PERSON = 3.3;
 /**
  * Part ג asks about the moment he is 2 m above the ground (owner, 2026-12-14: he must be seen stopping 2 m above the
- * ground, not on it). There he is drawn at a real person's size, so his feet stop about a meter above the grass, seen
- * from close (the part's own view), with a "2 m" mark from the ground to his harness ring (the model's point).
+ * ground, never touching it, in the same whole-tower picture as ב, ד, ה, with the same 3.3 m drawing). In ג the model's
+ * point is his feet: they stop exactly at the model's lowest point, 2 m, and his harness ring (where the spring is tied)
+ * is drawn above them. The spring's fixed end, the arm and the platform are raised by the same height, so the drawn
+ * spring keeps the model's length (H − y) and he starts standing on a platform 77 m high.
  */
-export const PERSON_REAL = 1.85;
-/** The top of ג's close view (m): the spring's force at the lowest point (3000 N ≈ 9.2 m) starts at 2 m and fits. */
-export const G_TOP = 12.5;
-/**
- * ג starts when his harness ring passes this height (m), so he is inside the close view from the first frame, head and
- * all (owner, 2026-12-14: no empty frame before he enters). The time is found on the verified model, not chosen by eye.
- */
-export const G_ENTER = G_TOP - 3;
-/** The moment (s) he falls through `G_ENTER`: bisection on the model, where y only goes down (from the jump to the lowest point). */
-export function gStart(m: Model): number {
-  let a = 0, b = m.events.low;
-  for (let i = 0; i < 80; i++) {
-    const c = (a + b) / 2;
-    if (m.state(c).b.y > G_ENTER) a = c; else b = c;
-  }
-  return (a + b) / 2;
-}
+export const FEET_PART = 2;
 const person = PERSON, lean0 = 0.2;
-const sizeOf = (part: number) => (part === 2 ? PERSON_REAL : PERSON);
-const feetOff = (lean: number, size = person): [number, number] => [
-  (-ACTOR_WAIST[0] * Math.cos(lean) - ACTOR_WAIST[1] * Math.sin(lean)) * size,
-  (ACTOR_WAIST[0] * Math.sin(lean) - ACTOR_WAIST[1] * Math.cos(lean)) * size,
+const feetOff = (lean: number): [number, number] => [
+  (-ACTOR_WAIST[0] * Math.cos(lean) - ACTOR_WAIST[1] * Math.sin(lean)) * person,
+  (ACTOR_WAIST[0] * Math.sin(lean) - ACTOR_WAIST[1] * Math.cos(lean)) * person,
 ];
-/** His feet's height (m) when his harness ring is at height y, standing upright. */
-export const feetY = (y: number, size: number) => y + feetOff(0, size)[1];
 export const DECK_TOP = H + feetOff(lean0)[1];
 export const DECK_EDGE = feetOff(lean0)[0] + 0.05;
+/** In ג: how far his harness ring is above his feet (m), at this lean (upright: about 1.88 m). */
+const ringAboveFeet = (lean: number) => -feetOff(lean)[1];
+/** His feet's height (m) from the drawn jumper: his harness ring's height and his lean. */
+export const feetOf = (a: { at: V3; lean?: number }) => a.at[1] / k - ringAboveFeet(a.lean ?? 0);
+/** The arm that holds the spring's fixed end: above his head on the platform (raised in ג with everything up there). */
+const armY = (part: number) => 78.6 + (part === FEET_PART ? ringAboveFeet(0) : 0);
+const anchorY = (part: number) => H + (part === FEET_PART ? ringAboveFeet(0) : 0);
 const deckT = 1.2, anchorZ = -0.9;
 /** His speed at the point where the forces balance (energy: 30² + 2·g·6 − K·6²/m = 960 m²/s²). */
 const V_EQ = Math.sqrt(960);
@@ -107,10 +96,6 @@ export const scene: Scene3D = {
     // a steel lattice tower and the jump platform on top; its edge is just behind Yitzhak's heels
     { kind: "tower", id: "tower", at: P(-14, 0), top: (DECK_TOP - deckT) * k, w: 4 * k },
     { kind: "box", id: "deck", at: P((-17 + DECK_EDGE) / 2, DECK_TOP - deckT / 2), size: [(DECK_EDGE + 17) * k, deckT * k, 4 * k], tone: "line", look: "steel" },
-    // the arm that holds the spring's fixed end, 77 m high, beside him
-    { kind: "box", id: "post", at: P(-2, (DECK_TOP + 78.6) / 2, anchorZ), size: [0.3 * k, (78.6 - DECK_TOP) * k, 0.3 * k], tone: "line", look: "steel" },
-    { kind: "box", id: "arm", at: P(-1, 78.6, anchorZ), size: [2.3 * k, 0.3 * k, 0.3 * k], tone: "line", look: "steel" },
-    { kind: "line", id: "link", pts: [P(0, 78.6, anchorZ), P(0, H, anchorZ)], tone: "line", width: 2 },
     // the experiment's stand (seen in part א)
     { kind: "box", id: "dPost", at: P(demoX - 3, demoTop / 2), size: [0.25 * k, demoTop * k, 0.25 * k], tone: "line", look: "steel" },
     { kind: "box", id: "dArm", at: P(demoX - 1.5, demoTop), size: [3.2 * k, 0.25 * k, 0.25 * k], tone: "line", look: "steel" },
@@ -120,9 +105,6 @@ export const scene: Scene3D = {
     const tj = part === 0 ? 0 : t;
     const s = m.state(tj).b, y = s.y, from = partFrom(scene, m, part);
     // this part's arrow scales; ד's window ends where the forces balance, and its arrows are not drawn after it
-    // ג asks about the moment he stops: his forces are drawn there (on the way down the spring's arrow is longer than
-    // the close view is tall); his velocity is drawn as he falls into it
-    const low = tj >= m.events.low - 1e-9;
     const sc = { scale: partScale(scene, part) }, shown = part !== 3 || tj <= m.events.eq + 1e-9;
     const taut = tj >= m.events.taut - 1e-9;
     const drop = H - y;
@@ -130,22 +112,30 @@ export const scene: Scene3D = {
     const chordLen = Math.hypot(H - y, anchorZ);
     const slack = taut ? 0 : slackFor(chordLen, L0) * k;
     const sag: V3 = [Math.min(1, drop / 20), -Math.max(0, 1 - drop / 20), 0];
-    const size = sizeOf(part);
+    // his harness ring: at the model's point, or in ג above his feet (the model's point there)
+    const feet = part === FEET_PART, lean = leanAt(drop), yb = feet ? y + ringAboveFeet(lean) : y;
+    const top = armY(part), anchor = anchorY(part);
     const items: Item[] = compact([
+      // the arm that holds the spring's fixed end, beside him, above his head
+      { kind: "box", id: "post", at: P(-2, (DECK_TOP + top) / 2, anchorZ), size: [0.3 * k, (top - DECK_TOP) * k, 0.3 * k], tone: "line", look: "steel" },
+      { kind: "box", id: "arm", at: P(-1, top, anchorZ), size: [2.3 * k, 0.3 * k, 0.3 * k], tone: "line", look: "steel" },
+      { kind: "line", id: "link", pts: [P(0, top, anchorZ), P(0, anchor, anchorZ)], tone: "line", width: 2 },
+      // ג: the platform's edge raised to 77 m, where his feet stand at the start
+      feet && { kind: "box", id: "step", at: P((DECK_EDGE - 1.2) / 2, (DECK_TOP + H) / 2), size: [(1.2 + DECK_EDGE) * k, (H - DECK_TOP) * k, 1.6 * k], tone: "line", look: "steel" },
       // ב asks the spring's own length: the spring is orange in that part
-      { kind: "spring", id: "spring", from: P(0, H, anchorZ), to: P(0, y), coils: 18, radius: 0.45 * k, wire: 0.09 * k, tone: part === 1 ? "ask" : "body", slack, side: sag },
-      { kind: "actor", id: "jumper", at: P(0, y), facing: 1, height: size * k, pose: tj < 1e-9 ? "stand" : "fall", harness: true, lean: leanAt(drop) },
+      { kind: "spring", id: "spring", from: P(0, anchor, anchorZ), to: P(0, yb), coils: 18, radius: 0.45 * k, wire: 0.09 * k, tone: part === 1 ? "ask" : "body", slack, side: sag },
+      { kind: "actor", id: "jumper", at: P(0, yb), facing: 1, height: person * k, pose: tj < 1e-9 ? "stand" : "fall", harness: true, lean },
       part !== 0 && trail("trail", m, "b", from, t, (x, yy) => P(x + 6, yy)),
       // ג to ה ask about Yitzhak himself (the net force on him, where it is zero, his time up): a ring around him
-      part >= 2 && halo("haloJ", P(0, y), size * k * 0.62),
-      part !== 0 && shown && Math.abs(s.vy) > 0.3 && exact(sc, "V", P(4.5, y), [0, s.vy, 0], "vel", "vel", "\\vec V"),
+      part >= 2 && halo("haloJ", P(0, yb), person * k * 0.62),
+      part !== 0 && shown && Math.abs(s.vy) > 0.3 && exact(sc, "V", P(4.5, yb), [0, s.vy, 0], "vel", "vel", "\\vec V"),
     ]);
     // forces on Yitzhak, from his waist: the weight always; the spring's force K·(yT − y) from the moment it is taut
     const Fe = taut ? K * (yT - y) : 0;
-    if (part >= 1 && shown && (part !== 2 || low)) {
+    if (part >= 1 && shown) {
       // side by side (both can point down, near the top), so they never cover each other
-      items.push(exact(sc, "W", P(-1.6, y), [0, -mass * g, 0], "force", "weight", "m\\vec g"));
-      if (Math.abs(Fe) > 1) items.push(exact(sc, "Fe", P(1.6, y), [0, Fe, 0], "force", "contact", "\\vec F_e"));
+      items.push(exact(sc, "W", P(-1.6, yb), [0, -mass * g, 0], "force", "weight", "m\\vec g"));
+      if (Math.abs(Fe) > 1) items.push(exact(sc, "Fe", P(1.6, yb), [0, Fe, 0], "force", "contact", "\\vec F_e"));
     }
     if (part === 0) {
       // the experiment: the test spring stretches one ruler mark for each equal weight; its force grows by equal steps
@@ -160,17 +150,26 @@ export const scene: Scene3D = {
       items.push({ kind: "line", id: "hookLevel", pts: [P(demoX - 1.4, hook), P(demoX, hook)], tone: "ask", dashed: true });
       items.push({ kind: "label", id: "dK", at: P(demoX - 1.1, demoTop - demoL + 0.6), label: tex("K = 100\\,\\text{N/m}\\;?", "ask"), offsetPx: [-40, -6] });
     }
+    const low = tj >= m.events.low - 1e-9;
     if (part === 1 && low) {
       items.push({ kind: "line", id: "L0span", pts: [P(-6, H), P(-6, yT)], tone: "ask", dashed: true });
       items.push(ask("askL0", P(-6, (H + yT) / 2), "L_0 = ?", [-40, 0]));
     }
-    if (part === 2 && low) {
-      // beside him (it used to start below the ground), with the given height: from the ground to his harness ring
-      items.push(asked("Fnet", P(3.6, y), [0, Math.sign(Fe - mass * g) || 1, 0], 0.7, "\\Sigma\\vec F = ?"));
-      items.push({ kind: "line", id: "hLow", pts: [P(-3, 0), P(-3, y)], tone: "data", dashed: true });
-      items.push({ kind: "line", id: "hLowTop", pts: [P(-3.6, y), P(-0.4, y)], tone: "data" });
-      items.push({ kind: "line", id: "hLowBase", pts: [P(-3.6, 0.02), P(-2.4, 0.02)], tone: "data" });
-      items.push({ kind: "label", id: "hLowL", at: P(-3, y / 2), label: tex("2\\,\\text{m}", "data"), offsetPx: [-30, 0] });
+    if (part === FEET_PART) {
+      // the asked net force beside him all the way: its direction (exact) follows the model, its length is fixed
+      items.push(asked("Fnet", P(3.6, yb), [0, Math.sign(Fe - mass * g) || -1, 0], 1.0, "\\Sigma\\vec F = ?"));
+      // the given height at the stop: from the ground to his feet, 2 m (they never reach the ground)
+      if (low) {
+        // in the labels' color (high contrast on the grass, light and dark), as the ruler of א; thick dashes, so the
+        // 2 m stay visible in the whole-tower picture
+        items.push({ kind: "line", id: "hLow", pts: [P(-3, 0), P(-3, y)], tone: "text", dashed: true });
+        for (let i = 0; i < 4; i++) items.push({ kind: "line", id: `hLowD${i}`, pts: [P(-3, (y * (2 * i)) / 7), P(-3, (y * (2 * i + 1)) / 7)], tone: "text", width: 3 });
+        items.push({ kind: "line", id: "hLowTop", pts: [P(-3.6, y), P(0, y)], tone: "text", width: 3 });
+        items.push({ kind: "line", id: "hLowBase", pts: [P(-3.6, 0.02), P(-2.4, 0.02)], tone: "text", width: 3 });
+        // the point on the ground right under him: the empty 2 m between it and his feet
+        items.push({ kind: "ring", id: "hLowSpot", center: P(0, 0.03), r: 1.2 * k, normal: "y", tone: "text", dashed: true });
+        items.push({ kind: "label", id: "hLowL", at: P(-3, y / 2), label: tex("2\\,\\text{m}", "data"), offsetPx: [-30, 0] });
+      }
     }
     // ד: where it stops (the forces balance), the asked height from the ground, with no value
     if (part === 3 && tj >= m.events.eq - 1e-9) {
@@ -201,13 +200,6 @@ export const scene: Scene3D = {
       panel: panel(true, [{ heb: "האורך של הקפיץ הרפוי:", tex: "L_0 = ?" }]),
     },
     {
-      // a close, level, front view of the end of the fall: the 2 m between him and the ground are clearly seen;
-      // the part starts once he is already inside it (the same clock: the time comes from the model)
-      from: gStart,
-      views: {
-        flat: { target: P(0.3, G_TOP / 2), dir: [0, 0, 1], span: [10.5 * k, G_TOP * k] },
-        persp: { target: P(0.3, G_TOP / 2), dir: [0.3, 0.06, 1], span: [10.5 * k, G_TOP * k] },
-      },
       caption: "בנקודה הכי נמוכה יצחק עוצר לרגע. הכובד מושך אותו למטה, והקפיץ מושך למעלה. הכוח השקול הוא הסכום של כל הכוחות שפועלים על הגוף לאורך ציר התנועה, כאן הציר האנכי. אז מי חזק יותר, ובכמה?",
       panel: panel(true, [{ heb: "הכוח השקול בגובה 2 m (גודל וכיוון):", tex: "\\Sigma\\vec F = ?" }]),
     },

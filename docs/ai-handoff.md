@@ -325,6 +325,43 @@ The owner approved the suggestion from Step 7.
 - `tsc` and eslint: clean. `npm test`: 1231/1231. `npm run build`: passed.
 - Screenshots (light, dark, phone 375 px): the first frame shows him in the view with his velocity arrow. The stop shows the `2 m` marker and the forces.
 
+## Step 9: 2005-q5 ג back to the whole-tower picture; his feet stop 2 m above the ground (2026-12-14)
+
+The owner rejected the close view and the late start from Steps 7 and 8.
+
+**Restored.**
+- `bagrut-2005-q5.ts`, `_kit.ts` and `types.ts` were restored from `f300b8e`, then changed. `Part3.from`, `G_TOP`, `G_ENTER`, `gStart` and `PERSON_REAL` are gone.
+- ג uses the same fixed whole-tower `fit` camera as ב, ד, ה, starts at t = 0, and keeps the 3.3 m jumper.
+- `m g`, `F_e` (once the spring is taut) and the asked `ΣF = ?` are shown all the way down. `ΣF = ?` has a fixed length, and its direction is exact from the model.
+
+**The 2 m stop.**
+- In ג only (`FEET_PART = 2`), the model's point is his feet. His harness ring, where the spring is tied, is drawn above the feet by the actor's waist offset at his current lean.
+- The spring's fixed end, the arm and the post are raised by the upright offset (about 1.88 m). They are now frame items rather than setting items, so they can change per part. The drawn spring therefore keeps the model's length (77 − y) once he is upright.
+- At the start, a steel step raises the platform's edge to 77 m, so his feet stand on it.
+- At the stop, a dashed 2 m marker runs from the ground to his feet. It has thick dashes in the label color, a tick at his feet and a dashed spot on the ground under him.
+- The other parts are unchanged: harness at the model's point.
+
+**Tests.**
+- Rewritten "2005 ג" test. It checks:
+  - camera is `fit`, no `views`, window [0, low];
+  - jumper is 3.3 m tall, his feet equal the model's y at every moment and are never below 2;
+  - the spring is tied at the harness, above his feet, and keeps the model's length;
+  - W and ΣF are present all the way, and Fe after taut;
+  - all arrows are above ground;
+  - at the start his feet are at 77 m on the step, under the arm;
+  - the 2 m marker runs from 0 to 2;
+  - ΣF points up at the stop;
+  - the other parts are unchanged.
+- Removed the close-view and late-start test. The camera-mode expectation is back to fixed, fit, fit, fit, fit.
+- `tsc` and eslint: clean. `npm test`: 1230/1230. `npm run build`: passed.
+
+**CLAUDE.md.**
+- Removed the close-camera / late-start rule and `from` from the Part3 options.
+- Rule 2 describes ג as above.
+- The top-level rule adds ground clearance at stopping heights: the feet stop exactly at the given height, with a dashed marker from the ground to the feet.
+
+**Honest note.** In the whole-tower picture, 2 m is only about 8 px on a phone and about 10 px on a computer. The marker and the "2 m" label show it, and zooming in by hand shows his feet exactly on the 2 m tick. But it is small at this scale, and the halo around him partly overlaps that area.
+
 ## Next
 
 Batch 1 of the remaining 193 questions: about 10 questions from kinematics, in topic order, under all the rules in `CLAUDE.md`. Work stays on the branch. Nothing is merged to `main` without the owner's approval.
