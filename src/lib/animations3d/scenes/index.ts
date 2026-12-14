@@ -12,4 +12,10 @@ export const SCENES3D: Record<string, () => Promise<{ scene: Scene3D }>> = {
   "bagrut-2002-q1": () => import("./bagrut-2002-q1"),
   "bagrut-2008-q1": () => import("./bagrut-2008-q1"),
   "bagrut-2011-q1": () => import("./bagrut-2011-q1"),
+  "bagrut-2016-q1": () => import("./bagrut-2016-q1"),
+  "bagrut-1980w-q2": () => import("./bagrut-1980w-q2"),
+  "bagrut-1984c-q2": () => import("./bagrut-1984c-q2"),
+  "bagrut-1981-q1": () => import("./bagrut-1981-q1"),
+  "bagrut-1984-q1": () => import("./bagrut-1984-q1"),
+  "bagrut-1988-q1": () => import("./bagrut-1988-q1"),
 };
