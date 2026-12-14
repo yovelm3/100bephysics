@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2015-q5";
 import type { Item, Panel3, Row3, Scene3D, V3 } from "../types";
-import { asked, compact, exact, halo, tex } from "./_kit";
+import { asked, compact, exact, tex } from "./_kit";
 
 /**
  * 2015 q5 in 3D: the space station in a circular orbit 400 km above the equator (M = 5.98·10²⁴ kg, R = 6.37·10⁶ m).
@@ -54,9 +54,8 @@ export const scene: Scene3D = {
       exact(scene, "V", c, [b.vx, 0, -b.vy], "vel", "vel", "\\vec V"),
     ]);
     items.push(asked("a", c, toCenter, 1.1, part === 0 ? "\\vec a = ?" : "\\vec a", part === 0 ? "ask" : "acc"));
-    // what the part asks about: the station (its acceleration, its speed, the people in it, its energy), or in ד the
-    // point on the equator it passes over
-    items.push(part === 3 ? halo("haloSpot", [R * k, 0, 0], 0.09) : halo("haloStation", c, 0.42));
+    // no orange rings (owner, 2026-12-14): the station is the only body, so what is asked is never in doubt; the
+    // side panel says what is asked, and ד marks its point on the equator with "N = ?"
     if (part === 3) {
       // the point on the equator that the station passed over at t = 0 (Earth's turning neglected)
       items.push({ kind: "sphere", id: "spot", at: [R * k, 0, 0], r: 0.09, tone: "ask" });

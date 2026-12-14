@@ -361,7 +361,7 @@ describe("3D owner's fixes (2026-12-13)", () => {
     const f = sc.frame(m, end, 3);
     close((byId(f, "W") as Arrow).mag!, (byId(f, "Fe") as Arrow).mag!, 1e-6);
     close(len((byId(f, "W") as Arrow).vec), len((byId(f, "Fe") as Arrow).vec), 1e-9); // equal arrows
-    expect(byId(f, "haloJ")).toBeDefined();
+    expect(f.some((it) => it.kind === "halo")).toBe(false); // no ring around him (owner, 2026-12-14)
     expect((byId(sc.frame(m, 1, 1), "spring") as { tone: string }).tone).toBe("ask");
   });
 
@@ -481,7 +481,7 @@ describe("3D helpers", () => {
 });
 
 describe("3D retroactive audit: every global rule in every part of every pilot (owner, 2026-12-13)", () => {
-  it("rings only where they help (owner, 2026-12-14): none in 2007; the others mark what they ask (ring, blinking string, orange spring)", async () => {
+  it("rings only where they help (owner, 2026-12-14): none in 2007, 2005 (a person) or 2015 (one body); every part marks what it asks", async () => {
     const s07 = await load("bagrut-2007-q4"), m07 = s07.base.formula();
     for (let p = 0; p < s07.base.parts.length; p++) {
       const [a, b] = window(s07, m07, p);
@@ -490,10 +490,26 @@ describe("3D retroactive audit: every global rule in every part of every pilot (
     // ב keeps its orange normal force with the question mark
     const nB = byId(s07.frame(m07, window(s07, m07, 1)[0] + 0.5, 1), "N") as Arrow;
     expect(nB).toMatchObject({ tone: "ask", label: { tex: "\\vec N\\;?" } });
-    for (const id of Object.keys(SCENES3D)) {
-      if (id === "bagrut-2007-q4") continue;
+    // no ring around a person or a single body: 2005 (Yitzhak, where it also covered the 2 m mark) and 2015 (the station)
+    for (const id of ["bagrut-2005-q5", "bagrut-2015-q5"]) {
       const sc = await load(id), m = sc.base.formula();
       for (let p = 0; p < sc.base.parts.length; p++) {
+        const [a, b] = window(sc, m, p);
+        for (const t of samples(a, b, 40)) expect(sc.frame(m, t, p).some((it) => it.kind === "halo"), `${id} part ${p}`).toBe(false);
+      }
+    }
+    // kept: 2005 א's orange test spring, ג's 2 m mark, 2015 ד's "N = ?"
+    const s05 = await load("bagrut-2005-q5"), m05 = s05.base.formula();
+    expect((byId(s05.frame(m05, 1, 0), "dSpring") as { tone: string }).tone).toBe("ask");
+    expect(byId(s05.frame(m05, m05.events.low, 2), "hLow")).toBeDefined();
+    const s15 = await load("bagrut-2015-q5"), m15 = s15.base.formula();
+    expect(byId(s15.frame(m15, window(s15, m15, 3)[0], 3), "askN")).toMatchObject({ label: { tex: "N = ?", tone: "ask" } });
+    // every part still says what it asks: in the side panel, and in the picture where there are several bodies
+    for (const id of Object.keys(SCENES3D)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (let p = 0; p < sc.base.parts.length; p++) {
+        expect(sc.parts?.[p]?.panel?.asked.length, `${id} part ${p}: the panel`).toBeGreaterThan(0);
+        if (!["bagrut-2009-q1", "bagrut-1999-q2"].includes(id)) continue;
         const [a, b] = window(sc, m, p);
         const marked = samples(a, b, 40).some((t) => sc.frame(m, t, p).some((it) =>
           it.kind === "halo" || (it.kind === "line" && it.pulse) || (it.kind === "spring" && it.tone === "ask")));

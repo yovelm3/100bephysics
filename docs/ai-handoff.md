@@ -362,6 +362,29 @@ The owner rejected the close view and the late start from Steps 7 and 8.
 
 **Honest note.** In the whole-tower picture, 2 m is only about 8 px on a phone and about 10 px on a computer. The marker and the "2 m" label show it, and zooming in by hand shows his feet exactly on the 2 m tick. But it is small at this scale, and the halo around him partly overlaps that area.
 
+## Step 10: no orange rings around a person or a single body (2026-12-14)
+
+The owner confirmed 2005 ג (the whole tower and the 2 m stop) but did not want the ring around the jumper. That ring also overlapped the 2 m marker.
+
+**What changed.**
+- `bagrut-2005-q5.ts`: removed `haloJ` from every part. Kept the orange test spring in א and the dashed 2 m marker in ג.
+- `bagrut-2015-q5.ts`: removed `haloStation` and `haloSpot`. Kept `N = ?` and the orange spot in ד.
+- Rings now remain only where there are several bodies to tell apart: the two balls in 2009 and the two crates in 1999.
+- CLAUDE.md rule 4: a ring only where several bodies must be told apart. Never a ring around a person or a single body, and never over a measurement or ground-clearance marker.
+- Tests:
+  - the audit asserts no halo in any part of 2005, 2015 or 2007;
+  - it checks that 2005 א's orange spring, ג's 2 m marker and 2015 ד's `N = ?` are kept;
+  - every part still has asked rows in its side panel;
+  - the in-picture highlight is now required only in the multi-body scenes (2009, 1999).
+
+**Verification.**
+- `tsc` and eslint: clean. `npm test`: 1230/1230. `npm run build`: passed.
+- Screenshots:
+  - 2005 ג at the stop, in light, dark and phone, plus a hand-zoomed view: no ring, and nothing over the 2 m marker;
+  - 2015 א and ד: no rings, and `N = ?` kept.
+
+**Honest note.** Without its ring, the 2015 station is small in the whole-orbit picture. Its velocity and acceleration arrows and labels still show where it is.
+
 ## Next
 
 Batch 1 of the remaining 193 questions: about 10 questions from kinematics, in topic order, under all the rules in `CLAUDE.md`. Work stays on the branch. Nothing is merged to `main` without the owner's approval.

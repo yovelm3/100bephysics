@@ -1,7 +1,7 @@
 import { spec as base, yEq, yT } from "../../animations/q/bagrut-2005-q5";
 import { slackFor } from "../math";
 import { ACTOR_WAIST, type Item, type Panel3, type Row3, type Scene3D, type V3 } from "../types";
-import { ask, asked, at2, compact, exact, halo, heb, partFrom, partScale, tex, trail } from "./_kit";
+import { ask, asked, at2, compact, exact, heb, partFrom, partScale, tex, trail } from "./_kit";
 
 /**
  * 2005 q5 in 3D: a bungee jump from a platform 77 m above the ground; 60 kg, K = 100 N/m, a spring 45 m long.
@@ -126,8 +126,7 @@ export const scene: Scene3D = {
       { kind: "spring", id: "spring", from: P(0, anchor, anchorZ), to: P(0, yb), coils: 18, radius: 0.45 * k, wire: 0.09 * k, tone: part === 1 ? "ask" : "body", slack, side: sag },
       { kind: "actor", id: "jumper", at: P(0, yb), facing: 1, height: person * k, pose: tj < 1e-9 ? "stand" : "fall", harness: true, lean },
       part !== 0 && trail("trail", m, "b", from, t, (x, yy) => P(x + 6, yy)),
-      // ג to ה ask about Yitzhak himself (the net force on him, where it is zero, his time up): a ring around him
-      part >= 2 && halo("haloJ", P(0, yb), person * k * 0.62),
+      // no orange ring around him (owner, 2026-12-14): he is the only body, and a ring would cover the 2 m in ג
       part !== 0 && shown && Math.abs(s.vy) > 0.3 && exact(sc, "V", P(4.5, yb), [0, s.vy, 0], "vel", "vel", "\\vec V"),
     ]);
     // forces on Yitzhak, from his waist: the weight always; the spring's force K·(yT − y) from the moment it is taut
