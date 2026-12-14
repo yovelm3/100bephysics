@@ -25,7 +25,7 @@ const SETTING: Item[] = [
   { kind: "box", id: "lamp", at: P(0, 15.5, -24), size: [2.6 * k, 6 * k, 2.2 * k], tone: "soft", look: "road" },
   { kind: "sphere", id: "red", at: P(0, 17.2, -22.8), r: 0.9 * k, tone: "force" },
   { kind: "label", id: "x0", at: P(0, -2, 22), label: tex("x = 0", "data"), offsetPx: [0, 16] },
-  { kind: "label", id: "x30", at: P(30, -2, 22), label: tex("30\\,\\text{m}", "data"), offsetPx: [0, 16] },
+  { kind: "label", id: "x30", at: P(30, -2, 22), label: tex("30\\,\\text{m}", "data"), offsetPx: [10, 38] },
 ];
 
 /** The question's graph ב: the speeds of the car and of the motorcycle (data). */

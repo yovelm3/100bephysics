@@ -165,7 +165,8 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
           </div>
         </div>
         {panel && (
-          <aside className="a3-panel flex flex-col gap-3 rounded-xl border border-line bg-surface p-3 text-sm lg:w-64" aria-label="נתונים ומה נשאל">
+          <aside className="a3-panel flex flex-col gap-3 rounded-xl border border-line bg-[var(--d-paper)] p-3 text-sm text-[var(--d-label)] lg:w-64" aria-label="נתונים ומה נשאל">
+            {/* its own paper and ink (--d-*): readable when a host page switches to dark */}
             {panel.given.length > 0 && (
               <section>
                 <h3 className="mb-1 font-bold">נתונים</h3>

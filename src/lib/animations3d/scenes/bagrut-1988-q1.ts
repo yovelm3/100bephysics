@@ -7,17 +7,20 @@ import { ask, asked, compact, exact, measure, tex } from "./_kit";
  * 1988 q1 in 3D: a cart on a straight lab track moves by the question's velocity graph. At t = 0 it is at A (x = 0) and
  * moves right. Every place is the verified model's (`base.formula()`, the areas under the graph): it is farthest right at
  * 7 s (22 m from A), comes back through A, and is farthest left at 16 s (5 m left of A).
- * Rule 2 (owner): the cart is drawn 1.6 m long so it shows on a 30 m track; the point that moves is its middle, the
+ * Rule 2 (owner): the cart is drawn 3 m long so it shows on a 30 m track, also on a phone; the point that moves is its middle, the
  * model's x.
  * Arrows: the velocity is data (the graph), in proportion. The acceleration is asked in א: exact direction, fixed
  * length, orange. Elsewhere the acceleration is not drawn (its size is the answer of א).
  */
 const k = 0.5;
-export const CART = 1.6;
+export const CART = 3;
+/** The height of the asked distances above the track (an orange line on the floor would be edge-on to the camera). */
+const MEASURE_Y = 2.4;
 const SETTING: Item[] = [
   { kind: "ground", id: "ground", y: 0, center: [8.5 * k, 0], size: [44 * k, 14 * k], rough: false },
   { kind: "track", id: "track", pts: [[-8 * k, 0, 0], [25 * k, 0, 0]], width: 1.2 * k, smooth: false },
   { kind: "box", id: "markA", at: [0, 0.01, 0.9 * k], size: [0.12 * k, 0.02, 1.2 * k], tone: "soft", look: "marking" },
+  { kind: "line", id: "postA", pts: [[0, 0, 0], [0, MEASURE_Y, 0]], tone: "data", dashed: true },
   { kind: "label", id: "A", at: [0, 0, 1.6 * k], label: tex("A", "data"), offsetPx: [0, 18] },
 ];
 
@@ -54,13 +57,13 @@ export const scene: Scene3D = {
     const b = m.state(t).b, x = b.x * k, top = 0.38 * CART * k;
     const items = compact([
       { kind: "vehicle", id: "cart", at: [x, 0, 0], len: CART * k, look: "cart", tone: "b2", facing: 1 },
-      Math.abs(b.vx) > 1e-6 && exact(scene, "v", [x - Math.sign(b.vx) * 0.3, top + 0.35, 0], [b.vx, 0, 0], "vel", "vel", "\\vec V"),
-      part === 0 && Math.abs(b.a) > 1e-6 && asked("a", [x - Math.sign(b.a) * 0.3, top + 0.95, 0], [Math.sign(b.a), 0, 0], 1, "\\vec a"),
+      Math.abs(b.vx) > 1e-6 && exact(scene, "v", [x - Math.sign(b.vx) * 0.5, top + 0.4, 0], [b.vx, 0, 0], "vel", "vel", "\\vec V"),
+      part === 0 && Math.abs(b.a) > 1e-6 && asked("a", [x - Math.sign(b.a) * 0.5, top + 1.1, 0], [Math.sign(b.a), 0, 0], 1.2, "\\vec a"),
     ]);
-    if (part === 0) items.push(ask("askA", [x, top, 0], "a = ?", [0, -120]));
+    if (part === 0) items.push(ask("askA", [x, top, 0], "a = ?", [0, 44]));
     if (part === 1 && after(m, t, "turn0")) items.push(ask("askT", [m.values["x@turn0"] * k, 0, 0], "t = ?", [0, 40]));
-    if (part === 2 && after(m, t, "turn0")) items.push(...measure("d", [0, -0.25, 1.6 * k], [m.values["x@turn0"] * k, -0.25, 1.6 * k], "d = ?", [0, 18]));
-    if (part === 3 && after(m, t, "turn1")) items.push(...measure("d", [m.values["x@turn1"] * k, -0.25, 1.6 * k], [0, -0.25, 1.6 * k], "d = ?\;\; t = ?", [0, 18]));
+    if (part === 2 && after(m, t, "turn0")) items.push(...measure("d", [0, MEASURE_Y, 0], [m.values["x@turn0"] * k, MEASURE_Y, 0], "d = ?", [0, -16]));
+    if (part === 3 && after(m, t, "turn1")) items.push(...measure("d", [m.values["x@turn1"] * k, MEASURE_Y, 0], [0, MEASURE_Y, 0], "d = ?\\;\\; t = ?", [0, -16]));
     return items;
   },
   parts: [
@@ -78,7 +81,7 @@ export const scene: Scene3D = {
     },
     {
       caption: "בדרך חזרה העגלה עוברת את A וממשיכה שמאלה, עד שהיא עוצרת שוב. השטח מתחת לציר הזמן הוא הדרך שמאלה.",
-      panel: panel([{ heb: "המרחק הגדול ביותר משמאל ל-A, ובאיזה רגע:", tex: "d = ?\;\; t = ?" }]),
+      panel: panel([{ heb: "המרחק הגדול ביותר משמאל ל-A, ובאיזה רגע:", tex: "d = ?\\;\\; t = ?" }]),
     },
   ],
 };

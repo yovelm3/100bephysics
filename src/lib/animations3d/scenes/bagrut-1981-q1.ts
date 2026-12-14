@@ -8,7 +8,7 @@ import { ask, asked, compact, measure } from "./_kit";
  * then only the planet's gravity acts (2 m/s²): it rises to its highest point at 100 s, 9000 m up, and falls back to the
  * surface. Every height is the verified model's (`base.formula()`, the areas under the question's graph).
  * The world: a bare rocky plain under a dark sky (another planet, not the Earth).
- * Rule 2 (owner): a real rocket would be a dot next to 9 km, so it is drawn 600 m tall in the parts that show the whole
+ * Rule 2 (owner): a real rocket would be a dot next to 9 km, so it is drawn 800 m tall in the parts that show the whole
  * flight and 110 m tall in ג and ד (they show only the first 10 s, up to 900 m). The point of the rocket that moves is
  * the bottom of its nozzle: it is the model's height, so the asked heights are measured from the ground to it.
  * Arrows: the acceleration (ג) and the velocity (ז, at the impact) are asked: exact direction, fixed length.
@@ -16,7 +16,7 @@ import { ask, asked, compact, measure } from "./_kit";
 const k = 1 / 600;
 const SETTING: Item[] = [{ kind: "ground", id: "ground", y: 0, center: [0, 0], size: [14000 * k, 8000 * k], rough: true }];
 /** The rocket's drawn height in each part (meters): small in ג and ד, which show only the climb with the engines on. */
-export const ROCKET = (part: number) => (part === 2 || part === 3 ? 110 : 600);
+export const ROCKET = (part: number) => (part === 2 || part === 3 ? 110 : 800);
 
 /** The question's graph (data): the rocket's velocity, with the numbers printed on it. */
 export const GRAPH: Graph3 = {
@@ -53,8 +53,8 @@ export const scene: Scene3D = {
     const items = compact([
       { kind: "vehicle", id: "rocket", at: [0, y * k, 0], len: L * k, look: "rocket", tone: "b2", flame: burning && t > 0 },
       // the velocity: asked at the impact (ז); exact direction, fixed length; none at the top
-      Math.abs(b.vx) > 1e-6 && asked("v", [side * k, (y + L * 0.5) * k, 0], [0, Math.sign(b.vx), 0], L * 0.6 * k, "\\vec v", part === 6 ? "ask" : "vel"),
-      part === 2 && burning && asked("a", [-side * k, (y + L * 0.3) * k, 0], [0, 1, 0], L * 0.6 * k, "\\vec a", "ask"),
+      Math.abs(b.vx) > 1e-6 && asked("v", [side * k, (y + L * 0.5) * k, 0], [0, Math.sign(b.vx), 0], L * 0.8 * k, "\\vec v", part === 6 ? "ask" : "vel"),
+      part === 2 && burning && asked("a", [-side * k, (y + L * 0.3) * k, 0], [0, 1, 0], L * 0.8 * k, "\\vec a", "ask"),
     ]);
     if (part === 0 && after(m, t, "burnout")) items.push(ask("askT", [0, m.values["x@burnout"] * k, 0], "t = ?", [-60, 0]));
     if (part === 1 && after(m, t, "turn0")) items.push(ask("askT", [0, m.values["x@turn0"] * k, 0], "t = ?", [-60, 0]));

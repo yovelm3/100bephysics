@@ -38,8 +38,7 @@ const SETTING: Item[] = [
 ];
 
 const given: Row3[] = [
-  { heb: "אורך הקטע", tex: "MN", then: ":" },
-  { tex: "180\\,\\text{km}" },
+  { heb: "אורך הקטע:", tex: "MN = 180\\,\\text{km}" },
   { tex: "P", then: "באמצע הקטע." },
   { heb: "מכשיר GPS רושם את המקום של כל משאית בהפרשי זמן שווים." },
 ];

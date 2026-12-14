@@ -5,7 +5,7 @@ import { SCENES3D } from "@/lib/animations3d/scenes";
 import { BATCH, PILOT, TOPIC, type PilotQuestion } from "./content";
 
 export const metadata: Metadata = {
-  title: "הנפשות תלת-ממד (פיילוט) | 100 בפיזיקה",
+  title: "הנפשות תלת-ממד | 100 בפיזיקה",
   robots: { index: false, follow: false },
 };
 

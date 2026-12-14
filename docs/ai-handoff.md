@@ -1,6 +1,6 @@
 # Handoff for Gemini: 3D animations pilot, "100 בפיזיקה"
 
-Written by Claude Code on 2026-12-13. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
+Written by Claude Code on 2026-12-13, last updated 2026-12-14. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
 ## Project in one paragraph
 
@@ -385,7 +385,46 @@ The owner confirmed 2005 ג (the whole tower and the 2 m stop) but did not want 
 
 **Honest note.** Without its ring, the 2015 station is small in the whole-orbit picture. Its velocity and acceleration arrows and labels still show where it is.
 
+
+
+## Step 11: production batch 1, the first 10 kinematics questions (2026-12-14)
+
+The owner approved the pilot and asked for batch 1: the first 10 kinematics questions in the site's topic order (2009 q1 was done in the pilot). Branch `claude/3d-animations-pilot`; nothing merged to `main`.
+
+**Questions (review at `/demo/3d/<id>`, list at `/demo/3d`):**
+`bagrut-2015-q1`, `bagrut-2002-q1`, `bagrut-2008-q1`, `bagrut-2011-q1`, `bagrut-2016-q1`, `bagrut-1980w-q2`, `bagrut-1984c-q2`, `bagrut-1981-q1`, `bagrut-1984-q1`, `bagrut-1988-q1`.
+
+**Shared additions.**
+- `vehicle` item (`types.ts`, `vehicleBox`; meshes in `primitives.ts`): car, truck, police motorcycle with rider, lab cart, rocket (with a `flame` group), cat. Wheels roll with distance; `tilt` for an incline; `followPoints` and the fit camera include it.
+- World `planet` (rock regolith floor, black sky with stars, bright arrow variants like `space`).
+- `panel.graph` (`Graph3`): the question's own graph in the side panel (`GraphPanel` in `Player3D.tsx`), printed ticks only, with a cursor at the current time. A test checks every tick number is in the question text or `allowNumbers`.
+- `_kit.ts`: `road`, `roadIds`, `measure` (orange dashed line plus an ask label).
+- `Viewport3D.tsx`: a horizontal positive-direction axis sits in the top-left corner.
+- `Player3D.tsx`: the side panel now uses `--d-paper` / `--d-label` (it stayed white in dark mode, and its heading was unreadable). This also affects the pilots' panels.
+
+**Each scene** is built on the verified 2D spec (`base.formula()`). Documented enlargements (rule 2, also in `CLAUDE.md`): 2002 car 56 m, motorcycle 40 m; 2008 car 32 m, motorcycle 24 m; 2015 trucks 14 km; 2016 cat 1.8 m, toys 0.6 m; 1980w ball 0.7 m; 1981 rocket 800 m (110 m in ג, ד); 1984 rocket 260 m plus a magnified spring scale beside it in ה; 1988 cart 3 m. The model's point is the body's middle (rocket: nozzle bottom). 2016 ד draws the forces on a raised, larger, see-through copy of the toy, because a weight arrow from the real toy's middle went under the floor.
+
+**Tests** (`scenes.test.ts`, "3D batch 1"):
+- every body is at the model's position in every part at every sampled moment;
+- meetings, stops and peaks: 2002 catch at 17.5 s / 612.5 m; 2008 at 15 s car 250 m, motorcycle 255 m; 2015 A's dots at 45.5, 90, 133.6, 149.8, 180 km; 2011 dot spacing equals the model's; 2016 AB = 13 m, toy stops at 6.5 s, cat at 8 s, double-friction toy at 3.25 s; 1980w 500 → 100 m/s across 0.6 m; 1981 burnout 900 m at 10 s, top 9000 m at 100 s; 1984 top 3000 m at 30 s, landing 376.41 s, flame on in burn and descent; 1988 turns at 7 s (22 m) and 16 s (−5 m);
+- known speeds in proportion to the model; asked ones fixed;
+- all parts use the fixed `fit` camera; no halos in single-body scenes; at most one "+"; an orange ask in every part;
+- graph ticks come from the question.
+
+**Verification.** `tsc` and eslint clean. `npm test`: 1247/1247. `npm run build`: passed. Playwright screenshots of every part of all 10 in desktop light, dark and phone 375 px. Fixes from them:
+- 2002's x-axis was under the ground, so it was moved above the vehicles;
+- 2008's `x = 0` / `30 m` labels overlapped;
+- 2011's N–P measure was under the timer;
+- 2016 forces and sizes;
+- 1988 measures were under the floor, and its `a = ?` badge sat over the axis corner on a phone;
+- the dark panel;
+- a literal `\;` in 1988.
+
+**Honest notes.**
+- In the long scenes (2002, 2008, 2015, 1981), the vehicles and rockets are small in the whole-path picture, especially on a phone, even after enlargement. The owner's rule forbids a following camera without approval.
+- Desktop lab scenes look the same in dark mode, because the world sets the room's colors. Labels and panels switch.
+- One screenshot run hit a flaky Playwright tab-click timeout. It was re-run.
+
 ## Next
 
-Batch 1 of the remaining 193 questions: about 10 questions from kinematics, in topic order, under all the rules in `CLAUDE.md`. Work stays on the branch. Nothing is merged to `main` without the owner's approval.
-
+The owner reviews batch 1. After approval, batch 2 is the next 10 kinematics questions.

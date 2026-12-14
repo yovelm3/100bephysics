@@ -90,7 +90,7 @@ export const scene: Scene3D = {
     if (part === 1 && t >= 0.14 - 1e-9) items.push(...measure("mMN", pt(0, 0.04), pt(0.14, 0.04), "\\bar v = ?", [0, -16]));
     if (part === 2 && t >= 0.1 - 1e-9) items.push(ask("askVA", pt(0.1, 0), "v_A = ?", [0, 40]));
     if (part === 3) items.push(ask("askA", onSlope(back + CART / 2, 0.24), "a = ?", [0, -18]));
-    if (part === 4 && t >= 0.16 - 1e-9) items.push(...measure("mNP", pt(0.14, 0.04), pt(0.16, 0.04), "d = ?", [0, -16]));
+    if (part === 4 && t >= 0.16 - 1e-9) items.push(...measure("mNP", pt(0.14, 0.075), pt(0.16, 0.075), "d = ?", [0, -16]));
     return items;
   },
   parts: [

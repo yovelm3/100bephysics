@@ -7,27 +7,30 @@ import { asked, compact, heb, measure, tex, ask } from "./_kit";
  * The cat speeds up at 1 m/s² for 2 s, runs at 2 m/s for 5 s and stops in 1 s at B; the toy slides with friction only
  * and stops at B 1.5 s before the cat. Every place is the verified model's (`base.formula()`): AB = 13 m, the toy stops
  * at 6.5 s, the cat at 8 s; in ה a second toy with twice the friction stops halfway (its own verified scenario).
- * Rule 2 (owner): the cat is drawn 1 m long (about twice life size), so it shows on a phone; its point is the middle of
- * its body, the model's x. The toys are real size (35 cm). The bodies run in lanes side by side.
+ * Rule 2 (owner): on a 13 m floor the cat is drawn 1.8 m long (about 3.5 times life size) and the toys 60 cm (their size
+ * is not given), so they show on a phone; each point is the middle of the body, the model's x. The bodies run in lanes
+ * side by side. ה is about the two toys only: the cat is not drawn there.
  * Arrows: the cat's speed (א, its graph) and the toy's speed (ג) are asked: fixed length, exact direction. ד asks the
  * toy's forces (its mass is not given), so they are drawn with a fixed length from their points of action.
  */
 const k = 1;
-export const CAT_LEN = 1, TOY: [number, number, number] = [0.35, 0.22, 0.26];
-export const Z_CAT = -0.8, Z_TOY = 0.4, Z_TOY2 = 1.2;
+export const CAT_LEN = 1.8, TOY: [number, number, number] = [0.6, 0.36, 0.44];
+export const Z_CAT = -1.4, Z_TOY = 0.6, Z_TOY2 = 1.8;
 const AB = 13;
+/** ד: the force diagram's copy of the toy (drawn larger, raised above the real toy, moving with it). */
+const FB: [number, number, number] = [1, 0.6, 0.5], FB_Y = 1.6;
 const SETTING: Item[] = [
   { kind: "ground", id: "ground", y: 0, center: [6.5, 0], size: [26, 12], rough: false },
   ...([[0, "A"], [AB, "B"]] as const).flatMap(([x, n]): Item[] => [
-    { kind: "box", id: `mark${n}`, at: [x, 0.004, 0.2], size: [0.06, 0.008, 3.2], tone: "soft", look: "marking" },
-    { kind: "label", id: `mark${n}L`, at: [x, 0, 1.8], label: tex(n, "data"), offsetPx: [0, 16] },
+    { kind: "box", id: `mark${n}`, at: [x, 0.004, 0.2], size: [0.08, 0.008, 4.6], tone: "soft", look: "marking" },
+    { kind: "label", id: `mark${n}L`, at: [x, 0, 2.5], label: tex(n, "data"), offsetPx: [0, 16] },
   ]),
 ];
 
 const given: Row3[] = [
-  { heb: "החתול מאיץ ממנוחה:", tex: "1\\,\\text{m/s}^2", then: "במשך" },
-  { tex: "2\\,\\text{s}", then: ", ממשיך במהירות קבועה" },
-  { tex: "5\\,\\text{s}", then: ", ונעצר ב-B בשנייה אחת." },
+  { heb: "החתול מאיץ ממנוחה בתאוצה", tex: "1\\,\\text{m/s}^2" },
+  { heb: "במשך", tex: "2\\,\\text{s}", then: ", ואז רץ במהירות קבועה" },
+  { heb: "במשך", tex: "5\\,\\text{s}", then: ", ונעצר ב-B בשנייה אחת." },
   { heb: "הצעצוע יוצא מ-A באותו רגע, ועוצר ב-B שנייה וחצי לפני החתול." },
   { heb: "מקדם החיכוך של הצעצוע קבוע." },
 ];
@@ -50,8 +53,8 @@ export const scene: Scene3D = {
     const s = m.state(t), cat = s["base.cat"], toy = s["base.toy"], toy2 = s["double.toy"];
     const catTop = 0.62 * CAT_LEN;
     const items = compact([
-      part !== 3 && { kind: "vehicle", id: "cat", at: [cat.x, 0, Z_CAT], len: CAT_LEN, look: "cat", tone: "body", facing: 1, label: heb("חתול", "text") },
-      part !== 3 && cat.vx > 1e-6 && asked("vCat", [cat.x - 0.4, catTop + 0.3, Z_CAT], [1, 0, 0], 1.3, "\\vec v", part === 0 ? "ask" : "vel"),
+      part < 3 && { kind: "vehicle", id: "cat", at: [cat.x, 0, Z_CAT], len: CAT_LEN, look: "cat", tone: "body", facing: 1, label: heb("חתול", "text") },
+      part < 3 && cat.vx > 1e-6 && asked("vCat", [cat.x - 0.4, catTop + 0.4, Z_CAT], [1, 0, 0], 1.3, "\\vec v", part === 0 ? "ask" : "vel"),
       part >= 2 && { kind: "box", id: "toy", at: [toy.x, TOY[1] / 2, Z_TOY], size: TOY, tone: "b2", label: heb("צעצוע", "text") },
       part >= 2 && part !== 3 && toy.vx > 1e-6 && asked("vToy", [toy.x - 0.4, TOY[1] + 0.35, Z_TOY], [1, 0, 0], 1.3, "\\vec v", part === 2 ? "ask" : "vel"),
       part === 4 && { kind: "box", id: "toy2", at: [toy2.x, TOY[1] / 2, Z_TOY2], size: TOY, tone: "body", label: tex("\\mu' = 2\\mu", "text") },
@@ -60,15 +63,20 @@ export const scene: Scene3D = {
     if (part === 0) items.push(ask("askV", [cat.x, catTop, Z_CAT], "v(t) = ?", [0, -64]));
     if (part === 1 && t >= m.events["base.catStop"] - 1e-9) items.push(...measure("dAB", [0, 1.6, Z_CAT], [AB, 1.6, Z_CAT], "d = ?", [0, -16]));
     if (part === 2) items.push(ask("askV0", [0, TOY[1], Z_TOY], "v_0 = ?", [-10, -70]));
-    if (part === 3 && toy.vx > 1e-6) {
-      // the toy's forces from their points of action (its mass is not given: fixed lengths); friction is asked
-      const c = toy.x, top = TOY[1];
+    if (part === 3) {
+      // the force diagram: a larger copy of the toy, raised above it and moving with it (a weight arrow from the real
+      // toy's middle would go under the floor). Forces from their points of action on the copy; the mass is not given,
+      // so they have one fixed length; friction (asked) only while the toy slides
+      const c = toy.x, y0 = FB_Y, [w, h, d] = FB;
       items.push(
-        asked("W", [c - 0.06, top / 2, Z_TOY], [0, -1, 0], 0.9, "m\\vec g", "weight"),
-        asked("N", [c + 0.06, top, Z_TOY], [0, 1, 0], 0.9, "\\vec N", "contact"),
-        asked("f", [c - TOY[0] / 2, 0.03, Z_TOY], [-1, 0, 0], 0.9, "\\vec f", "ask"),
-        ask("askMu", [c, top, Z_TOY], "\\mu = ?", [70, -60]),
+        { kind: "box", id: "fbd", at: [c, y0 + h / 2, Z_TOY], size: FB, tone: "b2", opacity: 0.55 },
+        { kind: "line", id: "fbdLink", pts: [[c, TOY[1], Z_TOY], [c, y0, Z_TOY]], tone: "line", dashed: true },
+        { kind: "label", id: "fbdL", at: [c - w / 2, y0 + h, Z_TOY + d / 2], label: heb("תרשים כוחות", "text"), offsetPx: [-40, -12] },
+        asked("W", [c - 0.12, y0 + h / 2, Z_TOY + d / 2], [0, -1, 0], 0.9, "m\\vec g", "weight"),
+        asked("N", [c + 0.12, y0 + h, Z_TOY + d / 2], [0, 1, 0], 0.9, "\\vec N", "contact"),
+        ask("askMu", [c, y0 + h, Z_TOY], "\\mu = ?", [90, -40]),
       );
+      if (toy.vx > 1e-6) items.push(asked("f", [c - w / 2, y0 + 0.04, Z_TOY + d / 2], [-1, 0, 0], 0.9, "\\vec f", "ask"));
     }
     if (part === 4 && t >= m.events["double.toyStop"] - 1e-9) items.push({ kind: "label", id: "askSame", at: [AB / 2, 1.3, Z_TOY2], label: heb("מה לא משתנה?", "ask"), offsetPx: [0, -16] });
     return items;

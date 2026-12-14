@@ -63,9 +63,10 @@ export const scene: Scene3D = {
     if (part === 1 || part === 2) {
       // the axis the question chooses: origin where the motorcycle starts, positive in the direction of driving
       items.push(
-        { kind: "line", id: "x0", pts: [P(0, 0, 30), P(0, 50, 30)], tone: "text", width: 2 },
-        { kind: "label", id: "x0L", at: P(0, 50, 30), label: tex("x = 0", "text"), offsetPx: [0, -14] },
-        { kind: "arrow", id: "xAxis", from: P(0, -34, 30), vec: [160 * k, 0, 0], tone: "text", label: tex("x", "text") },
+        // above everything that moves (an arrow under the road would be hidden by the ground)
+        { kind: "line", id: "x0", pts: [P(0, 0, 30), P(0, 84, 30)], tone: "text", width: 2 },
+        { kind: "label", id: "x0L", at: P(0, 0, 30), label: tex("x = 0", "text"), offsetPx: [0, 16] },
+        { kind: "arrow", id: "xAxis", from: P(0, 84, 30), vec: [160 * k, 0, 0], tone: "text", label: tex("x", "text") },
       );
     }
     // א asks what a steady 4 m/s² means: the badge sits on the (given, proportional) acceleration arrow

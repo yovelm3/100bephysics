@@ -7,13 +7,13 @@ import { ask, heb, compact, exact, trail } from "./_kit";
  * 100 m/s in 0.002 s, then 100 m/s up to 0.03 s. Every place is the verified model's (`base.formula()`, the areas under
  * the graph): 10 m fast, 0.6 m while slowing down, 0.8 m slow.
  * Part א asks the student to invent a story for the graph, so the body is a plain steel ball with nothing around it
- * that would give a story away. Rule 2 (owner): a 20 g ball is drawn 36 cm across, so it shows on a phone; its center is
+ * that would give a story away. Rule 2 (owner): a 20 g ball is drawn 70 cm across, so it shows on a phone; its center is
  * the model's point.
  * Arrows: the velocity is data (the graph), in proportion. The net force is asked (ב) and would give the answer by its
  * presence or length, so ב marks it only with its badge.
  */
 const k = 1;
-export const R = 0.18;
+export const R = 0.35;
 const H = 1.2;
 const SETTING: Item[] = [{ kind: "ground", id: "ground", y: 0, center: [5.7, 0], size: [24, 10], rough: false }];
 
@@ -46,7 +46,7 @@ export const scene: Scene3D = {
     const items = compact([
       { kind: "sphere", id: "ball", at: [b.x, H, 0], r: R, tone: "body", look: "ball" },
       trail("path", m, "b", 0, t, (x) => [x, H, 0]),
-      b.vx > 1e-6 && exact(scene, "v", [b.x, H + 0.45, 0], [b.vx, 0, 0], "vel", "vel", "\\vec v"),
+      b.vx > 1e-6 && exact(scene, "v", [b.x, H + 0.65, 0], [b.vx, 0, 0], "vel", "vel", "\\vec v"),
     ]);
     // א: the student invents the story; the picture only asks what happened where the ball slowed down
     if (part === 0 && t >= m.events.brakeEnd - 1e-9) items.push({ kind: "label", id: "askWhat", at: [(m.values["x@brakeStart"] + m.values["x@brakeEnd"]) / 2, H, 0], label: heb("מה קרה כאן?", "ask"), offsetPx: [0, 46] });
