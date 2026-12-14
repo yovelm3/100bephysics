@@ -204,7 +204,7 @@ describe("3D scenes: the physics of each pilot, checked against the question's d
     expect(byId(sc.frame(m, b, 4), "V")).toBeUndefined(); // at rest for a moment
     expect(partHolds(sc, m, 4)).toEqual([]);
     for (const t of samples(0, b, 30)) {
-      const f = sc.frame(m, t, 2), sp = byId(f, "spring") as Extract<Item, { kind: "spring" }>;
+      const f = sc.frame(m, t, 1), sp = byId(f, "spring") as Extract<Item, { kind: "spring" }>;
       close(sp.from[1], 77 * sc.k); close(sp.to[1], m.state(t).b.y * sc.k);
       expect(sp.coils).toBe(18);
       // the man's harness ring is the model's point
@@ -256,13 +256,16 @@ describe("3D camera: a fixed picture of the whole case (owner, 2026-12-13)", () 
     const mode = async (id: string) => { const sc = await load(id); return sc.base.parts.map((_, p) => partCamera(sc, p).mode); };
     expect(await mode("bagrut-2009-q1")).toEqual(["fit", "follow", "fit", "fit", "fit", "fit"]);
     expect(await mode("bagrut-1999-q2")).toEqual(["fit", "fit", "fit", "fit", "fit"]); // א too (owner: every rule in every part)
-    expect(await mode("bagrut-2005-q5")).toEqual(["fixed", "fit", "fit", "fit", "fit"]); // א: the experiment's own view
+    expect(await mode("bagrut-2005-q5")).toEqual(["fixed", "fit", "fixed", "fit", "fit"]); // א: the experiment; ג: close to the 2 m stop
     expect(await mode("bagrut-2007-q4")).not.toContain("fit"); // approved as it is: its following camera and ד's own view
     expect(new Set(await mode("bagrut-2015-q5"))).toEqual(new Set(["fit"])); // the whole orbit, seen from above
     // an authored fixed view (2005 א) is level and from the front too
-    const s05 = await load("bagrut-2005-q5"), d = s05.parts![0].views!.persp.dir, l = len(d);
-    expect(Math.abs(d[1]) / l).toBeLessThan(0.12);
-    expect(d[2] / l).toBeGreaterThan(0.9);
+    const s05 = await load("bagrut-2005-q5");
+    for (const p of [0, 2]) {
+      const d = s05.parts![p].views!.persp.dir, l = len(d);
+      expect(Math.abs(d[1]) / l).toBeLessThan(0.12);
+      expect(d[2] / l).toBeGreaterThan(0.9);
+    }
   });
 
   it("the fixed picture holds every body, arrow and structure at every moment, on a phone and on a computer", async () => {
@@ -382,7 +385,7 @@ describe("3D owner's fixes (2026-12-13)", () => {
     const s05 = await load("bagrut-2005-q5"), m05 = s05.base.formula(), mod = await import("./scenes/bagrut-2005-q5");
     const eq = m05.events.eq;
     close(Math.abs(m05.state(eq).b.vy), Math.sqrt(960), 1e-6); // the speed the swap is built on
-    const d = s05.frame(m05, eq, 3), c = s05.frame(m05, eq, 2);
+    const d = s05.frame(m05, eq, 3), c = s05.frame(m05, eq, 1); // ב: the usual scales
     const L = (f: Item[], id: string) => len((byId(f, id) as Arrow).vec);
     close(L(d, "W"), L(d, "Fe"), 1e-9); // equal
     close(L(d, "W"), L(c, "V"), 1e-9); // the forces as long as V is elsewhere
@@ -481,8 +484,17 @@ describe("3D helpers", () => {
 });
 
 describe("3D retroactive audit: every global rule in every part of every pilot (owner, 2026-12-13)", () => {
-  it("every part marks what it asks about in the picture: an orange ring, a blinking string or an orange spring", async () => {
+  it("rings only where they help (owner, 2026-12-14): none in 2007; the others mark what they ask (ring, blinking string, orange spring)", async () => {
+    const s07 = await load("bagrut-2007-q4"), m07 = s07.base.formula();
+    for (let p = 0; p < s07.base.parts.length; p++) {
+      const [a, b] = window(s07, m07, p);
+      for (const t of samples(a, b, 40)) expect(s07.frame(m07, t, p).some((it) => it.kind === "halo"), `2007 part ${p}`).toBe(false);
+    }
+    // ב keeps its orange normal force with the question mark
+    const nB = byId(s07.frame(m07, window(s07, m07, 1)[0] + 0.5, 1), "N") as Arrow;
+    expect(nB).toMatchObject({ tone: "ask", label: { tex: "\\vec N\\;?" } });
     for (const id of Object.keys(SCENES3D)) {
+      if (id === "bagrut-2007-q4") continue;
       const sc = await load(id), m = sc.base.formula();
       for (let p = 0; p < sc.base.parts.length; p++) {
         const [a, b] = window(sc, m, p);
@@ -515,5 +527,35 @@ describe("3D retroactive audit: every global rule in every part of every pilot (
     // code only (comments may say "window" for a time window)
     const code = engine.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
     expect(code).not.toMatch(/\b(window|document|requestAnimationFrame|localStorage|navigator)\b/);
+  });
+});
+
+describe("3D owner's fixes (2026-12-14)", () => {
+  it("2005 ג: he stops 2 m above the ground, clearly above it, with a 2 m mark, in a close level view", async () => {
+    const sc = await load("bagrut-2005-q5"), m = sc.base.formula(), mod = await import("./scenes/bagrut-2005-q5");
+    const [, end] = window(sc, m, 2);
+    close(end, m.events.low, 1e-12);
+    // the stop is the model's lowest point, exactly 2 m (the question's data), never below it during the part
+    close(m.state(end).b.y, 2, 1e-6);
+    for (const t of samples(0, end, 200)) expect(m.state(t).b.y).toBeGreaterThanOrEqual(2 - 1e-6);
+    const f = sc.frame(m, end, 2);
+    const jumper = byId(f, "jumper") as Extract<Item, { kind: "actor" }>;
+    close(jumper.at[1], 2 * sc.k, 1e-12);
+    close(jumper.height, mod.PERSON_REAL * sc.k, 1e-12);
+    // his feet stay clearly above the grass (about a meter)
+    expect(mod.feetY(2, mod.PERSON_REAL)).toBeGreaterThan(0.8);
+    // the height mark: from the ground to his harness ring, labeled with the given 2 m
+    const h = byId(f, "hLow") as Extract<Item, { kind: "line" }>;
+    close(h.pts[0][1], 0, 1e-12);
+    close(h.pts[1][1], 2 * sc.k, 1e-12);
+    expect((byId(f, "hLowL") as Extract<Item, { kind: "label" }>).label).toMatchObject({ tex: "2\\,\\text{m}" });
+    // every arrow starts above the ground
+    for (const a of arrows(f)) expect(a.from[1], a.id).toBeGreaterThan(0);
+    // the part's own view holds the ground, him and his arrows
+    const v = sc.parts![2].views!.flat;
+    expect(v.target[1] - v.span[1] / 2).toBeLessThanOrEqual(0);
+    for (const a of arrows(f)) expect(a.from[1] + a.vec[1]).toBeLessThanOrEqual(v.target[1] + v.span[1] / 2);
+    // the other parts keep the larger drawing (approved)
+    for (const p of [1, 3, 4]) close((byId(sc.frame(m, window(sc, m, p)[0], p), "jumper") as Extract<Item, { kind: "actor" }>).height, mod.PERSON * sc.k, 1e-12);
   });
 });

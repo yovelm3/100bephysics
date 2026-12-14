@@ -25,11 +25,22 @@ const P = (x: number, y: number, z = 0) => at2(k, x, y, z);
  * The platform's edge and height follow from him.
  */
 export const PERSON = 3.3;
+/**
+ * Part ג asks about the moment he is 2 m above the ground (owner, 2026-12-14: he must be seen stopping 2 m above the
+ * ground, not on it). There he is drawn at a real person's size, so his feet stop about a meter above the grass, seen
+ * from close (the part's own view), with a "2 m" mark from the ground to his harness ring (the model's point).
+ */
+export const PERSON_REAL = 1.85;
+/** The top of ג's close view (m): the spring's force at the lowest point (3000 N ≈ 9.2 m) starts at 2 m and fits. */
+export const G_TOP = 12.5;
 const person = PERSON, lean0 = 0.2;
-const feetOff = (lean: number): [number, number] => [
-  (-ACTOR_WAIST[0] * Math.cos(lean) - ACTOR_WAIST[1] * Math.sin(lean)) * person,
-  (ACTOR_WAIST[0] * Math.sin(lean) - ACTOR_WAIST[1] * Math.cos(lean)) * person,
+const sizeOf = (part: number) => (part === 2 ? PERSON_REAL : PERSON);
+const feetOff = (lean: number, size = person): [number, number] => [
+  (-ACTOR_WAIST[0] * Math.cos(lean) - ACTOR_WAIST[1] * Math.sin(lean)) * size,
+  (ACTOR_WAIST[0] * Math.sin(lean) - ACTOR_WAIST[1] * Math.cos(lean)) * size,
 ];
+/** His feet's height (m) when his harness ring is at height y, standing upright. */
+export const feetY = (y: number, size: number) => y + feetOff(0, size)[1];
 export const DECK_TOP = H + feetOff(lean0)[1];
 export const DECK_EDGE = feetOff(lean0)[0] + 0.05;
 const deckT = 1.2, anchorZ = -0.9;
@@ -94,20 +105,25 @@ export const scene: Scene3D = {
     const tj = part === 0 ? 0 : t;
     const s = m.state(tj).b, y = s.y, from = partFrom(scene, m, part);
     // this part's arrow scales; ד's window ends where the forces balance, and its arrows are not drawn after it
-    const sc = { scale: partScale(scene, part) }, shown = part !== 3 || tj <= m.events.eq + 1e-9;
+    // ג's close view: his arrows only once he is inside it (no label left alone at the picture's edge)
+    const sc = { scale: partScale(scene, part) }, shown = (part !== 3 || tj <= m.events.eq + 1e-9) && (part !== 2 || y <= G_TOP - 1);
     const taut = tj >= m.events.taut - 1e-9;
     const drop = H - y;
     // a loose spring (before it is taut) sags so that its bent center line stays exactly 45 m long
     const chordLen = Math.hypot(H - y, anchorZ);
     const slack = taut ? 0 : slackFor(chordLen, L0) * k;
     const sag: V3 = [Math.min(1, drop / 20), -Math.max(0, 1 - drop / 20), 0];
+    const size = sizeOf(part);
+    // ג: on the deck, a real-size man stands on a low step (the deck is built for the larger drawing of the other parts)
+    const step = DECK_TOP - (H + feetOff(lean0, size)[1]);
     const items: Item[] = compact([
+      part === 2 && step < -1e-6 && { kind: "box", id: "step", at: P((DECK_EDGE - 1.2) / 2, DECK_TOP - step / 2), size: [(1.2 + DECK_EDGE) * k, -step * k, 1.6 * k], tone: "line", look: "steel" },
       // ב asks the spring's own length: the spring is orange in that part
       { kind: "spring", id: "spring", from: P(0, H, anchorZ), to: P(0, y), coils: 18, radius: 0.45 * k, wire: 0.09 * k, tone: part === 1 ? "ask" : "body", slack, side: sag },
-      { kind: "actor", id: "jumper", at: P(0, y), facing: 1, height: person * k, pose: tj < 1e-9 ? "stand" : "fall", harness: true, lean: leanAt(drop) },
+      { kind: "actor", id: "jumper", at: P(0, y), facing: 1, height: size * k, pose: tj < 1e-9 ? "stand" : "fall", harness: true, lean: leanAt(drop) },
       part !== 0 && trail("trail", m, "b", from, t, (x, yy) => P(x + 6, yy)),
       // ג to ה ask about Yitzhak himself (the net force on him, where it is zero, his time up): a ring around him
-      part >= 2 && halo("haloJ", P(0, y), person * k * 0.62),
+      part >= 2 && halo("haloJ", P(0, y), size * k * 0.62),
       part !== 0 && shown && Math.abs(s.vy) > 0.3 && exact(sc, "V", P(4.5, y), [0, s.vy, 0], "vel", "vel", "\\vec V"),
     ]);
     // forces on Yitzhak, from his waist: the weight always; the spring's force K·(yT − y) from the moment it is taut
@@ -135,7 +151,14 @@ export const scene: Scene3D = {
       items.push({ kind: "line", id: "L0span", pts: [P(-6, H), P(-6, yT)], tone: "ask", dashed: true });
       items.push(ask("askL0", P(-6, (H + yT) / 2), "L_0 = ?", [-40, 0]));
     }
-    if (part === 2 && low) items.push(asked("Fnet", P(0, y - 2.5), [0, Math.sign(Fe - mass * g) || 1, 0], 1.0, "\\Sigma\\vec F = ?"));
+    if (part === 2 && low) {
+      // beside him (it used to start below the ground), with the given height: from the ground to his harness ring
+      items.push(asked("Fnet", P(3.6, y), [0, Math.sign(Fe - mass * g) || 1, 0], 0.7, "\\Sigma\\vec F = ?"));
+      items.push({ kind: "line", id: "hLow", pts: [P(-3, 0), P(-3, y)], tone: "data", dashed: true });
+      items.push({ kind: "line", id: "hLowTop", pts: [P(-3.6, y), P(-0.4, y)], tone: "data" });
+      items.push({ kind: "line", id: "hLowBase", pts: [P(-3.6, 0.02), P(-2.4, 0.02)], tone: "data" });
+      items.push({ kind: "label", id: "hLowL", at: P(-3, y / 2), label: tex("2\\,\\text{m}", "data"), offsetPx: [-30, 0] });
+    }
     // ד: where it stops (the forces balance), the asked height from the ground, with no value
     if (part === 3 && tj >= m.events.eq - 1e-9) {
       items.push({ kind: "line", id: "hSpan", pts: [P(-6, 0), P(-6, y)], tone: "ask", dashed: true });
@@ -165,6 +188,11 @@ export const scene: Scene3D = {
       panel: panel(true, [{ heb: "האורך של הקפיץ הרפוי:", tex: "L_0 = ?" }]),
     },
     {
+      // a close, level, front view of the end of the fall: the 2 m between him and the ground are clearly seen
+      views: {
+        flat: { target: P(0.3, G_TOP / 2), dir: [0, 0, 1], span: [10.5 * k, G_TOP * k] },
+        persp: { target: P(0.3, G_TOP / 2), dir: [0.3, 0.06, 1], span: [10.5 * k, G_TOP * k] },
+      },
       caption: "בנקודה הכי נמוכה יצחק עוצר לרגע. הכובד מושך אותו למטה, והקפיץ מושך למעלה. הכוח השקול הוא הסכום של כל הכוחות שפועלים על הגוף לאורך ציר התנועה, כאן הציר האנכי. אז מי חזק יותר, ובכמה?",
       panel: panel(true, [{ heb: "הכוח השקול בגובה 2 m (גודל וכיוון):", tex: "\\Sigma\\vec F = ?" }]),
     },

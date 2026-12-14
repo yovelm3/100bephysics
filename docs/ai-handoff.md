@@ -260,6 +260,55 @@ every part, retroactive in all pilots and in the 193 upcoming questions", plus a
 - In the whole-case 1999 picture, the crates are still small on a phone (the plates are about 20 px). They are clearly
   readable, but not large.
 
+## Step 7: the owner's last two fixes (2026-12-14)
+
+The owner approved 1999-q2, 2009-q1, 2015-q5 and parts א, ב, ד, ה of 2005-q5. Only two fixes were requested, plus two CLAUDE.md rules. Nothing was merged to `main`.
+
+**1. 2005-q5 ג: the stop 2 m above the ground (`scenes/bagrut-2005-q5.ts`).**
+- Root cause: the drawn person was 3.3 m tall (enlarged for phones), with the harness ring at the model's lowest point, which is exactly 2 m. His feet were then only about 0.12 m above the grass, and the whole 85 m tower was in the frame. So it looked as if he reached the ground.
+- Fix: in part ג only, the jumper is drawn at real size (`PERSON_REAL = 1.85` m, so his feet are at about 1 m). The part has its own level front view (`views`) of the last 12.5 m (`G_TOP`). A dashed data line labelled `2 m` runs from the ground to the harness ring at the lowest point.
+- The arrows of ג appear only once he is inside the close view.
+- When he starts higher than the deck, a small steel step is drawn on the deck, so he still stands on something at the start.
+- The `ΣF = ?` arrow now starts at the body instead of below the ground.
+- The physics is unchanged: the lowest point is still `yEq - Amp` from `base.formula()`.
+- New tests ("3D owner's fixes (2026-12-14)"):
+  - the window ends at `low`, and y = 2 there and never lower;
+  - the jumper is at 2·k and is drawn at real height;
+  - his feet are more than 0.8 m above the ground;
+  - the marker runs from 0 to 2·k and reads `2 m`;
+  - all arrows are above ground and inside the view;
+  - the other parts keep the enlarged jumper.
+- Camera-mode expectation for 2005 is now fixed, fit, fixed, fit, fit.
+
+**2. 2007-q4: no rings (`scenes/bagrut-2007-q4.ts`).**
+- Removed all 3 `halo` items. The orange `\vec N\;?` arrow in ב is kept. Nothing else changed.
+- The audit test is now "rings only where they help". It asserts:
+  - no halo in any 2007 part;
+  - the ask-toned N in 2007 ב;
+  - a highlight (halo, pulsing line or ask spring) in the other scenes' parts.
+
+**3. CLAUDE.md.**
+- New top-level rule in "כללים קבועים": all motion (trajectory, peak, meeting point, stopping height, speed, timing) is derived exactly from the verified equations (`base.formula()`).
+- Visual scaling is allowed only when it is documented in code and in CLAUDE.md, and only if it does not contradict a given of the question (the 2005 ג case). Every part gets an automatic test of position, stops, peaks and meetings.
+- Binding rule 4 was rewritten: "highlight only when it helps understanding". The examples are:
+  - the blinking rope in 1999;
+  - the orange test spring in 2005 א;
+  - the orange N in 2007 ב;
+  - a halo only around small or distant bodies.
+  It also says there is no automatic ring, and no rings in 2007.
+- Rules 1 and 2 record the 2005 ג view and real-size jumper. The "pilot approved" bullet is updated.
+
+**Verification.**
+- `tsc` clean; eslint clean on the 3D files.
+- `npm test`: 1230/1230. `npm run build`: passed.
+- Playwright screenshots in light, dark and phone (375 px):
+  - 2005 ג at its stop: a clear gap between his feet and the grass, with the `2 m` marker;
+  - 2007 parts א to ה: no orange rings, and the orange N in ב.
+
+**Honest notes.**
+- In 2005 ג, the close view starts while Yitzhak is still above it. For roughly the first second only sky and grass are visible, until he falls into the frame. The owner asked for a clear close stop. If the empty first second bothers the owner, the part's window could start later, but that changes the shared clock, so it was not done without asking.
+- The jumper is drawn smaller in ג (real size) than in the other parts (enlarged). This is intentional and documented.
+
 ## Next
 
 Batch 1 of the remaining 193 questions: about 10 questions from kinematics, in topic order, under all the rules in `CLAUDE.md`. Work stays on the branch. Nothing is merged to `main` without the owner's approval.
