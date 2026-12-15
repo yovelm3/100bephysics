@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { extentOf, followFit, followPoints, layoutLabels, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
+import { edgeReach, extentOf, followFit, followPoints, layoutLabels, preferredCenter, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
@@ -70,7 +70,9 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     if (!el || !ov) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true });
+      // a logarithmic depth buffer: depth precision that holds from a 1 m cart to a 180 km road, so flat layers lying close
+      // together (ground, road, paint) never flicker while the student turns the camera (skill, Pillar 3)
+      renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
     } catch {
       queueMicrotask(() => setFailed(true));
       return;
@@ -169,6 +171,9 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       const e = stripped(fov), f = followFit(followPoints(itemsRef.current), [dir.x, dir.y, dir.z], e.aspect, e.fov, follow);
       return f && { target: lowered(new THREE.Vector3(...f.target), dir, f.dist, fov).toArray() as V3, dist: f.dist };
     };
+    // the camera's distance in the picture the part opened with (or the follower's own): labels keep their size there
+    let refDist = 1;
+    const labelScale = () => Math.min(1.45, Math.max(0.85, Math.pow(refDist / Math.max(1e-9, camera.position.distanceTo(controls.target)), 0.3)));
     const depth = (dist: number) => {
       camera.near = dist / 200; camera.far = dist * 20; camera.updateProjectionMatrix();
       if (world.fog instanceof THREE.Fog) { world.fog.near = dist * 2.2; world.fog.far = dist * 9; }
@@ -192,6 +197,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       const f = followAt(new THREE.Vector3(...views[v.mode].dir).normalize(), FOV[v.mode]);
       if (f) { target.target.set(...f.target); target.dist = f.dist; target.pos = target.target.clone().add(new THREE.Vector3(...views[v.mode].dir).normalize().multiplyScalar(f.dist)); }
       depth(target.dist);
+      refDist = target.dist;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (instant || reduce) {
         camera.position.copy(target.pos); controls.target.copy(target.target); camera.fov = target.fov; camera.updateProjectionMatrix();
@@ -209,6 +215,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       let l = labels.get(s.id);
       if (!l || l.key !== key) {
         const div = l?.el ?? document.createElement("div");
+        div.style.transformOrigin = "0 0"; // the zoom scale grows a label from its placed corner
         div.className = `a3-label${(s.tex ?? s.heb ?? "").includes("?") && s.tone === "ask" ? " a3-ask" : ""}${s.body !== undefined ? " a3-name" : ""}`;
         // the tone, a little toward the text color, so colored text on its pill stays readable (WCAG AA)
         div.style.color = `color-mix(in srgb, var(${TONE_VARS[s.tone][0]}, ${TONE_VARS[s.tone][1]}) 74%, var(--d-label))`;
@@ -227,6 +234,8 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       return l;
     };
     const toScreen = (p: THREE.Vector3) => { const v = p.clone().project(camera); return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, behind: v.z > 1 }; };
+    /** How many pixels a world length `len` stands up on the screen at `at` (whose screen point `c` is known). */
+    const upPx = (at: THREE.Vector3, c: { x: number; y: number }, len: number) => { const e = toScreen(at.clone().addScaledVector(camera.up, len)); return Math.hypot(e.x - c.x, e.y - c.y); };
 
     // halos: an orange ring around what the part asks about, never smaller than a fingertip on a phone
     const halos = new Map<string, HTMLDivElement>();
@@ -237,8 +246,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
         seen.add(it.id);
         let d = halos.get(it.id);
         if (!d) { d = document.createElement("div"); d.className = "a3-halo"; ov.prepend(d); halos.set(it.id, d); }
-        const c = toScreen(new THREE.Vector3(...it.at)), e = toScreen(new THREE.Vector3(...it.at).add(camera.up.clone().multiplyScalar(it.r)));
-        const r = Math.max(15, Math.hypot(e.x - c.x, e.y - c.y) + 5);
+        const at = new THREE.Vector3(...it.at), c = toScreen(at), r = Math.max(15, upPx(at, c, it.r) + 5);
         d.style.visibility = c.behind ? "hidden" : "visible";
         d.style.width = d.style.height = `${Math.round(2 * r)}px`;
         d.style.transform = `translate(${Math.round(c.x - r)}px, ${Math.round(c.y - r)}px)`;
@@ -258,38 +266,67 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       if (arrow) arrow.style.transform = `rotate(${ang + Math.PI / 2}rad)`;
     };
 
+    /**
+     * Labels never jump (skill, Pillar 3). Each label rides with its anchor (a body, an arrow's tip, a pin) at its own
+     * preferred place plus a fixed correction. The corrections are worked out (`layoutLabels`, with the bodies and arrow
+     * shafts as obstacles) only when the picture changes: the camera moves (by hand, a view button, a new screen
+     * shape) or a label appears; a new label is fitted in around the ones already placed, which stay put.
+     * Zoom: labels grow gently when the student zooms in and shrink a little when they zoom out, inside a cap
+     * (`labelScale`), so they never feel smaller close up and never swamp the picture.
+     */
+    const fixes = new Map<string, [number, number]>();
+    let layoutSig: number[] = [];
     const placeLabels = (all: Item[]) => {
       const specs = labelSpecs(all);
-      const boxes: LabelBox[] = [], seen = new Set<string>();
+      const z = labelScale(), boxes: LabelBox[] = [], seen = new Set<string>();
       for (const s of specs) {
         const l = labelEl(s); seen.add(s.id);
         if (!l.w) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
-        const a = toScreen(new THREE.Vector3(...s.anchor));
-        l.el.style.visibility = a.behind ? "hidden" : "visible";
-        if (a.behind) continue;
+        const anchor = new THREE.Vector3(...s.anchor), a = toScreen(anchor);
+        // a name painted on a vehicle: the HTML label only while the painted plate is too small to read
+        const painted = s.plate !== undefined && !a.behind && upPx(anchor, a, s.plate) >= 15;
+        l.el.style.visibility = a.behind || painted ? "hidden" : "visible";
+        if (a.behind || painted) { fixes.delete(s.id); continue; }
+        const W = l.w * z, H = l.h * z;
         let dir: [number, number] = [0.7, -0.7], gap = 6;
-        if (s.dir) { const b = toScreen(new THREE.Vector3(...s.anchor).add(new THREE.Vector3(...s.dir).normalize().multiplyScalar(unit * 2))); dir = [b.x - a.x, b.y - a.y]; if (Math.hypot(...dir) < 1e-3) dir = [0.7, -0.7]; }
-        else if (s.body !== undefined) { const e = toScreen(new THREE.Vector3(...s.anchor).add(camera.up.clone().multiplyScalar(s.body))); gap = Math.hypot(e.x - a.x, e.y - a.y) + 4; }
+        if (s.dir) { const b = toScreen(anchor.clone().addScaledVector(new THREE.Vector3(...s.dir).normalize(), unit * 2)); dir = [b.x - a.x, b.y - a.y]; if (Math.hypot(...dir) < 1e-3) dir = [0.7, -0.7]; }
+        else if (s.body !== undefined) gap = upPx(anchor, a, s.body) + 4;
         else if (s.perp) { const p = toScreen(new THREE.Vector3(...s.perp[0])), q = toScreen(new THREE.Vector3(...s.perp[1])); dir = [-(q.y - p.y), q.x - p.x]; if (dir[0] < 0) dir = [-dir[0], -dir[1]]; }
         else if (s.offsetPx) {
           const o = s.offsetPx, m = Math.hypot(o[0], o[1]);
-          if (m < 1e-6) { dir = [0, -1]; gap = -l.h / 2; }
-          else { dir = [o[0] / m, o[1] / m]; const reach = Math.min(Math.abs(dir[0]) > 1e-9 ? l.w / 2 / Math.abs(dir[0]) : Infinity, Math.abs(dir[1]) > 1e-9 ? l.h / 2 / Math.abs(dir[1]) : Infinity); gap = m - reach; }
+          if (m < 1e-6) { dir = [0, -1]; gap = -H / 2; }
+          else { dir = [o[0] / m, o[1] / m]; gap = m - edgeReach(W, H, dir); }
         }
-        boxes.push({ id: s.id, ax: a.x, ay: a.y, w: l.w, h: l.h, dir, gap });
+        boxes.push({ id: s.id, ax: a.x, ay: a.y, w: W, h: H, dir, gap });
       }
-      // only small bodies (balls, blocks, the station) keep labels off; a building or a tower is not an obstacle
-      const obstacles: Obstacle[] = graph.bodies().filter((b) => b.r <= unit * 6).map((b) => { const c = toScreen(b.at), e = toScreen(b.at.clone().add(camera.up.clone().multiplyScalar(b.r))); return { x: c.x, y: c.y, r: Math.hypot(e.x - c.x, e.y - c.y) }; });
-      // arrow shafts too: a label never lies on an arrow (its own arrow's label sits just past the tip)
-      for (const it of all) {
-        if (it.kind !== "arrow" || Math.hypot(...it.vec) < 1e-9) continue;
-        const a = toScreen(new THREE.Vector3(...it.from)), b = toScreen(new THREE.Vector3(it.from[0] + it.vec[0], it.from[1] + it.vec[1], it.from[2] + it.vec[2]));
-        if (a.behind || b.behind) continue;
-        const n = Math.min(10, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 14));
-        for (let i = 0; i <= n; i++) obstacles.push({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n, r: 5, owner: it.id });
+      for (const id of fixes.keys()) if (!seen.has(id)) fixes.delete(id);
+      // the picture changed: every label is placed again; else only the new ones, around the others
+      // (a camera that follows the bodies by itself moves on every frame: its labels ride along with their corrections)
+      const sig = following && !tween ? [NaN, NaN, NaN, NaN, NaN, NaN, NaN, w, h] : [camera.position.x, camera.position.y, camera.position.z, controls.target.x, controls.target.y, controls.target.z, camera.fov, w, h];
+      const same = (v: number, i: number) => Object.is(v, layoutSig[i]) || Math.abs(v - layoutSig[i]) <= 1e-6 * Math.max(1, Math.abs(v));
+      if (!sig.every(same)) { layoutSig = sig; fixes.clear(); }
+      const pref = boxes.map(preferredCenter);
+      if (boxes.some((b) => !fixes.has(b.id))) {
+        const ready = boxes.map((b, i) => { const f = fixes.get(b.id), p = pref[i]; return f ? { ...b, at: [p[0] + f[0], p[1] + f[1]] as [number, number] } : b; });
+        // only small bodies (balls, blocks, the station) keep labels off; a building or a tower is not an obstacle
+        const obstacles: Obstacle[] = graph.bodies().filter((b) => b.r <= unit * 6).map((b) => { const c = toScreen(b.at); return { x: c.x, y: c.y, r: upPx(b.at, c, b.r) }; });
+        // arrow shafts too: a label never lies on an arrow (its own arrow's label sits just past the tip)
+        for (const it of all) {
+          if (it.kind !== "arrow" || Math.hypot(...it.vec) < 1e-9) continue;
+          const a = toScreen(new THREE.Vector3(...it.from)), b = toScreen(new THREE.Vector3(it.from[0] + it.vec[0], it.from[1] + it.vec[1], it.from[2] + it.vec[2]));
+          if (a.behind || b.behind) continue;
+          const n = Math.min(10, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 14));
+          for (let i = 0; i <= n; i++) obstacles.push({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n, r: 5, owner: it.id });
+        }
+        const pos = layoutLabels(ready, obstacles, { w, h });
+        boxes.forEach((b, i) => { if (!fixes.has(b.id)) fixes.set(b.id, [pos[b.id][0] - pref[i][0], pos[b.id][1] - pref[i][1]]); });
       }
-      const pos = layoutLabels(boxes, obstacles, { w, h });
-      for (const b of boxes) { const l = labels.get(b.id)!, [x, y] = pos[b.id]; l.el.style.transform = `translate(${Math.round(x - b.w / 2)}px, ${Math.round(y - b.h / 2)}px)`; }
+      for (const [i, b] of boxes.entries()) {
+        const l = labels.get(b.id)!, p = pref[i], f = fixes.get(b.id) ?? [0, 0];
+        // a label that rides with a body toward the edge stays whole on the screen (kept inside by 4 px)
+        const x = Math.min(Math.max(p[0] + f[0] - b.w / 2, 4), w - b.w - 4), y = Math.min(Math.max(p[1] + f[1] - b.h / 2, 4), h - b.h - 4);
+        l.el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) scale(${z.toFixed(3)})`;
+      }
       for (const [id, l] of labels) if (!seen.has(id)) { l.el.remove(); labels.delete(id); }
     };
 
@@ -317,7 +354,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
           const e = 1 - Math.exp(-dt / 0.5), dist = off.length() + (f.dist - off.length()) * e;
           controls.target.lerp(new THREE.Vector3(...f.target), 1 - Math.exp(-dt / 0.12));
           camera.position.copy(controls.target).add(dir.multiplyScalar(dist));
-          depth(dist);
+          depth(dist); refDist = dist;
         }
       }
       if (tween) {

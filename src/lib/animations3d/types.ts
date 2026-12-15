@@ -22,14 +22,22 @@ export type Tone3 = "body" | "b2" | "ask" | "data" | "force" | "weight" | "conta
  * A label is math (KaTeX, always left to right) or Hebrew (right to left), never both in one string. A Hebrew label may
  * end with a separate piece of math (`texAfter`), drawn after the words in its own left-to-right span.
  */
-/** `onBody`: a body's name written on the body itself (the front face of a box), not beside it. */
-export type Label3 = { tex: string; tone?: Tone3; onBody?: boolean } | { heb: string; texAfter?: string; tone?: Tone3; onBody?: boolean };
+/**
+ * `onBody`: a body's name written on the body itself (the front face of a box, the side of a vehicle that faces the
+ * viewer), not beside it. Latin names and short Hebrew words both work (a wider plate for Hebrew).
+ */
+export type Label3 = { tex: string; tone?: Tone3; onBody?: OnBody } | { heb: string; texAfter?: string; tone?: Tone3; onBody?: OnBody };
+/**
+ * `true`: the name is painted on the body, and a vehicle whose plate is too small on the screen shows it beside it instead;
+ * `"only"`: painted only, never beside it (the scene names the body elsewhere, e.g. a legend in the body's color).
+ */
+export type OnBody = boolean | "only";
 
 export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
   | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "station"; dir?: V3; opacity?: number }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians). */
-  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "road" | "marking" | "paper" }
+  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "road" | "marking" | "shoulder" | "paper" }
   /**
    * A helical spring between two points. The coil count and the wire thickness never change: only the pitch does,
    * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units),
@@ -78,6 +86,12 @@ export type Item =
    * than a finger's width on a phone, so the student sees at once what the question is about (it shows no value).
    */
   | { kind: "halo"; id: string; at: V3; r: number }
+  /**
+   * A fixed point of the story on the ground or on a board (M, N, P, a recorded GPS place): a map pin standing up from
+   * `at` (a dark stem `h` tall, a bright head in `tone` with a light rim, a small foot), crisp from any side and on any
+   * background. Its name sits in a fixed lane under `at` (never pushed around while the bodies move).
+   */
+  | { kind: "pin"; id: string; at: V3; h: number; tone: Tone3; label?: Label3 }
   /**
    * A vehicle or animal that moves along the ground (or a rocket that flies straight up). `at` is the model's point: the
    * middle of the base, where the wheels (or feet, or the nozzle) touch, so meetings, stops and heights are the model's.

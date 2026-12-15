@@ -1,18 +1,25 @@
 import { spec as base } from "../../animations/q/bagrut-2008-q1";
 import type { Graph3, Item, Panel3, Row3, Scene3D } from "../types";
-import { ask, asked, compact, exact, heb, road, roadIds, tex } from "./_kit";
+import { ask, asked, compact, exact, heb, meetNote, road, roadIds, tex } from "./_kit";
 
 /**
  * 2008 q1 in 3D: at t = 0 a car crosses the red light (x = 0) at 25 m/s; it brakes evenly from 5 s and stops at 15 s.
  * A police motorcycle waits at x = 30 m and starts at the same moment at 2 m/s². Every place is the verified model's
- * (`base.formula()`): the car passes the motorcycle at 1.26 s, the motorcycle passes the car at 9.7 s, the speeds are
+ * (`base.formula()`): the car passes the motorcycle at 1.26 s, the motorcycle passes the car at 14.83 s, the speeds are
  * equal at 8.33 s, and at 15 s the car is at 250 m and the motorcycle at 255 m.
  * Rule 2 (owner): on a 280 m road the vehicles are drawn about 7 times larger than life (car 32 m, motorcycle 24 m),
  * so they show on a phone; the point that moves is the middle of each vehicle, exactly the model's x, in two lanes side
  * by side, so a pass is where the two middles line up.
  * Arrows: both velocities are data (the question's graph ב), in proportion. The accelerations are asked (א: the
  * motorcycle's, ב: the car's): exact direction, fixed length, only in their own part, orange.
+ * Meeting rule (owner, 2026-12-15), part ד: at each passing (the model's `pass1`, `pass2`) the equality of the two
+ * places, `x_M = x_c`, shows over the passing place for a moment only (so it never stays on the screen as a count,
+ * not even on the part's last frame at 15 s, 0.17 s after the second passing); the player stops on each passing (a
+ * hold), so the student still sees it. The note under the picture says to equate the two position equations. The
+ * names are painted on the vehicles.
  */
+/** ד: how long (story seconds) the equality stays on each side of a passing. */
+export const MEET_SHOW = 0.15;
 const k = 1 / 16;
 export const CAR_LEN = 32, MOTO_LEN = 24;
 export const Z_CAR = -9, Z_MOTO = 9;
@@ -64,8 +71,8 @@ export const scene: Scene3D = {
     const s = m.state(t), c = s.c, mo = s.m;
     const carTop = 0.36 * CAR_LEN, moTop = 0.78 * MOTO_LEN;
     const items = compact([
-      { kind: "vehicle", id: "car", at: P(c.x, 0, Z_CAR), len: CAR_LEN * k, look: "car", tone: "b2", facing: 1, label: heb("מכונית", "text") },
-      { kind: "vehicle", id: "moto", at: P(mo.x, 0, Z_MOTO), len: MOTO_LEN * k, look: "motorcycle", tone: "body", facing: 1, label: heb("שוטר", "text") },
+      { kind: "vehicle", id: "car", at: P(c.x, 0, Z_CAR), len: CAR_LEN * k, look: "car", tone: "b2", facing: 1, label: { heb: "מכונית", tone: "text", onBody: true } },
+      { kind: "vehicle", id: "moto", at: P(mo.x, 0, Z_MOTO), len: MOTO_LEN * k, look: "motorcycle", tone: "body", facing: 1, label: { heb: "שוטר", tone: "text", onBody: true } },
       // the velocities are data (the graph): in proportion, above each vehicle; none at rest
       c.vx > 1e-6 && exact(scene, "vc", P(c.x - 8, carTop + 10, Z_CAR), [c.vx, 0, 0], "vel", "vel", "\\vec v_c"),
       mo.vx > 1e-6 && exact(scene, "vm", P(mo.x - 8, moTop + 8, Z_MOTO), [mo.vx, 0, 0], "vel", "vel", "\\vec v_M"),
@@ -76,6 +83,10 @@ export const scene: Scene3D = {
     if (part === 0) items.push(ask("askA", P(mo.x, moTop, Z_MOTO), "a_M = ?", [0, -64]));
     if (part === 1 && t >= 5 - 1e-9) items.push(ask("askA", P(c.x, carTop, Z_CAR), "a_c = ?", [0, -64]));
     if (part === 2 && t >= 15 - 1e-9) items.push({ kind: "label", id: "askWho", at: P((c.x + mo.x) / 2, moTop + 30, 0), label: heb("מי לפני מי?", "ask"), offsetPx: [0, -20] });
+    if (part === 3) for (const e of ["pass1", "pass2"]) {
+      const te = m.events[e];
+      if (Math.abs(t - te) <= MEET_SHOW + 1e-9) items.push({ kind: "label", id: `meet${e}`, at: P(m.state(te).c.x, carTop + 18, 0), label: tex("x_M = x_c", "ask"), offsetPx: [0, -12] });
+    }
     if (part === 3) items.push({ kind: "label", id: "askCount", at: P(130, moTop + 30, 0), label: heb("כמה פעמים חולפים?", "ask"), offsetPx: [0, -20] });
     if (part === 4 && t >= 15 - 1e-9) items.push(ask("askAvg", P((c.x + mo.x) / 2, moTop + 30, 0), "\\bar v_M \\;?\\; \\bar v_c", [0, -20]));
     if (part === 5) items.push(ask("askV", P((c.x + mo.x) / 2, moTop + 36, 0), "v_c = v_M\\;?", [0, -20]));
@@ -97,6 +108,8 @@ export const scene: Scene3D = {
     {
       caption: "בהתחלה המכונית מהירה, אחר כך היא מאטה והאופנוע ממשיך להאיץ. ספרו כמה פעמים אחד מהם עוקף את השני בדרך.",
       panel: panel([{ heb: "כמה פעמים כלי הרכב חולפים זה על פני זה עד", tex: "t = 15\\,\\text{s}", then: "?" }]),
+      note: meetNote("השוטר", "המכונית"),
+      holds: (m) => ["pass1", "pass2"].map((e) => ({ at: m.events[e], label: "חולפים זה על פני זה" })),
     },
     {
       caption: "מהירות ממוצעת היא הדרך שעברו חלקי הזמן. שניהם נוסעים אותו זמן, אז השאלה היא מאיפה כל אחד התחיל ואיפה הוא סיים.",

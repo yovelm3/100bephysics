@@ -92,15 +92,35 @@ export const name = (s: string): Label3 => ({ tex: s, tone: "text" });
 export const compact = (xs: (Item | null | false | undefined)[]): Item[] => xs.filter(Boolean) as Item[];
 
 /**
- * A straight asphalt road along x (world units), its top at y = `y`, between z0 and z1, with a dashed white line between
- * the two lanes. Set the road's ids in the scene's `unframed`, so the fixed picture holds the motion, not the asphalt.
+ * A straight asphalt road along x (world units), between z0 and z1, with a dashed white center line, solid white edge
+ * lines and a gravel shoulder on each side. Set the road's ids in the scene's `unframed` (`roadIds`), so the fixed
+ * picture holds the motion, not the asphalt.
+ * No flicker (skill, Pillar 3): every flat layer is lifted above the one under it by a margin in proportion to the road's
+ * width (never a fixed millimetre), so the ground, the shoulders, the asphalt and the paint never share a plane, on a
+ * 50 m road or a 180 km one. With the renderer's logarithmic depth buffer (depth steps about a millionth of the camera's
+ * distance, itself some ten road widths) a lift of 0.3 % of the width is a wide margin. The asphalt's top is at
+ * `y + lift`; a vehicle standing at `y` sinks by 0.3 % of the road's width, which no one can see.
  */
 export function road(id: string, x0: number, x1: number, z0: number, z1: number, y = 0, dash?: number): Item[] {
-  const th = (z1 - z0) * 0.02, zm = (z0 + z1) / 2, out: Item[] = [{ kind: "box", id, at: [(x0 + x1) / 2, y - th / 2, zm], size: [x1 - x0, th, z1 - z0], tone: "soft", look: "road" }];
-  const d = dash ?? (z1 - z0) * 0.6;
-  for (let x = x0 + d / 2, i = 0; x + d < x1; x += 2 * d, i++) out.push({ kind: "box", id: `${id}Dash${i}`, at: [x + d / 2, y + th * 0.05, zm], size: [d, th * 0.2, (z1 - z0) * 0.03], tone: "soft", look: "marking" });
+  const W = z1 - z0, lift = W * ROAD_LIFT, th = W * 0.02, zm = (z0 + z1) / 2, sh = W * 0.14, paint = lift * 0.8;
+  const slab = (pid: string, top: number, h: number, zc: number, dz: number, look: "road" | "marking" | "shoulder", xa = x0, xb = x1): Item =>
+    ({ kind: "box", id: pid, at: [(xa + xb) / 2, top - h / 2, zc], size: [xb - xa, h, dz], tone: "soft", look });
+  const out: Item[] = [
+    // the gravel shoulders: just above the ground, a little wider than the road on each side
+    slab(`${id}Shoulder0`, y + lift * 0.5, th, z0 - sh / 2 + W * 0.01, sh, "shoulder"),
+    slab(`${id}Shoulder1`, y + lift * 0.5, th, z1 + sh / 2 - W * 0.01, sh, "shoulder"),
+    // the asphalt
+    slab(id, y + lift, th, zm, W, "road"),
+    // the edge lines: solid, a little inside each edge
+    slab(`${id}Edge0`, y + lift + paint, paint, z0 + W * 0.05, W * 0.025, "marking"),
+    slab(`${id}Edge1`, y + lift + paint, paint, z1 - W * 0.05, W * 0.025, "marking"),
+  ];
+  const d = dash ?? W * 0.6;
+  for (let x = x0 + d / 2, i = 0; x + d < x1; x += 2 * d, i++) out.push(slab(`${id}Dash${i}`, y + lift + paint, paint, zm, W * 0.03, "marking", x, x + d));
   return out;
 }
+/** How high the asphalt's top stands above the ground, as a share of the road's width (see `road`). */
+export const ROAD_LIFT = 0.003;
 
 /** What a part asks about a distance: an orange dashed line between two points and its badge ("d = ?"). */
 export function measure(id: string, from: V3, to: V3, text: string, offsetPx: [number, number] = [0, -16]): Item[] {
@@ -111,4 +131,14 @@ export function measure(id: string, from: V3, to: V3, text: string, offsetPx: [n
 }
 
 /** Ids of the road pieces made by `road` (for the scene's `unframed`). */
-export const roadIds = (items: Item[], id: string) => items.filter((i) => i.id === id || i.id.startsWith(`${id}Dash`)).map((i) => i.id);
+export const roadIds = (items: Item[], id: string) => items.filter((i) => i.id === id || /^(Dash|Edge|Shoulder)\d+$/.test(i.id.slice(id.length)) && i.id.startsWith(id)).map((i) => i.id);
+
+/**
+ * Meeting rule (owner, 2026-12-15): a part about a meeting, a catch or a passing shows the equality of the two places
+ * (`x_1 = x_2`) at that moment, and this note under the picture points to the method without any algebra.
+ */
+export const meetNote = (a: string, b: string) =>
+  `ברגע של השגה או עקיפה, ${a} ו${b} נמצאים באותו מקום. כדי למצוא את הרגע הזה, משווים בין משוואת המקום של ${a} לבין משוואת המקום של ${b}.`;
+
+/** Graph-sketch rule (owner, 2026-12-15): every part that asks to sketch a graph carries this note under the picture. */
+export const SKETCH_NOTE = "בשרטוט הגרף, סמנו על הצירים כל זמן חשוב וכל ערך חשוב.";

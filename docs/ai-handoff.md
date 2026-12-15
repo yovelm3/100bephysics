@@ -432,3 +432,67 @@ The owner reviews batch 1. After approval, batch 2 is the next 10 kinematics que
 ## Step 12: one file for the whole project (2026-12-15)
 
 The owner asked for a single MD file with all of the work, for Gemini. Written: `docs/full-project-handoff.md` (English). It covers the whole project, not only 3D: stages 1–4, the 198 questions and the 14 data rounds, every owner decision, the 2D and 3D animation systems, the B-Master export, owner notes, open tasks and next steps. No code or content changed. Status report: `docs/status-reports/2026-12-15-01.md`.
+
+## Step 13: shared 3D engine upgrade and batch 1 polish (2026-12-15)
+
+Branch `claude/3d-animations-pilot`; it follows `.claude/skills/physics-3d-scenes/SKILL.md`. The owner's rulings for this pass:
+- keep the button wording "הסתרת החצים / הצגת החצים";
+- replace the bright outdoor grass in every scene, but keep the approved pilot cameras;
+- the interactive graph builder is a Phase-2 backlog note only.
+
+**Engine (shared, applies to every scene including the pilot):**
+- **No z-fighting.**
+  - `logarithmicDepthBuffer` on the renderer; the one custom shader (the atmosphere) carries the logdepth chunks.
+  - `road()` now builds gravel shoulders, the asphalt, solid edge lines and a dashed center line. Each layer is lifted by a share of the road's width (`ROAD_LIFT` = 0.3 %), not by a fixed millimetre.
+  - `polygonOffset` was removed: it does not act on a log depth buffer. Name plates sit a real gap off the face.
+- **Mature outdoor world.**
+  - Olive-sage grass `#7d8f6a`. Its patches wrap across the texture tile, so a long road shows no seam grid.
+  - The sky fades to a light haze `#dfe6ea` at the horizon.
+  - Dark asphalt with light shoulders.
+- **Labels do not jump.**
+  - `layoutLabels` runs only when the layout signature changes (the camera pose, fov and size, compared numerically; while following, only the size) or a new label appears.
+  - Between those moments every label keeps its correction from its `preferredCenter`. Labels already placed are pinned (`at`), and new ones fit around them.
+- **Zoom scale:** labels scale by `clamp((refDist/dist)^0.3, 0.85, 1.45)`, so they never shrink when the student zooms in.
+- **Names on vehicles.** `onBody` paints the name on a plate on the vehicle's side (`VEHICLE_PLATE` per look; Hebrew on a wide plate).
+  - The HTML name shows instead only while the plate is under 15 px on the screen.
+  - `onBody: "only"` means painted only, with no fallback. 2015 uses it: its two lanes overlap in the level view, and the board's row names, in each truck's color, are the legend.
+- **Pins:** a new item `{ kind: "pin", at, h, tone, label }`: a dark stem, a glossy head with a light rim, and a foot. Its name sits in a fixed lane under the foot.
+- **Kit:** `meetNote(a, b)` and `SKETCH_NOTE` for the two new global rules; `edgeReach` and `preferredCenter` in `math.ts`.
+- **Simplify pass** (4 review angles):
+  - one fixed-material cache (`fixedMat`) for vehicles and pins;
+  - the plate is cached on `userData`, with no group search per frame;
+  - an `upPx` helper replaces four copies of the screen-height math;
+  - the redundant `pinned` flag was dropped;
+  - `preferredCenter` is computed once per label per frame;
+  - the transform origin is set once.
+  - Skipped, with reasons: deriving `roadIds` from `road()` (it touches every caller); shared pin geometries (pins are few).
+
+**Per question:**
+- **2015-q1.**
+  - M, P, N are pins on the road's near edge. Every GPS record is a pin on its row, and short solid ticks on the board mark M, P, N. The dashed guide lines are gone.
+  - The board was raised (rows at 40 and 30 km), and the 180 km measure moved onto the board, because under the ground it was hidden.
+  - ג: an orange `Δx` dimension from M to P along the road, A's records up to P in orange, and an orange `Δt` segment, next to `\bar v_A = ?`. No numbers.
+  - The question has only 5 parts (א–ה); the requested "ו" was treated as ה plus a check of all parts.
+- **2002-q1.**
+  - א (an explicit owner override): the `a = 4?` badge is replaced by the motorcycle's velocity arrow `vm1`. Its length is exact and its label shows the speed at the last whole second (0, 4, 8 … 20 m/s). The part plays the first 5 s, with holds at 1, 2 and 3 s, and the numbers are in `allowNumbers`. An orange `Δv = ?` marks what is asked.
+  - ד: `x_M = x_c` at the catch, plus the meeting note.
+  - ה: the sketch note.
+  - Arrows and badges now sit in fixed height lanes (60, 95, 130, 170 m; the axis at 205 m). The scene is width-bound, so this costs no zoom.
+  - The 87.5 m measure was moved above the ground.
+- **2008-q1 ד:** `x_M = x_c` shows only within ±0.15 s of each passing (`MEET_SHOW`), with a hold on each passing, and never on the last frame, so the count never stays on the screen; the meeting note is added. Vehicle names are painted on. The scene comment had the second passing at 9.7 s; the model says 14.83 s, now corrected.
+- **2016-q1 א and 1988-q1 א:** the sketch note. A test checks both ways that the note appears exactly on the parts that ask "שרטטו גרף".
+- **Other batch 1 scenes:** they have no named vehicles (a rocket or a cart alone). In 2011 the M/A/N/P labels are marks on the moving paper tape, so they keep riding text labels by design.
+
+**Tests:** a new describe block, "3D engine upgrade and batch 1 polish (owner, 2026-12-15)", with 9 tests:
+- road layering;
+- pinned label layout;
+- plates;
+- the 2015 pins;
+- 2015 ג;
+- the 2002 א per-second values;
+- meetings in 2002 and 2008;
+- sketch notes.
+
+3D suite: 53/53.
+
+**Docs:** `SKILL.md` gained a "Reusable part patterns" section. `references/code-map.md` has no open gaps. `CLAUDE.md` records the owner decisions. `docs/3d-status.md` has the Phase-2 backlog (the standalone B-Master player, and the shape-matching graph builder).

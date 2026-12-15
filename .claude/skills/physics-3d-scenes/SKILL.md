@@ -84,7 +84,7 @@ trusting what they see.
 
 1. **No z-fighting.** Roads, lane markings, tracks, measure lines and ground must never flicker while orbiting, even
    in very long scenes (a 180 km road). Use clean elevation layering (each flat layer lifted by a margin proportional
-   to the scene size, not a fixed millimetre) plus `polygonOffset` on coplanar decals, and a sensible camera
+   to the scene size, not a fixed millimetre) plus real gaps for decals (no `polygonOffset` under the log depth buffer), and a sensible camera
    near/far ratio; enable `logarithmicDepthBuffer` on the renderer if layering alone is not enough. Anything that must
    be seen (axes, measure lines) sits above the ground, never under it.
 2. **Mature environments.** No flat neon or "green-screen" greens. Use muted, refined palettes with soft horizon
@@ -127,6 +127,36 @@ trusting what they see.
 7. **Light and dark.** High contrast in both (`data-theme="dark"`), desktop and phone; side panel on `--d-paper` /
    `--d-label`. A part with bodies at rest is a `still` picture. A part not about a moment is `continuous`.
 8. **Standalone.** No auth, no database, no fetch of answers. The scene layer is data in, items out.
+
+## Reusable part patterns (owner, 2026-12-15)
+
+Apply these in every batch, not only where they were first decided.
+
+- **Meeting, catch or passing.** At the moment two bodies are at the same place, show the equality of the places
+  (`x_M = x_c`, in orange, not a pill since it is not asked) over the meeting point, and give the part
+  `note: meetNote(a, b)` (under the picture: "at that moment both are at the same place; equate the two position
+  equations"). No algebra, no time value. When the part asks *how many times* they pass, the equality shows only for a
+  moment around each passing (`MEET_SHOW`, with a hold on each passing), never on the part's last frame, so the count
+  never stays on the screen (2002 q1 ד, 2008 q1 ד).
+- **Graph sketch.** Every part that asks to sketch a graph ("שרטטו גרף") gets `note: SKETCH_NOTE` (mark every critical
+  time and value on the axes). Tested: the note appears exactly on the sketch parts (2002 ה, 2016 א, 1988 א).
+- **Definition parts with per-second readings (owner override, 2002 q1 א only so far).** When a part asks what a
+  constant acceleration *means*, the velocity may be shown as a reading at every whole second: an `exact` arrow at the
+  speed of the last whole second plus its number (`v_M = 12 m/s`), stepping 0, 4, 8 …, over the first few seconds only (`to`, so the fixed picture is close), with holds at the first
+  seconds and the numbers listed in `allowNumbers` with a comment. Use it elsewhere only with the owner's word, and
+  never when the stepped numbers are another part's answer.
+- **Displacement and elapsed time (average-speed parts).** Mark what to look at, not the formula: a `dim` along the
+  road for the displacement (`\Delta x`, orange), the records that bound the time interval in orange plus a short
+  orange segment (`\Delta t`), next to the asked `\bar v = ?` (2015 q1 ג). Never print the distance or time values that
+  give the answer.
+- **Places on a track** (`M`, `N`, `P`): `{ kind: "pin" }` at the road's near edge, the name in a fixed lane under the
+  foot. Records in a table or board (GPS points) are pins whose foot sits on their row. No dashed guide lines.
+- **Names on vehicles:** `label: { tex | heb, onBody: true }` paints the name on a plate on the vehicle's side
+  (`VEHICLE_PLATE` per look); when the plate is under 15 px on the screen the HTML name shows instead. A rocket or a
+  cart alone in its scene needs no name; an animal keeps a side label.
+- **Label stability:** never add per-frame label logic in a scene. The viewport lays labels out once per camera or size
+  change and keeps each label's correction while playing, clamped inside the picture; labels scale with zoom within
+  0.85 to 1.45.
 
 ## Pillar 5 – Mandatory verification and companion skills
 

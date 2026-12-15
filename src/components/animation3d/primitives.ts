@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { createActor, type CharacterActor } from "./actor";
 import { floorTexture, TILE_M, type Surface } from "./environment";
 import { helixPoints } from "@/lib/animations3d/math";
-import { vehicleBox, type Item, type Tone3, type V3, type VehicleLook } from "@/lib/animations3d/types";
+import { vehicleBox, type Item, type Label3, type Tone3, type V3, type VehicleLook } from "@/lib/animations3d/types";
 
 /**
  * three.js objects for the items of a 3D scene. Each item id keeps one object; every frame only its transform (or, for
@@ -44,17 +44,34 @@ export function readPalette(el: Element): Palette {
   return Object.fromEntries([...Object.entries(TONE_VARS), ...Object.entries(EXTRA_VARS)].map(([k, [v, d]]) => [k, new THREE.Color(cs.getPropertyValue(v).trim() || d)])) as Palette;
 }
 
-/** A body's name on its front face: a canvas with a light plate, a dark frame and a bold letter (colors from the palette). */
+/** Hebrew letters in a name: it is written on a wide plate (2:1) instead of a square one. */
+export const isHebrew = (text: string) => /[\u0590-\u05ff]/.test(text);
+/** The plate's width over its height (see `stampCanvas`). */
+export const plateAspect = (text: string) => (isHebrew(text) ? 2 : 1);
+
+/**
+ * A body's name on the body: a canvas with a light plate, a dark frame and a bold name (colors from the palette). A Latin
+ * letter fills a square plate; a Hebrew word is written right to left on a wide one.
+ */
 function stampCanvas(text: string, p: Palette): HTMLCanvasElement {
-  const c = document.createElement("canvas");
-  c.width = c.height = 256;
+  const a = plateAspect(text), c = document.createElement("canvas");
+  c.width = 256 * a; c.height = 256;
   const g = c.getContext("2d")!;
   const css = (col: THREE.Color) => `#${col.getHexString()}`;
   const rr = (x: number, y: number, w: number, h: number, r: number) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-  rr(6, 6, 244, 244, 34); g.fillStyle = css(p.stampInk); g.fill();
-  rr(20, 20, 216, 216, 24); g.fillStyle = css(p.stamp); g.fill();
+  rr(6, 6, c.width - 12, 244, 34); g.fillStyle = css(p.stampInk); g.fill();
+  rr(20, 20, c.width - 40, 216, 24); g.fillStyle = css(p.stamp); g.fill();
   g.fillStyle = css(p.stampInk);
   g.textAlign = "center"; g.textBaseline = "middle";
+  if (isHebrew(text)) {
+    g.direction = "rtl";
+    let size = 150;
+    g.font = `800 ${size}px Heebo, Arial, sans-serif`;
+    size = Math.min(size, (size * (c.width - 70)) / Math.max(1, g.measureText(text).width));
+    g.font = `800 ${Math.round(size)}px Heebo, Arial, sans-serif`;
+    g.fillText(text, c.width / 2, 134);
+    return c;
+  }
   const size = text.length > 1 ? 150 / Math.sqrt(text.length) : 190;
   g.font = `900 ${Math.round(size)}px Arial, Helvetica, sans-serif`;
   g.fillText(text, 128, 138);
@@ -62,6 +79,20 @@ function stampCanvas(text: string, p: Palette): HTMLCanvasElement {
 }
 /** The plain text of a simple TeX name ("A", "m_1"): letters and digits only. */
 const plainName = (tex: string) => tex.replace(/\\[a-zA-Z]+/g, "").replace(/[^A-Za-z0-9]/g, "");
+
+/**
+ * Where a vehicle's name is painted (owner, 2026-12-15: names on the bodies, not floating beside them): the middle of the
+ * plate and its height, in the vehicle's own units (length 1), on the side that faces the viewer (+z).
+ */
+export const VEHICLE_PLATE: Partial<Record<VehicleLook, { x: number; y: number; z: number; h: number }>> = {
+  car: { x: 0.02, y: 0.19, z: 0.214, h: 0.16 },
+  truck: { x: -0.13, y: 0.215, z: 0.122, h: 0.21 },
+  motorcycle: { x: -0.04, y: 0.3, z: 0.105, h: 0.14 },
+  cart: { x: 0, y: 0.2, z: 0.232, h: 0.17 },
+  rocket: { x: 0, y: 0.4, z: 0.071, h: 0.11 },
+};
+/** The name painted on a body, as plain text: a TeX name's letters ("A", "m1") or a Hebrew word. */
+export const nameText = (L: Label3 | undefined) => (!L || !L.onBody ? "" : "tex" in L ? plainName(L.tex) : L.heb);
 
 const Y = new THREE.Vector3(0, 1, 0);
 const v3 = (p: V3) => new THREE.Vector3(p[0], p[1], p[2]);
@@ -134,13 +165,27 @@ export class SceneGraph {
     for (const [text, m] of this.stamps) { const t = m.map as THREE.CanvasTexture; t.image = stampCanvas(text, p); t.needsUpdate = true; }
   }
 
+  /** The plate with `name` painted on `o` (made, replaced or removed to match; none for an empty name). */
+  private plate(o: THREE.Object3D, name: string) {
+    let plate = o.userData.plate as THREE.Mesh | undefined;
+    if (plate && plate.userData.text !== name) { o.remove(plate); plate.geometry.dispose(); plate = undefined; }
+    if (name && !plate) {
+      plate = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.stamp(name));
+      plate.userData.text = name;
+      o.add(plate);
+    }
+    o.userData.plate = plate;
+    return plate;
+  }
+
   private stamp(text: string) {
     let m = this.stamps.get(text);
     if (!m) {
       const t = new THREE.CanvasTexture(stampCanvas(text, this.palette));
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       // not shaded by the light: the name stays crisp and high-contrast from any side the student turns to
-      m = new THREE.MeshBasicMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      // it sits a real gap off the face (no polygon offset: it does not act on the logarithmic depth buffer)
+      m = new THREE.MeshBasicMaterial({ map: t });
       this.stamps.set(text, m);
     }
     return m;
@@ -214,6 +259,19 @@ export class SceneGraph {
     switch (it.kind) {
       // drawn over the picture as HTML (see Viewport3D), never in the 3D scene
       case "halo": return new THREE.Group();
+      case "pin": {
+        // a map pin of height 1 (scaled by `h`): a dark stem, a glossy head in its tone with a light rim, a small dark foot
+        const g = new THREE.Group(), ink = this.fixedMat("dark", 0x2b2f35, 0.7), rim = this.fixedMat("white", 0xf3f4f6, 0.45);
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.78, 10).translate(0, 0.39, 0), ink);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), this.mat(it.tone, "glossy"));
+        head.position.y = 0.8;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 10, 32), rim);
+        ring.position.y = 0.8;
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 20).translate(0, 0.015, 0), ink);
+        for (const m of [stem, head, ring, foot]) m.castShadow = true;
+        g.add(stem, head, ring, foot);
+        return g;
+      }
       case "sphere": {
         if (it.look === "station") return this.station();
         const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), it.opacity ? this.ghost(it.opacity) : it.look === "ball" ? this.steel(it.tone) : this.mat(it.tone));
@@ -221,7 +279,7 @@ export class SceneGraph {
         return m;
       }
       case "box": {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "road" || it.look === "marking" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "road" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
@@ -272,7 +330,7 @@ export class SceneGraph {
           // a real floor: the scene's area, and the same floor far around it (fog fades it into the horizon)
           g.add(this.floorPlane(it.size[0], it.size[1]));
           const far = this.floorPlane(Math.max(...it.size) * 30, Math.max(...it.size) * 30);
-          far.position.y = -u * 0.03;
+          far.position.y = -u * 0.1;
           g.add(far);
           return g;
         }
@@ -382,8 +440,8 @@ export class SceneGraph {
         // the atmosphere: a thin blue rim that glows brighter toward the edge of the disk (a Fresnel glow)
         const air = new THREE.Mesh(new THREE.SphereGeometry(it.r * 1.035, 64, 48), new THREE.ShaderMaterial({
           transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
-          vertexShader: "varying vec3 vN; varying vec3 vV; void main(){ vec4 p = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p; }",
-          fragmentShader: "varying vec3 vN; varying vec3 vV; void main(){ float f = pow(clamp(1.0 + dot(vN, vV), 0.0, 1.0), 3.0); gl_FragColor = vec4(0.35, 0.62, 1.0, 1.0) * f * 1.4; }",
+          vertexShader: "#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec3 vN; varying vec3 vV; void main(){ vec4 p = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p;\n#include <logdepthbuf_vertex>\n}",
+          fragmentShader: "#include <logdepthbuf_pars_fragment>\nvarying vec3 vN; varying vec3 vV; void main(){\n#include <logdepthbuf_fragment>\nfloat f = pow(clamp(1.0 + dot(vN, vV), 0.0, 1.0), 3.0); gl_FragColor = vec4(0.35, 0.62, 1.0, 1.0) * f * 1.4; }",
         }));
         g.add(air);
         return g;
@@ -423,17 +481,10 @@ export class SceneGraph {
       case "box": {
         o.position.set(...it.at); o.scale.set(...it.size); o.rotation.z = it.rotZ ?? 0; o.userData.r = Math.max(it.size[0], it.size[1]) / 2;
         // its name painted in the middle of the front face (a square plate, whatever the box's proportions)
-        const name = it.label && "tex" in it.label && it.label.onBody ? plainName(it.label.tex) : "";
-        let plate = o.getObjectByName("name") as THREE.Mesh | undefined;
-        if (plate && plate.userData.text !== name) { o.remove(plate); plate.geometry.dispose(); plate = undefined; }
-        if (name && !plate) {
-          plate = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.stamp(name));
-          plate.name = "name"; plate.userData.text = name;
-          o.add(plate);
-        }
+        const name = nameText(it.label), plate = this.plate(o, name);
         if (plate) {
-          const side = 0.8 * Math.min(it.size[0], it.size[1]);
-          plate.scale.set(side / it.size[0], side / it.size[1], 1);
+          const aspect = plateAspect(name), side = 0.8 * Math.min(it.size[0] / aspect, it.size[1]);
+          plate.scale.set((side * aspect) / it.size[0], side / it.size[1], 1);
           plate.position.set(0, 0, 0.5 + 0.004 / it.size[2]);
         }
         break;
@@ -479,6 +530,7 @@ export class SceneGraph {
         break;
       }
       case "label": o.position.set(...it.at); break;
+      case "pin": o.position.set(...it.at); o.scale.setScalar(it.h); break;
       case "dim": {
         const a = v3(it.from), b = v3(it.to), dir = b.clone().sub(a).normalize();
         let perp = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 0, 1));
@@ -515,6 +567,9 @@ export class SceneGraph {
         o.traverse((c) => { if (c.name === "wheel") c.rotation.z = -(it.at[0] / it.len) / (c.userData.r as number) * f; });
         const flame = o.getObjectByName("flame");
         if (flame) flame.visible = !!it.flame;
+        // the name on the side that faces the viewer; mirrored back when the vehicle faces left, so it always reads right
+        const spot = VEHICLE_PLATE[it.look], name = spot ? nameText(it.label) : "", plate = this.plate(o, name);
+        if (plate && spot) { plate.position.set(spot.x, spot.y, spot.z); plate.scale.set(spot.h * plateAspect(name) * f, spot.h, 1); }
         break;
       }
     }
@@ -528,12 +583,8 @@ export class SceneGraph {
   private vehicle(look: VehicleLook, tone: Tone3, opacity?: number): THREE.Object3D {
     const g = new THREE.Group();
     const paint = opacity ? this.ghost(opacity) : this.mat(tone, "glossy");
-    const fixed = (key: string, color: number, rough: number, metal = 0, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => {
-      if (opacity) return this.ghost(opacity);
-      let m = this.extra.get(`veh:${key}`);
-      if (!m) { m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, envMap: metal > 0.3 ? this.envMap : null, ...extra }); this.extra.set(`veh:${key}`, m); }
-      return m;
-    };
+    const fixed = (key: string, color: number, rough: number, metal = 0, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
+      opacity ? this.ghost(opacity) : this.fixedMat(key, color, rough, metal, extra);
     const tyre = fixed("tyre", 0x1c1d20, 0.9), rim = fixed("rim", 0xc9ced4, 0.25, 0.9), glass = fixed("glass", 0x1f2d3a, 0.1, 0.6);
     const dark = fixed("dark", 0x2b2f35, 0.7), white = fixed("white", 0xf3f4f6, 0.45), light = fixed("light", 0xfff6d6, 0.3, 0, { emissive: 0xfff2c0, emissiveIntensity: 0.4 });
     const add = (geo: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], parent: THREE.Object3D = g) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.castShadow = true; parent.add(o); return o; };
@@ -631,12 +682,23 @@ export class SceneGraph {
     return m;
   }
 
-  /** Fixed surfaces that are not bodies: dark asphalt, white road paint, a paper tape (the same in both themes). */
-  private surface(kind: "road" | "marking" | "paper") {
+  /** A fixed material that does not follow the theme (a vehicle's tyres and glass, a pin's stem and rim), made once per key. */
+  private fixedMat(key: string, color: number, rough: number, metal = 0, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) {
+    let m = this.extra.get(`fixed:${key}`);
+    if (!m) { m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, envMap: metal > 0.3 ? this.envMap : null, ...extra }); this.extra.set(`fixed:${key}`, m); }
+    return m;
+  }
+
+  /**
+   * Fixed surfaces that are not bodies (the same in both themes): dark asphalt, bright road paint, a pale gravel
+   * shoulder, a paper tape. They never flicker because each layer lies a real gap above the one under it (`road()`'s
+   * `ROAD_LIFT`) and the renderer has a logarithmic depth buffer (no polygon offset: it does not act on that buffer).
+   */
+  private surface(kind: "road" | "marking" | "shoulder" | "paper") {
     const key = `surface:${kind}`;
     let m = this.extra.get(key);
     if (!m) {
-      const p = { road: [0x3a3d43, 0.95], marking: [0xf4f4f0, 0.6], paper: [0xfbf8ef, 0.85] }[kind];
+      const p = { road: [0x2c2f34, 0.92], marking: [0xf7f6f0, 0.55], shoulder: [0x9d978a, 1], paper: [0xfbf8ef, 0.85] }[kind];
       m = new THREE.MeshStandardMaterial({ color: p[0], roughness: p[1], metalness: 0 });
       this.extra.set(key, m);
     }
@@ -801,7 +863,11 @@ export class SceneGraph {
 }
 
 /** Where each label sits: its anchor in the world, the direction it prefers (world), or a pixel offset. */
-export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3] };
+/**
+ * `plate`: the name is also painted on the body, `plate` world units tall: the HTML label shows only while the painted
+ * plate is too small on the screen to read (a phone, far away), as a small body keeps its name beside it.
+ */
+export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: string; tone: Tone3; anchor: V3; dir?: V3; offsetPx?: [number, number]; body?: number; perp?: [V3, V3]; plate?: number };
 
 export function labelSpecs(items: Item[]): LabelSpec[] {
   const out: LabelSpec[] = [];
@@ -818,7 +884,10 @@ export function labelSpecs(items: Item[]): LabelSpec[] {
     else if (it.kind === "box" && L.onBody) continue;
     else if (it.kind === "box") out.push({ ...base, anchor: it.at, body: Math.max(it.size[0], it.size[1]) / 2 });
     // a vehicle's name: just above its roof (or a rocket's nose)
-    else if (it.kind === "vehicle") { const H = vehicleBox(it.look, it.len)[1]; out.push({ ...base, anchor: [it.at[0], it.at[1] + H, it.at[2]], body: H * 0.08 }); }
+    else if (it.kind === "vehicle" && L.onBody === "only") continue;
+    else if (it.kind === "vehicle") { const H = vehicleBox(it.look, it.len)[1], spot = VEHICLE_PLATE[it.look]; out.push({ ...base, anchor: [it.at[0], it.at[1] + H, it.at[2]], body: H * 0.08, ...(L.onBody && spot ? { plate: spot.h * it.len } : {}) }); }
+    // a pin's name: in its own lane right under the pin's foot
+    else if (it.kind === "pin") out.push({ ...base, anchor: it.at, offsetPx: [0, 16] });
   }
   return out;
 }

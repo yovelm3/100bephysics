@@ -8,7 +8,7 @@ import type { World3 } from "@/lib/animations3d/types";
 export type Surface = "grass" | "concrete" | "tile" | "rock";
 
 /** The color where the sky meets the ground (fog fades the far floor into it). */
-export const HORIZON: Record<World3, number> = { outdoor: 0xd7e9f5, workshop: 0x4a4e54, lab: 0xe9ecef, space: 0x02040a, planet: 0x141018 };
+export const HORIZON: Record<World3, number> = { outdoor: 0xdfe6ea, workshop: 0x4a4e54, lab: 0xe9ecef, space: 0x02040a, planet: 0x141018 };
 
 /** The floor of each world: never the tone of the bodies, pulleys, tracks or springs that stand on it. */
 export const FLOOR: Record<World3, Surface | null> = { outdoor: "grass", workshop: "concrete", lab: "tile", space: null, planet: "rock" };
@@ -36,9 +36,9 @@ function equirect(c: HTMLCanvasElement) {
 function sky() {
   const [c, g] = canvas(2048, 1024);
   const grad = g.createLinearGradient(0, 0, 0, 512);
-  grad.addColorStop(0, "#2f6db5"); grad.addColorStop(0.55, "#7fb2e0"); grad.addColorStop(1, "#d7e9f5");
+  grad.addColorStop(0, "#47729f"); grad.addColorStop(0.55, "#9dbad3"); grad.addColorStop(1, "#dfe6ea");
   g.fillStyle = grad; g.fillRect(0, 0, 2048, 512);
-  g.fillStyle = "#d7e9f5"; g.fillRect(0, 512, 2048, 512);
+  g.fillStyle = "#dfe6ea"; g.fillRect(0, 512, 2048, 512);
   const r = rng(29);
   for (let i = 0; i < 46; i++) {
     // a cloud: a cluster of soft white puffs, flatter near the horizon
@@ -127,18 +127,24 @@ export function floorTexture(s: Surface) {
   const [c, g] = canvas(512, 512);
   const r = rng(s === "grass" ? 13 : 17);
   if (s === "grass") {
-    g.fillStyle = "#79a94f"; g.fillRect(0, 0, 512, 512);
+    // a muted, mown field (owner, 2026-12-15: no bright "green-screen" green): olive-sage with soft patches and fine,
+    // low-contrast blades, so the dark road, the bodies and the colored arrows stand out on it
+    g.fillStyle = "#7d8f6a"; g.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 260; i++) {
-      // patches of lighter and darker grass
       const x = r() * 512, y = r() * 512, rad = 20 + r() * 60, light = r() > 0.5;
-      const p = g.createRadialGradient(x, y, 0, x, y, rad);
-      p.addColorStop(0, light ? "rgba(160,195,95,0.3)" : "rgba(70,110,40,0.18)"); p.addColorStop(1, "rgba(0,0,0,0)");
-      g.fillStyle = p; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+      // each patch also drawn across the tile's edges, so the repeated texture shows no seams (no grid on a long road)
+      for (const dx of [-512, 0, 512]) for (const dy of [-512, 0, 512]) {
+        const cx = x + dx, cy = y + dy;
+        if (cx + rad < 0 || cx - rad > 512 || cy + rad < 0 || cy - rad > 512) continue;
+        const p = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        p.addColorStop(0, light ? "rgba(156,172,128,0.24)" : "rgba(78,94,64,0.2)"); p.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = p; g.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+      }
     }
     for (let i = 0; i < 16000; i++) {
       // blades
       const x = r() * 512, y = r() * 512, k = r();
-      g.strokeStyle = k > 0.5 ? `rgba(165,205,105,${0.25 + k * 0.4})` : `rgba(60,100,35,${0.15 + k * 0.3})`;
+      g.strokeStyle = k > 0.5 ? `rgba(160,176,134,${0.18 + k * 0.25})` : `rgba(74,90,60,${0.12 + k * 0.22})`;
       g.lineWidth = 1;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - 3 - r() * 5); g.stroke();
     }

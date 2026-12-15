@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-1988-q1";
 import type { Model } from "../../animations/engine";
 import type { Graph3, Item, Panel3, Row3, Scene3D } from "../types";
-import { ask, asked, compact, exact, measure, tex } from "./_kit";
+import { ask, asked, compact, exact, measure, SKETCH_NOTE, tex } from "./_kit";
 
 /**
  * 1988 q1 in 3D: a cart on a straight lab track moves by the question's velocity graph. At t = 0 it is at A (x = 0) and
@@ -70,6 +70,7 @@ export const scene: Scene3D = {
     {
       caption: "העגלה נוסעת לפי הגרף: מאיצה, שומרת על מהירות, מאטה, עוצרת וחוזרת. בכל קטע ישר של הגרף התאוצה קבועה. איך יודעים כמה היא בכל קטע?",
       panel: panel([{ heb: "גרף התאוצה בשבע-עשרה השניות הראשונות:", tex: "a(t) = ?" }]),
+      note: SKETCH_NOTE,
     },
     {
       caption: "כל עוד המהירות חיובית, העגלה ממשיכה להתרחק ימינה. היא הכי רחוקה ברגע שבו היא עוצרת והופכת כיוון. איפה זה בגרף?",

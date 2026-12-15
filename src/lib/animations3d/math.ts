@@ -64,24 +64,41 @@ export function slackFor(chord: number, length: number): number {
   return (lo + hi) / 2;
 }
 
-/** A screen rectangle of a label, and where it would like to be: on the outside of its arrow's tip. */
-export type LabelBox = { id: string; ax: number; ay: number; w: number; h: number; dir: [number, number]; gap?: number };
+/**
+ * A screen rectangle of a label, and where it would like to be: on the outside of its arrow's tip. `at`: a label
+ * already placed, at that center (it stays where it is; only the others move away from it).
+ */
+export type LabelBox = { id: string; ax: number; ay: number; w: number; h: number; dir: [number, number]; gap?: number; at?: [number, number] };
 /** A round obstacle on the screen; `owner` is the label that may touch it (an arrow's own label at its tip). */
 export type Obstacle = { x: number; y: number; r: number; owner?: string };
+
+/** Where a label would like to be (its center): just outside its anchor, in its direction. */
+/** The distance from a w×h box's center to its edge along the unit direction `d`. */
+export const edgeReach = (w: number, h: number, d: [number, number]) =>
+  Math.min(Math.abs(d[0]) > 1e-9 ? w / 2 / Math.abs(d[0]) : Infinity, Math.abs(d[1]) > 1e-9 ? h / 2 / Math.abs(d[1]) : Infinity);
+
+export function preferredCenter(b: LabelBox): [number, number] {
+  const m = Math.hypot(b.dir[0], b.dir[1]), d: [number, number] = m > 1e-9 ? [b.dir[0] / m, b.dir[1] / m] : [0, -1];
+  // from the anchor to the box's edge along the direction, so the label starts right outside the tip
+  const g = (b.gap ?? 6) + edgeReach(b.w, b.h, d);
+  return [b.ax + d[0] * g, b.ay + d[1] * g];
+}
 
 /**
  * Places labels on the screen so they never cover each other or the bodies: each label starts just outside its anchor
  * (an arrow's tip) in the direction of the arrow, then overlapping labels and bodies push it away, step by step.
- * Returns the center of each label, in pixels.
+ * Pinned labels (with `at`) do not move. Returns the center of each label, in pixels.
+ * The viewport runs this only when the picture changes (a new part, the student turns the camera, a new label), never
+ * on every frame of the playback, so labels ride with their bodies and never jump (skill, Pillar 3).
  */
 export function layoutLabels(boxes: LabelBox[], obstacles: Obstacle[] = [], bounds?: { w: number; h: number }, pad = 3): Record<string, [number, number]> {
-  const pos = boxes.map((b) => {
-    const d = Math.hypot(b.dir[0], b.dir[1]) > 1e-9 ? [b.dir[0] / Math.hypot(b.dir[0], b.dir[1]), b.dir[1] / Math.hypot(b.dir[0], b.dir[1])] : [0, -1];
-    // distance from the anchor to the box's edge along the direction, so the label starts right outside the tip
-    const reach = Math.min(Math.abs(d[0]) > 1e-9 ? b.w / 2 / Math.abs(d[0]) : Infinity, Math.abs(d[1]) > 1e-9 ? b.h / 2 / Math.abs(d[1]) : Infinity);
-    const g = (b.gap ?? 6) + reach;
-    return [b.ax + d[0] * g, b.ay + d[1] * g] as [number, number];
-  });
+  const pos = boxes.map((b) => (b.at ? ([...b.at] as [number, number]) : preferredCenter(b)));
+  // a push of `amt` along an axis, shared between two labels, or all of it on the one that is free to move
+  const push = (i: number, j: number, ax: 0 | 1, amt: number) => {
+    const pi = !!boxes[i].at, pj = !!boxes[j].at;
+    if (pi && pj) return;
+    if (pi) pos[j][ax] -= amt * 2; else if (pj) pos[i][ax] += amt * 2; else { pos[i][ax] += amt; pos[j][ax] -= amt; }
+  };
   for (let it = 0; it < 80; it++) {
     let moved = false;
     for (let i = 0; i < boxes.length; i++) {
@@ -92,10 +109,11 @@ export function layoutLabels(boxes: LabelBox[], obstacles: Obstacle[] = [], boun
         if (ox > 0 && oy > 0) {
           moved = true;
           // push apart along the axis that needs the smaller move
-          if (ox < oy) { const s = pos[i][0] < pos[j][0] || (pos[i][0] === pos[j][0] && i < j) ? -1 : 1; pos[i][0] += (s * ox) / 2; pos[j][0] -= (s * ox) / 2; }
-          else { const s = pos[i][1] < pos[j][1] || (pos[i][1] === pos[j][1] && i < j) ? -1 : 1; pos[i][1] += (s * oy) / 2; pos[j][1] -= (s * oy) / 2; }
+          if (ox < oy) { const s = pos[i][0] < pos[j][0] || (pos[i][0] === pos[j][0] && i < j) ? -1 : 1; push(i, j, 0, (s * ox) / 2); }
+          else { const s = pos[i][1] < pos[j][1] || (pos[i][1] === pos[j][1] && i < j) ? -1 : 1; push(i, j, 1, (s * oy) / 2); }
         }
       }
+      if (boxes[i].at) continue;
       for (const o of obstacles) {
         const B = boxes[i];
         if (o.owner === B.id) continue;
@@ -182,6 +200,7 @@ export function structurePoints(items: Item[]): V3[] {
   for (const it of items) {
     if (it.kind === "tower") for (const s of [-1, 1]) out.push([it.at[0] + (s * it.w) / 2, it.at[1], it.at[2]], [it.at[0] + (s * it.w) / 2, it.at[1] + it.top, it.at[2]]);
     else if (it.kind === "track") out.push(...it.pts);
+    else if (it.kind === "pin") out.push(it.at, [it.at[0], it.at[1] + it.h, it.at[2]]);
     // an orbit (a ring) and the planet: their edge all around, in their plane
     else if (it.kind === "ring") for (let i = 0; i < 16; i++) { const u = (i / 16) * 2 * Math.PI, c = Math.cos(u) * it.r, s = Math.sin(u) * it.r; out.push(it.normal === "y" ? [it.center[0] + c, it.center[1], it.center[2] + s] : it.normal === "x" ? [it.center[0], it.center[1] + c, it.center[2] + s] : [it.center[0] + c, it.center[1] + s, it.center[2]]); }
     else if (it.kind === "planet") for (const p of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) out.push([p[0] * it.r, p[1] * it.r, p[2] * it.r]);

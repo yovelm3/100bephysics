@@ -2,10 +2,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { verifySpec, type Model } from "../animations/engine";
-import { followFit, followPoints, helixPoints, layoutLabels, len, slackFor, startPlayback, stepPlayback, sub, windowHolds } from "./math";
+import { followFit, followPoints, helixPoints, layoutLabels, len, preferredCenter, slackFor, startPlayback, stepPlayback, sub, windowHolds } from "./math";
 import katex from "katex";
 import { SCENES3D } from "./scenes";
-import { fitPoints, isVector, partCamera, partHolds, partPace, partScale, partWindow } from "./scenes/_kit";
+import { fitPoints, isVector, partCamera, partHolds, partPace, partScale, partWindow, roadIds } from "./scenes/_kit";
+import { ROW_A as ROW_A_OF } from "./scenes/bagrut-2015-q1";
 import type { Item, Row3, Scene3D, V3 } from "./types";
 import { labelSpecs } from "../../components/animation3d/primitives";
 
@@ -767,6 +768,126 @@ describe("3D batch 1: the first ten kinematics questions (2026-12-14)", () => {
         if (!g) continue;
         for (const v of [...(g.x.ticks ?? []), ...(g.y.ticks ?? [])]) expect(nums.has(String(v)) || nums.has(String(Math.abs(v))), `${id}: ${v}`).toBe(true);
       }
+    }
+  });
+});
+
+describe("3D engine upgrade and batch 1 polish (owner, 2026-12-15)", () => {
+  it("roads: the asphalt, its shoulders and markings are lifted in proportion to the road's width, markings on top", async () => {
+    const { road: mkRoad, ROAD_LIFT } = await import("./scenes/_kit");
+    const items = mkRoad("r", 0, 100, -5, 5), W = 10;
+    const top = (id: string) => { const b = byId(items, id) as Extract<Item, { kind: "box" }>; return b.at[1] + b.size[1] / 2; };
+    close(top("r"), W * ROAD_LIFT, 1e-12);
+    expect(top("rShoulder0")).toBeLessThan(top("r"));
+    expect(top("rEdge0")).toBeGreaterThan(top("r"));
+    expect(top("rDash0")).toBeGreaterThan(top("r"));
+    expect(roadIds(items, "r").sort()).toEqual(items.map((i) => i.id).sort());
+  });
+
+  it("labels: a pinned label never moves, a free one is pushed off it; the start is the preferred place", () => {
+    const boxes = [
+      { id: "fixed", ax: 100, ay: 100, w: 60, h: 20, dir: [0, -1] as [number, number], at: [100, 80] as [number, number] },
+      { id: "free", ax: 100, ay: 100, w: 60, h: 20, dir: [0, -1] as [number, number] },
+    ];
+    const pos = layoutLabels(boxes);
+    expect(pos.fixed).toEqual([100, 80]);
+    const dx = Math.abs(pos.free[0] - 100), dy = Math.abs(pos.free[1] - 80);
+    expect(dx >= 60 - 1e-6 || dy >= 20 - 1e-6).toBe(true);
+    const lone = { id: "a", ax: 10, ay: 10, w: 20, h: 10, dir: [1, 0] as [number, number], gap: 4 };
+    expect(layoutLabels([lone]).a).toEqual(preferredCenter(lone));
+  });
+
+  it("vehicle names are painted on the vehicles (2015, 2002, 2008), with a plate size for the phone fallback (none in 2015)", async () => {
+    const want: Record<string, string[]> = { "bagrut-2015-q1": ["truckA", "truckB"], "bagrut-2002-q1": ["car", "moto"], "bagrut-2008-q1": ["car", "moto"] };
+    for (const [id, ids] of Object.entries(want)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const items = sc.frame(m, partWindow(sc, m, p)[0], p), specs = labelSpecs(items);
+        for (const v of ids) {
+          const on = (byId(items, v) as { label?: { onBody?: boolean | "only" } }).label?.onBody;
+          // 2015: painted only (the lanes overlap on the screen; the board's colored row names are the legend)
+          if (id === "bagrut-2015-q1") { expect(on, `${id} ${v}`).toBe("only"); expect(specs.find((s) => s.id === v), `${id} ${v}`).toBeUndefined(); continue; }
+          expect(on, `${id} ${v}`).toBe(true);
+          expect(specs.find((s) => s.id === v)?.plate, `${id} ${v}`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("2015: M, P and N are pins on the road with their names in a lane under the foot; every GPS record is a pin on its row", async () => {
+    const sc = await load("bagrut-2015-q1"), m = sc.base.formula(), set = sc.setting(m);
+    for (const [n, x] of [["M", 0], ["P", 90], ["N", 180]] as const) {
+      const pin = byId(set, `pin${n}`) as Extract<Item, { kind: "pin" }>;
+      expect(pin.kind).toBe("pin"); close(pin.at[0], x * sc.k, 1e-12); close(pin.at[1], 0, 1e-12);
+      expect(labelSpecs([pin])[0].offsetPx).toEqual([0, 16]);
+    }
+    expect(set.some((i) => i.kind === "line" && i.dashed)).toBe(false);
+    const f = sc.frame(m, m.events.dot6, 1);
+    for (let i = 0; i <= 5; i++) { const d = byId(f, `dotA${i}`) as Extract<Item, { kind: "pin" }>; expect(d.kind).toBe("pin"); close(d.at[1], ROW_A_OF * sc.k, 1e-12); }
+  });
+
+  it("2015 ג: the displacement M→P on the road and A's elapsed time to P, in orange, with the asked speed, never the numbers", async () => {
+    const sc = await load("bagrut-2015-q1"), m = sc.base.formula();
+    const before = sc.frame(m, m.events.dot2 - 0.01, 2);
+    expect(byId(before, "dxMP")).toBeUndefined();
+    const f = sc.frame(m, m.events.dot2, 2);
+    const dx = byId(f, "dxMP") as Extract<Item, { kind: "dim" }>, dt = byId(f, "dtMP") as Extract<Item, { kind: "line" }>;
+    close(dx.from[0], 0, 1e-12); close(dx.to[0], 90 * sc.k, 1e-12); expect(dx.text).toBe("\\Delta x"); expect(dx.tone).toBe("ask");
+    close(dt.pts[1][0], m.state(m.events.dot2).A.x * sc.k, 1e-12); close(m.state(m.events.dot2).A.x, 90, 1e-9);
+    expect(byId(f, "askMPL")).toBeDefined();
+    // the pins of A up to P are orange in ג only
+    expect((byId(f, "dotA2") as { tone: string }).tone).toBe("ask");
+    expect((byId(sc.frame(m, m.events.dot2, 3), "dotA2") as { tone: string }).tone).toBe("b2");
+  });
+
+  it("2002 א (owner override): the motorcycle's speed is read every whole second, its arrow and its number step up by 4 m/s", async () => {
+    const sc = await load("bagrut-2002-q1"), m = sc.base.formula();
+    expect(partWindow(sc, m, 0)).toEqual([0, 5]);
+    for (const t of [0.5, 1, 1.7, 2, 3.2, 4.99, 5]) {
+      const n = Math.floor(t + 1e-9), f = sc.frame(m, t, 0), ar = byId(f, "vm1") as Arrow;
+      close(m.state(n).m.vx, 4 * n, 1e-9);
+      if (n === 0) { expect(ar.kind).toBe("label"); continue; }
+      expect(ar.kind).toBe("arrow"); expect(ar.fixed).toBeUndefined();
+      close(ar.mag!, 4 * n, 1e-12); close(len(ar.vec), 4 * n * sc.scale.vel!, 1e-12);
+      expect((ar.label as { tex: string }).tex).toBe(`v_M = ${4 * n}\\,\\text{m/s}`);
+      expect(byId(f, "vm")).toBeUndefined();
+    }
+    expect(partHolds(sc, m, 0).map((h) => h.at)).toEqual(expect.arrayContaining([1, 2, 3]));
+  });
+
+  it("meetings: the equality of the places at the catch (2002 ד) and at each passing (2008 ד, for a moment only), with the note", async () => {
+    const { meetNote } = await import("./scenes/_kit");
+    const s2 = await load("bagrut-2002-q1"), m2 = s2.base.formula();
+    expect(byId(s2.frame(m2, m2.events.catch - 0.5, 3), "meet")).toBeUndefined();
+    const meet = byId(s2.frame(m2, m2.events.catch, 3), "meet") as Extract<Item, { kind: "label" }>;
+    expect((meet.label as { tex: string }).tex).toBe("x_M = x_c"); close(meet.at[0], m2.values.xCatch * s2.k, 1e-9);
+    expect(s2.parts![3].note).toBe(meetNote("השוטר", "המכונית"));
+    const s8 = await load("bagrut-2008-q1"), m8 = s8.base.formula();
+    for (const e of ["pass1", "pass2"]) {
+      const te = m8.events[e], st = m8.state(te);
+      close(st.c.x, st.m.x, 1e-6);
+      const l = byId(s8.frame(m8, te, 3), `meet${e}`) as Extract<Item, { kind: "label" }>;
+      close(l.at[0], st.c.x * s8.k, 1e-9);
+      expect(byId(s8.frame(m8, te + 0.5, 3), `meet${e}`)).toBeUndefined();
+      expect(partHolds(s8, m8, 3).map((h) => h.at)).toContain(te);
+    }
+    // the part's last frame (15 s) shows no equality, so the count never stays on the screen
+    const last = s8.frame(m8, partWindow(s8, m8, 3)[1], 3);
+    expect(last.some((i) => i.id.startsWith("meet"))).toBe(false);
+    expect(s8.parts![3].note).toBe(meetNote("השוטר", "המכונית"));
+  });
+
+  it("graph sketches: every part that asks to sketch a graph has the note to mark the critical times and values", async () => {
+    const { SKETCH_NOTE } = await import("./scenes/_kit");
+    for (const [id, p] of [["bagrut-2002-q1", 4], ["bagrut-2016-q1", 0], ["bagrut-1988-q1", 0]] as const) {
+      expect(files[id].parts[p].question, id).toMatch(/שרטטו גרף/);
+      expect((await load(id)).parts![p].note, `${id} ${p}`).toBe(SKETCH_NOTE);
+    }
+    // and only there, in batch 1
+    for (const id of BATCH1) {
+      const sc = await load(id);
+      // both ways: the note exactly on the parts that ask to sketch a graph
+      sc.parts!.forEach((q, p) => expect(q.note === SKETCH_NOTE, `${id} ${p}`).toBe(/שרטטו גרף/.test(files[id].parts[p].question)));
     }
   });
 });

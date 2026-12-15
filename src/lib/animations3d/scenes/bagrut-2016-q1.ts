@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2016-q1";
 import type { Item, Panel3, Row3, Scene3D } from "../types";
-import { asked, compact, heb, measure, tex, ask } from "./_kit";
+import { ask, asked, compact, heb, measure, SKETCH_NOTE, tex } from "./_kit";
 
 /**
  * 2016 q1 in 3D: on the floor, a toy is pushed from A toward B and a cat starts running from A at the same moment.
@@ -85,6 +85,7 @@ export const scene: Scene3D = {
     {
       caption: "החתול מתחיל ממנוחה, מאיץ, רץ קצת במהירות קבועה, ואז בולם ונעצר. עקבו אחרי השלבים: את המהירות שלו בכל שלב צריך לשרטט בגרף.",
       panel: panel([{ heb: "גרף המהירות של החתול לפי הזמן:", tex: "v(t) = ?" }]),
+      note: SKETCH_NOTE,
     },
     {
       caption: "החתול יוצא מ-A ועוצר בדיוק ב-B. כל שלב של הריצה מוסיף מרחק משלו, וכשמחברים את כולם מקבלים את המרחק מ-A ל-B.",
