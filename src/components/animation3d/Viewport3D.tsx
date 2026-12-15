@@ -79,7 +79,9 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     }
     // the size of marks, arrow shafts and labels' room: between the closest following picture and the whole side view
     const unit = (fit && follow === null ? extentOf(fit) || Math.max(...views.flat.span) : follow === null ? Math.max(...views.flat.span) : (follow + Math.max(...views.flat.span)) / 2) / 100;
-    let palette = readPalette(el);
+    // a daytime sky or a lab room stays bright on a dark page too (see readPalette)
+    const bright = scene.world === "outdoor" || scene.world === "lab";
+    let palette = readPalette(el, bright);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -382,7 +384,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(el);
     // the host page may switch light/dark (data-theme on any ancestor): recolor
-    const recolor = () => { palette = readPalette(el); graph.setPalette(palette); if (!env) world.background = palette.paper.clone(); };
+    const recolor = () => { palette = readPalette(el, bright); graph.setPalette(palette); if (!env) world.background = palette.paper.clone(); };
     const mo = new MutationObserver(recolor);
     for (let n: Element | null = el; n; n = n.parentElement) mo.observe(n, { attributes: true, attributeFilter: ["data-theme", "class"] });
 

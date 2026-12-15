@@ -99,7 +99,10 @@ trusting what they see.
    Overlap avoidance may run once per part (or when the camera is changed by hand), not every frame.
 4. **Bounded label scaling.** Labels must never shrink when the student zooms in. Scale them gently with zoom inside a
    min/max cap so text stays legible on a phone and proportional on a desktop.
-5. **Colors only from CSS variables** (`var(--d-...)`). Fixed palette (light/dark): crimson for applied and net
+5. **Ink on bright worlds.** A world that stays bright on a dark page too (`outdoor`, `lab`) keeps the light-page ink
+   (`line`, `text`, `data`) for lines drawn into the 3D scene (`readPalette(el, bright)`), or board lines and measures
+   vanish against the sky in dark mode. HTML labels still follow the theme, with their halo.
+6. **Colors only from CSS variables** (`var(--d-...)`). Fixed palette (light/dark): crimson for applied and net
    force, cobalt for velocity, teal for normal/tension/spring, amber for weight, violet for acceleration, orange for
    what is asked. Labels: transparent background with a high-contrast halo (`--d-halo`); a colored pill only for
    the asked `= ?`.

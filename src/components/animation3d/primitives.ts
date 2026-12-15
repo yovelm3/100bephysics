@@ -38,10 +38,19 @@ export const EXTRA_VARS = {
 
 export type Palette = Record<Tone3 | "paper" | keyof typeof EXTRA_VARS, THREE.Color>;
 
-/** Reads the `--d-*` colors from the element (light or dark, as the host page sets them). */
-export function readPalette(el: Element): Palette {
+/** The ink tones of lines, axes and marks drawn into the 3D scene itself (not the HTML labels, which have a halo). */
+const INK = ["line", "text", "data"] as const;
+
+/**
+ * Reads the `--d-*` colors from the element (light or dark, as the host page sets them). On a bright world (a daytime
+ * sky, a lab room), which looks the same on a light or a dark page, the ink drawn into the scene keeps its dark
+ * light-page color: a dark page's light ink would vanish against the bright sky (2015's board in dark mode).
+ */
+export function readPalette(el: Element, bright = false): Palette {
   const cs = getComputedStyle(el);
-  return Object.fromEntries([...Object.entries(TONE_VARS), ...Object.entries(EXTRA_VARS)].map(([k, [v, d]]) => [k, new THREE.Color(cs.getPropertyValue(v).trim() || d)])) as Palette;
+  const p = Object.fromEntries([...Object.entries(TONE_VARS), ...Object.entries(EXTRA_VARS)].map(([k, [v, d]]) => [k, new THREE.Color(cs.getPropertyValue(v).trim() || d)])) as Palette;
+  if (bright) for (const k of INK) p[k] = new THREE.Color(TONE_VARS[k][1]);
+  return p;
 }
 
 /** Hebrew letters in a name: it is written on a wide plate (2:1) instead of a square one. */
