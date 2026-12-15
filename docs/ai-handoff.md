@@ -453,7 +453,8 @@ Branch `claude/3d-animations-pilot`; it follows `.claude/skills/physics-3d-scene
   - `layoutLabels` runs only when the layout signature changes (the camera pose, fov and size, compared numerically; while following, only the size) or a new label appears.
   - Between those moments every label keeps its correction from its `preferredCenter`. Labels already placed are pinned (`at`), and new ones fit around them.
 - **Dark mode on bright worlds:** the sky and the lab stay bright on a dark page, so the dark theme's light ink made 2015's board lines and measures vanish. `readPalette(el, bright)` keeps the light-page `line`, `text` and `data` colors for meshes in `outdoor` and `lab` worlds; HTML labels still follow the theme (halo).
-- **Labels stay inside the picture:** each label is clamped 4 px inside the viewport (the phone clipped labels at the right edge).
+- **Labels stay inside the picture:** each label is clamped 4 px inside the viewport (the phone clipped labels at the right edge). A label clamped onto an edge steps down past the corner positive-direction badge and past every other label, and the badge is an obstacle for the layout (in 2002 א the `Δv = ?` badge and `v_M = 0` had piled onto the corner arrow on desktop).
+- **Final checks (after a container restart, from the pushed branch):** `npm test` 1255/1255 with no screenshot load (the earlier DB timeouts were load only); `npm run build` passes; dark screenshots of parts א and ג of all 12 scenes reviewed.
 - **Zoom scale:** labels scale by `clamp((refDist/dist)^0.3, 0.85, 1.45)`, so they never shrink when the student zooms in.
 - **Names on vehicles.** `onBody` paints the name on a plate on the vehicle's side (`VEHICLE_PLATE` per look; Hebrew on a wide plate).
   - The HTML name shows instead only while the plate is under 15 px on the screen.

@@ -320,14 +320,32 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
           const n = Math.min(10, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 14));
           for (let i = 0; i <= n; i++) obstacles.push({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n, r: 5, owner: it.id });
         }
+        // and the positive-direction badge in the corner
+        const ab = axisEl.current;
+        if (ab && ab.offsetWidth) obstacles.push({ x: ab.offsetLeft + ab.offsetWidth / 2, y: ab.offsetTop + ab.offsetHeight / 2, r: Math.hypot(ab.offsetWidth, ab.offsetHeight) / 2 + 4 });
         const pos = layoutLabels(ready, obstacles, { w, h });
         boxes.forEach((b, i) => { if (!fixes.has(b.id)) fixes.set(b.id, [pos[b.id][0] - pref[i][0], pos[b.id][1] - pref[i][1]]); });
       }
-      for (const [i, b] of boxes.entries()) {
-        const l = labels.get(b.id)!, p = pref[i], f = fixes.get(b.id) ?? [0, 0];
-        // a label that rides with a body toward the edge stays whole on the screen (kept inside by 4 px)
-        const x = Math.min(Math.max(p[0] + f[0] - b.w / 2, 4), w - b.w - 4), y = Math.min(Math.max(p[1] + f[1] - b.h / 2, 4), h - b.h - 4);
-        l.el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) scale(${z.toFixed(3)})`;
+      // a label that rides toward the edge stays whole on the screen (kept inside by 4 px). A label pushed onto the edge
+      // never lies on the positive-direction badge in the corner or on another label: it steps down past what it would cover
+      type Rect = { l: number; t: number; r: number; b: number };
+      const ae = axisEl.current, taken: Rect[] = [];
+      if (ae && ae.offsetWidth) taken.push({ l: ae.offsetLeft - 4, t: ae.offsetTop - 4, r: ae.offsetLeft + ae.offsetWidth + 4, b: ae.offsetTop + ae.offsetHeight + 4 });
+      const placed = boxes.map((b, i) => {
+        const x0 = pref[i][0] + (fixes.get(b.id) ?? [0, 0])[0] - b.w / 2, y0 = pref[i][1] + (fixes.get(b.id) ?? [0, 0])[1] - b.h / 2;
+        const x = Math.min(Math.max(x0, 4), w - b.w - 4), y = Math.min(Math.max(y0, 4), h - b.h - 4);
+        return { b, x, y, pushed: x !== x0 || y !== y0 };
+      });
+      for (const q of placed) if (!q.pushed) taken.push({ l: q.x, t: q.y, r: q.x + q.b.w, b: q.y + q.b.h });
+      for (const q of placed) {
+        if (q.pushed) {
+          for (let k = 0; k < taken.length; k++) {
+            const r = taken[k];
+            if (q.x < r.r && q.x + q.b.w > r.l && q.y < r.b && q.y + q.b.h > r.t) { q.y = r.b + 2; k = -1; }
+          }
+          taken.push({ l: q.x, t: q.y, r: q.x + q.b.w, b: q.y + q.b.h });
+        }
+        labels.get(q.b.id)!.el.style.transform = `translate(${Math.round(q.x)}px, ${Math.round(q.y)}px) scale(${z.toFixed(3)})`;
       }
       for (const [id, l] of labels) if (!seen.has(id)) { l.el.remove(); labels.delete(id); }
     };

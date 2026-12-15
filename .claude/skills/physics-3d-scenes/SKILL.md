@@ -159,7 +159,9 @@ Apply these in every batch, not only where they were first decided.
   cart alone in its scene needs no name; an animal keeps a side label.
 - **Label stability:** never add per-frame label logic in a scene. The viewport lays labels out once per camera or size
   change and keeps each label's correction while playing, clamped inside the picture; labels scale with zoom within
-  0.85 to 1.45.
+  0.85 to 1.45. The corner positive-direction badge is an obstacle for the layout, and a label clamped onto the edge
+  steps down past the badge and past any other label, so labels anchored above the picture (high lanes) never pile
+  up in the corner.
 
 ## Pillar 5 – Mandatory verification and companion skills
 
