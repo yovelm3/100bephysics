@@ -1,6 +1,6 @@
 # Handoff for Gemini: 3D animations pilot, "100 בפיזיקה"
 
-Written by Claude Code on 2026-12-13, last updated 2026-12-14. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
+Written by Claude Code on 2026-12-13, last updated 2026-12-15. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
 ## Project in one paragraph
 
@@ -428,3 +428,7 @@ The owner approved the pilot and asked for batch 1: the first 10 kinematics ques
 ## Next
 
 The owner reviews batch 1. After approval, batch 2 is the next 10 kinematics questions.
+
+## Step 12: one file for the whole project (2026-12-15)
+
+The owner asked for a single MD file with all of the work, for Gemini. Written: `docs/full-project-handoff.md` (English). It covers the whole project, not only 3D: stages 1–4, the 198 questions and the 14 data rounds, every owner decision, the 2D and 3D animation systems, the B-Master export, owner notes, open tasks and next steps. No code or content changed. Status report: `docs/status-reports/2026-12-15-01.md`.
