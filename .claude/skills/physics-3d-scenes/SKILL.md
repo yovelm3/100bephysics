@@ -1,0 +1,156 @@
+---
+name: physics-3d-scenes
+description: The single authoritative standard for every 3D physics scene in "100 בפיזיקה" (the pilot, batch 1 fixes and the remaining questions of the 198). Use this skill whenever you create, fix, review, test or screenshot anything under src/lib/animations3d/ or src/components/animation3d/, add a question to /demo/3d, write a 3D batch, answer an owner note about a 3D animation, or touch arrows, labels, cameras, apparatus, worlds or colors of a 3D scene, even if the request only says "animation", "הנפשה", "תלת-ממד", "batch 2" or names a question like "2016 ש1 ד".
+---
+
+# Physics 3D scenes: the project standard
+
+This skill turns the owner's decisions about 3D animations into one working standard. A 3D scene here is a teaching
+tool for a high-school student preparing for the bagrut exam: it must show **what really happens** in the question,
+**what this part asks**, and **never the answer**. Everything below follows from those three goals.
+
+**Precedence.** `CLAUDE.md` (the bullet "הנפשות תלת-ממד" and the top rule "הנפשה נגזרת מהמתמטיקה") is the live
+decision log and wins over this file. If you find a conflict, follow `CLAUDE.md`, tell the owner, and update this skill
+in the same commit. Owner-approved questions (the pilot: 1999 q2, 2009 q1, 2015 q5, 2005 q5, 2007 q4) are frozen:
+change them only on the owner's request.
+
+**Who you are talking to.** The owner is a physics teacher, not a developer. In chat with him: simple Hebrew, no code,
+no HTML tags. Reports for other AIs (`docs/ai-handoff.md`) are in English.
+
+Reference files (read when relevant):
+- `references/part-checklist.md` – the per-part checklist to run before calling any scene done. Read it for every new
+  scene and every fix.
+- `references/code-map.md` – where each building block lives (types, kit helpers, renderer, tests) and the known gaps
+  between this standard and today's code. Read it before writing code.
+
+---
+
+## Pillar 1 – Strict mathematical grounding (zero visual faking)
+
+**Why:** students use the animation to build intuition. A peak drawn "by eye" 5 % too high teaches the wrong physics,
+and the owner treats that as a bug, not a style choice.
+
+1. **One source of truth.** Every scene is built on the verified 2D spec of the same question (`base`, from
+   `src/lib/animations/q/<id>.ts`). Positions, velocities, peaks, meeting points, stopping heights and event times
+   come from `base.formula()`, which `verifySpec` already checks against an independent step-by-step simulation.
+   Part windows, holds, captions and the story clock come from the 2D spec too (`partWindow`, `partHolds`,
+   `stepPlayback`). Never invent a trajectory, a time or a number inside a scene file.
+2. **The engine stays pure.** `src/lib/animations/engine.ts` and everything in `src/lib/animations3d/` must not touch
+   the DOM, the browser, auth or the database (a test checks the engine). Rendering lives only in
+   `src/components/animation3d/`.
+3. **One length scale per scene** (`k`, metres → scene units). A visual enlargement of a body (a person, a car, a
+   rocket) is allowed only to make it visible on a phone, only when it does not change anything the question states,
+   and only when documented in the scene file comment **and** in `CLAUDE.md`. The model's point (usually the body's
+   middle, the rocket's nozzle bottom, a person's feet when a height above ground is given) must still sit exactly at
+   the model position, and a test must prove it. A height the question gives ("2 m above the ground") must look right:
+   the feet stop there, with a dashed measure line from the ground.
+4. **Arrow lengths never spoil the answer.**
+   - Known or given quantities: `exact(...)` – proportional to the physical value (N, m/s, m/s²) in the exact direction.
+   - Quantities the question asks for (in any part): `asked(...)` – exact direction, **fixed length**, drawn dashed,
+     with a steady orange `= ?` badge (`ask(...)`). Fixed length is the whole point: a proportional arrow would reveal
+     the number.
+   - Equilibrium or force-comparison parts may set a per-part `scale` (forces big, velocity small), still exact.
+5. **The animation explains and never solves.** No computed value on screen, ever, not even after the student
+   answers. A number in a label or in the side panel must appear in the question text (or the scene's documented
+   `allowNumbers`); a test enforces this. An answer of one part may be marked only in later parts.
+6. **Each part tells its own story.** Do not replay the same animation for every part. Isolate what the part is
+   about: the displacement segment (`measure`), the time interval (the window `to`, `holds`), the force (an `exact`
+   arrow on the right body, at its point of action), or the mechanism (a flashing rope when tension is asked,
+   see-through "both options" copies for a "will it happen?" part). Show **what** to look at, never **which formula**
+   to use. Every part gets a different, honest, teen-friendly caption (tested for duplicates).
+
+## Pillar 2 – Mechanical clarity and lightweight apparatus ("anatomy" mindset)
+
+**Why:** a student who sees how the rope wraps the pulley, how the tape is pulled through the ticker-timer, or where
+the spring scale hooks on understands how the force travels through the system.
+
+1. Build apparatus that is **recognisable and structurally right**: a grooved pulley on an axle with the rope in the
+   groove; a ticker-timer with paper tape pulled by the cart and dots spaced by the model; a spring scale with hook and
+   body; carts with wheels on axles that roll with distance; a rocket with a nozzle and a flame only while the engine
+   burns; a real spring (fixed coil count and wire thickness, only the pitch changes, `slackFor` when slack). Later:
+   electrical components (wires, a battery, a resistor) with the same honesty.
+2. **Model only what functions and is visible.** No hidden internals, no decorative bolts that cost triangles. Prefer
+   shared geometries and materials, low segment counts and canvas textures drawn once. The target is smooth playback in
+   a mid-range phone browser (WebGL), next to KaTeX labels.
+3. **Every force has a visible point of action** on the apparatus (rope attachment, contact face, hook). When a
+   body is too low and an arrow would sink into the floor, draw the force diagram on a raised, larger see-through copy
+   that moves with the body, linked by a dashed line and captioned "תרשים כוחות" (the 2016 q1 ד pattern).
+4. **People** use the realistic `actor` (the site mascot is postponed by the owner). Never a halo ring around a person.
+
+## Pillar 3 – 3D rendering quality and anti-artifact rules
+
+**Why:** flicker, jumping text or a toy-like green floor make the scene look broken or childish, and students stop
+trusting what they see.
+
+1. **No z-fighting.** Roads, lane markings, tracks, measure lines and ground must never flicker while orbiting, even
+   in very long scenes (a 180 km road). Use clean elevation layering (each flat layer lifted by a margin proportional
+   to the scene size, not a fixed millimetre) plus `polygonOffset` on coplanar decals, and a sensible camera
+   near/far ratio; enable `logarithmicDepthBuffer` on the renderer if layering alone is not enough. Anything that must
+   be seen (axes, measure lines) sits above the ground, never under it.
+2. **Mature environments.** No flat neon or "green-screen" greens. Use muted, refined palettes with soft horizon
+   blending (fog or a gradient to the sky). Floors, walls and sky never share a color or material with bodies,
+   pulleys, tracks or springs. Worlds: `outdoor`, `workshop`, `lab`, `space`, `planet`. Track points (`M`, `N`, `P` …)
+   get clear, high-contrast 3D pins or markers, not floating text alone.
+3. **Labels do not jump.** No frame-by-frame repulsion while playing. Use fixed lanes:
+   - body names painted on the body (`onBody: true`: a light plate with a bold dark letter on the front face of crates
+     and vehicles; small bodies like a ball keep one fixed side label);
+   - track-point labels anchored consistently below or beside the path;
+   - vector labels at the arrow tip, in a lane above the bodies.
+   Overlap avoidance may run once per part (or when the camera is changed by hand), not every frame.
+4. **Bounded label scaling.** Labels must never shrink when the student zooms in. Scale them gently with zoom inside a
+   min/max cap so text stays legible on a phone and proportional on a desktop.
+5. **Colors only from CSS variables** (`var(--d-...)`). Fixed palette (light/dark): crimson for applied and net
+   force, cobalt for velocity, teal for normal/tension/spring, amber for weight, violet for acceleration, orange for
+   what is asked. Labels: transparent background with a high-contrast halo (`--d-halo`); a colored pill only for
+   the asked `= ?`.
+
+## Pillar 4 – Camera, phone and standalone player (B-Master)
+
+**Why:** most students watch on a phone, and the player must later ship to the partner site with no login.
+
+1. **Default camera `fit`:** static, level, from the front (from above for a flat orbit), holding the whole path and
+   every structure from the start to the end of the part from the first frame. No automatic pan or zoom; the student
+   may still rotate and zoom by hand. It refits on a screen-shape change until touched.
+2. **Close-ups and follow cameras only with explicit owner approval** (today: `follow` in 2009 q1 ב and all of
+   2007 q4; a per-part `views` like the spring test in 2005 q5 א). If a close-up is approved, the part starts only once
+   the body is already in frame. Note: the owner **rejected** a close-up that started late for 2005 q5 ג and chose the
+   whole-tower view instead.
+3. **Phone first (375 px, 4:5).** Every body and the whole path visible in the first picture. The bottom 64 px stay
+   free for the view buttons in every camera mode. Enlarge bodies only per Pillar 1.3.
+4. **Every part has the arrows button** ("הסתרת החצים" / "הצגת החצים", the owner's wording; rename only on his
+   word). It hides force, velocity and acceleration arrows and their labels (`isVector`); axes, "+" and rings stay.
+5. **One positive direction per scene** (`axis` in the margin, a corner arrow for horizontal motion, or one curved
+   arrow over a pulley). Never "+" next to every body.
+6. **Targeted highlights only.** Orange plus a steady `= ?` badge for what is asked. Extra highlight only when it helps
+   to tell things apart (two balls, two crates) or to show a mechanism (flashing rope). Never a ring around a person
+   or the only body in the scene, never a ring over a measure line or a ground clearance.
+7. **Light and dark.** High contrast in both (`data-theme="dark"`), desktop and phone; side panel on `--d-paper` /
+   `--d-label`. A part with bodies at rest is a `still` picture. A part not about a moment is `continuous`.
+8. **Standalone.** No auth, no database, no fetch of answers. The scene layer is data in, items out.
+
+## Pillar 5 – Mandatory verification and companion skills
+
+Run this workflow for every new scene and every fix. Stop at the end and show the owner.
+
+1. **Plan from the question text.** Every sentence becomes an event with a time. For each part write down: what is
+   asked, what is highlighted, the camera, the caption.
+2. **Write the scene** on `base.formula()` with the kit helpers (`references/code-map.md`).
+3. **Tests in `src/lib/animations3d/scenes.test.ts`**, a `describe` block per batch: position equals the model at
+   sampled moments in every part; meetings, stops and peaks equal the question's values; known arrows proportional,
+   asked arrows fixed and dashed; fit camera holds every body, arrow and structure on 4:5 and 4:3; no forbidden halos;
+   at most one "+"; an orange ask in every part; panel and graph numbers from the question; unique captions.
+4. **Companion skills, invoked explicitly:**
+   - `hebrew-rtl-writing` – every Hebrew label, caption and panel line mixed with math, English or numbers (math in
+     KaTeX left-to-right, Hebrew right-to-left, never in one string; `texAfter` for a formula after words).
+   - `design:design-system` – keep new materials, colors and labels consistent with the `--d-*` tokens and shared
+     primitives.
+   - `design:design-critique` – review the screenshots for hierarchy, clutter and legibility before reporting.
+   - `dataviz` – any graph in the side panel (`panel.graph`): printed ticks only, a time cursor, both themes.
+   - `run` – start the dev server (port 3123) and take Playwright screenshots of **every part** in desktop light,
+     dark mode and phone 375 px. Look at them; a passing test is not a visual check.
+   - `simplify` – after edits to shared files (`types.ts`, `math.ts`, `_kit.ts`, `primitives.ts`, `Viewport3D.tsx`,
+     `Player3D.tsx`), to keep the shared components clean.
+5. **Gate before commit:** `npm test` and `npm run build` pass (prebuild runs content and animation checks).
+6. **Report:** update `CLAUDE.md` (new rules, enlargements, batch bullet), `docs/ai-handoff.md` (English), a new
+   `docs/status-reports/YYYY-MM-DD-NN.md` (simple Hebrew, no code). Commit with the session trailers and push only to
+   the active 3D branch (`claude/3d-animations-pilot` today). Never merge to `main` without the owner.
