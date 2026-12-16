@@ -4,7 +4,7 @@ import katex from "katex";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { extentOf, startPlayback, stepPlayback, windowHolds, type Playback } from "@/lib/animations3d/math";
 import { fitPoints, isVector, partCamera, partHolds, partPace, partViews, partWindow } from "@/lib/animations3d/scenes/_kit";
-import type { Graph3, Item, Row3, Scene3D } from "@/lib/animations3d/types";
+import type { Graph3, Item, Legend3, Row3, Scene3D } from "@/lib/animations3d/types";
 import { TONE_VARS } from "./primitives";
 import { Viewport3D, type ViewMode } from "./Viewport3D";
 
@@ -66,6 +66,20 @@ function PanelRow({ row }: { row: Row3 }) {
       {row.heb && <span>{row.heb}</span>}
       {row.tex && <span dir="ltr" className="ltr" dangerouslySetInnerHTML={{ __html: katex.renderToString(row.tex, { throwOnError: false }) }} />}
       {row.then && <span>{row.then}</span>}
+    </li>
+  );
+}
+
+/** A legend row: a short arrow in the vector's color, its name (math, left to right) and what it is (Hebrew). */
+function LegendRow({ row }: { row: Legend3 }) {
+  return (
+    <li className="flex flex-wrap items-center gap-x-1.5">
+      <svg width="26" height="10" viewBox="0 0 26 10" aria-hidden="true" className="shrink-0" style={{ color: `var(${TONE_VARS[row.tone][0]})` }}>
+        <line x1="1" y1="5" x2="19" y2="5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M17 1 L25 5 L17 9 Z" fill="currentColor" />
+      </svg>
+      <span dir="ltr" className="ltr" dangerouslySetInnerHTML={{ __html: katex.renderToString(row.tex, { throwOnError: false }) }} />
+      <span>{row.heb}</span>
     </li>
   );
 }
@@ -174,6 +188,12 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
               </section>
             )}
             {panel.graph && <GraphPanel g={panel.graph} t={t} />}
+            {panel.legend && panel.legend.length > 0 && (
+              <section>
+                <h3 className="mb-1 font-bold">החצים</h3>
+                <ul className="flex flex-col gap-1">{panel.legend.map((r, i) => <LegendRow key={i} row={r} />)}</ul>
+              </section>
+            )}
             <section className="a3-panel-ask rounded-lg p-2">
               <h3 className="mb-1 font-bold">מה מחפשים</h3>
               <ul className="flex flex-col gap-1">{panel.asked.map((r, i) => <PanelRow key={i} row={r} />)}</ul>

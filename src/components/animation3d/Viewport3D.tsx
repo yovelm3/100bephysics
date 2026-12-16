@@ -4,7 +4,6 @@ import katex from "katex";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { edgeReach, extentOf, followFit, followPoints, layoutLabels, preferredCenter, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
@@ -104,11 +103,14 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = unit * 0.05;
     Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: span * 0.05, far: span * 4 });
-    world.add(hemi, sun, sun.target);
-    // a soft studio reflection for metal parts only (steel balls, the space station); colored surfaces keep their plain light
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const studio = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    pmrem.dispose();
+    // studio lights for metal (springs, rails, steel balls, the station): a soft key from the front and a cool rim from
+    // behind give highlights where an environment map would. No PMREM environment map: its blur shaders fail to validate
+    // with the logarithmic depth buffer on Windows (ANGLE), see `metallic` in primitives.ts
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 0.35), rim = new THREE.DirectionalLight(0xdbe8ff, 0.4);
+    keyLight.position.copy(center).add(new THREE.Vector3(-span * 0.6, span * 0.5, span * 1.4));
+    rim.position.copy(center).add(new THREE.Vector3(span * 0.3, span * 0.7, -span * 1.2));
+    keyLight.target.position.copy(center); rim.target.position.copy(center);
+    world.add(hemi, sun, sun.target, keyLight, keyLight.target, rim, rim.target);
     // the surroundings: sky and grass, a lab room with parquet, or space with stars (else the page's plain color)
     const env = scene.world;
     let bg: THREE.Texture | null = null;
@@ -123,7 +125,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       if (env === "workshop") { hemi.intensity = 1.05; sun.intensity = 1.9; }
     }
     const surface = env ? FLOOR[env] : null;
-    const graph = new SceneGraph(palette, unit, studio, surface ? { surface, k: scene.k } : null);
+    const graph = new SceneGraph(palette, unit, surface ? { surface, k: scene.k } : null);
     world.add(graph.root);
     const setting = scene.setting(scene.base.formula());
 
@@ -414,7 +416,6 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       ro.disconnect(); io.disconnect(); mo.disconnect();
       controls.dispose();
       graph.dispose();
-      studio.dispose();
       bg?.dispose();
       if (stars) { stars.geometry.dispose(); (stars.material as THREE.Material).dispose(); }
       renderer.dispose();

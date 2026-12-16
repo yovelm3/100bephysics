@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run --passWithNoTests",
+    "e2e:3d": "node e2e/3d-console.cjs",
     "content:check": "tsx scripts/content.ts check",
     "content:sql": "tsx scripts/content.ts sql",
     "export:bmaster": "tsx scripts/content.ts check && tsx scripts/export-bmaster.ts",

@@ -499,3 +499,26 @@ Branch `claude/3d-animations-pilot`; it follows `.claude/skills/physics-3d-scene
 3D suite: 53/53.
 
 **Docs:** `SKILL.md` gained a "Reusable part patterns" section. `references/code-map.md` has no open gaps. `CLAUDE.md` records the owner decisions. `docs/3d-status.md` has the Phase-2 backlog (the standalone B-Master player, and the shape-matching graph builder).
+
+## Step 14: three fixes from the owner's batch 1 review, locked as permanent rules (2026-12-16)
+
+The owner reviewed batch 1 locally on Windows and approved moving to batch 2 after three fixes. Each fix is now a strict rule in `.claude/skills/physics-3d-scenes/SKILL.md` and `CLAUDE.md`, and the skill now states that **owner feedback defines the global visual and teaching standard for ALL remaining questions, not one-off tweaks**.
+
+1. **Zero WebGL console errors.**
+   - Cause: with `logarithmicDepthBuffer: true`, the PMREM environment map (`PMREMGenerator.fromScene(new RoomEnvironment(), 0.04)` in `Viewport3D.tsx`) failed shader validation on Windows/ANGLE: `Shader Error 0 - VALIDATE_STATUS false` (SphericalGaussianBlur) and `Shader Error 1282` (PMREMGGXConvolution).
+   - Fix: the environment map is gone (no `PMREMGenerator`, `RoomEnvironment` or `envMap` anywhere). Metal is lit by direct studio lights (a warm key from the front and a cool rim from behind) and built with `metallic(color, rough, metal)` in `primitives.ts` (metalness scaled by `SHINE` = 0.45, so it does not go black without a reflection map). The log depth buffer stays, so the road does not flicker.
+   - New browser check `e2e/3d-console.cjs` (`npm run e2e:3d -- <ids>`, server on port 3123): opens `/demo/3d/<id>`, clicks every part and plays it, and fails on any console error, page error or three.js/WebGL warning (Chromium's "GL Driver Message … Performance" notes are ignored). Result: 0 problems in all 15 scenes (all parts).
+   - Honest limit: the original errors come from ANGLE on Direct3D (Windows). The container renders with SwiftShader, which may not have shown them even before the fix. The fix removes the whole code path, so it cannot recur; the owner should confirm on Windows.
+2. **2015-q1: text never moves while a part plays.**
+   - Before: the labels `\vec v_A`, `\vec v_B` rode on the moving trucks (the only moving text in the scene, confirmed in the browser by tracking every label's transform).
+   - Now: the two velocity arrows are fixed-length (a proportional arrow would give away ה's answer) and stand still on each truck's GPS board row; the panel has a new "החצים" legend (`panel.legend`, `Legend3` in `types.ts`, `LegendRow` in `Player3D.tsx`) naming them. Truck names are painted only (`onBody: "only"`).
+   - Rule and test: `STILL_TEXT` in `scenes.test.ts` lists scenes whose every label anchor (`labelSpecs`) must stay constant over each part (61 samples). 2015-q1 and 2002-q1 are in it; every new batch adds its ids.
+   - Known gap (in `references/code-map.md`): the pilot and the rest of batch 1 still have riding labels; they are owner-approved and change only on his word.
+3. **2002-q1: the velocity vector grows, no upward arrow.**
+   - Each vehicle's velocity is one `exact` arrow that starts just above the vehicle (`Y_VC`, `Y_VM` from `vehicleBox`), points along the motion and grows in exact proportion (`Scene3D.growing = ["vm", "vc"]`), unlabeled, named in the legend, blue in every part (the steady `= ?` badge marks what is asked).
+   - Part א: the police velocity grows from 0; a fixed reading at the top of the picture shows `t = n s: v_M = 4n m/s` at each whole second (the owner's earlier per-second override, now without a number riding on the arrow). The violet acceleration arrow stays constant. Badges sit at fixed places.
+   - Tests updated: the speed map now checks `vc` and `vm` against the model; a new test checks the vectors' origin, direction, exact magnitude, monotonic growth and the fixed part-א reading.
+
+**Verification:** `npm test` 1256/1256; `npm run build` passes; `npm run e2e:3d` with all 15 scene ids: 0 console/WebGL problems; screenshots of 2015 and 2002 (desktop, dark, phone) and of 2009/2005 (metal without the env map) reviewed.
+
+**Next:** batch 2, the next 10 kinematics questions, following every rule in the skill (including `STILL_TEXT`, `growing`, the legend, and `npm run e2e:3d` before every push).

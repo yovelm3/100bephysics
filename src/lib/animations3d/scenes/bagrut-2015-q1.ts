@@ -1,5 +1,5 @@
 import { spec as base } from "../../animations/q/bagrut-2015-q1";
-import type { Item, Panel3, Row3, Scene3D } from "../types";
+import type { Item, Legend3, Panel3, Row3, Scene3D } from "../types";
 import { asked, compact, heb, measure, road, roadIds, tex } from "./_kit";
 
 /**
@@ -18,7 +18,11 @@ import { asked, compact, heb, measure, road, roadIds, tex } from "./_kit";
  * the two lanes overlap on the screen, so a name beside a truck would sit on the other; the board's row names, in each
  * truck's color, are the legend.
  * Arrows: both speeds are asked (א: B's average, ה: the instantaneous speeds), so the velocity arrows have a fixed
- * length and the exact direction (none once a truck has stopped).
+ * length and the exact direction (none once a truck has stopped). A proportional arrow would show when the two speeds
+ * are equal, which is ה's answer.
+ * Text never moves while a part plays (owner, 2026-12-16): an arrow riding on a truck would drag its name along the
+ * road, so each truck's velocity arrow stands in a fixed place on that truck's row of the board (`V_X`), named once
+ * there, and disappears when the truck stops. Every other label (the rows' names, M P N, the badges) is fixed too.
  */
 const k = 0.1;
 export const TRUCK_LEN = 14;
@@ -30,6 +34,8 @@ const D = 0.5;
 export const PIN_ROAD = 7, PIN_GPS = 6, Z_PIN = 10;
 /** Part ג: the lane of the road's displacement bracket, and the board's lane over A's pins. */
 const Y_DX = 1.2, Z_DX = 13, TOP = ROW_A + PIN_GPS + 2;
+/** The fixed place of each truck's velocity arrow on its row (km): just after M, half a pin over the row. */
+export const V_X = 4, V_UP = 3, V_LEN = 1.3;
 const P = (x: number, y: number, z = 0): [number, number, number] => [x * k, y * k, z * k];
 const SETTING: Item[] = [
   { kind: "ground", id: "ground", y: 0, center: [90 * k, 0], size: [320 * k, 120 * k], rough: true },
@@ -50,7 +56,13 @@ const given: Row3[] = [
   { tex: "P", then: "באמצע הקטע." },
   { heb: "מכשיר GPS רושם את המקום של כל משאית בהפרשי זמן שווים." },
 ];
-const panel = (a: Row3[], extra: Row3[] = []): Panel3 => ({ given: [...given, ...extra], asked: a });
+/** Which parts ask about each truck's speed (orange there). */
+const vTone = (part: number, truck: "A" | "B") => (truck === "A" ? part >= 1 : part === 0 || part === 1 || part === 4) ? "ask" as const : "vel" as const;
+const legend = (part: number): Legend3[] => [
+  { tone: vTone(part, "A"), tex: "\\vec v_A", heb: "הכיוון של המהירות של A (על השורה שלה)" },
+  { tone: vTone(part, "B"), tex: "\\vec v_B", heb: "הכיוון של המהירות של B (על השורה שלה)" },
+];
+const panel = (part: number, a: Row3[], extra: Row3[] = []): Panel3 => ({ given: [...given, ...extra], asked: a, legend: legend(part) });
 
 export const scene: Scene3D = {
   id: base.id,
@@ -69,13 +81,14 @@ export const scene: Scene3D = {
   allowNumbers: [],
   setting: () => SETTING,
   frame: (m, t, part) => {
-    const s = m.state(t), A = s.A, B = s.B, top = 0.34 * TRUCK_LEN;
+    const s = m.state(t), A = s.A, B = s.B;
     const items = compact([
       { kind: "vehicle", id: "truckA", at: P(A.x, 0, Z_A), len: TRUCK_LEN * k, look: "truck", tone: "b2", facing: 1, label: { tex: "A", tone: "text", onBody: "only" } },
       { kind: "vehicle", id: "truckB", at: P(B.x, 0, Z_B), len: TRUCK_LEN * k, look: "truck", tone: "body", facing: 1, label: { tex: "B", tone: "text", onBody: "only" } },
-      // asked speeds: exact direction, fixed length; orange in the parts that ask them
-      A.vx > 1e-6 && asked("vA", P(A.x - 6, top + 2, Z_A), [1, 0, 0], 1.3, "\\vec v_A", part >= 1 ? "ask" : "vel"),
-      B.vx > 1e-6 && asked("vB", P(B.x - 6, top + 8, Z_B), [1, 0, 0], 1.3, "\\vec v_B", part === 0 || part === 1 || part === 4 ? "ask" : "vel"),
+      // asked speeds: exact direction, fixed length; orange in the parts that ask them. In a fixed place on each
+      // truck's row (never riding along the road), while that truck is moving
+      A.vx > 1e-6 && asked("vA", P(V_X, ROW_A + V_UP, 0), [1, 0, 0], V_LEN, "\\vec v_A", vTone(part, "A")),
+      B.vx > 1e-6 && asked("vB", P(V_X, ROW_B + V_UP, 0), [1, 0, 0], V_LEN, "\\vec v_B", vTone(part, "B")),
     ]);
     // the given length MN, on the board under the rows (under the ground it would be hidden); not in ג and ד, which are
     // about the halves MP and PN (part isolation; on a phone it would crowd their marks)
@@ -112,23 +125,23 @@ export const scene: Scene3D = {
   parts: [
     {
       caption: "משאית B יוצאת מ-M ומגיעה ל-N אחרי שלוש שעות. הנקודות שלה נרשמות במרחקים שווים זו מזו. כמה קילומטרים היא עוברת בשעה, בממוצע?",
-      panel: panel([{ heb: "המהירות הממוצעת של B בקטע", tex: "MN", then: ", בקמ\"ש ובמטר לשנייה:" }, { tex: "\\bar v_B = ?" }], [{ heb: "זמן הנסיעה של B מ-M ל-N:", tex: "3\\,\\text{h}" }]),
+      panel: panel(0, [{ heb: "המהירות הממוצעת של B בקטע", tex: "MN", then: ", בקמ\"ש ובמטר לשנייה:" }, { tex: "\\bar v_B = ?" }], [{ heb: "זמן הנסיעה של B מ-M ל-N:", tex: "3\\,\\text{h}" }]),
     },
     {
       caption: "שתי המשאיות יוצאות יחד מ-M. ספרו את הנקודות של כל אחת עד שהיא מגיעה ל-N: כל נקודה היא עוד פרק זמן שווה. מי סיימה את הדרך בפחות זמן?",
-      panel: panel([{ heb: "המהירות הממוצעת של A בקטע", tex: "MN", then: "לעומת זו של B: גדולה, קטנה או שווה?" }]),
+      panel: panel(1, [{ heb: "המהירות הממוצעת של A בקטע", tex: "MN", then: "לעומת זו של B: גדולה, קטנה או שווה?" }]),
     },
     {
       caption: "רק החצי הראשון של הקטע, מ-M עד P. כמה פרקי זמן לקח למשאית A להגיע ל-P? מזה אפשר לדעת כמה זמן נסעה.",
-      panel: panel([{ heb: "המהירות הממוצעת של A בקטע", tex: "MP", then: "(בקמ\"ש):" }, { tex: "\\bar v_A = ?" }]),
+      panel: panel(2, [{ heb: "המהירות הממוצעת של A בקטע", tex: "MP", then: "(בקמ\"ש):" }, { tex: "\\bar v_A = ?" }]),
     },
     {
       caption: "עכשיו החצי השני, מ-P עד N. אותו מרחק כמו בחצי הראשון, אבל ספרו שוב כמה פרקי זמן זה לקח למשאית A.",
-      panel: panel([{ heb: "המהירות הממוצעת של A בקטע", tex: "PN", then: "(בקמ\"ש):" }, { tex: "\\bar v_A = ?" }]),
+      panel: panel(3, [{ heb: "המהירות הממוצעת של A בקטע", tex: "PN", then: "(בקמ\"ש):" }, { tex: "\\bar v_A = ?" }]),
     },
     {
       caption: "B נוסעת כל הזמן באותה מהירות, ו-A פעם מהירה ממנה ופעם איטית ממנה. אם A עוברת ממהירה לאיטית, האם חייב להיות רגע שבו שתיהן נוסעות באותה מהירות?",
-      panel: panel([{ heb: "האם יש רגע שבו", tex: "v_A = v_B\\;?" }]),
+      panel: panel(4, [{ heb: "האם יש רגע שבו", tex: "v_A = v_B\\;?" }]),
     },
   ],
 };

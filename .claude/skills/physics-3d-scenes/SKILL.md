@@ -14,6 +14,11 @@ decision log and wins over this file. If you find a conflict, follow `CLAUDE.md`
 in the same commit. Owner-approved questions (the pilot: 1999 q2, 2009 q1, 2015 q5, 2005 q5, 2007 q4) are frozen:
 change them only on the owner's request.
 
+**Owner feedback is the global standard (owner, 2026-12-16).** Every visual or teaching fix the owner asks for on one
+question is a rule for ALL remaining questions (of the 198), not a one-off tweak. When you apply such a fix, write it
+here as a rule in the same commit, add a test that enforces it for every new batch, and check the next batch against
+it before showing it.
+
 **Who you are talking to.** The owner is a physics teacher, not a developer. In chat with him: simple Hebrew, no code,
 no HTML tags. Reports for other AIs (`docs/ai-handoff.md`) are in English.
 
@@ -50,6 +55,13 @@ and the owner treats that as a bug, not a style choice.
      with a steady orange `= ?` badge (`ask(...)`). Fixed length is the whole point: a proportional arrow would reveal
      the number.
    - Equilibrium or force-comparison parts may set a per-part `scale` (forces big, velocity small), still exact.
+   - **Velocity vectors on moving bodies (strict, owner 2026-12-16, 2002 q1).** A body's velocity is shown by ONE
+     vector that starts at the body (just above it for a vehicle), points along the motion and grows or shrinks in
+     exact proportion as the body accelerates (`exact`, tone `vel`, listed in `Scene3D.growing`). Never a separate
+     arrow that grows upward, sideways or anywhere else to stand for the speed. It stays blue in every part, also where
+     the speed is asked: the steady orange `= ?` badge marks what is asked. Fixed length (`asked`) only where the
+     length would give the asked number away (2015 q1 ה: the speed ratio), and then the fixed arrow sits in a still
+     place, not on the moving body (see Pillar 3.3).
 5. **The animation explains and never solves.** No computed value on screen, ever, not even after the student
    answers. A number in a label or in the side panel must appear in the question text (or the scene's documented
    `allowNumbers`); a test enforces this. An answer of one part may be marked only in later parts.
@@ -87,11 +99,30 @@ trusting what they see.
    to the scene size, not a fixed millimetre) plus real gaps for decals (no `polygonOffset` under the log depth buffer), and a sensible camera
    near/far ratio; enable `logarithmicDepthBuffer` on the renderer if layering alone is not enough. Anything that must
    be seen (axes, measure lines) sits above the ground, never under it.
+   **No environment maps (strict, owner 2026-12-16).** Never use `PMREMGenerator`, `RoomEnvironment`, `scene.environment`
+   or `envMap`. With `logarithmicDepthBuffer` their blur shaders (SphericalGaussianBlur, PMREMGGXConvolution) fail to
+   validate on Windows (ANGLE): `Shader Error 0 - VALIDATE_STATUS false` and `Shader Error 1282` in the console. Metal
+   is lit by direct studio lights instead (a warm key from the front and a cool rim from behind in `Viewport3D.tsx`)
+   and built with `metallic(color, rough, metal)` in `primitives.ts` (metalness scaled by `SHINE`). The log depth
+   buffer stays: the road must never flicker again. A page with any console error is not done (`npm run e2e:3d`).
 2. **Mature environments.** No flat neon or "green-screen" greens. Use muted, refined palettes with soft horizon
    blending (fog or a gradient to the sky). Floors, walls and sky never share a color or material with bodies,
    pulleys, tracks or springs. Worlds: `outdoor`, `workshop`, `lab`, `space`, `planet`. Track points (`M`, `N`, `P` …)
    get clear, high-contrast 3D pins or markers, not floating text alone.
-3. **Labels do not jump.** No frame-by-frame repulsion while playing. Use fixed lanes:
+3. **Text never moves while a part plays (strict, non-negotiable, owner 2026-12-16, 2015 q1).** No label, badge,
+   reading or name may drift, jump or shift while the bodies move. Only the 3D bodies, their arrows and painted
+   plates move. Concretely:
+   - no label on an arrow that rides on a moving body: the vector is unlabeled and named in the side panel's legend
+     (`panel.legend`, "החצים": a colored arrow, its symbol and a Hebrew line saying where it is);
+   - vehicle names painted on the body only (`onBody: "only"`), never an HTML name that follows the vehicle;
+   - `= ?` badges, readings (like 2002 א's `t = 2 s: v_M = 8 m/s`) and equalities at fixed places in the picture;
+   - a fixed-length (asked) arrow that must stay readable sits in a still place (2015 q1: on each truck's board row);
+   - every new batch adds its scene ids to `STILL_TEXT` in `scenes.test.ts`, which proves every label anchor
+     (`labelSpecs`) stays put over the whole part. A meeting equality that shows only around the passing (`MEET_SHOW`)
+     appears and disappears in place; it never moves.
+   The approved scenes from before this rule (the pilot and the rest of batch 1) still have riding labels; change
+   them only on the owner's word.
+   **Labels do not jump either.** No frame-by-frame repulsion while playing. Use fixed lanes:
    - body names painted on the body (`onBody: true`: a light plate with a bold dark letter on the front face of crates
      and vehicles; small bodies like a ball keep one fixed side label);
    - track-point labels anchored consistently below or beside the path;
@@ -143,9 +174,10 @@ Apply these in every batch, not only where they were first decided.
   never stays on the screen (2002 q1 ד, 2008 q1 ד).
 - **Graph sketch.** Every part that asks to sketch a graph ("שרטטו גרף") gets `note: SKETCH_NOTE` (mark every critical
   time and value on the axes). Tested: the note appears exactly on the sketch parts (2002 ה, 2016 א, 1988 א).
-- **Definition parts with per-second readings (owner override, 2002 q1 א only so far).** When a part asks what a
-  constant acceleration *means*, the velocity may be shown as a reading at every whole second: an `exact` arrow at the
-  speed of the last whole second plus its number (`v_M = 12 m/s`), stepping 0, 4, 8 …, over the first few seconds only (`to`, so the fixed picture is close), with holds at the first
+- **Definition parts with per-second readings (owner, 2002 q1 א only so far).** When a part asks what a constant
+  acceleration *means*, the body's own velocity vector grows in exact proportion (Pillar 1.4), with no number on it,
+  and a fixed reading at the top of the picture shows the speed at the last whole second (`t = 2 s: v_M = 8 m/s`),
+  stepping 0, 4, 8 … over the first few seconds only (`to`, so the fixed picture is close), with holds at the first
   seconds and the numbers listed in `allowNumbers` with a comment. Use it elsewhere only with the owner's word, and
   never when the stepped numbers are another part's answer.
 - **Displacement and elapsed time (average-speed parts).** Mark what to look at, not the formula: a `dim` along the
@@ -185,7 +217,8 @@ Run this workflow for every new scene and every fix. Stop at the end and show th
      dark mode and phone 375 px. Look at them; a passing test is not a visual check.
    - `simplify` – after edits to shared files (`types.ts`, `math.ts`, `_kit.ts`, `primitives.ts`, `Viewport3D.tsx`,
      `Player3D.tsx`), to keep the shared components clean.
-5. **Gate before commit:** `npm test` and `npm run build` pass (prebuild runs content and animation checks).
+5. **Gate before commit:** `npm test` and `npm run build` pass (prebuild runs content and animation checks), and
+   `npm run e2e:3d -- <ids>` (server on port 3123) reports zero console, page and WebGL errors on every part.
 6. **Report:** update `CLAUDE.md` (new rules, enlargements, batch bullet), `docs/ai-handoff.md` (English), a new
    `docs/status-reports/YYYY-MM-DD-NN.md` (simple Hebrew, no code). Commit with the session trailers and push only to
    the active 3D branch (`claude/3d-animations-pilot` today). Never merge to `main` without the owner.

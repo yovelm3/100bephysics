@@ -124,6 +124,17 @@ class PolyCurve extends THREE.Curve<THREE.Vector3> {
   }
 }
 
+/**
+ * Metal without an environment map. A reflection map needs three.js's PMREM blur shaders, and with the logarithmic depth
+ * buffer (no flicker on long roads) those shaders fail to validate on Windows (ANGLE): two console errors on load. So
+ * metal is lit by the direct studio lights only (`Viewport3D`: sky light, sun, a front key and a rim light), and its
+ * metalness is scaled down (`SHINE`) so a polished part reads as bright satin metal with highlights, not as a black mirror.
+ */
+const SHINE = 0.45;
+function metallic(color: number, rough: number, metal: number, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) {
+  return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal * SHINE, ...extra });
+}
+
 export class SceneGraph {
   readonly root = new THREE.Group();
   private nodes = new Map<string, Node>();
@@ -139,7 +150,7 @@ export class SceneGraph {
   /** The names painted on boxes (one material per name), redrawn when the theme changes. */
   private stamps = new Map<string, THREE.MeshBasicMaterial>();
   /** `floor`: a real surface for the ground (grass or parquet), with `k` world units per meter to size its tiles. */
-  constructor(private palette: Palette, private unit: number, private envMap: THREE.Texture | null = null, private floor: { surface: Surface; k: number } | null = null) {}
+  constructor(private palette: Palette, private unit: number, private floor: { surface: Surface; k: number } | null = null) {}
 
   /** A ground plane whose texture repeats every tile of the surface (in meters). */
   private floorPlane(w: number, d: number) {
@@ -293,7 +304,7 @@ export class SceneGraph {
         return m;
       }
       case "spring": {
-        // spring steel: polished metal with the studio reflection; orange enamel when the part asks about the spring itself
+        // spring steel: polished metal under the studio lights; orange enamel when the part asks about the spring itself
         const m = new THREE.Mesh(new THREE.BufferGeometry(), it.tone === "ask" ? this.mat("ask", "glossy") : this.metal("chrome"));
         m.castShadow = true;
         return m;
@@ -685,7 +696,7 @@ export class SceneGraph {
     let m = this.extra.get(key);
     if (!m) {
       const p = { chrome: [0xe3e7ec, 0.16, 1], galv: [0xaab2bb, 0.42, 0.75], anodized: [0x2a3442, 0.32, 0.8], graphite: [0x2f3640, 0.55, 0.35] }[kind];
-      m = new THREE.MeshStandardMaterial({ color: p[0], roughness: p[1], metalness: p[2], envMap: this.envMap, envMapIntensity: kind === "graphite" ? 0.6 : 1, side: kind === "graphite" ? THREE.DoubleSide : THREE.FrontSide });
+      m = metallic(p[0], p[1], p[2], { side: kind === "graphite" ? THREE.DoubleSide : THREE.FrontSide });
       this.extra.set(key, m);
     }
     return m;
@@ -694,7 +705,7 @@ export class SceneGraph {
   /** A fixed material that does not follow the theme (a vehicle's tyres and glass, a pin's stem and rim), made once per key. */
   private fixedMat(key: string, color: number, rough: number, metal = 0, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) {
     let m = this.extra.get(`fixed:${key}`);
-    if (!m) { m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, envMap: metal > 0.3 ? this.envMap : null, ...extra }); this.extra.set(`fixed:${key}`, m); }
+    if (!m) { m = metallic(color, rough, metal, extra); this.extra.set(`fixed:${key}`, m); }
     return m;
   }
 
@@ -718,7 +729,7 @@ export class SceneGraph {
   private ghost(opacity: number) {
     const key = `ghost:${opacity}`;
     let m = this.extra.get(key);
-    if (!m) { m = new THREE.MeshStandardMaterial({ color: 0xd4dbe2, roughness: 0.3, metalness: 0.6, envMap: this.envMap, transparent: true, opacity, depthWrite: false }); this.extra.set(key, m); }
+    if (!m) { m = metallic(0xd4dbe2, 0.3, 0.6, { transparent: true, opacity, depthWrite: false }); this.extra.set(key, m); }
     return m;
   }
 
@@ -813,17 +824,16 @@ export class SceneGraph {
   private steel(tone: Tone3) {
     const copper = tone === "b2", key = copper ? "copper" : "steel";
     let m = this.extra.get(key);
-    if (!m) { m = new THREE.MeshStandardMaterial({ color: copper ? 0xd08a58 : 0xd4dbe2, roughness: 0.22, metalness: 0.9, envMap: this.envMap }); this.extra.set(key, m); }
+    if (!m) { m = metallic(copper ? 0xd08a58 : 0xd4dbe2, 0.22, 0.9); this.extra.set(key, m); }
     return m;
   }
 
   /** A space station, about 2 units wide: pressurised modules along x, a truss along z, four solar wings and radiators. */
   private station() {
     const g = new THREE.Group();
-    const env = this.envMap;
-    const hull = new THREE.MeshStandardMaterial({ color: 0xe6e8ea, roughness: 0.45, metalness: 0.35, envMap: env });
-    const metal = new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: 0.4, metalness: 0.7, envMap: env });
-    const gold = new THREE.MeshStandardMaterial({ color: 0xc8a04a, roughness: 0.35, metalness: 0.8, envMap: env });
+    const hull = metallic(0xe6e8ea, 0.45, 0.35);
+    const metal = metallic(0x9aa3ad, 0.4, 0.7);
+    const gold = metallic(0xc8a04a, 0.35, 0.8);
     const c = document.createElement("canvas");
     c.width = 64; c.height = 256;
     const x = c.getContext("2d")!;
@@ -832,7 +842,7 @@ export class SceneGraph {
     for (let i = 0; i <= 64; i += 8) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke(); }
     for (let j = 0; j <= 256; j += 8) { x.beginPath(); x.moveTo(0, j); x.lineTo(64, j); x.stroke(); }
     const cells = new THREE.CanvasTexture(c); cells.colorSpace = THREE.SRGBColorSpace;
-    const panel = new THREE.MeshStandardMaterial({ map: cells, roughness: 0.3, metalness: 0.6, envMap: env, side: THREE.DoubleSide });
+    const panel = metallic(0xffffff, 0.3, 0.6, { map: cells, side: THREE.DoubleSide });
     const radiator = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.7, side: THREE.DoubleSide });
     const add = (geo: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], rot?: [number, number, number]) => {
       const o = new THREE.Mesh(geo, m); o.position.set(...p); if (rot) o.rotation.set(...rot); o.castShadow = true; g.add(o); return o;

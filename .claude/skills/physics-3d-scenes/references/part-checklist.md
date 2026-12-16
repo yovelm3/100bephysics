@@ -10,6 +10,8 @@ or a question for the owner.
 - [ ] A given height or distance looks right in the picture (measure line, feet or body at the right place).
 - [ ] No computed value on screen. Every number in labels, panel and graph appears in the question text (test).
 - [ ] Known arrows are `exact` (proportional); asked arrows are `asked` (fixed, dashed) with a steady `= ?`.
+- [ ] Each moving body's velocity is one vector from the body along the motion, growing in proportion (`growing`),
+      blue in every part; no separate arrow standing for the speed (owner, 2026-12-16).
 
 ## Teaching
 - [ ] This part's highlight differs from the other parts: its segment, interval, force or mechanism.
@@ -29,6 +31,9 @@ or a question for the owner.
 - [ ] Muted environment, no neon green; floor and bodies never share a color or material.
 - [ ] Body names painted on solid bodies; track points have clear pins; labels in fixed lanes and do not jump while
       playing.
+- [ ] Text never moves while the part plays: no label riding on a moving body or arrow (vectors named in
+      `panel.legend`), vehicle names `onBody: "only"`, badges at fixed places; scene id added to `STILL_TEXT` (test).
+- [ ] No environment map or PMREM anywhere; metal through `metallic` under the studio lights.
 - [ ] Labels stay legible when zooming in (never shrink), within the min/max cap.
 - [ ] Colors only from `var(--d-...)`.
 
@@ -41,5 +46,6 @@ or a question for the owner.
 
 ## Gate
 - [ ] `npm test` and `npm run build` pass.
+- [ ] `npm run e2e:3d -- <ids>` reports zero console, page and WebGL errors on every part.
 - [ ] `simplify` run after touching shared files.
 - [ ] `CLAUDE.md`, `docs/ai-handoff.md` and a Hebrew status report updated; pushed only to the 3D branch.

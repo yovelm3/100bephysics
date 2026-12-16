@@ -135,7 +135,14 @@ export type View3 = { target: V3; dir: V3; span: [number, number] };
 /** A row of the side panel: Hebrew words, then math (KaTeX, left to right), then more words; never mixed in one string. */
 export type Row3 = { heb?: string; tex?: string; then?: string };
 /** The side panel of a part: the question's data, and what this part asks. The 3D picture keeps only bodies and arrows. */
-export type Panel3 = { given: Row3[]; asked: Row3[]; graph?: Graph3 };
+export type Panel3 = { given: Row3[]; asked: Row3[]; graph?: Graph3; legend?: Legend3[] };
+
+/**
+ * One row of the arrows' legend in the side panel: a short arrow in the tone's color, its name and what it is. Text
+ * never moves while a part plays (owner, 2026-12-16), so a vector that rides on a moving body carries no label of its
+ * own: it is named here, once.
+ */
+export type Legend3 = { tone: Tone3; tex: string; heb: string };
 
 /**
  * A graph that the question itself gives (velocity, acceleration…), drawn in the side panel as data, with a thin line
@@ -227,4 +234,11 @@ export type Scene3D = {
   axis?: { dir: V3 };
   /** Numbers that labels may show beyond the question's own data (e.g. the origin of an axis, "y* = 0"). */
   allowNumbers?: string[];
+  /**
+   * Velocity vectors drawn in exact proportion in every part, even the part that asks about the speed (owner,
+   * 2026-12-16: a body's velocity vector starts at the body, points along the motion and grows or shrinks with its
+   * acceleration). Only where the length cannot give the asked value: no number or scale on the screen, and not a
+   * comparison the lengths would settle (2015's trucks stay fixed: ה asks whether the speeds are ever equal).
+   */
+  growing?: string[];
 };

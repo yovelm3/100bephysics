@@ -599,6 +599,8 @@ describe("3D owner's fixes (2026-12-14)", () => {
 });
 
 /** Batch 1 (2026-12-14): the first ten kinematics questions, in the order of the topics. */
+/** Scenes held to "text never moves while a part plays" (owner, 2026-12-16); every new batch adds its scenes here. */
+const STILL_TEXT = ["bagrut-2015-q1", "bagrut-2002-q1"];
 const BATCH1 = ["bagrut-2015-q1", "bagrut-2002-q1", "bagrut-2008-q1", "bagrut-2011-q1", "bagrut-2016-q1",
   "bagrut-1980w-q2", "bagrut-1984c-q2", "bagrut-1981-q1", "bagrut-1984-q1", "bagrut-1988-q1"];
 type At = { at: V3 };
@@ -694,7 +696,7 @@ describe("3D batch 1: the first ten kinematics questions (2026-12-14)", () => {
 
   it("a known speed is drawn in proportion to the model's; an asked one has a fixed length", async () => {
     const speed: Record<string, Record<string, (m: Model, t: number) => number>> = {
-      "bagrut-2002-q1": { vc: (m, t) => m.state(t).c.vx },
+      "bagrut-2002-q1": { vc: (m, t) => m.state(t).c.vx, vm: (m, t) => m.state(t).m.vx },
       "bagrut-2008-q1": { vc: (m, t) => m.state(t).c.vx, vm: (m, t) => m.state(t).m.vx },
       "bagrut-1980w-q2": { v: (m, t) => m.state(t).b.vx },
       "bagrut-1984c-q2": { v: (m, t) => m.state(t).b.vx, a: (m, t) => m.state(t).b.a },
@@ -716,9 +718,10 @@ describe("3D batch 1: the first ten kinematics questions (2026-12-14)", () => {
         }
       }
     }
-    // the asked ones: 2015 both trucks, 2002 the motorcycle, 2016 the cat and the toy, 1981 the rocket, 2011 v and a
+    // the asked ones: 2015 both trucks, 2016 the cat and the toy, 1981 the rocket, 2011 v and a (2002's motorcycle grows
+    // with its acceleration since the owner's 2026-12-16 rule, see the test above)
     const fixedIds: Record<string, string[]> = {
-      "bagrut-2015-q1": ["vA", "vB"], "bagrut-2002-q1": ["vm"], "bagrut-2016-q1": ["vCat", "vToy"], "bagrut-1981-q1": ["v"], "bagrut-2011-q1": ["v"],
+      "bagrut-2015-q1": ["vA", "vB"], "bagrut-2016-q1": ["vCat", "vToy"], "bagrut-1981-q1": ["v"], "bagrut-2011-q1": ["v"],
     };
     for (const [id, ids] of Object.entries(fixedIds)) {
       const sc = await load(id), m = sc.base.formula();
@@ -797,7 +800,7 @@ describe("3D engine upgrade and batch 1 polish (owner, 2026-12-15)", () => {
     expect(layoutLabels([lone]).a).toEqual(preferredCenter(lone));
   });
 
-  it("vehicle names are painted on the vehicles (2015, 2002, 2008), with a plate size for the phone fallback (none in 2015)", async () => {
+  it("vehicle names are painted on the vehicles (2015, 2002, 2008), with a plate size for the phone fallback (none in 2015 and 2002)", async () => {
     const want: Record<string, string[]> = { "bagrut-2015-q1": ["truckA", "truckB"], "bagrut-2002-q1": ["car", "moto"], "bagrut-2008-q1": ["car", "moto"] };
     for (const [id, ids] of Object.entries(want)) {
       const sc = await load(id), m = sc.base.formula();
@@ -806,7 +809,8 @@ describe("3D engine upgrade and batch 1 polish (owner, 2026-12-15)", () => {
         for (const v of ids) {
           const on = (byId(items, v) as { label?: { onBody?: boolean | "only" } }).label?.onBody;
           // 2015: painted only (the lanes overlap on the screen; the board's colored row names are the legend)
-          if (id === "bagrut-2015-q1") { expect(on, `${id} ${v}`).toBe("only"); expect(specs.find((s) => s.id === v), `${id} ${v}`).toBeUndefined(); continue; }
+          // 2002: painted only too (owner, 2026-12-16): a name label beside a moving vehicle would ride along the road
+          if (id === "bagrut-2015-q1" || id === "bagrut-2002-q1") { expect(on, `${id} ${v}`).toBe("only"); expect(specs.find((s) => s.id === v), `${id} ${v}`).toBeUndefined(); continue; }
           expect(on, `${id} ${v}`).toBe(true);
           expect(specs.find((s) => s.id === v)?.plate, `${id} ${v}`).toBeGreaterThan(0);
         }
@@ -840,19 +844,51 @@ describe("3D engine upgrade and batch 1 polish (owner, 2026-12-15)", () => {
     expect((byId(sc.frame(m, m.events.dot2, 3), "dotA2") as { tone: string }).tone).toBe("b2");
   });
 
-  it("2002 א (owner override): the motorcycle's speed is read every whole second, its arrow and its number step up by 4 m/s", async () => {
+  it("2002 (owner, 2026-12-16): each velocity vector starts at its vehicle, points along the motion and grows with the acceleration; א reads the speed at each whole second in a fixed place", async () => {
+    const { Y_VC, Y_VM } = await import("./scenes/bagrut-2002-q1");
     const sc = await load("bagrut-2002-q1"), m = sc.base.formula();
+    expect(sc.growing).toEqual(expect.arrayContaining(["vm", "vc"]));
+    for (const p of allParts(sc)) {
+      const [a, b] = window(sc, m, p);
+      let last = -1;
+      for (const t of samples(a, b, 41)) {
+        const f = sc.frame(m, t, p), s = m.state(t), vm = byId(f, "vm") as Arrow | undefined, vc = byId(f, "vc") as Arrow;
+        // the car's: at the car, its exact speed (always 30 m/s); the motorcycle's: at the motorcycle, growing
+        close(vc.from[0], s.c.x * sc.k, 1e-9); close(vc.from[1], Y_VC * sc.k, 1e-9); close(vc.mag!, 30, 1e-9);
+        expect(vc.vec[1]).toBe(0); expect(vc.label).toBeUndefined();
+        if (s.m.vx <= 1e-6) { expect(vm).toBeUndefined(); continue; }
+        close(vm!.from[0], s.m.x * sc.k, 1e-9); close(vm!.from[1], Y_VM * sc.k, 1e-9);
+        expect(vm!.vec[1]).toBe(0); expect(vm!.vec[0]).toBeGreaterThan(0); expect(vm!.fixed).toBeUndefined(); expect(vm!.label).toBeUndefined();
+        close(vm!.mag!, s.m.vx, 1e-9); close(len(vm!.vec), s.m.vx * sc.scale.vel!, 1e-12);
+        expect(vm!.mag!).toBeGreaterThan(last); last = vm!.mag!;
+      }
+    }
+    // א: the reading steps by 4 m/s every whole second, in one fixed place; holds after 1, 2 and 3 s
     expect(partWindow(sc, m, 0)).toEqual([0, 5]);
-    for (const t of [0.5, 1, 1.7, 2, 3.2, 4.99, 5]) {
-      const n = Math.floor(t + 1e-9), f = sc.frame(m, t, 0), ar = byId(f, "vm1") as Arrow;
+    let at: number[] | null = null;
+    for (const t of [0, 0.5, 1, 1.7, 2, 3.2, 4.99, 5]) {
+      const n = Math.floor(t + 1e-9), r = byId(sc.frame(m, t, 0), "read") as Extract<Item, { kind: "label" }>;
       close(m.state(n).m.vx, 4 * n, 1e-9);
-      if (n === 0) { expect(ar.kind).toBe("label"); continue; }
-      expect(ar.kind).toBe("arrow"); expect(ar.fixed).toBeUndefined();
-      close(ar.mag!, 4 * n, 1e-12); close(len(ar.vec), 4 * n * sc.scale.vel!, 1e-12);
-      expect((ar.label as { tex: string }).tex).toBe(`v_M = ${4 * n}\\,\\text{m/s}`);
-      expect(byId(f, "vm")).toBeUndefined();
+      expect((r.label as { tex: string }).tex).toBe(`t = ${n}\\,\\text{s}:\\;\\; v_M = ${4 * n}${n ? "\\,\\text{m/s}" : ""}`);
+      if (at) expect(r.at).toEqual(at); at = r.at;
     }
     expect(partHolds(sc, m, 0).map((h) => h.at)).toEqual(expect.arrayContaining([1, 2, 3]));
+  });
+
+  it("text never moves while a part plays (owner, 2026-12-16): 2015 and 2002, and every scene from batch 2 on", async () => {
+    // every label (a badge, a name, an arrow's name, a measure's text, a pin's name) keeps one place for the whole part;
+    // its text may change (2002 א's reading), and it may appear or disappear
+    for (const id of STILL_TEXT) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const [a, b] = window(sc, m, p), first = new Map<string, number[]>();
+        for (const t of samples(a, b, 61)) for (const s of labelSpecs(sc.frame(m, t, p))) {
+          const f = first.get(s.id);
+          if (!f) first.set(s.id, s.anchor);
+          else expect(Math.hypot(...s.anchor.map((v, j) => v - f[j])), `${id} part ${p}: ${s.id} moves at t = ${t}`).toBeLessThan(1e-9);
+        }
+      }
+    }
   });
 
   it("meetings: the equality of the places at the catch (2002 ד) and at each passing (2008 ד, for a moment only), with the note", async () => {

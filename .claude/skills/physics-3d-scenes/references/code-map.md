@@ -6,21 +6,22 @@
 |---|---|
 | Verified 2D model of a question (`formula()`, `simulation()`, parts) | `src/lib/animations/q/<id>.ts`, kits in `src/lib/animations/kits.ts` |
 | Browser-free engine (tested) | `src/lib/animations/engine.ts` |
-| 3D item and scene types (`Item`, `Scene3D`, `Part3`, `Graph3`) | `src/lib/animations3d/types.ts` |
+| 3D item and scene types (`Item`, `Scene3D` with `growing`, `Part3`, `Graph3`, `Panel3` with `legend: Legend3[]`) | `src/lib/animations3d/types.ts` |
 | Geometry and layout helpers (`structurePoints`, `followFit`, `layoutLabels` with `pinned` boxes, `preferredCenter`, `vehicleBox`) | `src/lib/animations3d/math.ts` |
 | Scene kit: `exact`, `asked`, `ask`, `trail`, `measure`, `road` (+ `ROAD_LIFT`), `roadIds`, `meetNote`, `SKETCH_NOTE`, `halo`, `name`, `compact`, `partWindow`, `partHolds`, `partCamera`, `fitPoints`, `partScale`, `isVector` | `src/lib/animations3d/scenes/_kit.ts` |
 | One scene per question, registered in the index | `src/lib/animations3d/scenes/<id>.ts`, `scenes/index.ts` |
-| Meshes and materials (box looks, vehicle with its name plate `VEHICLE_PLATE`, pin, pulley, spring, track, tower, planet) | `src/components/animation3d/primitives.ts` |
+| Meshes and materials (`metallic` + `SHINE` for all metal, no env map; box looks, vehicle with its name plate `VEHICLE_PLATE`, pin, pulley, spring, track, tower, planet) | `src/components/animation3d/primitives.ts` |
 | Worlds and floors (`FLOOR`, `floorTexture`, `TILE_M`) | `src/components/animation3d/environment.ts` |
 | Person | `src/components/animation3d/actor.ts` |
-| Renderer, camera, labels, bottom strip | `src/components/animation3d/Viewport3D.tsx` |
-| Player UI: parts tabs, play, arrows button, side panel, graph | `src/components/animation3d/Player3D.tsx` |
+| Renderer (log depth buffer, studio key and rim lights, no PMREM), camera, labels, bottom strip | `src/components/animation3d/Viewport3D.tsx` |
+| Player UI: parts tabs, play, arrows button, side panel, graph, arrows legend (`LegendRow`) | `src/components/animation3d/Player3D.tsx` |
 | Theme tokens `--d-*` (light and dark) | `src/app/globals.css` (`.anim3d`) |
 | Review pages | `src/app/demo/3d/` (`/demo/3d`, `/demo/3d/<id>`) |
-| Tests | `src/lib/animations3d/scenes.test.ts` (one `describe` per batch plus the retroactive audit) |
+| Tests | `src/lib/animations3d/scenes.test.ts` (one `describe` per batch plus the retroactive audit; `STILL_TEXT` lists the scenes whose text must never move) |
+| Browser check: zero console, page and WebGL errors on every part | `e2e/3d-console.cjs` (`npm run e2e:3d -- <ids>`) |
 
 Part options (`Part3`): `still`, `continuous`, `holds`, `to`, `pace`, `scale`, `views`, `follow`, `caption`, `note`,
-`fine`, `panel` (`rows`, `graph`).
+`fine`, `panel` (`given`, `asked`, `graph`, `legend`).
 
 ## Known gaps between this standard and the code
 
@@ -37,5 +38,9 @@ None open (2026-12-15). Fixed in the engine upgrade of 2026-12-15:
 
 Note: 2011 q1's M, A, N, P are marks on the moving paper tape, so they keep a small text label that rides with the
 dot (a pin would read as a place on the plank).
+
+Open (2026-12-16): the pilot scenes and batch 1 apart from 2015 q1 and 2002 q1 still have labels that ride on moving
+bodies or arrows (allowed before the text-never-moves rule). They are owner-approved, so they change only on his word;
+when he asks, move their vector labels into `panel.legend`, paint the names, and add the ids to `STILL_TEXT`.
 
 When a new gap is found, add a line here; when it is fixed, delete it in the same commit.
