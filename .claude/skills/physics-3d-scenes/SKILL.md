@@ -189,6 +189,16 @@ Apply these in every batch, not only where they were first decided.
 - **Names on vehicles:** `label: { tex | heb, onBody: true }` paints the name on a plate on the vehicle's side
   (`VEHICLE_PLATE` per look); when the plate is under 15 px on the screen the HTML name shows instead. A rocket or a
   cart alone in its scene needs no name; an animal keeps a side label.
+- **Vehicles and roads (owner, 2026-12-17, from his inspiration photos; sample on 2002 q1, then 2008, 2015, 2016 and
+  every new batch).** Take the style, never copy a real model, logo or brand name. Cars: `sportscar` (low, wide wedge,
+  glass canopy, rear wing, black sills, big five-spoke alloy wheels). Police motorcycle: `policebike` (naked: exposed
+  engine and frame, round lamp, white tank and tail with blue and high-visibility checks, red and blue tail lights, a
+  rider in a dark uniform, a high-visibility vest and a white helmet). **Body paint is one strong color that is never
+  an arrow's color** (tone `paint`, racing yellow `--d-paint`; the owner chose strong colors over black, which vanished
+  on the asphalt and the trees). Roads: `forestRoad(...)` in `_kit.ts`: medium grey asphalt (`asphalt`), white marker
+  posts and a grass verge on the far side, pines behind them and a hazy ridge with snow far behind (`scenery` items,
+  instanced, listed in `unframed` via `sceneryIds`). **Nothing on the near side of the road**, so nothing stands
+  between the camera and the bodies (tested).
 - **Label stability:** never add per-frame label logic in a scene. The viewport lays labels out once per camera or size
   change and keeps each label's correction while playing, clamped inside the picture; labels scale with zoom within
   0.85 to 1.45. The corner positive-direction badge is an obstacle for the layout, and a label clamped onto the edge

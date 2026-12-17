@@ -532,3 +532,18 @@ The owner asked that every decision in the project run through the `chief-of-sta
 - Small technical details inside an already approved task are not new decisions; anything put to the owner or that changes a standing rule goes through the skill.
 
 No code changed. Next: batch 2 (the next 10 kinematics questions); its open choices will be the first ones run through the skill.
+
+## Step 16: vehicles and roads from the owner's inspiration photos, sample on 2002-q1 (2026-12-17)
+
+The owner uploaded 4 inspiration photos (a toy racing car, a black hypercar, a country road through a pine forest, a black naked motorcycle). Run through the chief-of-staff skill (board: product, technology, marketing, legal); the owner chose **strong, plain body colors** over black (black vanished on the asphalt and the trees). Decision log: `docs/decisions/approved/2026-12-17-visual-inspiration.md` (review 2026-12-24). Style only; no real model, logo or brand copied, and the photos are not stored in the repo.
+
+Built (sample on 2002-q1 only; 2008 keeps the approved look until the owner signs off):
+- `sportscar` (`primitives.ts`): extruded wedge side profile with wheel arches, glass canopy, black roof, sills, splitter, diffuser, rear wing, side intakes, slit headlights, red tail bar, five-spoke alloy wheels (torus tyres). Box `[len, 0.3len, 0.46len]`.
+- `policebike`: naked bike (trellis frame, chrome fork, swingarm, finned engine, short exhaust, round lamp, mirrors), white tank and tail with blue/high-vis checks (canvas texture), red and blue tail lights, rider with a high-vis vest and white helmet, hands on the bars, feet on the pegs. Box `[len, 0.86len, 0.34len]`.
+- New tone `paint` (`--d-paint`, racing yellow): a body paint that is never an arrow color (tested).
+- `forestRoad(...)` in `_kit.ts`: medium grey `asphalt` road, plus `scenery` items (new Item kind, built in `environment.ts`): instanced pines, instanced white marker posts, and two mountain ridges (vertex colors, snow on high peaks, hazed by the fog). All behind the far edge of the road (tested), listed in `unframed` via `sceneryIds`.
+- 2002-q1: the ground is deeper (600 m) so the forest stands on grass.
+
+Verification: `npm test` 1258/1258 (2 new tests), `npm run build` passes, `npm run e2e:3d` on 2002, 2008, 2015: 0 console/WebGL problems; screenshots desktop, dark and phone reviewed.
+
+Open: after the owner approves the sample, move 2008 (car, motorcycle), 2015 (trucks in the same spirit), 2016 (the toy as a small racing car) and batch 2 to the new look. Skipped the `simplify` multi-agent pass (no agents without the user's request); self-reviewed instead.

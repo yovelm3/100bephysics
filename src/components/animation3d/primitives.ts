@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createActor, type CharacterActor } from "./actor";
-import { floorTexture, TILE_M, type Surface } from "./environment";
+import { floorTexture, scenery, TILE_M, type Surface } from "./environment";
 import { helixPoints } from "@/lib/animations3d/math";
 import { vehicleBox, type Item, type Label3, type Tone3, type V3, type VehicleLook } from "@/lib/animations3d/types";
 
@@ -12,6 +12,7 @@ import { vehicleBox, type Item, type Label3, type Tone3, type V3, type VehicleLo
 export const TONE_VARS: Record<Tone3 | "paper", [string, string]> = {
   body: ["--d-body", "#64748b"],
   b2: ["--d-b2", "#6d28d9"],
+  paint: ["--d-paint", "#f2b705"],
   ask: ["--d-ask", "#ea580c"],
   data: ["--d-dim", "#475569"],
   force: ["--d-force", "#dc2626"],
@@ -95,6 +96,8 @@ const plainName = (tex: string) => tex.replace(/\\[a-zA-Z]+/g, "").replace(/[^A-
  */
 export const VEHICLE_PLATE: Partial<Record<VehicleLook, { x: number; y: number; z: number; h: number }>> = {
   car: { x: 0.02, y: 0.19, z: 0.214, h: 0.16 },
+  sportscar: { x: 0.0, y: 0.128, z: 0.236, h: 0.1 },
+  policebike: { x: -0.17, y: 0.4, z: 0.082, h: 0.085 },
   truck: { x: -0.13, y: 0.215, z: 0.122, h: 0.21 },
   motorcycle: { x: -0.04, y: 0.3, z: 0.105, h: 0.14 },
   cart: { x: 0, y: 0.2, z: 0.232, h: 0.17 },
@@ -299,7 +302,7 @@ export class SceneGraph {
         return m;
       }
       case "box": {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "road" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
@@ -474,6 +477,7 @@ export class SceneGraph {
         return l;
       }
       case "vehicle": return this.vehicle(it.look, it.tone, it.opacity);
+      case "scenery": return scenery(it);
       case "actor": {
         const a = createActor(it.character);
         a.root.userData.actor = a;
@@ -616,7 +620,107 @@ export class SceneGraph {
       add(new THREE.BoxGeometry(r * 0.16, r * 1.0, w * 1.08), dark, [0, 0, 0], wh);
       g.add(wh);
     };
-    if (look === "car") {
+    // a tube between two points (frame, fork, limbs), in the vehicle's own units
+    const bar = (a: V3, b: V3, r: number, m: THREE.Material, r2 = r) => {
+      const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
+      const o = add(new THREE.CylinderGeometry(r2, r, d.length(), 10), m, [0, 0, 0]);
+      o.position.copy(A).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+      return o;
+    };
+    // a flat side shape (x, y) pulled out in z, its edges softly rounded
+    const slab = (pts: [number, number][], depth: number, bevel: number, m: THREE.Material, z = 0) => {
+      const shape = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+      const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 8 });
+      geo.translate(0, 0, z - depth / 2);
+      return add(geo, m, [0, 0, 0]);
+    };
+    // a wheel with a low tyre and a five-spoke rim (the spokes show the turning)
+    const sportWheel = (x: number, z: number, r: number, w: number, rimMat: THREE.Material) => {
+      const wh = new THREE.Group(); wh.name = "wheel"; wh.userData.r = r; wh.position.set(x, r, z);
+      add(new THREE.TorusGeometry(r * 0.8, r * 0.2, 10, 28), tyre, [0, 0, 0], wh).scale.set(1, 1, w / (r * 0.4));
+      add(new THREE.CylinderGeometry(r * 0.6, r * 0.6, w * 0.6, 24).rotateX(Math.PI / 2), dark, [0, 0, 0], wh);
+      for (let i = 0; i < 5; i++) { const sp = add(new THREE.BoxGeometry(r * 0.13, r * 0.62, w * 0.2), rimMat, [0, 0, 0], wh); sp.rotation.z = (i * 2 * Math.PI) / 5; sp.position.set(Math.sin(-sp.rotation.z) * r * 0.3, Math.cos(sp.rotation.z) * r * 0.3, w * 0.32); }
+      add(new THREE.CylinderGeometry(r * 0.12, r * 0.12, w * 0.75, 12).rotateX(Math.PI / 2), rimMat, [0, 0, 0], wh);
+      g.add(wh);
+    };
+    if (look === "sportscar") {
+      // a low, wide, wedge-shaped sports car (owner's inspiration, 2026-12-17; no real model copied): a sharp nose, a
+      // sloping glass canopy, a fastback and a rear wing, black sills and diffuser, big five-spoke wheels in the arches.
+      // The body is one strong color (the item's tone); everything else is fixed black, glass, lights and metal.
+      const R = 0.1, xs = 0.32, arch = (cx: number) => {
+        const out: [number, number][] = [], ra = R * 1.22, d = Math.asin((R - 0.06) / ra);
+        for (let i = 0; i <= 12; i++) { const a = Math.PI + d - (i / 12) * (Math.PI + 2 * d); out.push([cx + ra * Math.cos(a), R + ra * Math.sin(a)]); }
+        return out;
+      };
+      const side: [number, number][] = [
+        [-0.5, 0.075], ...arch(-xs), ...arch(xs), [0.47, 0.06], [0.505, 0.085], [0.495, 0.115], [0.36, 0.158], [0.16, 0.19],
+        [-0.12, 0.205], [-0.36, 0.2], [-0.49, 0.19], [-0.505, 0.14],
+      ];
+      slab(side, 0.4, 0.022, paint);
+      // the glass canopy and a black roof over it
+      slab([[0.17, 0.185], [0.0, 0.272], [-0.16, 0.278], [-0.37, 0.205], [-0.1, 0.2]], 0.3, 0.014, glass);
+      slab([[0.02, 0.268], [-0.15, 0.276], [-0.25, 0.25], [-0.04, 0.262]], 0.22, 0.012, fixed("carbon", 0x15171a, 0.5, 0.2));
+      // black sills, the front splitter, the rear diffuser
+      const carbon = fixed("carbon", 0x15171a, 0.5, 0.2);
+      for (const z of [-0.226, 0.226]) add(new THREE.BoxGeometry(0.36, 0.03, 0.02), carbon, [0, 0.076, z]);
+      add(new THREE.BoxGeometry(0.06, 0.015, 0.42), carbon, [0.48, 0.055, 0]);
+      add(new THREE.BoxGeometry(0.05, 0.05, 0.4), carbon, [-0.49, 0.09, 0]);
+      // the rear wing on two struts
+      for (const z of [-0.12, 0.12]) add(new THREE.BoxGeometry(0.03, 0.06, 0.015), carbon, [-0.43, 0.225, z]);
+      add(new THREE.BoxGeometry(0.11, 0.012, 0.44), carbon, [-0.44, 0.258, 0]);
+      // a side air intake behind the doors
+      for (const z of [-0.231, 0.231]) add(new THREE.BoxGeometry(0.09, 0.035, 0.01), carbon, [-0.15, 0.165, z]);
+      // thin headlights at the nose, a red light bar across the tail
+      for (const z of [-0.15, 0.15]) add(new THREE.BoxGeometry(0.05, 0.012, 0.09), light, [0.43, 0.14, z]).rotation.z = -0.3;
+      add(new THREE.BoxGeometry(0.012, 0.014, 0.38), fixed("tail", 0xb3121b, 0.4, 0, { emissive: 0xd0161f, emissiveIntensity: 0.5 }), [-0.506, 0.17, 0]);
+      const rimMat = fixed("alloy", 0xc3c8cf, 0.3, 0.85);
+      for (const x of [-xs, xs]) for (const z of [-0.19, 0.19]) sportWheel(x, z, R, 0.075, rimMat);
+    } else if (look === "policebike") {
+      // a naked police motorcycle (owner's inspiration, 2026-12-17; no real model copied): exposed engine and frame, a
+      // round lamp, a short seat and tail, a white tank and tail with police checks, a red and blue light on the tail;
+      // its rider in a dark uniform with a high-visibility vest and a white helmet, hands on the bars, feet on the pegs
+      const R = 0.165, frame = fixed("frame", 0x23262b, 0.45, 0.5), chrome = this.metal("chrome");
+      const rimMat = fixed("alloy", 0xc3c8cf, 0.3, 0.85);
+      for (const x of [-0.34, 0.34]) sportWheel(x, 0, R, 0.065, rimMat);
+      // the fork and the swingarm, the frame from the steering head to the swingarm's pivot
+      for (const z of [-0.04, 0.04]) bar([0.235, 0.55, z], [0.34, R, z], 0.014, chrome);
+      for (const z of [-0.045, 0.045]) bar([-0.06, 0.3, z], [-0.34, R, z], 0.016, frame);
+      bar([0.22, 0.52, 0], [-0.07, 0.34, 0], 0.02, frame);
+      bar([0.2, 0.46, 0], [0.02, 0.24, 0], 0.016, frame);
+      // the engine block with cooling fins, its exhaust down under it
+      add(new THREE.BoxGeometry(0.2, 0.15, 0.13), fixed("engine", 0x4a4f57, 0.4, 0.7), [0.03, 0.27, 0]);
+      for (let i = 0; i < 4; i++) add(new THREE.BoxGeometry(0.15, 0.008, 0.14), chrome, [0.04, 0.32 + i * 0.018, 0]);
+      bar([0.1, 0.24, 0.05], [-0.06, 0.15, 0.06], 0.018, chrome);
+      add(new THREE.CylinderGeometry(0.03, 0.035, 0.12, 14).rotateZ(Math.PI / 2), chrome, [-0.12, 0.15, 0.06]);
+      // the tank, the seat, the short tail (the tank and the tail carry the paint: police white)
+      const police = fixed("police", 0xf4f6f8, 0.3, 0.1);
+      add(new THREE.SphereGeometry(1, 20, 14), police, [0.09, 0.48, 0]).scale.set(0.15, 0.065, 0.085);
+      add(new THREE.BoxGeometry(0.22, 0.035, 0.11), fixed("seat", 0x1b1d21, 0.8), [-0.12, 0.47, 0]);
+      add(new THREE.BoxGeometry(0.16, 0.05, 0.1), police, [-0.29, 0.5, 0]).rotation.z = 0.18;
+      add(new THREE.BoxGeometry(0.2, 0.09, 0.15), police, [-0.15, 0.4, 0]);
+      // police checks (blue and high-visibility yellow) along the tank's side
+      const checks = this.checksMat();
+      for (const z of [-1, 1]) { const c = add(new THREE.PlaneGeometry(0.2, 0.05), checks, [0.09, 0.47, z * 0.087]); if (z < 0) c.rotation.y = Math.PI; }
+      // the round lamp, the bars, the mirrors, the police lights on the tail
+      add(new THREE.SphereGeometry(0.045, 16, 12), light, [0.29, 0.57, 0]).scale.set(0.6, 1, 1);
+      add(new THREE.CylinderGeometry(0.048, 0.048, 0.03, 16).rotateZ(Math.PI / 2), frame, [0.27, 0.57, 0]);
+      bar([0.2, 0.63, -0.15], [0.2, 0.63, 0.15], 0.011, frame);
+      for (const z of [-0.13, 0.13]) { bar([0.19, 0.63, z], [0.17, 0.72, z * 1.1], 0.006, frame); add(new THREE.BoxGeometry(0.02, 0.03, 0.05), frame, [0.17, 0.73, z * 1.1]); }
+      add(new THREE.BoxGeometry(0.03, 0.03, 0.035), fixed("lampRed", 0xd51d24, 0.4, 0, { emissive: 0xe0242b, emissiveIntensity: 0.8 }), [-0.36, 0.56, -0.02]);
+      add(new THREE.BoxGeometry(0.03, 0.03, 0.035), fixed("lampBlue", 0x2463eb, 0.4, 0, { emissive: 0x2d6cf0, emissiveIntensity: 0.8 }), [-0.36, 0.56, 0.02]);
+      // the rider
+      const uniform = fixed("uniform", 0x26324a, 0.8), vest = fixed("vest", 0xd8f23a, 0.7), boot = fixed("boot", 0x16181c, 0.7);
+      for (const z of [-0.06, 0.06]) {
+        bar([-0.1, 0.52, z], [0.07, 0.44, z * 1.3], 0.032, uniform, 0.028);
+        bar([0.07, 0.44, z * 1.3], [-0.02, 0.27, z * 1.4], 0.026, uniform, 0.022);
+        add(new THREE.BoxGeometry(0.07, 0.035, 0.04), boot, [0.0, 0.255, z * 1.4]);
+        bar([-0.03, 0.74, z * 1.6], [0.09, 0.66, z * 2], 0.022, uniform);
+        bar([0.09, 0.66, z * 2], [0.19, 0.63, z * 2.2], 0.02, uniform);
+      }
+      bar([-0.1, 0.5, 0], [-0.03, 0.75, 0], 0.075, vest, 0.068);
+      add(new THREE.SphereGeometry(0.068, 20, 14), white, [0.0, 0.81, 0]);
+      add(new THREE.BoxGeometry(0.06, 0.03, 0.11), glass, [0.05, 0.8, 0]);
+    } else if (look === "car") {
       for (const x of [-0.31, 0.31]) for (const z of [-0.18, 0.18]) wheel(x, z, 0.085, 0.07);
       add(new THREE.BoxGeometry(1, 0.15, 0.42), paint, [0, 0.135, 0]);
       add(new THREE.BoxGeometry(0.5, 0.13, 0.38), glass, [-0.04, 0.27, 0]);
@@ -702,6 +806,20 @@ export class SceneGraph {
     return m;
   }
 
+  /** Police checks: two rows of blue and high-visibility yellow squares, drawn once on a canvas. */
+  private checksMat() {
+    let m = this.extra.get("fixed:checks");
+    if (!m) {
+      const c = document.createElement("canvas"); c.width = 128; c.height = 32;
+      const g = c.getContext("2d")!;
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? "#1f4fbf" : "#d8f23a"; g.fillRect(i * 16, j * 16, 16, 16); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.5, metalness: 0 });
+      this.extra.set("fixed:checks", m);
+    }
+    return m;
+  }
+
   /** A fixed material that does not follow the theme (a vehicle's tyres and glass, a pin's stem and rim), made once per key. */
   private fixedMat(key: string, color: number, rough: number, metal = 0, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) {
     let m = this.extra.get(`fixed:${key}`);
@@ -710,15 +828,16 @@ export class SceneGraph {
   }
 
   /**
-   * Fixed surfaces that are not bodies (the same in both themes): dark asphalt, bright road paint, a pale gravel
+   * Fixed surfaces that are not bodies (the same in both themes): dark or medium grey asphalt, bright road paint, a pale gravel
    * shoulder, a paper tape. They never flicker because each layer lies a real gap above the one under it (`road()`'s
    * `ROAD_LIFT`) and the renderer has a logarithmic depth buffer (no polygon offset: it does not act on that buffer).
    */
-  private surface(kind: "road" | "marking" | "shoulder" | "paper") {
+  private surface(kind: "road" | "asphalt" | "marking" | "shoulder" | "paper") {
     const key = `surface:${kind}`;
     let m = this.extra.get(key);
     if (!m) {
-      const p = { road: [0x2c2f34, 0.92], marking: [0xf7f6f0, 0.55], shoulder: [0x9d978a, 1], paper: [0xfbf8ef, 0.85] }[kind];
+      // asphalt: a lighter, medium grey country road (owner, 2026-12-17), so a strong body color and the white paint read on it
+      const p = { road: [0x2c2f34, 0.92], asphalt: [0x64676c, 0.95], marking: [0xf7f6f0, 0.55], shoulder: [0x9d978a, 1], paper: [0xfbf8ef, 0.85] }[kind];
       m = new THREE.MeshStandardMaterial({ color: p[0], roughness: p[1], metalness: 0 });
       this.extra.set(key, m);
     }

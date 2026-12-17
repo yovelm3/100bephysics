@@ -122,6 +122,7 @@ header :focus-visible {
   --d-contact: #0d9488;
   --d-paper: #ffffff;
   --d-b2: #6d28d9;
+  --d-paint: #f2b705; /* a vehicle's strong body paint (racing yellow): never an arrow's color (owner, 2026-12-17) */
   --d-vel: #1d4ed8;
   --d-acc: #7c3aed;
   --d-runner: #1e3a8a;
@@ -148,6 +149,7 @@ header :focus-visible {
   --d-contact: #14b8a6;
   --d-paper: #0b1220;
   --d-b2: #a78bfa;
+  --d-paint: #f5c518;
   --d-vel: #3b82f6;
   --d-acc: #a78bfa;
   --d-runner: #93c5fd;

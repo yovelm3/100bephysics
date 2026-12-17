@@ -927,3 +927,29 @@ describe("3D engine upgrade and batch 1 polish (owner, 2026-12-15)", () => {
     }
   });
 });
+
+describe("vehicles and roads from the owner's inspiration photos (owner, 2026-12-17)", () => {
+  const ARROW_TONES = ["force", "weight", "contact", "vel", "acc", "ask"];
+  it("2002: a sports car and a police motorcycle in a strong paint that is never an arrow's color", async () => {
+    const sc = await load("bagrut-2002-q1"), m = sc.base.formula();
+    for (let p = 0; p < sc.parts!.length; p++) {
+      const f = sc.frame(m, 1, p), car = byId(f, "car") as Extract<Item, { kind: "vehicle" }>, moto = byId(f, "moto") as Extract<Item, { kind: "vehicle" }>;
+      expect([car.look, moto.look]).toEqual(["sportscar", "policebike"]);
+      for (const v of [car, moto]) expect(ARROW_TONES, `${v.id} paint`).not.toContain(v.tone);
+    }
+  });
+
+  it("forest road: medium grey asphalt, scenery only behind the road and never framed", async () => {
+    const { forestRoad, sceneryIds } = await import("./scenes/_kit");
+    const items = forestRoad("r", 0, 100, -5, 5, 1);
+    expect((byId(items, "r") as Extract<Item, { kind: "box" }>).look).toBe("asphalt");
+    for (const s of items.filter((i) => i.kind === "scenery") as Extract<Item, { kind: "scenery" }>[]) {
+      // the far edge of the road is z = -5: everything stands behind it, nothing between the camera and the bodies
+      const near = s.type === "pines" ? s.z1 : s.z;
+      expect(near, s.id).toBeLessThan(-5);
+    }
+    const sc = await load("bagrut-2002-q1"), setting = sc.setting(sc.base.formula());
+    for (const id of sceneryIds(setting)) expect(sc.unframed, id).toContain(id);
+    expect(sceneryIds(setting).length).toBe(3);
+  });
+});

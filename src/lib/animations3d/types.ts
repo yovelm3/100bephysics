@@ -16,7 +16,7 @@ export type V3 = [number, number, number];
  * `contact` teal for normal, tension and spring forces, `vel` cobalt, `acc` violet, `ask` orange (asked arrows are also
  * drawn segmented, so they never look like a known force).
  */
-export type Tone3 = "body" | "b2" | "ask" | "data" | "force" | "weight" | "contact" | "vel" | "acc" | "line" | "soft" | "text" | "runner" | "ground";
+export type Tone3 = "body" | "b2" | "paint" | "ask" | "data" | "force" | "weight" | "contact" | "vel" | "acc" | "line" | "soft" | "text" | "runner" | "ground";
 
 /**
  * A label is math (KaTeX, always left to right) or Hebrew (right to left), never both in one string. A Hebrew label may
@@ -37,7 +37,7 @@ export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
   | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "station"; dir?: V3; opacity?: number }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians). */
-  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "road" | "marking" | "shoulder" | "paper" }
+  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "road" | "asphalt" | "marking" | "shoulder" | "paper" }
   /**
    * A helical spring between two points. The coil count and the wire thickness never change: only the pitch does,
    * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units),
@@ -100,14 +100,31 @@ export type Item =
    * rule 2) and say so in the scene; the point that moves is still exactly the model's. `facing`: +1 right, −1 left.
    * `flame`: a rocket's engines are on. `tilt`: turned about z around `at` (radians; a cart on an incline). `tone`: the color of its paint (never a force or velocity color).
    */
-  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number; tilt?: number };
+  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number; tilt?: number }
+  /**
+   * Scenery behind a road (owner, 2026-12-17, from his photo of a road through a pine forest): never a body, never in the
+   * fixed picture's fit (list its id in `unframed`), drawn the same in both themes. `pines`: a forest of simple pines
+   * between x0..x1 and z0..z1 (world units), about `h` tall, on the far side of the road only (a tree on the near side
+   * would hide the bodies in the front view). `mountains`: a hazy ridge with snow on the peaks along x at depth `z`,
+   * about `h` high. `posts`: white roadside marker posts with a dark band, every `step` along x at depth `z`, `h` tall.
+   */
+  | { kind: "scenery"; id: string; type: "pines"; x0: number; x1: number; z0: number; z1: number; h: number }
+  | { kind: "scenery"; id: string; type: "mountains"; x0: number; x1: number; z: number; h: number }
+  | { kind: "scenery"; id: string; type: "posts"; x0: number; x1: number; z: number; step: number; h: number };
 
-export type VehicleLook = "car" | "motorcycle" | "truck" | "cart" | "rocket" | "cat";
+/**
+ * `sportscar` and `policebike` (owner, 2026-12-17, from his inspiration photos): a low, wide, wedge-shaped sports car
+ * with big wheels, and a naked police motorcycle (exposed engine, round lamp) with its rider. Strong, plain body colors
+ * that always stand out from the road and the scenery (the owner chose this over black bodies).
+ */
+export type VehicleLook = "car" | "sportscar" | "motorcycle" | "policebike" | "truck" | "cart" | "rocket" | "cat";
 
 /** The drawn size of a vehicle of length `len` (a rocket: height): [length along x, height, depth along z]. */
 export function vehicleBox(look: VehicleLook, len: number): V3 {
   switch (look) {
     case "car": return [len, 0.36 * len, 0.42 * len];
+    case "sportscar": return [len, 0.3 * len, 0.46 * len];
+    case "policebike": return [len, 0.86 * len, 0.34 * len];
     case "truck": return [len, 0.34 * len, 0.24 * len];
     case "motorcycle": return [len, 0.78 * len, 0.3 * len];
     case "cart": return [len, 0.38 * len, 0.5 * len];

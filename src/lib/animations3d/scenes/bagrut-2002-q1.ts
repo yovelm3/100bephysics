@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2002-q1";
 import type { Item, Legend3, Panel3, Row3, Scene3D } from "../types";
 import { vehicleBox } from "../types";
-import { ask, compact, exact, measure, meetNote, road, roadIds, SKETCH_NOTE, tex } from "./_kit";
+import { ask, compact, exact, forestRoad, measure, meetNote, roadIds, sceneryIds, SKETCH_NOTE, tex } from "./_kit";
 
 /**
  * 2002 q1 in 3D: a car drives away at a constant 108 km/h (30 m/s); when it is 87.5 m ahead, the police motorcycle
@@ -31,15 +31,17 @@ const k = 1 / 40;
 export const CAR_LEN = 56, MOTO_LEN = 40;
 export const Z_CAR = -12, Z_MOTO = 12;
 /** The heights (m) of the arrows over each vehicle (just above its roof) and of the fixed badges and the x axis. */
-export const Y_VC = vehicleBox("car", CAR_LEN)[1] + 8, Y_VM = vehicleBox("motorcycle", MOTO_LEN)[1] + 8, Y_AM = Y_VM + 18;
+export const Y_VC = vehicleBox("sportscar", CAR_LEN)[1] + 8, Y_VM = vehicleBox("policebike", MOTO_LEN)[1] + 8, Y_AM = Y_VM + 18;
 const L_ASK = 95, L_AXIS = 130;
 /** Part א: the whole seconds the motorcycle's speed is read at (0 … 5 s, the part's end), and the speed then (4 m/s more each second). */
 export const SECONDS = Array.from({ length: 6 }, (_, n) => n);
 export const speedAt = (n: number) => 4 * n;
 const P = (x: number, y: number, z = 0): [number, number, number] => [x * k, y * k, z * k];
 const SETTING: Item[] = [
-  { kind: "ground", id: "ground", y: 0, center: [320 * k, 0], size: [1000 * k, 300 * k], rough: true },
-  ...road("road", -60 * k, 720 * k, -26 * k, 26 * k),
+  { kind: "ground", id: "ground", y: 0, center: [320 * k, -60 * k], size: [1000 * k, 600 * k], rough: true },
+  // a country road through a pine forest (owner, 2026-12-17): the trees and the posts are sized to the enlarged
+  // vehicles (scenery, not data), and stand only behind the road
+  ...forestRoad("road", -60 * k, 720 * k, -26 * k, 26 * k, 3.6 * k),
 ];
 
 const given: Row3[] = [
@@ -64,7 +66,7 @@ export const scene: Scene3D = {
   // 30 m/s → 1.5 units (60 m), the catch's 70 m/s → 140 m; 4 m/s² → 0.6 units (24 m): arrows in proportion
   scale: { vel: 1.5 / 30, acc: 0.15 },
   axis: { dir: [1, 0, 0] },
-  unframed: roadIds(SETTING, "road"),
+  unframed: [...roadIds(SETTING, "road"), ...sceneryIds(SETTING)],
   views: {
     flat: { target: P(320, 20), dir: [0, 0, 1], span: [720 * k, 120 * k] },
     persp: { target: P(320, 20), dir: [0.12, 0.08, 1], span: [720 * k, 120 * k] },
@@ -80,8 +82,8 @@ export const scene: Scene3D = {
     // the badges' fixed place: over the middle of what the part shows (א plays only the first 5 s, near the start)
     const X_BADGE = part === 0 ? 120 : 320;
     const items = compact([
-      { kind: "vehicle", id: "car", at: P(c.x, 0, Z_CAR), len: CAR_LEN * k, look: "car", tone: "b2", facing: 1, label: { heb: "מכונית", tone: "text", onBody: "only" } },
-      { kind: "vehicle", id: "moto", at: P(mo.x, 0, Z_MOTO), len: MOTO_LEN * k, look: "motorcycle", tone: "body", facing: 1, label: { heb: "שוטר", tone: "text", onBody: "only" } },
+      { kind: "vehicle", id: "car", at: P(c.x, 0, Z_CAR), len: CAR_LEN * k, look: "sportscar", tone: "paint", facing: 1, label: { heb: "מכונית", tone: "text", onBody: "only" } },
+      { kind: "vehicle", id: "moto", at: P(mo.x, 0, Z_MOTO), len: MOTO_LEN * k, look: "policebike", tone: "paint", facing: 1, label: { heb: "שוטר", tone: "text", onBody: "only" } },
       // each velocity vector starts at its vehicle and points along the motion, in exact proportion to the speed at this
       // moment: the car's stays the same, the motorcycle's grows with its acceleration (none at rest)
       exact(scene, "vc", P(c.x, Y_VC, Z_CAR), [c.vx, 0, 0], "vel", "vel"),

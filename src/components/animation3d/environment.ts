@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import type { World3 } from "@/lib/animations3d/types";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import type { Item, World3 } from "@/lib/animations3d/types";
 
 /**
  * The world around a scene: a real sky with clouds (outdoors), a lab room (indoors) or stars (space),
@@ -191,3 +192,87 @@ export function floorTexture(s: Surface) {
 }
 
 export const TILE_M: Record<Surface, number> = { grass: 2, concrete: 4, tile: 1.2, rock: 400 };
+
+/** One geometry from several, each painted one color (vertex colors), for a single instanced mesh. */
+function painted(parts: [THREE.BufferGeometry, number][]) {
+  const geos = parts.map(([g, hex]) => {
+    const geo = g.index ? g.toNonIndexed() : g, n = geo.getAttribute("position").count, c = new THREE.Color(hex), col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    geo.deleteAttribute("uv");
+    return geo;
+  });
+  return mergeGeometries(geos)!;
+}
+
+/**
+ * Scenery behind a road (owner, 2026-12-17, from his photo of a country road through a pine forest), in world units and
+ * the same in both themes: a pine forest, a hazy mountain ridge with snow on the peaks, or white marker posts. Simple
+ * shapes repeated with one instanced mesh each, so a long road stays smooth on a phone. Never a body, never framed.
+ */
+export function scenery(it: Extract<Item, { kind: "scenery" }>): THREE.Object3D {
+  const r = rng(it.id.length * 97 + 11), m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+  if (it.type === "pines") {
+    // a pine of height 1: a short brown trunk under three stacked dark-green cones
+    const tree = painted([
+      [new THREE.CylinderGeometry(0.035, 0.05, 0.3, 6).translate(0, 0.15, 0), 0x5b4633],
+      [new THREE.ConeGeometry(0.3, 0.46, 8).translate(0, 0.42, 0), 0x3b5a3a],
+      [new THREE.ConeGeometry(0.23, 0.38, 8).translate(0, 0.64, 0), 0x40613e],
+      [new THREE.ConeGeometry(0.15, 0.32, 8).translate(0, 0.84, 0), 0x46683f],
+    ]);
+    const s = it.h * 0.42, spots: [number, number, number][] = [];
+    for (let x = it.x0; x <= it.x1; x += s) for (let z = it.z1; z >= it.z0; z -= s * 0.8) {
+      if (r() < 0.12) continue;
+      spots.push([x + (r() - 0.5) * s * 0.8, z + (r() - 0.5) * s * 0.6, it.h * (0.7 + r() * 0.6)]);
+    }
+    const mesh = new THREE.InstancedMesh(tree, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, flatShading: true }), spots.length);
+    const tint = new THREE.Color();
+    spots.forEach(([x, z, h], i) => {
+      q.setFromAxisAngle(up, r() * Math.PI * 2);
+      mesh.setMatrixAt(i, m.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(h, h, h)));
+      const k = 0.85 + r() * 0.3;
+      mesh.setColorAt(i, tint.setRGB(k, k * (0.96 + r() * 0.08), k * 0.95));
+    });
+    return mesh;
+  }
+  if (it.type === "posts") {
+    // a roadside marker post of height 1: white, a dark band near the top, a small light reflector in the band
+    const w = 0.13;
+    const post = painted([
+      [new THREE.BoxGeometry(w, 0.78, w).translate(0, 0.39, 0), 0xf4f4f0],
+      [new THREE.BoxGeometry(w * 1.02, 0.17, w * 1.02).translate(0, 0.865, 0), 0x22252a],
+      [new THREE.BoxGeometry(w * 0.5, 0.08, w * 1.08).translate(0, 0.87, 0), 0xf6f2e6],
+      [new THREE.BoxGeometry(w, 0.05, w).translate(0, 0.975, 0), 0xf4f4f0],
+    ]);
+    const n = Math.max(1, Math.floor((it.x1 - it.x0) / it.step) + 1);
+    const mesh = new THREE.InstancedMesh(post, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0 }), n);
+    for (let i = 0; i < n; i++) mesh.setMatrixAt(i, m.compose(new THREE.Vector3(it.x0 + i * it.step, 0, it.z), q.identity(), new THREE.Vector3(it.h, it.h, it.h)));
+    return mesh;
+  }
+  // mountains: two ridges, a nearer wooded one and a far, paler one with snow on its highest peaks (aerial haze)
+  const g = new THREE.Group();
+  const ridge = (z: number, h: number, base: number, snow: boolean, seed: number) => {
+    const rr = rng(seed), N = 160, waves = [0, 1, 2, 3].map((i) => ({ f: (2 + i * 3.1 + rr() * 2) * Math.PI, p: rr() * 6, a: 1 / (i + 1.4) }));
+    const top = (u: number) => 0.45 + waves.reduce((s, w) => s + w.a * Math.sin(w.f * u + w.p) * 0.32, 0) + (rr() - 0.5) * 0.04;
+    const pos: number[] = [], col: number[] = [], rock = new THREE.Color(base), white = new THREE.Color(0xeef2f6);
+    const row = (u: number) => { const x = it.x0 + (it.x1 - it.x0) * u, t = Math.max(0.05, top(u)) * h; return { x, t, cap: Math.max(0, t - h * 0.12) }; };
+    const pts = Array.from({ length: N + 1 }, (_, i) => row(i / N));
+    const push = (x: number, y: number, c: THREE.Color) => { pos.push(x, y, z); col.push(c.r, c.g, c.b); };
+    for (let i = 0; i < N; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const ca = snow && a.t > h * 0.62 ? white : rock, cb = snow && b.t > h * 0.62 ? white : rock;
+      // lower band (rock), then the cap band (snow on the high peaks)
+      push(a.x, 0, rock); push(b.x, 0, rock); push(b.x, b.cap, rock);
+      push(a.x, 0, rock); push(b.x, b.cap, rock); push(a.x, a.cap, rock);
+      push(a.x, a.cap, rock); push(b.x, b.cap, rock); push(b.x, b.t, cb);
+      push(a.x, a.cap, rock); push(b.x, b.t, cb); push(a.x, a.t, ca);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+  };
+  ridge(it.z, it.h, 0x9fb0bf, true, 3);
+  ridge(it.z * 0.72, it.h * 0.55, 0x7e927f, false, 5);
+  return g;
+}

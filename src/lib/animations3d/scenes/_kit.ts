@@ -101,16 +101,16 @@ export const compact = (xs: (Item | null | false | undefined)[]): Item[] => xs.f
  * distance, itself some ten road widths) a lift of 0.3 % of the width is a wide margin. The asphalt's top is at
  * `y + lift`; a vehicle standing at `y` sinks by 0.3 % of the road's width, which no one can see.
  */
-export function road(id: string, x0: number, x1: number, z0: number, z1: number, y = 0, dash?: number): Item[] {
+export function road(id: string, x0: number, x1: number, z0: number, z1: number, y = 0, dash?: number, asphalt: "road" | "asphalt" = "road"): Item[] {
   const W = z1 - z0, lift = W * ROAD_LIFT, th = W * 0.02, zm = (z0 + z1) / 2, sh = W * 0.14, paint = lift * 0.8;
-  const slab = (pid: string, top: number, h: number, zc: number, dz: number, look: "road" | "marking" | "shoulder", xa = x0, xb = x1): Item =>
+  const slab = (pid: string, top: number, h: number, zc: number, dz: number, look: "road" | "asphalt" | "marking" | "shoulder", xa = x0, xb = x1): Item =>
     ({ kind: "box", id: pid, at: [(xa + xb) / 2, top - h / 2, zc], size: [xb - xa, h, dz], tone: "soft", look });
   const out: Item[] = [
     // the gravel shoulders: just above the ground, a little wider than the road on each side
     slab(`${id}Shoulder0`, y + lift * 0.5, th, z0 - sh / 2 + W * 0.01, sh, "shoulder"),
     slab(`${id}Shoulder1`, y + lift * 0.5, th, z1 + sh / 2 - W * 0.01, sh, "shoulder"),
     // the asphalt
-    slab(id, y + lift, th, zm, W, "road"),
+    slab(id, y + lift, th, zm, W, asphalt),
     // the edge lines: solid, a little inside each edge
     slab(`${id}Edge0`, y + lift + paint, paint, z0 + W * 0.05, W * 0.025, "marking"),
     slab(`${id}Edge1`, y + lift + paint, paint, z1 - W * 0.05, W * 0.025, "marking"),
@@ -119,6 +119,25 @@ export function road(id: string, x0: number, x1: number, z0: number, z1: number,
   for (let x = x0 + d / 2, i = 0; x + d < x1; x += 2 * d, i++) out.push(slab(`${id}Dash${i}`, y + lift + paint, paint, zm, W * 0.03, "marking", x, x + d));
   return out;
 }
+/**
+ * A country road through a pine forest (owner, 2026-12-17, from his photo): the road on medium grey asphalt (`road(...,
+ * "asphalt")`), white marker posts and a grass verge on the far side, then pines and, far behind, a hazy mountain ridge.
+ * Nothing on the near side, so nothing ever stands between the camera and the bodies. All in world units: the road
+ * from z0 (far edge) to z1, along x0..x1; `scale` sizes the posts and trees to the scene's enlarged vehicles (the
+ * scenery is not data, so its size is a picture choice; it is never framed: list `sceneryIds` in `unframed`).
+ */
+export function forestRoad(id: string, x0: number, x1: number, z0: number, z1: number, scale: number, dash?: number): Item[] {
+  const W = z1 - z0, L = x1 - x0;
+  return [
+    ...road(id, x0, x1, z0, z1, 0, dash, "asphalt"),
+    { kind: "scenery", id: `${id}Posts`, type: "posts", x0, x1, z: z0 - W * 0.32, step: 14 * scale, h: 3.2 * scale },
+    { kind: "scenery", id: `${id}Pines`, type: "pines", x0: x0 - L * 0.15, x1: x1 + L * 0.15, z0: z0 - W * 3.2, z1: z0 - W * 1.3, h: 14 * scale },
+    { kind: "scenery", id: `${id}Ridge`, type: "mountains", x0: x0 - L * 2, x1: x1 + L * 2, z: z0 - L * 3.5, h: L * 0.55 },
+  ];
+}
+/** Ids of the scenery items (for the scene's `unframed`). */
+export const sceneryIds = (items: Item[]) => items.filter((i) => i.kind === "scenery").map((i) => i.id);
+
 /** How high the asphalt's top stands above the ground, as a share of the road's width (see `road`). */
 export const ROAD_LIFT = 0.003;
 
