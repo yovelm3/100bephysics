@@ -219,6 +219,9 @@ Run this workflow for every new scene and every fix. Stop at the end and show th
      `Player3D.tsx`), to keep the shared components clean.
 5. **Gate before commit:** `npm test` and `npm run build` pass (prebuild runs content and animation checks), and
    `npm run e2e:3d -- <ids>` (server on port 3123) reports zero console, page and WebGL errors on every part.
-6. **Report:** update `CLAUDE.md` (new rules, enlargements, batch bullet), `docs/ai-handoff.md` (English), a new
+6. **Decisions go through the chief-of-staff skill (owner, 2026-12-17).** Any choice that is put to the owner or that
+   changes a standing rule (a new visual rule, an exception, a camera approval, scope of a batch) runs through
+   `chief-of-staff:chief-of-staff` first; log it in `docs/decisions/` (see `CLAUDE.md`).
+7. **Report:** update `CLAUDE.md` (new rules, enlargements, batch bullet), `docs/ai-handoff.md` (English), a new
    `docs/status-reports/YYYY-MM-DD-NN.md` (simple Hebrew, no code). Commit with the session trailers and push only to
    the active 3D branch (`claude/3d-animations-pilot` today). Never merge to `main` without the owner.

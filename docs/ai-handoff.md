@@ -522,3 +522,13 @@ The owner reviewed batch 1 locally on Windows and approved moving to batch 2 aft
 **Verification:** `npm test` 1256/1256; `npm run build` passes; `npm run e2e:3d` with all 15 scene ids: 0 console/WebGL problems; screenshots of 2015 and 2002 (desktop, dark, phone) and of 2009/2005 (metal without the env map) reviewed.
 
 **Next:** batch 2, the next 10 kinematics questions, following every rule in the skill (including `STILL_TEXT`, `growing`, the legend, and `npm run e2e:3d` before every push).
+
+## Step 15: every decision goes through the chief-of-staff skill (2026-12-17)
+
+The owner asked that every decision in the project run through the `chief-of-staff:chief-of-staff` skill (an account plugin, not a project file). Recorded as a standing rule in `CLAUDE.md` and in the 3D skill's Pillar 5:
+- Score each decision; route it to one advisor, two, or a "board meeting" of up to 5; present to the owner in simple Hebrew (Hebrew role names, no code): consensus, the disagreement, up to 5 actions, and one decision question with two options and their costs. The owner decides.
+- The individual C-suite advisor skills are not installed, so Claude writes each role's position from that role's expertise and the project context.
+- The decision log lives in the repo, `docs/decisions/raw/` and `docs/decisions/approved/` (not `~/.claude/decisions`, which is lost with the ephemeral container). Check `approved/` for passed review dates at the start of each session.
+- Small technical details inside an already approved task are not new decisions; anything put to the owner or that changes a standing rule goes through the skill.
+
+No code changed. Next: batch 2 (the next 10 kinematics questions); its open choices will be the first ones run through the skill.
