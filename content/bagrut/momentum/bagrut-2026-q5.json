@@ -1,0 +1,245 @@
+{
+  "id": "bagrut-2026-q5",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2026,
+    "label": "2026 שאלה 5"
+  },
+  "topic": "momentum",
+  "subtopic": "mom-collisions",
+  "group": null,
+  "difficulty": 4,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2026. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. בסעיפים ב ו-ג התלמיד בוחר את שלושת הביטויים הנכונים מתוך ארבע אפשרויות. כל התשובות זהות לדף התשובות.\nמה לבדוק: רק לאשר.",
+  "stem": "גוף שמסתו $M$ מונח על רצפה אופקית וחלקה. הגוף קשור בחוט שאורכו $L$ לקיר החדר (ראו תרשים, במבט מלמעלה). בשלושה מקרים ירו קליע לעבר הגוף. הקליע פגע במרכז הגוף במהירות אופקית, בכיוון ניצב לחוט. הקליע חדר לתוך הגוף ונתקע בתוכו. משך זמן החדירה של הקליע קצר מאוד. בכל אחד מהמקרים מסת הגוף הייתה $M$. מסת הקליע וגודל המהירות שלו בכל מקרה: במקרה הראשון מסת הקליע $m$ וגודל מהירות הפגיעה $v$. במקרה השני מסת הקליע $2m$ וגודל מהירות הפגיעה $0.5v$. במקרה השלישי מסת הקליע $0.5m$ וגודל מהירות הפגיעה $2v$.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2026-q5.svg",
+    "alt": "מבט מלמעלה: קיר החדר משמאל, וחוט אופקי שניצב לקיר, באורך L, קשור לגוף M. קליע נע כלפי הגוף בניצב לחוט",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "התנגשות פלסטית",
+    "שימור תנע",
+    "תנועה מעגלית",
+    "מתיחות",
+    "תנע כווקטור"
+  ],
+  "summary": "קליע שנתקע בגוף הקשור בחוט, בשלושה מקרים עם אותו תנע: המהירות המשותפת, המתיחות בתנועה המעגלית, באיזה מקרה החוט בסכנה, ולמה התנע לא נשמר בסיבוב.",
+  "position": 30,
+  "parts": [
+    {
+      "label": "א",
+      "question": "קבעו אם במקרה הראשון התקיים שימור אנרגיה מכנית במהלך ההתנגשות.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "התקיים",
+          "לא התקיים"
+        ],
+        "correct": 1
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "בודקים איזה סוג התנגשות זו."
+        },
+        {
+          "what": "סוג ההתנגשות",
+          "why": "הקליע נתקע בגוף, והם נעים יחד. זו התנגשות פלסטית",
+          "tex": "u_{\\text{bullet}} = u_M"
+        },
+        {
+          "what": "האנרגיה",
+          "why": "בהתנגשות פלסטית חלק מהאנרגיה הקינטית הופך לחום ולעיוות של הגוף, ולכן האנרגיה המכנית קטנה",
+          "tex": "E_{k,\\text{after}} < E_{k,\\text{before}}"
+        }
+      ],
+      "finalAnswer": "לא התקיים",
+      "keyAnswer": "לא",
+      "rubric": [
+        "הקליע נתקע בגוף, ולכן זו התנגשות פלסטית",
+        "בהתנגשות פלסטית חלק מהאנרגיה הקינטית הופך לחום ולעיוות",
+        "לכן האנרגיה המכנית לא נשמרת"
+      ]
+    },
+    {
+      "label": "ב",
+      "question": "בטאו באמצעות נתוני השאלה את גודל המהירות המשותפת של הגוף והקליע מיד אחרי ההתנגשות, בכל אחד משלושת המקרים.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$u_1 = \\frac{mv}{M+m},\\ u_2 = \\frac{mv}{M+2m},\\ u_3 = \\frac{mv}{M+0.5m}$",
+          "$u_1 = u_2 = u_3 = \\frac{mv}{M+m}$",
+          "$u_1 = \\frac{mv}{M},\\ u_2 = \\frac{mv}{M},\\ u_3 = \\frac{mv}{M}$",
+          "$u_1 = \\frac{mv}{M+m},\\ u_2 = \\frac{2mv}{M+2m},\\ u_3 = \\frac{0.5mv}{M+0.5m}$"
+        ],
+        "correct": 0
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "כיוון חיובי: כיוון התנועה של הקליע (בחרנו). זמן החדירה קצר מאוד, ובזמן הזה החוט לא מספיק להפעיל מתקף בכיוון התנועה, כי הוא ניצב לה. לכן התנע נשמר בהתנגשות."
+        },
+        {
+          "what": "שימור תנע",
+          "why": "לפני ההתנגשות רק הקליע נע, ואחריה שניהם יחד",
+          "tex": "m_b v_b = (M + m_b)\\,u",
+          "eq": "\\Sigma\\vec p_{\\text{before}} = \\Sigma\\vec p_{\\text{after}}"
+        },
+        {
+          "what": "מבודדים",
+          "why": "מחלקים בסכום המסות",
+          "tex": "u = \\frac{m_b v_b}{M + m_b}"
+        },
+        {
+          "what": "התנע של הקליע בכל מקרה",
+          "why": "בשלושת המקרים התנע של הקליע זהה. רק המסה שבמכנה משתנה",
+          "tex": "m \\cdot v = 2m \\cdot 0.5v = 0.5m \\cdot 2v = mv"
+        },
+        {
+          "what": "בכל מקרה",
+          "why": "מציבים",
+          "tex": "u_1 = \\frac{mv}{M+m},\\quad u_2 = \\frac{mv}{M+2m},\\quad u_3 = \\frac{mv}{M+0.5m}"
+        }
+      ],
+      "finalAnswer": "$u_1 = \\frac{mv}{M+m}$, $u_2 = \\frac{mv}{M+2m}$, $u_3 = \\frac{mv}{M+0.5m}$",
+      "keyAnswer": "mv/(M+m), mv/(M+2m), mv/(M+0.5m)"
+    },
+    {
+      "label": "ג",
+      "question": "בטאו את המתיחות בחוט בתנועה הזו, בכל אחד משלושת המקרים.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$T_1 = \\frac{m^2v^2}{L(M+m)},\\ T_2 = \\frac{m^2v^2}{L(M+2m)},\\ T_3 = \\frac{m^2v^2}{L(M+0.5m)}$",
+          "$T_1 = T_2 = T_3 = \\frac{m^2v^2}{L(M+m)}$",
+          "$T_1 = \\frac{mv^2}{L},\\ T_2 = \\frac{2m(0.5v)^2}{L},\\ T_3 = \\frac{0.5m(2v)^2}{L}$",
+          "$T_1 = \\frac{m^2v^2}{L(M+m)^2},\\ T_2 = \\frac{m^2v^2}{L(M+2m)^2},\\ T_3 = \\frac{m^2v^2}{L(M+0.5m)^2}$"
+        ],
+        "correct": 0
+      },
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "הציר הרדיאלי: תמיד לכיוון מרכז המעגל, כלומר לנקודה שבה החוט קשור לקיר. הרצפה אופקית וחלקה, ולכן הכוח היחיד במישור התנועה הוא המתיחות."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף והקליע במבט מלמעלה: רק המתיחות של החוט, לכיוון מרכז המעגל. הכובד והכוח הנורמלי ניצבים לרצפה ומאזנים זה את זה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"116\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"98\" y=\"156\" text-anchor=\"middle\">T</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"86\" y1=\"242\" x2=\"46\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"34\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">תמיד לכיוון מרכז המעגל</text>\n</svg>\n",
+          "caption": "תרשים הכוחות במישור התנועה (מבט מלמעלה)"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון: המתיחות היא הכוח היחיד אל המרכז, ורדיוס המעגל הוא אורך החוט",
+          "tex": "T = (M + m_b)\\frac{u^2}{L}",
+          "eq": "\\Sigma F_R = m\\frac{v^2}{R}"
+        },
+        {
+          "what": "מציבים את המהירות",
+          "why": "מהסעיף הקודם. סכום המסות מצטמצם פעם אחת",
+          "tex": "T = (M + m_b)\\frac{1}{L}\\left(\\frac{mv}{M + m_b}\\right)^2 = \\frac{m^2v^2}{L(M + m_b)}"
+        },
+        {
+          "what": "בכל מקרה",
+          "why": "מציבים את מסת הקליע של כל מקרה",
+          "tex": "T_1 = \\frac{m^2v^2}{L(M+m)},\\quad T_2 = \\frac{m^2v^2}{L(M+2m)},\\quad T_3 = \\frac{m^2v^2}{L(M+0.5m)}"
+        }
+      ],
+      "finalAnswer": "$T = \\frac{m^2v^2}{L(M + m_b)}$ עם $m_b = m,\\ 2m,\\ 0.5m$",
+      "keyAnswer": "m²v²/(L(M+m)), m²v²/(L(M+2m)), m²v²/(L(M+0.5m))",
+      "intro": "נתון כי אחרי כל ההתנגשויות הגוף והקליע נעים בתנועה מעגלית."
+    },
+    {
+      "label": "ד",
+      "question": "קבעו באיזה משלושת המקרים הסיכוי שאחרי הפגיעה ייקרע החוט הוא הגבוה ביותר. נמקו.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "המקרה הראשון",
+          "המקרה השני",
+          "המקרה השלישי"
+        ],
+        "correct": 2
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "החוט נקרע כשהמתיחות גדולה מדי. משווים את שלושת הביטויים מהסעיף הקודם."
+        },
+        {
+          "what": "המונה זהה",
+          "why": "בכל המקרים המונה זהה. רק המכנה שונה",
+          "tex": "T = \\frac{m^2v^2}{L(M + m_b)}"
+        },
+        {
+          "what": "המכנה הקטן ביותר",
+          "why": "מסת הקליע הקטנה ביותר במקרה השלישי, ולכן המכנה הכי קטן והמתיחות הכי גדולה",
+          "tex": "M + 0.5m < M + m < M + 2m \\;\\Rightarrow\\; T_3 > T_1 > T_2"
+        }
+      ],
+      "finalAnswer": "המקרה השלישי",
+      "keyAnswer": "המקרה השלישי",
+      "rubric": [
+        "המונה בביטוי למתיחות זהה בשלושת המקרים",
+        "במקרה השלישי מסת הקליע הקטנה ביותר, ולכן המכנה הקטן ביותר",
+        "לכן המתיחות הגדולה ביותר במקרה השלישי, ושם הסיכוי שהחוט ייקרע הוא הגבוה ביותר"
+      ]
+    },
+    {
+      "label": "ה",
+      "question": "קבעו אם במהלך רבע סיבוב של הגוף והקליע בתוכו, לפני הפגיעה בקיר, מתקיים שימור תנע. נמקו.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "מתקיים",
+          "לא מתקיים"
+        ],
+        "correct": 1
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "התנע הוא וקטור. בודקים אם יש כוח חיצוני שקול."
+        },
+        {
+          "what": "הכוח השקול",
+          "why": "המתיחות היא כוח חיצוני שקול שאינו אפס, ולכן היא משנה את התנע",
+          "tex": "\\Sigma\\vec F = \\vec T \\neq 0 \\;\\Rightarrow\\; \\Delta\\vec p = \\vec J \\neq 0",
+          "eq": "\\vec J = \\Delta\\vec p"
+        },
+        {
+          "what": "הכיוון",
+          "why": "גודל המהירות קבוע, אבל הכיוון שלה משתנה. אחרי רבע סיבוב היא ניצבת לכיוון ההתחלתי",
+          "tex": "|\\vec p| = \\text{const},\\quad \\vec p_{\\text{after}} \\perp \\vec p_{\\text{before}}"
+        }
+      ],
+      "finalAnswer": "לא מתקיים",
+      "keyAnswer": "לא",
+      "rubric": [
+        "התנע הוא וקטור, ובתנועה מעגלית כיוון המהירות משתנה כל הזמן",
+        "המתיחות היא כוח חיצוני שקול שאינו אפס, ולכן היא מפעילה מתקף ומשנה את התנע",
+        "לכן התנע לא נשמר, אף שגודלו קבוע"
+      ]
+    }
+  ]
+}

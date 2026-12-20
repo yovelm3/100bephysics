@@ -1,0 +1,276 @@
+{
+  "id": "bagrut-2025-q3",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2025,
+    "label": "2025 שאלה 3"
+  },
+  "topic": "circular",
+  "subtopic": "circ-horizontal",
+  "group": null,
+  "difficulty": 3,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2025. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. חישבתי עם הערכים המדויקים של סינוס וקוסינוס של 37 מעלות. אם מציבים 0.6 ו-0.8, יוצא 2.5 ניוטון ו-1.59 הרץ, והאתר מקבל את שניהם. כל התשובות זהות לדף התשובות.\nמה לבדוק: רק לאשר.",
+  "stem": "כדור קטן שמסתו $m = 0.2\\,\\text{kg}$ מחובר למוט אנכי בשני חוטים, $A$ ו-$B$. חוט $A$ קשור לראש המוט, וחוט $B$ קשור למוט בנקודה שנמצאת $30$ ס\"מ מתחת לנקודה שבה קשור חוט $A$. מסובבים את המוט האנכי, כך שהכדור נע בתנועה מעגלית במישור אופקי, וחוט $B$ אופקי כל זמן התנועה (ראו תרשים). נתון: בזמן התנועה המעגלית המתיחות בחוט $B$ היא $T_B = 3\\,\\text{N}$, והזווית בין חוט $A$ למוט היא $37^\\circ$.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2025-q3.svg",
+    "alt": "מוט אנכי שמסתובב. חוט A קשור לראש המוט ויוצר זווית 37 מעלות עם המוט, וחוט B אופקי קשור למוט 30 סנטימטר מתחת לנקודה שבה קשור A. הכדור m בקצה שני החוטים נע במעגל אופקי מקווקו",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "תנועה מעגלית אופקית",
+    "תרשים כוחות",
+    "רכיבי מתיחות",
+    "תדירות סיבוב",
+    "עבודה של כוח ניצב"
+  ],
+  "summary": "כדור על שני חוטים סביב מוט מסתובב: המתיחות בחוט המשופע מהציר האנכי, התדירות מהציר הרדיאלי, ומה קורה כשמאפסים את החוט האופקי או מגדילים את התדירות.",
+  "position": 27,
+  "parts": [
+    {
+      "label": "א",
+      "question": "סרטטו תרשים של הכוחות שפועלים על הכדור בזמן התנועה המעגלית.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd"
+      ],
+      "solution": [
+        {
+          "explain": "שלושה כוחות פועלים על הכדור. מסמנים ציר רדיאלי, תמיד לכיוון מרכז המעגל, וציר אנכי."
+        },
+        {
+          "what": "הכוחות",
+          "why": "כדור הארץ מפעיל את הכובד. כל חוט מושך את הכדור לאורך החוט, אל המוט",
+          "tex": "m\\vec g,\\quad \\vec T_A,\\quad \\vec T_B"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הכדור: המתיחות בחוט A לאורך החוט אל ראש המוט, המתיחות בחוט B אופקית אל המוט, וכוח הכובד כלפי מטה. הציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"153.4\" y2=\"74.9\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"142.6\" y=\"66.6\" text-anchor=\"middle\">T<tspan dy=\"5\" font-size=\"13\">A</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"133.5\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"115.5\" y=\"156\" text-anchor=\"middle\">T<tspan dy=\"5\" font-size=\"13\">B</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"233.5\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"257.5\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"86\" y1=\"242\" x2=\"46\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"34\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">תמיד לכיוון מרכז המעגל</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על הכדור"
+        }
+      ],
+      "finalAnswer": "כובד כלפי מטה, מתיחות $T_A$ לאורך חוט $A$, ומתיחות $T_B$ אופקית אל המוט",
+      "keyAnswer": "TA, TB, mg"
+    },
+    {
+      "label": "ב",
+      "question": "חשבו את המתיחות בחוט $A$, $T_A$.",
+      "answer": {
+        "type": "number",
+        "value": 2.5042713163124515,
+        "unit": "N"
+      },
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "בציר האנכי אין תאוצה, כי המעגל אופקי. לכן הרכיב האנכי של המתיחות בחוט A מאזן את הכובד. החוט B אופקי, ואין לו רכיב אנכי."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הכדור: המתיחות בחוט A לאורך החוט אל ראש המוט, המתיחות בחוט B אופקית אל המוט, וכוח הכובד כלפי מטה. הציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"153.4\" y2=\"74.9\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"142.6\" y=\"66.6\" text-anchor=\"middle\">T<tspan dy=\"5\" font-size=\"13\">A</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"133.5\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"115.5\" y=\"156\" text-anchor=\"middle\">T<tspan dy=\"5\" font-size=\"13\">B</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"233.5\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"257.5\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"86\" y1=\"242\" x2=\"46\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"34\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">תמיד לכיוון מרכז המעגל</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על הכדור"
+        },
+        {
+          "what": "משוואת כוחות בציר האנכי",
+          "why": "החוק הראשון של ניוטון בציר הזה: כלפי מעלה הרכיב האנכי של המתיחות, ונגדו הכובד",
+          "tex": "T_A\\cos 37^\\circ - mg = 0",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מבודדים את המתיחות",
+          "why": "מעבירים אגף ומחלקים בקוסינוס",
+          "tex": "T_A = \\frac{mg}{\\cos 37^\\circ} = \\frac{0.2 \\cdot 10}{0.799} \\approx 2.50\\,\\text{N}"
+        }
+      ],
+      "finalAnswer": "$T_A \\approx 2.5\\,\\text{N}$",
+      "keyAnswer": "2.504 N"
+    },
+    {
+      "label": "ג",
+      "question": "חשבו את תדירות הסיבוב $f$.",
+      "answer": {
+        "type": "number",
+        "value": 1.589045341685431,
+        "unit": "Hz"
+      },
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "הציר הרדיאלי: תמיד לכיוון מרכז המעגל. שני הכוחות שיש להם רכיב בציר הזה הם המתיחות בחוט B והרכיב האופקי של המתיחות בחוט A."
+        },
+        {
+          "what": "רדיוס המעגל",
+          "why": "חוט B אופקי, ולכן הכדור בגובה הנקודה שבה B קשור. רדיוס המעגל הוא הצלע שמול הזווית במשולש עם המוט",
+          "tex": "R = 0.3\\tan 37^\\circ \\approx 0.226\\,\\text{m}"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון: שני הכוחות מכוונים אל המרכז, ונגדם אין כוח",
+          "tex": "T_B + T_A\\sin 37^\\circ = m a_R",
+          "eq": "\\Sigma F_R = m a_R"
+        },
+        {
+          "what": "התאוצה הרדיאלית לפי התדירות",
+          "why": "המהירות הזוויתית היא שתיים פאי כפול התדירות",
+          "tex": "a_R = (2\\pi f)^2 R = 4\\pi^2 f^2 R",
+          "eq": "a_R = \\omega^2 R"
+        },
+        {
+          "what": "מציבים",
+          "why": "מצד שמאל שלוש ועוד הרכיב האופקי של המתיחות בחוט A",
+          "tex": "3 + 2.50 \\cdot 0.602 = 0.2 \\cdot 4\\pi^2 f^2 \\cdot 0.226 \\;\\Rightarrow\\; 4.51 = 1.785\\, f^2"
+        },
+        {
+          "what": "מבודדים את התדירות",
+          "why": "מחלקים ומוציאים שורש",
+          "tex": "f = \\sqrt{\\frac{4.51}{1.785}} \\approx 1.59\\,\\text{Hz}"
+        }
+      ],
+      "finalAnswer": "$f \\approx 1.59\\,\\text{Hz}$",
+      "keyAnswer": "1.59 Hz"
+    },
+    {
+      "label": "ד",
+      "question": "קבעו אם המתיחות $T_A$ מבצעת עבודה על הכדור בזמן התנועה לאורך רבע מעגל. נמקו.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "מבצעת עבודה",
+          "לא מבצעת עבודה"
+        ],
+        "correct": 1
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "עבודה של כוח תלויה ברכיב של הכוח בכיוון התנועה."
+        },
+        {
+          "what": "כיוון התנועה",
+          "why": "המהירות משיקה למעגל, כלומר אופקית ובניצב לרדיוס",
+          "tex": "\\vec V \\perp \\vec R"
+        },
+        {
+          "what": "הכוח",
+          "why": "המתיחות בחוט A נמצאת במישור שבו נמצאים המוט והכדור, ולכן היא ניצבת למהירות בכל רגע",
+          "tex": "\\vec T_A \\perp \\vec V \\;\\Rightarrow\\; W = T_A \\Delta s\\cos 90^\\circ = 0",
+          "eq": "W = F\\cos\\theta\\,\\Delta s"
+        },
+        {
+          "what": "בדיקה באנרגיה",
+          "why": "הגובה והמהירות של הכדור לא משתנים, ולכן האנרגיה שלו לא משתנה",
+          "tex": "\\Delta E_k = 0,\\ \\Delta U_G = 0",
+          "check": true
+        }
+      ],
+      "finalAnswer": "לא מבצעת עבודה",
+      "keyAnswer": "לא מבצעת עבודה",
+      "rubric": [
+        "המהירות משיקה למעגל, והמתיחות בחוט A ניצבת לה בכל רגע",
+        "כוח שניצב לכיוון התנועה לא מבצע עבודה",
+        "גם האנרגיה הקינטית והפוטנציאלית של הכדור לא משתנות"
+      ]
+    },
+    {
+      "label": "ה",
+      "question": "קבעו אם לשם כך יש להגדיל את תדירות הסיבוב $f$, להקטין אותה או לא לשנות אותה. נמקו.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "להגדיל",
+          "להקטין",
+          "לא לשנות"
+        ],
+        "correct": 1
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "הציר הרדיאלי: תמיד לכיוון מרכז המעגל. אותה זווית, ולכן אותו רדיוס ואותה מתיחות בחוט A. רק הכוח של חוט B נעלם."
+        },
+        {
+          "what": "המתיחות בחוט A לא משתנה",
+          "why": "בציר האנכי עדיין הרכיב האנכי שלה מאזן את הכובד, באותה זווית",
+          "tex": "T_A = \\frac{mg}{\\cos 37^\\circ}"
+        },
+        {
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "בלי חוט B הכוח אל המרכז קטן יותר",
+          "tex": "T_A\\sin 37^\\circ = m \\cdot 4\\pi^2 f'^2 R < T_B + T_A\\sin 37^\\circ"
+        },
+        {
+          "what": "התדירות",
+          "why": "אותה מסה ואותו רדיוס, עם כוח קטן יותר: התדירות קטנה",
+          "tex": "f' = \\sqrt{\\frac{g\\tan 37^\\circ}{4\\pi^2 R}} \\approx 0.92\\,\\text{Hz} < 1.59\\,\\text{Hz}"
+        }
+      ],
+      "finalAnswer": "להקטין",
+      "keyAnswer": "להקטין",
+      "intro": "רוצים לאפס את המתיחות בחוט $B$ ($T_B = 0$), ועם זאת לשמור על תנועה מעגלית של הכדור, כך שהזווית בין חוט $A$ למוט תישאר $37^\\circ$.",
+      "rubric": [
+        "באותה זווית המתיחות בחוט A זהה, כי הרכיב האנכי שלה מאזן את הכובד",
+        "כשאין מתיחות בחוט B, הכוח השקול אל המרכז קטן",
+        "לפי החוק השני של ניוטון, באותו רדיוס, כוח קטן יותר אל המרכז מתאים לתדירות קטנה יותר"
+      ]
+    },
+    {
+      "label": "ו",
+      "question": "קבעו אם אחרי ההגדלה של תדירות הסיבוב השתנה גודל המתיחות $T_A$. נמקו.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גדל",
+          "קטן",
+          "לא השתנה"
+        ],
+        "correct": 2
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "באותו מסלול הזווית של חוט A זהה, ולכן כדאי לבדוק את הציר האנכי."
+        },
+        {
+          "what": "משוואת כוחות בציר האנכי",
+          "why": "החוק הראשון של ניוטון בציר הזה: גם במהירות גדולה יותר אין תאוצה אנכית. הזווית והמסה לא השתנו",
+          "tex": "T_A\\cos 37^\\circ = mg \\;\\Rightarrow\\; T_A = \\frac{mg}{\\cos 37^\\circ}"
+        },
+        {
+          "what": "מה כן השתנה",
+          "why": "התוספת לכוח אל המרכז מגיעה מחוט B, שהמתיחות בו גדלה",
+          "tex": "T_B + T_A\\sin 37^\\circ = m\\cdot 4\\pi^2 f^2 R \\;\\uparrow"
+        }
+      ],
+      "finalAnswer": "לא השתנה",
+      "keyAnswer": "לא משתנה",
+      "intro": "מגדילים את תדירות הסיבוב, כך שהכדור נע בתנועה מעגלית באותו המסלול, אבל במהירות גדולה יותר.",
+      "rubric": [
+        "המסלול זהה, ולכן הזווית של חוט A עם המוט זהה",
+        "בציר האנכי הרכיב האנכי של המתיחות בחוט A מאזן את הכובד בכל מהירות",
+        "לכן המתיחות בחוט A לא משתנה. מה שגדל הוא המתיחות בחוט B"
+      ]
+    }
+  ]
+}

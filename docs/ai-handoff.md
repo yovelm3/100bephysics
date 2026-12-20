@@ -585,3 +585,22 @@ Verification: `npm test` 1278/1278, `npm run build` passes (after marking `/demo
 Known limits: the dimension lines in space (2019 q6 ד–ה) are a dark grey on black and could be brighter; the asked speed arrows do not shrink as a body slows (by rule, their length is fixed).
 
 Next: batch 3 = 2018 q5, q6; 2017 q1, q2, q3, q7, q8; 2016 q2, q3, q4. Wait for the owner's review of batch 2 first.
+
+## Step 19: Bagrut 2025 and 2026 added to the bank (2026-12-20)
+
+3D batch 3 was paused so the missing recent exams could enter the bank. The owner uploaded only the 2025 and 2026 exams (plus answer keys from another publisher, used only to compare final numbers; nothing of their wording or name is in the repo). **2020–2024 are still missing**; ask the owner for those PDFs.
+
+**12 new questions** (`scripts/authoring/<topic>/*.py` → `content/bagrut/<topic>/bagrut-2025-qN.json|svg`, `bagrut-2026-qN`), all with original step-by-step solutions in the house style (`STRICT`, force diagrams, formula-sheet equations), figures with `var(--d-...)` only, and plain-Hebrew review notes:
+- 2025: q1 javelin from the top of its path (kin-projectile), q2 body on a tilting slope with friction (dyn-incline), q3 ball on two strings around a turning rod (circ-horizontal), q4 spring release and an elastic collision (mom-collisions), q5 spring oscillator from a force–position table with a trend line (harm-spring), q6 Explorer 1 ellipse plus a 100-minute circular orbit (grav-orbits).
+- 2026: q1 bouncing ball from a strobe table, velocity table and trend line (kin-free-fall), q2 Atwood machine (dyn-systems), q3 smooth track with a vertical loop and a flight after the end (en-conservation), q4 slope with friction in four trials (en-friction), q5 bullet into a tethered block, then circular motion (mom-collisions, all choice), q6 imaginary planet: Kepler, two circular orbits, g* vs 1/r² graph, escape speed (grav-law).
+- Labels are "YYYY שאלה N", so `examOf` puts them in the By-Year view with no code change.
+
+**Verified 2D models** for all 12 (`src/lib/animations/q/bagrut-2025-q1..q6.ts`, `bagrut-2026-q1..q6.ts`, registered in `q/index.ts`), each two independent builds compared event by event, with answers checked: impact speed, L and vx2 (2025 q1), slide speed (2025 q2), centripetal acceleration from the rate f (2025 q3), uB, work on A, va/vb (2025 q4), period and vmax from the trend line (2025 q5), Kepler ellipse (new `q/_kepler.ts`: Kepler's equation vs Newtonian steps) and circular orbit speed (2025 q6), landing speed and top (2026 q1), 1 m in 1 s and the mass ratio (2026 q2), V_E = 4 m/s at E, √(gr) at D for H1 = 2.5r, impact speed and angle (2026 q3), h, h1, vC, vA1, W_F and "4 m/s before A1" in trial 4 (2026 q4), common speed and v²/L (2026 q5), two-orbit kinetic-energy ratio and escape run (2026 q6). Illustrative values the question does not give (slope angle and CB length in 2026 q4, masses/speeds in 2026 q5, the ellipse sizes and orbit radii in 2026 q6, the spring push duration in 2025 q4, track shapes in 2026 q3) are documented in each file's header and never change an answer.
+
+**Review points for the owner** (in each question's review note): 2026 q4 ה, the other key accepts two answers; ours is one ("before A1"), argued from W_F = 5·|W_f| (true for any slope under 78.5°). Tolerances on hand-drawn trend lines: 2026 q1 ד1/ד2 4%, 2025 q5 ג/ד 3%, 2026 q6 ג 3%; 2026 q3 ג angle 1% (cos 37° exact vs 0.8). 2026 q6: graph end point read as (2.4·10⁻¹⁴, 9.5). 2025 q6 uses M_E = 5.97·10²⁴ kg (formula sheet).
+
+Verification: `content:check` 210 valid, `katex-check` 5305 formulas 0 errors, consistency 514/0, answers snapshot re-saved (210), `compare_key` all new parts match (10 old mismatches unchanged), `figure-check` 479 clean, `solution-overflow` 2243/2243 at 255 px, `npm test` 1358/1358, `npm run build` passes. The 2D animations were not screenshot-reviewed this turn (tests only). `export:bmaster` was not re-run (export lives on `main`; this branch is not merged).
+
+Priority 1 (2006–2026) is now **83 questions: 17 done, 66 remaining**. By "newest first", batch 3 becomes 2026 q1–q6 and 2025 q1–q4; the old batch 3 list moves to batch 4 (`docs/3d-status.md`).
+
+Next: owner reviews the 12 questions on the site (`/admin/review`) and sends 2020–2024; then 3D batch 3.

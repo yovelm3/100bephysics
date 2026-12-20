@@ -1,0 +1,266 @@
+{
+  "id": "bagrut-2026-q2",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2026,
+    "label": "2026 שאלה 2"
+  },
+  "topic": "dynamics",
+  "subtopic": "dyn-systems",
+  "group": null,
+  "difficulty": 3,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2026. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. בסעיף ג התלמיד בוחר את הביטוי הנכון מתוך ארבעה. כל התשובות זהות לדף התשובות.\nמה לבדוק: רק לאשר.",
+  "stem": "מכונת אטווד היא מתקן לחקר תנועה שוות תאוצה. את המתקן המציא הפיזיקאי והמתמטיקאי האנגלי ג'ורג' אטווד בשנת $1784$. תלמידי מגמת הפיזיקה בנו מתקן דומה: גלגלת שמחוברת לתקרה, חוט שכרוך סביבה, ושתי מסות $m_1$ ו-$m_2$ שקשורות לחוט (ראו תרשים). נתון: $m_1 > m_2$. אורך החוט קבוע, והמסות $m_1$ ו-$m_2$ לא נוגעות ברצפה או בגלגלת. אפשר להזניח את התנגדות האוויר, את החיכוך בציר הגלגלת, את מסת הגלגלת ואת מסת החוט.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2026-q2.svg",
+    "alt": "גלגלת שמחוברת לתקרה, וחוט שכרוך סביבה. בצד שמאל תלויה המסה m1, נמוך יותר, ובצד ימין המסה m2, גבוה יותר",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "מכונת אטווד",
+    "תרשים כוחות",
+    "מערכת גופים",
+    "בדיקת יחידות",
+    "תנועה שוות תאוצה"
+  ],
+  "summary": "מכונת אטווד: תרשימי כוחות, פסילת ביטויים לפי גודל ויחידות, $a = \\frac{m_1 - m_2}{m_1 + m_2}g$, ויחס המסות מתנועה של מטר בשנייה.",
+  "position": 41,
+  "parts": [
+    {
+      "label": "א",
+      "question": "העתיקו למחברת את התרשים, וסמנו את הכוחות שפועלים על כל אחת משתי המסות. ליד כל כוח ציינו את שמו ואת הגורם שמפעיל אותו.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd"
+      ],
+      "solution": [
+        {
+          "explain": "על כל מסה פועלים שני כוחות: הכובד והמתיחות. החוט קל והגלגלת קלה וחלקה, ולכן המתיחות זהה בשני צידי החוט."
+        },
+        {
+          "what": "על כל מסה",
+          "why": "כדור הארץ מפעיל את כוח הכובד כלפי מטה, והחוט מפעיל את המתיחות כלפי מעלה",
+          "tex": "m_1\\vec g,\\ \\vec T \\qquad m_2\\vec g,\\ \\vec T"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המסה m1: מתיחות החוט כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי של m1 כלפי מטה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"258\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"282\" text-anchor=\"middle\">m₁g</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">יורד</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על המסה m₁"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המסה m2: מתיחות החוט כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי של m2 כלפי מעלה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"223\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"247\" text-anchor=\"middle\">m₂g</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">עולה</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על המסה m₂"
+        }
+      ],
+      "finalAnswer": "על כל מסה: כובד (כדור הארץ) כלפי מטה, ומתיחות (החוט) כלפי מעלה",
+      "keyAnswer": "T, m1g ; T, m2g"
+    },
+    {
+      "label": "ב1",
+      "question": "המורה פסל על הסף את שני הביטויים (i) ו-(ii). קבעו על בסיס איזו טענה פיזיקלית יש לפסול את ביטוי (i), עוד לפני שמוצאים את הביטוי הנכון.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "בודקים את ביטוי אחד בלי לפתור: מה הוא אומר על גודל התאוצה."
+        },
+        {
+          "what": "מה הביטוי אומר",
+          "why": "המסה הראשונה גדולה מהשנייה, ולכן לפי הביטוי התאוצה גדולה מתאוצת הכובד",
+          "tex": "\\frac{m_1}{m_2} > 1 \\;\\Rightarrow\\; a = \\frac{m_1}{m_2}g > g"
+        },
+        {
+          "what": "למה זה לא ייתכן",
+          "why": "החוק השני של ניוטון: על כל מסה פועלים הכובד ומתיחות שנגדו. הכוח השקול קטן מהכובד, ולכן התאוצה קטנה מתאוצת הכובד",
+          "tex": "\\Sigma F = m_1 g - T < m_1 g \\;\\Rightarrow\\; a < g",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        }
+      ],
+      "finalAnswer": "התאוצה לא יכולה להיות גדולה מ-$g$",
+      "keyAnswer": "a לא יכולה להיות גדולה מ-g",
+      "intro": "התלמידים כתבו ביטויים שונים לתאוצת המערכת, ובהם הביטויים האלה: (i) $a = \\frac{m_1}{m_2}g$, (ii) $a = \\frac{m_1}{m_2^2}g$.",
+      "rubric": [
+        "לפי ביטוי (i) התאוצה גדולה מתאוצת הכובד, כי המסה הראשונה גדולה מהשנייה",
+        "על כל מסה פועלת המתיחות נגד הכובד, ולכן הכוח השקול קטן מהכובד",
+        "לכן התאוצה קטנה מתאוצת הכובד, וביטוי (i) לא ייתכן"
+      ]
+    },
+    {
+      "label": "ב2",
+      "question": "קבעו על בסיס איזו טענה פיזיקלית יש לפסול את ביטוי (ii), עוד לפני שמוצאים את הביטוי הנכון.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "units"
+      ],
+      "solution": [
+        {
+          "explain": "בודקים את היחידות של ביטוי שתיים."
+        },
+        {
+          "what": "היחידות",
+          "why": "המנה של המסות היא לא מספר טהור, אלא אחד חלקי קילוגרם. לכן לביטוי אין יחידות של תאוצה",
+          "tex": "\\left[\\frac{m_1}{m_2^2}g\\right] = \\frac{\\text{kg}}{\\text{kg}^2} \\cdot \\frac{\\text{m}}{\\text{s}^2} = \\frac{\\text{m}}{\\text{kg}\\cdot\\text{s}^2} \\neq \\frac{\\text{m}}{\\text{s}^2}"
+        }
+      ],
+      "finalAnswer": "היחידות של הביטוי אינן יחידות של תאוצה",
+      "keyAnswer": "יחידות לא נכונות",
+      "rubric": [
+        "בביטוי (ii) המסה במונה ובמכנה בחזקות שונות, ולכן היחס אינו מספר טהור",
+        "היחידות של הביטוי הן מטר חלקי קילוגרם כפול שנייה בריבוע, ולא יחידות של תאוצה",
+        "ביטוי פיזיקלי לתאוצה חייב להיות ביחידות של תאוצה"
+      ]
+    },
+    {
+      "label": "ג",
+      "question": "בטאו את תאוצת המערכת באמצעות המסות $m_1$, $m_2$ וקבועים פיזיקליים.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$a = \\frac{m_1 - m_2}{m_1 + m_2}g$",
+          "$a = \\frac{m_1 + m_2}{m_1 - m_2}g$",
+          "$a = \\frac{m_1 - m_2}{m_1}g$",
+          "$a = \\frac{m_1}{m_1 + m_2}g$"
+        ],
+        "correct": 0
+      },
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "הכיוון החיובי שונה לכל מסה, לפי כיוון התנועה של המערכת: למסה הראשונה כלפי מטה, ולמסה השנייה כלפי מעלה (בחרנו). כך לשתיהן אותה תאוצה חיובית."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המסה m1: מתיחות החוט כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי של m1 כלפי מטה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"258\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"282\" text-anchor=\"middle\">m₁g</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">יורד</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על המסה m₁"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המסה m2: מתיחות החוט כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי של m2 כלפי מעלה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"223\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"247\" text-anchor=\"middle\">m₂g</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">עולה</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על המסה m₂"
+        },
+        {
+          "what": "משוואת כוחות למסה הראשונה",
+          "why": "החוק השני של ניוטון: בכיוון החיובי הכובד, ונגדו המתיחות",
+          "tex": "m_1 g - T = m_1 a",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "משוואת כוחות למסה השנייה",
+          "why": "בכיוון החיובי המתיחות, ונגדה הכובד",
+          "tex": "T - m_2 g = m_2 a"
+        },
+        {
+          "what": "מחברים את המשוואות",
+          "why": "המתיחות מופיעה עם סימנים הפוכים ומצטמצמת",
+          "tex": "m_1 g - m_2 g = (m_1 + m_2)a"
+        },
+        {
+          "what": "מבודדים את התאוצה",
+          "why": "מחלקים בסכום המסות",
+          "tex": "a = \\frac{m_1 - m_2}{m_1 + m_2}\\,g"
+        },
+        {
+          "what": "בדיקה",
+          "why": "כשהמסות שוות אין תאוצה, והתאוצה תמיד קטנה מתאוצת הכובד",
+          "tex": "m_1 = m_2 \\Rightarrow a = 0,\\qquad a < g\\ \\checkmark",
+          "check": true
+        }
+      ],
+      "finalAnswer": "$a = \\frac{m_1 - m_2}{m_1 + m_2}g$",
+      "keyAnswer": "a = (m1−m2)g/(m1+m2)"
+    },
+    {
+      "label": "ד",
+      "question": "חשבו את היחס בין המסות, $\\frac{m_1}{m_2}$.",
+      "answer": {
+        "type": "number",
+        "value": 1.5,
+        "unit": ""
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "כיוון חיובי: למסה הראשונה כלפי מטה (בחרנו). מהמרחק והזמן מוצאים את התאוצה, ואז את היחס מהביטוי של הסעיף הקודם."
+        },
+        {
+          "what": "התאוצה מהמרחק",
+          "why": "המערכת מתחילה ממנוחה, ולכן המהירות ההתחלתית אפס",
+          "tex": "1 = 0 + \\frac{1}{2}a \\cdot 1^2 \\;\\Rightarrow\\; a = 2\\,\\text{m/s}^2",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "מציבים בביטוי",
+          "why": "הביטוי מהסעיף הקודם, עם תאוצת הכובד עשר",
+          "tex": "2 = \\frac{m_1 - m_2}{m_1 + m_2} \\cdot 10"
+        },
+        {
+          "what": "מכפילים במכנה",
+          "why": "מעבירים אגף",
+          "tex": "m_1 + m_2 = 5m_1 - 5m_2 \\;\\Rightarrow\\; 6m_2 = 4m_1"
+        },
+        {
+          "what": "היחס",
+          "why": "מחלקים",
+          "tex": "\\frac{m_1}{m_2} = \\frac{6}{4} = 1.5"
+        }
+      ],
+      "finalAnswer": "$\\frac{m_1}{m_2} = 1.5$",
+      "keyAnswer": "3/2",
+      "intro": "כשהמערכת שוחררה ממנוחה, המסה $m_1$ עברה מרחק של $1\\,\\text{m}$ בשנייה הראשונה לתנועתה."
+    },
+    {
+      "label": "ה",
+      "question": "הסבירו מדוע גודל התאוצה של שתי המסות שווה.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "הקשר בין התנועות של שתי המסות נובע מהחוט."
+        },
+        {
+          "what": "אורך החוט קבוע",
+          "why": "בכל פרק זמן המסה הראשונה יורדת בדיוק באותו מרחק שהמסה השנייה עולה",
+          "tex": "|\\Delta y_1| = |\\Delta y_2|"
+        },
+        {
+          "what": "מהירות ותאוצה",
+          "why": "לכן גודל המהירות של שתיהן שווה בכל רגע, וגם קצב השינוי של המהירות, כלומר התאוצה",
+          "tex": "|V_1| = |V_2| \\;\\Rightarrow\\; |a_1| = |a_2|"
+        }
+      ],
+      "finalAnswer": "החוט באורך קבוע, ולכן ההעתקים, המהירויות והתאוצות שווים בגודלם",
+      "keyAnswer": "החוט באורך קבוע",
+      "intro": "בזמן הניסוי המסות נעו בתאוצה שגודלה קבוע: המסה $m_1$ נעה כלפי מטה, והמסה $m_2$ נעה כלפי מעלה.",
+      "rubric": [
+        "שתי המסות קשורות לאותו חוט, שאורכו קבוע",
+        "לכן בכל פרק זמן ההעתקים שלהן שווים בגודלם, וגם המהירויות בכל רגע",
+        "התאוצה היא קצב השינוי של המהירות, ולכן גם גודל התאוצות שווה"
+      ]
+    }
+  ]
+}

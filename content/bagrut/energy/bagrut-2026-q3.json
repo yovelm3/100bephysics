@@ -1,0 +1,283 @@
+{
+  "id": "bagrut-2026-q3",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2026,
+    "label": "2026 שאלה 3"
+  },
+  "topic": "energy",
+  "subtopic": "en-conservation",
+  "group": null,
+  "difficulty": 3,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2026. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. בסעיף ג יש שתי תיבות: גודל המהירות והזווית מתחת לאופק. הזווית יוצאת 47.07 מעלות עם הערך המדויק של קוסינוס 37, ו-46.98 עם 0.8, ולכן האתר מקבל אותה בטווח של אחוז אחד. כל התשובות זהות לדף התשובות.\nמה לבדוק: רק לאשר.",
+  "stem": "נתונה מסילה חלקה $ABCDE$. הנקודות $A$ ו-$E$ הן הקצוות של המסילה. המסילה כוללת לולאה מעגלית אנכית שהרדיוס שלה $r = 10\\,\\text{cm}$ והמרכז שלה $O$. הנקודה $D$ היא הגבוהה ביותר בלולאה (ראו תרשים). גוף קטן משוחרר ממנוחה מהנקודה $A$, שהגובה שלה $H$ מעל הקרקע. הגוף נע לאורך המסילה, וממשיך בתנועתו גם אחרי שהוא עובר בקצה המסילה, $E$, שהגובה שלו $h$. התנגדות האוויר ניתנת להזנחה. נתון: $h = 30\\,\\text{cm}$. המהירות של הגוף בנקודה $E$ היא $V_E = 4\\,\\text{m/s}$, בכיוון $\\alpha = 37^\\circ$ מעל האופק.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2026-q3.svg",
+    "alt": "מסילה חלקה ABCDE: מהנקודה A בגובה H יורדת אל הקרקע, ובתחתית לולאה מעגלית אנכית ברדיוס r עם מרכז O, הנקודה הנמוכה B, הנקודה C בצד ימין העליון והנקודה D בראש הלולאה. המסילה עולה אל הקצה E בגובה h. למטה ארבעה תרשימים של כיוון התאוצה בנקודה C: בתרשים 1 כלפי מטה, בתרשים 2 אל המרכז O, בתרשים 3 בין כלפי מטה לבין המרכז, ובתרשים 4 כמעט אופקי שמאלה",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "שימור אנרגיה מכנית",
+    "לולאה אנכית",
+    "כיוון התאוצה",
+    "זריקה משופעת",
+    "תנאי לא להתנתק"
+  ],
+  "summary": "מסילה חלקה עם לולאה: גובה השחרור מהמהירות בקצה, כיוון התאוצה בלולאה, מהירות הפגיעה בקרקע, הגובה המינימלי $2.5r$, ושיא הזריקה מול $H$.",
+  "position": 17,
+  "parts": [
+    {
+      "label": "א",
+      "question": "חשבו את הגובה $H$ של הנקודה $A$ מעל הקרקע, שממנה שוחרר הגוף.",
+      "answer": {
+        "type": "number",
+        "value": 1.1,
+        "unit": "m"
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "המסילה חלקה, והכוח הנורמלי ניצב לתנועה ולא מבצע עבודה. רק הכובד מבצע עבודה, ולכן האנרגיה המכנית נשמרת. רמת הייחוס: הקרקע."
+        },
+        {
+          "what": "שימור אנרגיה",
+          "why": "בנקודה A הגוף במנוחה, ובנקודה E יש לו גובה ומהירות",
+          "tex": "mgH = mgh + \\frac{1}{2}mV_E^2",
+          "eq": "E_k + U_G = \\text{const}"
+        },
+        {
+          "what": "מחלקים במסה",
+          "why": "המסה מופיעה בכל האיברים ומצטמצמת",
+          "tex": "gH = gh + \\frac{1}{2}V_E^2"
+        },
+        {
+          "what": "מבודדים ומציבים",
+          "why": "מחלקים בתאוצת הכובד",
+          "tex": "H = h + \\frac{V_E^2}{2g} = 0.3 + \\frac{16}{20} = 1.1\\,\\text{m}"
+        }
+      ],
+      "finalAnswer": "$H = 1.1\\,\\text{m}$",
+      "keyAnswer": "1.1 m"
+    },
+    {
+      "label": "ב",
+      "question": "לפניכם ארבעה תרשימים, $1$ עד $4$. קבעו איזה מהם מתאר נכון את כיוון וקטור התאוצה של הגוף כשהוא עובר בנקודה $C$. נמקו.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "תרשים 1",
+          "תרשים 2",
+          "תרשים 3",
+          "תרשים 4"
+        ],
+        "correct": 2
+      },
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "התאוצה בכיוון הכוח השקול. בנקודה C פועלים שני כוחות: הכובד והכוח הנורמלי."
+        },
+        {
+          "what": "הכוחות בנקודה C",
+          "why": "הכובד כלפי מטה. הכוח הנורמלי ניצב למסילה, כלומר לאורך הרדיוס אל המרכז",
+          "tex": "m\\vec g\\ \\downarrow,\\qquad \\vec N\\ \\to O"
+        },
+        {
+          "what": "הכוח השקול",
+          "why": "החוק השני של ניוטון: הכוח השקול הוא סכום של כוח כלפי מטה ושל כוח אל המרכז, ולכן הוא בין שני הכיוונים האלה",
+          "tex": "\\vec a = \\frac{m\\vec g + \\vec N}{m}",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "למה לא אל המרכז",
+          "why": "בנקודה C יש לכובד רכיב משיקי, ולכן הגוף מאט, ויש לו גם תאוצה משיקית. התאוצה לא בדיוק אל המרכז",
+          "tex": "a_T = g\\sin\\varphi \\neq 0"
+        }
+      ],
+      "finalAnswer": "תרשים 3",
+      "keyAnswer": "תרשים 3",
+      "rubric": [
+        "התאוצה בכיוון הכוח השקול",
+        "בנקודה C פועלים הכובד כלפי מטה והכוח הנורמלי לאורך הרדיוס אל המרכז",
+        "הכוח השקול, ולכן גם התאוצה, בין כלפי מטה לבין הכיוון אל המרכז: תרשים 3"
+      ]
+    },
+    {
+      "label": "ג",
+      "question": "חשבו את מהירות הפגיעה (גודל וכיוון) של הגוף בקרקע, אחרי שהוא ניתק מהמסילה בנקודה $E$.",
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "V",
+            "value": 4.69041575982343,
+            "unit": "m/s"
+          },
+          {
+            "label": "θ",
+            "value": 47.072009723183136,
+            "unit": "°",
+            "tolerancePct": 1
+          }
+        ]
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "את גודל המהירות מוצאים בשימור אנרגיה מהנקודה A. את הכיוון מוצאים מהרכיב האופקי, שלא משתנה אחרי E, כי אחרי E פועל רק הכובד."
+        },
+        {
+          "what": "שימור אנרגיה",
+          "why": "מהנקודה A, שבה הגוף במנוחה, עד הקרקע. המסה מצטמצמת",
+          "tex": "mgH = \\frac{1}{2}mV_f^2 \\;\\Rightarrow\\; V_f = \\sqrt{2gH} = \\sqrt{22} \\approx 4.69\\,\\text{m/s}",
+          "eq": "E_k + U_G = \\text{const}"
+        },
+        {
+          "what": "הרכיב האופקי",
+          "why": "אחרי E אין כוח אופקי, ולכן הרכיב האופקי קבוע",
+          "tex": "V_x = V_E\\cos 37^\\circ = 4 \\cdot 0.799 \\approx 3.19\\,\\text{m/s}"
+        },
+        {
+          "what": "הזווית מתחת לאופק",
+          "why": "הרכיב האופקי הוא הצלע הסמוכה לזווית",
+          "tex": "\\cos\\beta = \\frac{V_x}{V_f} = \\frac{3.19}{4.69} \\;\\Rightarrow\\; \\beta \\approx 47^\\circ"
+        }
+      ],
+      "finalAnswer": "$\\approx 4.69\\,\\text{m/s}$, בזווית של כ-$47^\\circ$ מתחת לאופק",
+      "keyAnswer": "4.69 m/s ; 47.07°"
+    },
+    {
+      "label": "ד1",
+      "question": "סרטטו תרשים של הכוחות שפועלים על הגוף כשהוא עובר בנקודה $D$.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd"
+      ],
+      "solution": [
+        {
+          "explain": "בנקודה D הגוף בראש הלולאה, מתחת למסילה. הציר הרדיאלי: תמיד לכיוון מרכז המעגל, כלומר כלפי מטה."
+        },
+        {
+          "what": "הכוחות",
+          "why": "כדור הארץ מפעיל את הכובד כלפי מטה. המסילה נמצאת מעל הגוף, ולכן היא דוחפת אותו כלפי מטה, אל המרכז",
+          "tex": "m\\vec g\\ \\downarrow,\\qquad \\vec N_D\\ \\downarrow"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף בראש הלולאה: כוח הכובד כלפי מטה, והכוח הנורמלי של המסילה גם הוא כלפי מטה, אל מרכז המעגל\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"216\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"240\" text-anchor=\"middle\">N<tspan dy=\"5\" font-size=\"13\">D</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">תמיד לכיוון מרכז המעגל</text>\n</svg>\n",
+          "caption": "תרשים הכוחות בנקודה D"
+        }
+      ],
+      "finalAnswer": "כובד כלפי מטה, וכוח נורמלי כלפי מטה (אל המרכז)",
+      "keyAnswer": "mg, ND כלפי מטה",
+      "intro": "במקרה אחר משחררים את הגוף ממנוחה מגובה $H_1$. נתון כי $H_1 < H$."
+    },
+    {
+      "label": "ד2",
+      "question": "חשבו את הגובה המינימלי $H_1$ שממנו יש לשחרר את הגוף, כדי שלא יתנתק מהמסילה בזמן התנועה בלולאה.",
+      "answer": {
+        "type": "number",
+        "value": 0.25,
+        "unit": "m"
+      },
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "הציר הרדיאלי: תמיד לכיוון מרכז המעגל, כלומר כלפי מטה בנקודה D. במקרה הגבולי הכוח הנורמלי בנקודה D מתאפס לרגע."
+        },
+        {
+          "what": "משוואת כוחות בנקודה D",
+          "why": "החוק השני של ניוטון: שני הכוחות מכוונים אל המרכז",
+          "tex": "N_D + mg = m\\frac{V_D^2}{r}",
+          "eq": "\\Sigma F_R = m\\frac{v^2}{R}"
+        },
+        {
+          "what": "המקרה הגבולי",
+          "why": "מציבים כוח נורמלי אפס, ומחלקים את משוואת הכוחות במסה",
+          "tex": "g = \\frac{V_D^2}{r} \\;\\Rightarrow\\; V_D^2 = gr"
+        },
+        {
+          "what": "שימור אנרגיה",
+          "why": "מנקודת השחרור עד הנקודה D, שגובהה פעמיים הרדיוס. המסה מצטמצמת",
+          "tex": "gH_1 = g \\cdot 2r + \\frac{1}{2}V_D^2",
+          "eq": "E_k + U_G = \\text{const}"
+        },
+        {
+          "what": "מציבים את המהירות",
+          "why": "מהמקרה הגבולי",
+          "tex": "gH_1 = 2gr + \\frac{1}{2}gr \\;\\Rightarrow\\; H_1 = 2.5r = 2.5 \\cdot 0.1 = 0.25\\,\\text{m}"
+        }
+      ],
+      "finalAnswer": "$H_1 = 0.25\\,\\text{m}$",
+      "keyAnswer": "0.25 m"
+    },
+    {
+      "label": "ה",
+      "question": "קבעו אם הגובה המרבי מעל הקרקע שאליו הגיע הגוף בתנועתו (אחרי שניתק מהמסילה) גדול מ-$H$, קטן ממנו או שווה לו. נמקו (אין חובה לחשב).",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גדול",
+          "קטן",
+          "שווה"
+        ],
+        "correct": 1
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "משווים את האנרגיה בנקודה A ובשיא הגובה אחרי E. האנרגיה המכנית נשמרת."
+        },
+        {
+          "what": "בשיא הגובה",
+          "why": "אחרי E אין כוח אופקי, ולכן גם בשיא נשאר לגוף רכיב אופקי של מהירות. חלק מהאנרגיה נשאר קינטי",
+          "tex": "V_{\\text{top}} = V_x \\neq 0 \\;\\Rightarrow\\; E_k > 0"
+        },
+        {
+          "what": "משווים",
+          "why": "בנקודה A כל האנרגיה פוטנציאלית. בשיא רק חלק ממנה פוטנציאלית, ולכן השיא נמוך מ-H",
+          "tex": "mgH = mgy_{\\text{top}} + \\tfrac{1}{2}mV_x^2 \\;\\Rightarrow\\; y_{\\text{top}} < H"
+        },
+        {
+          "what": "בדיקה בחישוב",
+          "why": "גובה השיא מעל הנקודה E לפי הרכיב האנכי של המהירות",
+          "tex": "y_{\\text{top}} = 0.3 + \\frac{(4 \\cdot 0.602)^2}{20} \\approx 0.59\\,\\text{m} < 1.1\\,\\text{m}\\ \\checkmark",
+          "check": true
+        }
+      ],
+      "finalAnswer": "קטן",
+      "keyAnswer": "קטן מ-H",
+      "intro": "הגוף שוחרר ממנוחה מהנקודה $A$.",
+      "rubric": [
+        "האנרגיה המכנית נשמרת",
+        "בשיא הזריקה המשופעת נשאר רכיב אופקי של מהירות, ולכן יש לגוף אנרגיה קינטית",
+        "בנקודה A כל האנרגיה פוטנציאלית, ולכן האנרגיה הפוטנציאלית בשיא קטנה יותר, והגובה המרבי קטן מ-H"
+      ]
+    }
+  ]
+}

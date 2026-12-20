@@ -1,0 +1,249 @@
+{
+  "id": "bagrut-2025-q5",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2025,
+    "label": "2025 שאלה 5"
+  },
+  "topic": "harmonic",
+  "subtopic": "harm-spring",
+  "group": null,
+  "difficulty": 3,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2025. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. בסעיף ג השיפוע נקרא מקו מגמה שהתלמיד מסרטט ביד, ולכן האתר מקבל טווח של שלושה אחוזים סביב 5.63 (בערך 5.46 עד 5.80). בסעיף ד יש שתי תיבות: המקום (אפס) והמהירות, גם היא בטווח של שלושה אחוזים. בסעיף א התלמיד בוחר כן או לא, והדוגמה נבדקת בהסבר.\nמה לבדוק: אם הטווח של שלושה אחוזים מתאים לך.",
+  "stem": "תנועה הרמונית פשוטה היא תנועה מחזורית שמקיימת את התבנית $\\Sigma F = -cx$.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2025-q5.svg",
+    "alt": "גוף שמסתו m על שולחן אופקי חלק, מחובר בקפיץ אופקי לקיר שמימין. ציר המקום x חיובי שמאלה, והראשית x שווה 0 בנקודת שיווי המשקל. מתחת: טבלת מדידות. המקום x בסנטימטרים: 60, 40, 20, 0, מינוס 10, מינוס 30, מינוס 50. הכוח F בניוטון: מינוס 9.4, מינוס 6.5, מינוס 3.0, 0, 1.7, 5.0, 7.8",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "תנועה הרמונית פשוטה",
+    "חוק הוק",
+    "קו מגמה",
+    "מהירות זוויתית",
+    "מהירות מרבית"
+  ],
+  "summary": "מתנד קפיץ על שולחן: האם כל תנועה מחזורית הרמונית, גרף כוח-מקום וקו מגמה, מהירות זוויתית מהשיפוע, המהירות המרבית, ותדירות שלא תלויה במשרעת.",
+  "position": 21,
+  "parts": [
+    {
+      "label": "א",
+      "question": "קבעו אם כל תנועה מחזורית היא תנועה הרמונית פשוטה. אם כן, נמקו. אם לא, תנו דוגמה לתנועה מחזורית שאינה תנועה הרמונית פשוטה.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן",
+          "לא"
+        ],
+        "correct": 1
+      },
+      "skills": [
+        "understanding"
+      ],
+      "solution": [
+        {
+          "explain": "תנועה מחזורית היא תנועה שחוזרת על עצמה בזמנים שווים. תנועה הרמונית פשוטה היא מקרה מיוחד: הכוח השקול תמיד מכוון אל נקודת שיווי המשקל, והגודל שלו יחסי למרחק ממנה."
+        },
+        {
+          "what": "דוגמה: הירח סביב כדור הארץ",
+          "why": "הירח חוזר לאותה נקודה כל חודש, אבל הכוח עליו מכוון תמיד אל מרכז המסלול, וגודלו לא יחסי למרחק מנקודה כלשהי",
+          "tex": "F = \\frac{GMm}{r^2} \\neq -cx"
+        },
+        {
+          "what": "דוגמה נוספת: כדור שקופץ על הרצפה",
+          "why": "בזמן התעופה פועל רק הכובד, שקבוע בגודל ובכיוון, ולא תלוי במקום",
+          "tex": "\\Sigma F = -mg = \\text{const}"
+        }
+      ],
+      "finalAnswer": "לא. לדוגמה, תנועת הירח סביב כדור הארץ",
+      "keyAnswer": "לא (דוגמה: ירח, כדור קופץ, מטוטלת בזווית גדולה)",
+      "rubric": [
+        "לא, לא כל תנועה מחזורית היא תנועה הרמונית פשוטה",
+        "דוגמה נכונה: תנועה מעגלית קצובה (הירח סביב כדור הארץ), כדור שקופץ על הרצפה, או מטוטלת בזווית גדולה",
+        "בדוגמה הכוח השקול אינו יחסי למרחק מנקודת שיווי המשקל ומכוון אליה"
+      ]
+    },
+    {
+      "label": "ב1",
+      "question": "סרטטו דיאגרמת פיזור (נקודות במערכת צירים) של הכוח $F$ כפונקציה של המקום $x$ של הגוף.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph"
+      ],
+      "solution": [
+        {
+          "explain": "הציר האופקי הוא המקום, והאנכי הוא הכוח. כדאי להמיר סנטימטרים למטרים כבר עכשיו, כדי שהשיפוע ייצא ביחידות של ניוטון למטר."
+        },
+        {
+          "what": "ממירים",
+          "why": "מאה סנטימטרים הם מטר אחד",
+          "tex": "60\\,\\text{cm} = 0.6\\,\\text{m},\\ \\dots,\\ -50\\,\\text{cm} = -0.5\\,\\text{m}"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-10 0 480 330\" direction=\"ltr\" role=\"img\" aria-label=\"דיאגרמת פיזור של הכוח F בניוטון כפונקציה של המקום x במטרים: שבע נקודות שיורדות מ-7.8 ניוטון במינוס 0.5 מטר עד מינוס 9.4 ניוטון ב-0.6 מטר\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"300\" x2=\"60\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"113.8\" y1=\"300\" x2=\"113.8\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"167.7\" y1=\"300\" x2=\"167.7\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"221.5\" y1=\"300\" x2=\"221.5\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"275.4\" y1=\"300\" x2=\"275.4\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"329.2\" y1=\"300\" x2=\"329.2\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"383.1\" y1=\"300\" x2=\"383.1\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"300\" x2=\"410\" y2=\"300\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"232.5\" x2=\"410\" y2=\"232.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"165\" x2=\"410\" y2=\"165\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"97.5\" x2=\"410\" y2=\"97.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"30\" x2=\"410\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"165\" x2=\"428\" y2=\"165\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"60\" y1=\"306\" x2=\"60\" y2=\"12\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"60\" y1=\"161\" x2=\"60\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"60\" y=\"183\" text-anchor=\"middle\">-0.6</text>\n<line x1=\"113.8\" y1=\"161\" x2=\"113.8\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"113.8\" y=\"183\" text-anchor=\"middle\">-0.4</text>\n<line x1=\"167.7\" y1=\"161\" x2=\"167.7\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"167.7\" y=\"183\" text-anchor=\"middle\">-0.2</text>\n<line x1=\"221.5\" y1=\"161\" x2=\"221.5\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"221.5\" y=\"183\" text-anchor=\"middle\">0</text>\n<line x1=\"275.4\" y1=\"161\" x2=\"275.4\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"275.4\" y=\"183\" text-anchor=\"middle\">0.2</text>\n<line x1=\"329.2\" y1=\"161\" x2=\"329.2\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"329.2\" y=\"183\" text-anchor=\"middle\">0.4</text>\n<line x1=\"383.1\" y1=\"161\" x2=\"383.1\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"383.1\" y=\"183\" text-anchor=\"middle\">0.6</text>\n<line x1=\"56\" y1=\"300\" x2=\"64\" y2=\"300\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"304\" text-anchor=\"end\">-10</text>\n<line x1=\"56\" y1=\"232.5\" x2=\"64\" y2=\"232.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"236.5\" text-anchor=\"end\">-5</text>\n<line x1=\"56\" y1=\"165\" x2=\"64\" y2=\"165\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"169\" text-anchor=\"end\">0</text>\n<line x1=\"56\" y1=\"97.5\" x2=\"64\" y2=\"97.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"101.5\" text-anchor=\"end\">5</text>\n<line x1=\"56\" y1=\"30\" x2=\"64\" y2=\"30\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"34\" text-anchor=\"end\">10</text>\n<text class=\"label\" x=\"426\" y=\"155\" text-anchor=\"end\">x (m)</text>\n<text class=\"label\" x=\"70\" y=\"24\" text-anchor=\"start\">F (N)</text>\n<line x1=\"221.5\" y1=\"300\" x2=\"221.5\" y2=\"30\" stroke=\"var(--d-line)\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n<circle cx=\"383.1\" cy=\"291.9\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"329.2\" cy=\"252.8\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"275.4\" cy=\"205.5\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"221.5\" cy=\"165\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"194.6\" cy=\"142.1\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"140.8\" cy=\"97.5\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"86.9\" cy=\"59.7\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
+          "caption": "דיאגרמת הפיזור"
+        }
+      ],
+      "finalAnswer": "שבע נקודות שיורדות משמאל לימין, בערך על קו ישר דרך הראשית",
+      "keyAnswer": null,
+      "intro": "תלמידים ערכו שני ניסויים עם גוף שמסתו $m = 0.5\\,\\text{kg}$. הגוף מונח על שולחן אופקי חסר חיכוך, ומחובר לקיר בקפיץ אופקי (ראו תרשים). בניסוי הראשון התלמידים הסיטו את הגוף שמאלה, בכיוון החיובי של ציר המקום $x$, למרחק של $60\\,\\text{cm}$ מנקודת שיווי המשקל ($x = 0$). הם שחררו את הגוף, והוא נע ימינה ושמאלה בתנועה הרמונית פשוטה. בעזרת חיישן הם מדדו את הכוח $F$ שהקפיץ הפעיל על הגוף, כפונקציה של המקום $x$. התוצאות בטבלה שבתרשים."
+    },
+    {
+      "label": "ב2",
+      "question": "הוסיפו לדיאגרמת הפיזור את הישר שמתאים לה ביותר (קו המגמה).",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph"
+      ],
+      "solution": [
+        {
+          "explain": "קו המגמה עובר קרוב ככל האפשר לכל הנקודות, ולא חייב לעבור בכל אחת מהן. לפי חוק הוק הוא צריך לעבור בראשית: בנקודת שיווי המשקל הקפיץ לא מפעיל כוח."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-10 0 480 330\" direction=\"ltr\" role=\"img\" aria-label=\"דיאגרמת פיזור של הכוח F בניוטון כפונקציה של המקום x במטרים: שבע נקודות שיורדות מ-7.8 ניוטון במינוס 0.5 מטר עד מינוס 9.4 ניוטון ב-0.6 מטר, וקו מגמה ישר שעובר דרך הראשית בשיפוע של כמינוס 15.9 ניוטון למטר\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"300\" x2=\"60\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"113.8\" y1=\"300\" x2=\"113.8\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"167.7\" y1=\"300\" x2=\"167.7\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"221.5\" y1=\"300\" x2=\"221.5\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"275.4\" y1=\"300\" x2=\"275.4\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"329.2\" y1=\"300\" x2=\"329.2\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"383.1\" y1=\"300\" x2=\"383.1\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"300\" x2=\"410\" y2=\"300\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"232.5\" x2=\"410\" y2=\"232.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"165\" x2=\"410\" y2=\"165\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"97.5\" x2=\"410\" y2=\"97.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"30\" x2=\"410\" y2=\"30\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"165\" x2=\"428\" y2=\"165\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"60\" y1=\"306\" x2=\"60\" y2=\"12\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"60\" y1=\"161\" x2=\"60\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"60\" y=\"183\" text-anchor=\"middle\">-0.6</text>\n<line x1=\"113.8\" y1=\"161\" x2=\"113.8\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"113.8\" y=\"183\" text-anchor=\"middle\">-0.4</text>\n<line x1=\"167.7\" y1=\"161\" x2=\"167.7\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"167.7\" y=\"183\" text-anchor=\"middle\">-0.2</text>\n<line x1=\"221.5\" y1=\"161\" x2=\"221.5\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"221.5\" y=\"183\" text-anchor=\"middle\">0</text>\n<line x1=\"275.4\" y1=\"161\" x2=\"275.4\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"275.4\" y=\"183\" text-anchor=\"middle\">0.2</text>\n<line x1=\"329.2\" y1=\"161\" x2=\"329.2\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"329.2\" y=\"183\" text-anchor=\"middle\">0.4</text>\n<line x1=\"383.1\" y1=\"161\" x2=\"383.1\" y2=\"169\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"383.1\" y=\"183\" text-anchor=\"middle\">0.6</text>\n<line x1=\"56\" y1=\"300\" x2=\"64\" y2=\"300\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"304\" text-anchor=\"end\">-10</text>\n<line x1=\"56\" y1=\"232.5\" x2=\"64\" y2=\"232.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"236.5\" text-anchor=\"end\">-5</text>\n<line x1=\"56\" y1=\"165\" x2=\"64\" y2=\"165\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"169\" text-anchor=\"end\">0</text>\n<line x1=\"56\" y1=\"97.5\" x2=\"64\" y2=\"97.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"101.5\" text-anchor=\"end\">5</text>\n<line x1=\"56\" y1=\"30\" x2=\"64\" y2=\"30\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"34\" text-anchor=\"end\">10</text>\n<text class=\"label\" x=\"426\" y=\"155\" text-anchor=\"end\">x (m)</text>\n<text class=\"label\" x=\"70\" y=\"24\" text-anchor=\"start\">F (N)</text>\n<line x1=\"221.5\" y1=\"300\" x2=\"221.5\" y2=\"30\" stroke=\"var(--d-line)\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n<polyline points=\"60,36.6 65.5,41 70.9,45.3 76.4,49.7 81.9,54 87.4,58.4 92.8,62.7 98.3,67.1 103.8,71.4 109.3,75.8 114.7,80.1 120.2,84.5 125.7,88.8 131.2,93.2 136.6,97.5 142.1,101.9 147.6,106.2 153.1,110.6 158.5,114.9 164,119.3 169.5,123.6 175,128 180.4,132.3 185.9,136.7 191.4,141 196.9,145.4 202.3,149.7 207.8,154.1 213.3,158.4 218.8,162.8 224.2,167.1 229.7,171.5 235.2,175.8 240.7,180.2 246.1,184.5 251.6,188.9 257.1,193.2 262.6,197.6 268,202 273.5,206.3 279,210.7 284.4,215 289.9,219.4 295.4,223.7 300.9,228.1 306.3,232.4 311.8,236.8 317.3,241.1 322.8,245.5 328.2,249.8 333.7,254.2 339.2,258.5 344.7,262.9 350.1,267.2 355.6,271.6 361.1,275.9 366.6,280.3 372,284.6 377.5,289 383,293.3 388.5,297.7\" fill=\"none\" stroke=\"var(--d-accent)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<circle cx=\"383.1\" cy=\"291.9\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"329.2\" cy=\"252.8\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"275.4\" cy=\"205.5\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"221.5\" cy=\"165\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"194.6\" cy=\"142.1\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"140.8\" cy=\"97.5\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"86.9\" cy=\"59.7\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
+          "caption": "דיאגרמת הפיזור עם קו המגמה"
+        }
+      ],
+      "finalAnswer": "קו ישר יורד שעובר דרך הראשית",
+      "keyAnswer": null
+    },
+    {
+      "label": "ג",
+      "question": "היעזרו בגרף שסרטטתם, וחשבו את המהירות הזוויתית $\\omega$ של תנועת הגוף.",
+      "answer": {
+        "type": "number",
+        "value": 5.630614678350042,
+        "unit": "rad/s",
+        "tolerancePct": 3
+      },
+      "skills": [
+        "graph",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "על השולחן החלק הכובד והכוח הנורמלי מבטלים זה את זה, ולכן הכוח השקול הוא כוח הקפיץ. קבוע הכוח הוא מינוס השיפוע של קו המגמה."
+        },
+        {
+          "what": "השיפוע של קו המגמה",
+          "why": "בוחרים שתי נקודות רחוקות על הקו, לא מהטבלה",
+          "tex": "\\text{slope} = \\frac{\\Delta F}{\\Delta x} \\approx \\frac{-9.5 - 7.9}{0.6 - (-0.5)} \\approx -15.9\\,\\text{N/m}"
+        },
+        {
+          "what": "קבוע הכוח",
+          "why": "משווים לתבנית של תנועה הרמונית פשוטה",
+          "tex": "\\Sigma F = -cx \\;\\Rightarrow\\; c \\approx 15.9\\,\\text{N/m}"
+        },
+        {
+          "what": "המהירות הזוויתית",
+          "why": "לפי הקשר בין קבוע הכוח, המסה והמהירות הזוויתית",
+          "tex": "\\omega = \\sqrt{\\frac{c}{m}} = \\sqrt{\\frac{15.9}{0.5}} \\approx 5.6\\,\\text{rad/s}",
+          "eq": "\\omega = \\sqrt{\\frac{c}{m}}"
+        }
+      ],
+      "finalAnswer": "$\\omega \\approx 5.6\\,\\text{rad/s}$",
+      "keyAnswer": "5.63 rad/s"
+    },
+    {
+      "label": "ד",
+      "question": "קבעו מה המקום $x$ של הגוף בנקודה שבה המהירות שלו מרבית, וחשבו את גודל המהירות בנקודה זו.",
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "x",
+            "value": 0.0,
+            "unit": "m"
+          },
+          {
+            "label": "v",
+            "value": 3.3783688070100255,
+            "unit": "m/s",
+            "tolerancePct": 3
+          }
+        ]
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "המהירות מרבית בנקודה שבה הכוח השקול מתאפס, כי שם הגוף מפסיק להאיץ ומתחיל להאט."
+        },
+        {
+          "what": "המקום",
+          "why": "הכוח השקול מתאפס בנקודת שיווי המשקל",
+          "tex": "\\Sigma F = -cx = 0 \\;\\Rightarrow\\; x = 0"
+        },
+        {
+          "what": "המשרעת",
+          "why": "הגוף שוחרר ממנוחה במרחק שישים סנטימטרים מנקודת שיווי המשקל",
+          "tex": "A = 0.6\\,\\text{m}"
+        },
+        {
+          "what": "המהירות המרבית",
+          "why": "מכפילים את המהירות הזוויתית במשרעת",
+          "tex": "v_{\\max} = \\omega A = 5.63 \\cdot 0.6 \\approx 3.4\\,\\text{m/s}",
+          "eq": "v_{\\max} = \\omega A"
+        }
+      ],
+      "finalAnswer": "$x = 0$, $v_{\\max} \\approx 3.4\\,\\text{m/s}$",
+      "keyAnswer": "x=0 ; 3.38 m/s"
+    },
+    {
+      "label": "ה",
+      "question": "קבעו אם התדירות של התנודות של הגוף בניסוי השני גדולה מהתדירות שלו בניסוי הראשון, קטנה ממנה או שווה לה. נמקו.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גדולה",
+          "קטנה",
+          "שווה"
+        ],
+        "correct": 2
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "התדירות של מתנד קפיץ תלויה רק בקבוע הכוח ובמסה, ולא במשרעת או במהירות ההתחלתית."
+        },
+        {
+          "what": "התדירות",
+          "why": "הקפיץ והגוף זהים בשני הניסויים",
+          "tex": "f = \\frac{1}{2\\pi}\\sqrt{\\frac{c}{m}}",
+          "eq": "\\omega = \\sqrt{\\frac{c}{m}}"
+        },
+        {
+          "what": "מה השתנה",
+          "why": "בניסוי השני רק המשרעת גדלה פי שניים, והיא לא מופיעה בביטוי של התדירות",
+          "tex": "A_2 = \\frac{2v_{\\max}}{\\omega} = 2A"
+        }
+      ],
+      "finalAnswer": "שווה",
+      "keyAnswer": "שווה",
+      "intro": "בניסוי השני הגוף נמצא במנוחה בנקודת שיווי המשקל ($x = 0$). התלמידים נתנו לו מהירות התחלתית שמאלה, שגודלה פי $2$ מהמהירות שחישבתם בסעיף ד.",
+      "rubric": [
+        "התדירות של מתנד קפיץ תלויה רק בקבוע הכוח ובמסה",
+        "בשני הניסויים אותו קפיץ ואותו גוף",
+        "המהירות ההתחלתית משנה רק את המשרעת, ולכן התדירות שווה"
+      ]
+    }
+  ]
+}

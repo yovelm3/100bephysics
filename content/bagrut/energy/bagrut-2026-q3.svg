@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" direction="ltr" role="img" aria-label="מסילה חלקה ABCDE: מהנקודה A בגובה H יורדת אל הקרקע, ובתחתית לולאה מעגלית אנכית ברדיוס r עם מרכז O, הנקודה הנמוכה B, הנקודה C בצד ימין העליון והנקודה D בראש הלולאה. המסילה עולה אל הקצה E בגובה h. למטה ארבעה תרשימים של כיוון התאוצה בנקודה C: בתרשים 1 כלפי מטה, בתרשים 2 אל המרכז O, בתרשים 3 בין כלפי מטה לבין המרכז, ובתרשים 4 כמעט אופקי שמאלה">
+<defs>
+<pattern id="f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<line x1="40" y1="260" x2="600" y2="260" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<text class="heb" x="590" y="280" text-anchor="middle" direction="rtl">הקרקע</text>
+<path d="M 80,40 L 230,200 Q 270,260 320,260 Q 420,260 470,170" fill="none" stroke="var(--d-line)" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="320" cy="220" r="40" fill="none" stroke="var(--d-line)" stroke-width="2.4"/>
+<circle cx="320" cy="220" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="332" y="224" text-anchor="start">O</text>
+<line x1="280" y1="220" x2="318" y2="220" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round"/>
+<text class="label" x="298" y="214" text-anchor="middle">r</text>
+<text class="label" x="320" y="278" text-anchor="middle">B</text>
+<text class="label" x="320" y="172" text-anchor="middle">D</text>
+<circle cx="320" cy="180" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<circle cx="350.6" cy="194.3" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="360.6" y="190.3" text-anchor="start">C</text>
+<rect x="73" y="33" width="14" height="14" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5" transform="rotate(-45 80 40)"/>
+<text class="label" x="66" y="44" text-anchor="end">A</text>
+<line x1="80" y1="48" x2="80" y2="260" stroke="var(--d-line)" stroke-width="1.1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text class="label" x="70" y="150" text-anchor="end">H</text>
+<rect x="463" y="163" width="14" height="14" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5" transform="rotate(-50 470 170)"/>
+<text class="label" x="482" y="162" text-anchor="start">E</text>
+<line x1="476" y1="176" x2="476" y2="260" stroke="var(--d-line)" stroke-width="1.1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text class="label" x="488" y="220" text-anchor="start">h</text>
+<line x1="488" y1="328" x2="552" y2="392" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<line x1="488" y1="392" x2="552" y2="328" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<circle cx="520" cy="360" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="530" y="354" text-anchor="start">C</text>
+<circle cx="490" cy="390" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="482" y="394" text-anchor="end">O</text>
+<line x1="520" y1="360" x2="520" y2="406" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#f-arr)" stroke-linecap="round"/>
+<text class="label" x="520" y="422" text-anchor="middle">1</text>
+<line x1="348" y1="328" x2="412" y2="392" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<line x1="348" y1="392" x2="412" y2="328" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<circle cx="380" cy="360" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="390" y="354" text-anchor="start">C</text>
+<circle cx="350" cy="390" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="342" y="394" text-anchor="end">O</text>
+<line x1="380" y1="360" x2="347.5" y2="392.5" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#f-arr)" stroke-linecap="round"/>
+<text class="label" x="380" y="422" text-anchor="middle">2</text>
+<line x1="208" y1="328" x2="272" y2="392" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<line x1="208" y1="392" x2="272" y2="328" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<circle cx="240" cy="360" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="250" y="354" text-anchor="start">C</text>
+<circle cx="210" cy="390" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="202" y="394" text-anchor="end">O</text>
+<line x1="240" y1="360" x2="224.3" y2="403.2" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#f-arr)" stroke-linecap="round"/>
+<text class="label" x="240" y="422" text-anchor="middle">3</text>
+<line x1="68" y1="328" x2="132" y2="392" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<line x1="68" y1="392" x2="132" y2="328" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<circle cx="100" cy="360" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="110" y="354" text-anchor="start">C</text>
+<circle cx="70" cy="390" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="62" y="394" text-anchor="end">O</text>
+<line x1="100" y1="360" x2="54.7" y2="352" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#f-arr)" stroke-linecap="round"/>
+<text class="label" x="100" y="422" text-anchor="middle">4</text>
+</svg>
