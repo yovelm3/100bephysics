@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2015-q1";
 import type { Item, Legend3, Panel3, Row3, Scene3D } from "../types";
-import { asked, compact, heb, measure, road, roadIds, tex } from "./_kit";
+import { asked, compact, forestRoad, heb, measure, roadIds, sceneryIds, tex } from "./_kit";
 
 /**
  * 2015 q1 in 3D: trucks A and B enter two parallel lanes of the 180 km stretch MN at the same moment; a GPS in each
@@ -23,6 +23,9 @@ import { asked, compact, heb, measure, road, roadIds, tex } from "./_kit";
  * Text never moves while a part plays (owner, 2026-12-16): an arrow riding on a truck would drag its name along the
  * road, so each truck's velocity arrow stands in a fixed place on that truck's row of the board (`V_X`), named once
  * there, and disappears when the truck stops. Every other label (the rows' names, M P N, the badges) is fixed too.
+ * Look (owner, 2026-12-17, approved for every scene on 2026-12-20): two trucks in strong paints that are never an
+ * arrow's color, A racing yellow and B racing green (the board's rows and pins in the same colors are the legend), on a
+ * country road with marker posts, pines and a hazy ridge, all behind the road.
  */
 const k = 0.1;
 export const TRUCK_LEN = 14;
@@ -38,13 +41,13 @@ const Y_DX = 1.2, Z_DX = 13, TOP = ROW_A + PIN_GPS + 2;
 export const V_X = 4, V_UP = 3, V_LEN = 1.3;
 const P = (x: number, y: number, z = 0): [number, number, number] => [x * k, y * k, z * k];
 const SETTING: Item[] = [
-  { kind: "ground", id: "ground", y: 0, center: [90 * k, 0], size: [320 * k, 120 * k], rough: true },
-  ...road("road", -14 * k, 196 * k, -8 * k, 8 * k),
+  { kind: "ground", id: "ground", y: 0, center: [90 * k, -30 * k], size: [400 * k, 240 * k], rough: true },
+  ...forestRoad("road", -14 * k, 196 * k, -8 * k, 8 * k, 0.8 * k),
   // the board: the two rows, their names, and M, P, N under them
   { kind: "line", id: "rowA", pts: [P(0, ROW_A, 0), P(180, ROW_A, 0)], tone: "line" },
   { kind: "line", id: "rowB", pts: [P(0, ROW_B, 0), P(180, ROW_B, 0)], tone: "line" },
-  { kind: "label", id: "rowAL", at: P(0, ROW_A, 0), label: heb("משאית A", "b2"), offsetPx: [-44, 0] },
-  { kind: "label", id: "rowBL", at: P(0, ROW_B, 0), label: heb("משאית B", "body"), offsetPx: [-44, 0] },
+  { kind: "label", id: "rowAL", at: P(0, ROW_A, 0), label: heb("משאית A", "paint"), offsetPx: [-44, 0] },
+  { kind: "label", id: "rowBL", at: P(0, ROW_B, 0), label: heb("משאית B", "paint2"), offsetPx: [-44, 0] },
   ...([[0, "M"], [90, "P"], [180, "N"]] as const).flatMap(([x, n]): Item[] => [
     { kind: "pin", id: `pin${n}`, at: P(x, 0, Z_PIN), h: PIN_ROAD * k, tone: "data", label: tex(n, "data") },
     { kind: "line", id: `tick${n}`, pts: [P(x, ROW_B - 2, 0), P(x, ROW_A + PIN_GPS + 0.5, 0)], tone: "line" },
@@ -73,7 +76,7 @@ export const scene: Scene3D = {
   axis: { dir: [1, 0, 0] },
   // one picture for every part: the whole stretch from M to N and both trucks' whole trips
   fitWindow: (m) => [0, m.events.dot6],
-  unframed: roadIds(SETTING, "road"),
+  unframed: [...roadIds(SETTING, "road"), ...sceneryIds(SETTING)],
   views: {
     flat: { target: P(90, 14), dir: [0, 0, 1], span: [200 * k, 50 * k] },
     persp: { target: P(90, 14), dir: [0.12, 0.06, 1], span: [200 * k, 50 * k] },
@@ -83,8 +86,8 @@ export const scene: Scene3D = {
   frame: (m, t, part) => {
     const s = m.state(t), A = s.A, B = s.B;
     const items = compact([
-      { kind: "vehicle", id: "truckA", at: P(A.x, 0, Z_A), len: TRUCK_LEN * k, look: "truck", tone: "b2", facing: 1, label: { tex: "A", tone: "text", onBody: "only" } },
-      { kind: "vehicle", id: "truckB", at: P(B.x, 0, Z_B), len: TRUCK_LEN * k, look: "truck", tone: "body", facing: 1, label: { tex: "B", tone: "text", onBody: "only" } },
+      { kind: "vehicle", id: "truckA", at: P(A.x, 0, Z_A), len: TRUCK_LEN * k, look: "truck", tone: "paint", facing: 1, label: { tex: "A", tone: "text", onBody: "only" } },
+      { kind: "vehicle", id: "truckB", at: P(B.x, 0, Z_B), len: TRUCK_LEN * k, look: "truck", tone: "paint2", facing: 1, label: { tex: "B", tone: "text", onBody: "only" } },
       // asked speeds: exact direction, fixed length; orange in the parts that ask them. In a fixed place on each
       // truck's row (never riding along the road), while that truck is moving
       A.vx > 1e-6 && asked("vA", P(V_X, ROW_A + V_UP, 0), [1, 0, 0], V_LEN, "\\vec v_A", vTone(part, "A")),
@@ -98,8 +101,8 @@ export const scene: Scene3D = {
       const ti = i * D;
       if (ti > t + 1e-9) break;
       const q = m.state(ti);
-      if (i <= 5) items.push({ kind: "pin", id: `dotA${i}`, at: P(q.A.x, ROW_A, 0), h: PIN_GPS * k, tone: part === 2 && i <= 2 ? "ask" : "b2" });
-      items.push({ kind: "pin", id: `dotB${i}`, at: P(q.B.x, ROW_B, 0), h: PIN_GPS * k, tone: "body" });
+      if (i <= 5) items.push({ kind: "pin", id: `dotA${i}`, at: P(q.A.x, ROW_A, 0), h: PIN_GPS * k, tone: part === 2 && i <= 2 ? "ask" : "paint" });
+      items.push({ kind: "pin", id: `dotB${i}`, at: P(q.B.x, ROW_B, 0), h: PIN_GPS * k, tone: "paint2" });
     }
     const end = m.events.dot6, endA = m.events.dot5;
     if (part === 0 && t >= end - 1e-9) items.push(

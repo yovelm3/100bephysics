@@ -13,6 +13,7 @@ export const TONE_VARS: Record<Tone3 | "paper", [string, string]> = {
   body: ["--d-body", "#64748b"],
   b2: ["--d-b2", "#6d28d9"],
   paint: ["--d-paint", "#f2b705"],
+  paint2: ["--d-paint2", "#16a34a"],
   ask: ["--d-ask", "#ea580c"],
   data: ["--d-dim", "#475569"],
   force: ["--d-force", "#dc2626"],
@@ -729,12 +730,22 @@ export class SceneGraph {
       for (const z of [-0.14, 0.14]) add(new THREE.BoxGeometry(0.02, 0.04, 0.08), light, [0.5, 0.15, z]);
       add(new THREE.BoxGeometry(1.02, 0.03, 0.43), dark, [0, 0.07, 0]);
     } else if (look === "truck") {
-      for (const x of [-0.4, -0.28, 0.12, 0.38]) for (const z of [-0.1, 0.1]) wheel(x, z, 0.05, 0.05);
-      add(new THREE.BoxGeometry(0.74, 0.25, 0.24), paint, [-0.13, 0.215, 0]);
-      add(new THREE.BoxGeometry(0.22, 0.24, 0.23), white, [0.39, 0.17, 0]);
-      add(new THREE.BoxGeometry(0.02, 0.1, 0.2), glass, [0.5, 0.23, 0]);
+      // a modern truck in the spirit of the owner's photos (2026-12-17; no real model copied): a cab with a sloping
+      // windshield, a chrome grille and an exhaust stack, a box trailer with a dark stripe and silver side skirts, and
+      // five-spoke silver wheels. The cab and the trailer carry the strong paint (the item's tone)
+      const alloy = fixed("alloy", 0xc3c8cf, 0.3, 0.85), chrome = fixed("chrome", 0xdfe3e8, 0.15, 1);
+      for (const x of [-0.42, -0.3, 0.1, 0.4]) for (const z of [-0.1, 0.1]) sportWheel(x, z, 0.05, 0.05, alloy);
       add(new THREE.BoxGeometry(1, 0.03, 0.22), dark, [0, 0.075, 0]);
-      for (const z of [-0.08, 0.08]) add(new THREE.BoxGeometry(0.015, 0.03, 0.04), light, [0.505, 0.1, z]);
+      add(new THREE.BoxGeometry(0.7, 0.23, 0.24), paint, [-0.15, 0.215, 0]);
+      add(new THREE.BoxGeometry(0.705, 0.014, 0.245), dark, [-0.15, 0.118, 0]);
+      add(new THREE.BoxGeometry(0.28, 0.035, 0.235), chrome, [-0.12, 0.085, 0]);
+      slab([[0.23, 0.09], [0.495, 0.09], [0.505, 0.2], [0.455, 0.305], [0.23, 0.305]], 0.22, 0.008, paint);
+      const ws = add(new THREE.BoxGeometry(0.004, 0.105, 0.2), glass, [0.485, 0.255, 0]); ws.rotation.z = Math.atan2(0.05, 0.105);
+      for (const z of [-0.119, 0.119]) add(new THREE.BoxGeometry(0.1, 0.06, 0.004), glass, [0.4, 0.25, z]);
+      add(new THREE.BoxGeometry(0.012, 0.075, 0.16), chrome, [0.51, 0.14, 0]);
+      add(new THREE.BoxGeometry(0.02, 0.03, 0.235), dark, [0.505, 0.095, 0]);
+      for (const z of [-0.085, 0.085]) add(new THREE.BoxGeometry(0.012, 0.025, 0.04), light, [0.512, 0.125, z]);
+      bar([0.245, 0.2, 0.09], [0.245, 0.34, 0.09], 0.01, chrome);
     } else if (look === "motorcycle") {
       // a police motorcycle and its rider (dark uniform, white helmet)
       for (const x of [-0.33, 0.33]) wheel(x, 0, 0.16, 0.07);

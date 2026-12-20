@@ -16,7 +16,7 @@ export type V3 = [number, number, number];
  * `contact` teal for normal, tension and spring forces, `vel` cobalt, `acc` violet, `ask` orange (asked arrows are also
  * drawn segmented, so they never look like a known force).
  */
-export type Tone3 = "body" | "b2" | "paint" | "ask" | "data" | "force" | "weight" | "contact" | "vel" | "acc" | "line" | "soft" | "text" | "runner" | "ground";
+export type Tone3 = "body" | "b2" | "paint" | "paint2" | "ask" | "data" | "force" | "weight" | "contact" | "vel" | "acc" | "line" | "soft" | "text" | "runner" | "ground";
 
 /**
  * A label is math (KaTeX, always left to right) or Hebrew (right to left), never both in one string. A Hebrew label may

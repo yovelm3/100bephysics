@@ -1,5 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2016-q1";
 import type { Item, Panel3, Row3, Scene3D } from "../types";
+import { vehicleBox } from "../types";
 import { ask, asked, compact, heb, measure, SKETCH_NOTE, tex } from "./_kit";
 
 /**
@@ -7,14 +8,19 @@ import { ask, asked, compact, heb, measure, SKETCH_NOTE, tex } from "./_kit";
  * The cat speeds up at 1 m/s² for 2 s, runs at 2 m/s for 5 s and stops in 1 s at B; the toy slides with friction only
  * and stops at B 1.5 s before the cat. Every place is the verified model's (`base.formula()`): AB = 13 m, the toy stops
  * at 6.5 s, the cat at 8 s; in ה a second toy with twice the friction stops halfway (its own verified scenario).
- * Rule 2 (owner): on a 13 m floor the cat is drawn 1.8 m long (about 3.5 times life size) and the toys 60 cm (their size
+ * Rule 2 (owner): on a 13 m floor the cat is drawn 1.8 m long (about 3.5 times life size) and the toy cars 90 cm (their size
  * is not given), so they show on a phone; each point is the middle of the body, the model's x. The bodies run in lanes
  * side by side. ה is about the two toys only: the cat is not drawn there.
  * Arrows: the cat's speed (א, its graph) and the toy's speed (ג) are asked: fixed length, exact direction. ד asks the
  * toy's forces (its mass is not given), so they are drawn with a fixed length from their points of action.
+ * Look (owner, 2026-12-17, approved for every scene on 2026-12-20): the toy is a small radio-controlled racing car in
+ * racing yellow, and the rougher toy of ה the same car in racing green (strong paints that are never an arrow's color).
+ * ד's force diagram stays on a see-through block in the car's paint, as in a textbook (a see-through car was a flat
+ * smear that hid the points of action).
  */
 const k = 1;
-export const CAT_LEN = 1.8, TOY: [number, number, number] = [0.6, 0.36, 0.44];
+export const CAT_LEN = 1.8, TOY_LEN = 0.9;
+export const TOY = vehicleBox("sportscar", TOY_LEN);
 export const Z_CAT = -1.4, Z_TOY = 0.6, Z_TOY2 = 1.8;
 const AB = 13;
 /** ד: the force diagram's copy of the toy (drawn larger, raised above the real toy, moving with it). */
@@ -55,9 +61,9 @@ export const scene: Scene3D = {
     const items = compact([
       part < 3 && { kind: "vehicle", id: "cat", at: [cat.x, 0, Z_CAT], len: CAT_LEN, look: "cat", tone: "body", facing: 1, label: heb("חתול", "text") },
       part < 3 && cat.vx > 1e-6 && asked("vCat", [cat.x - 0.4, catTop + 0.4, Z_CAT], [1, 0, 0], 1.3, "\\vec v", part === 0 ? "ask" : "vel"),
-      part >= 2 && { kind: "box", id: "toy", at: [toy.x, TOY[1] / 2, Z_TOY], size: TOY, tone: "b2", label: heb("צעצוע", "text") },
+      part >= 2 && { kind: "vehicle", id: "toy", at: [toy.x, 0, Z_TOY], len: TOY_LEN, look: "sportscar", tone: "paint", facing: 1, label: heb("צעצוע", "text") },
       part >= 2 && part !== 3 && toy.vx > 1e-6 && asked("vToy", [toy.x - 0.4, TOY[1] + 0.35, Z_TOY], [1, 0, 0], 1.3, "\\vec v", part === 2 ? "ask" : "vel"),
-      part === 4 && { kind: "box", id: "toy2", at: [toy2.x, TOY[1] / 2, Z_TOY2], size: TOY, tone: "body", label: tex("\\mu' = 2\\mu", "text") },
+      part === 4 && { kind: "vehicle", id: "toy2", at: [toy2.x, 0, Z_TOY2], len: TOY_LEN, look: "sportscar", tone: "paint2", facing: 1, label: tex("\\mu' = 2\\mu", "text") },
       part === 4 && toy2.vx > 1e-6 && asked("vToy2", [toy2.x - 0.4, TOY[1] + 0.35, Z_TOY2], [1, 0, 0], 1.3, "\\vec v'", "vel"),
     ]);
     if (part === 0) items.push(ask("askV", [cat.x, catTop, Z_CAT], "v(t) = ?", [0, -64]));
@@ -69,7 +75,7 @@ export const scene: Scene3D = {
       // so they have one fixed length; friction (asked) only while the toy slides
       const c = toy.x, y0 = FB_Y, [w, h, d] = FB;
       items.push(
-        { kind: "box", id: "fbd", at: [c, y0 + h / 2, Z_TOY], size: FB, tone: "b2", opacity: 0.55 },
+        { kind: "box", id: "fbd", at: [c, y0 + h / 2, Z_TOY], size: FB, tone: "paint", opacity: 0.55 },
         { kind: "line", id: "fbdLink", pts: [[c, TOY[1], Z_TOY], [c, y0, Z_TOY]], tone: "line", dashed: true },
         { kind: "label", id: "fbdL", at: [c - w / 2, y0 + h, Z_TOY + d / 2], label: heb("תרשים כוחות", "text"), offsetPx: [-40, -12] },
         asked("W", [c - 0.12, y0 + h / 2, Z_TOY + d / 2], [0, -1, 0], 0.9, "m\\vec g", "weight"),

@@ -198,7 +198,11 @@ Apply these in every batch, not only where they were first decided.
   on the asphalt and the trees). Roads: `forestRoad(...)` in `_kit.ts`: medium grey asphalt (`asphalt`), white marker
   posts and a grass verge on the far side, pines behind them and a hazy ridge with snow far behind (`scenery` items,
   instanced, listed in `unframed` via `sceneryIds`). **Nothing on the near side of the road**, so nothing stands
-  between the camera and the bodies (tested).
+  between the camera and the bodies (tested). **Approved for every scene (owner, 2026-12-20):** 2002, 2008, 2015 (trucks:
+  a sloped cab, chrome grille and stack, box trailer, alloy wheels), 2016 (the toys are small racing cars) and every new
+  batch. Two vehicles that must be told apart: `paint` and `paint2` (racing green `--d-paint2`), never an arrow color;
+  a board or graph legend uses the same tones (graph lines in a paint are mixed toward the text color to stay legible).
+  A force diagram's see-through copy stays a plain block (a see-through car is a flat smear).
 - **Label stability:** never add per-frame label logic in a scene. The viewport lays labels out once per camera or size
   change and keeps each label's correction while playing, clamped inside the picture; labels scale with zoom within
   0.85 to 1.45. The corner positive-direction badge is an obstacle for the layout, and a label clamped onto the edge

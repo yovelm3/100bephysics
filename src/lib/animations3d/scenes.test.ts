@@ -841,7 +841,7 @@ describe("3D engine upgrade and batch 1 polish (owner, 2026-12-15)", () => {
     expect(byId(f, "askMPL")).toBeDefined();
     // the pins of A up to P are orange in ג only
     expect((byId(f, "dotA2") as { tone: string }).tone).toBe("ask");
-    expect((byId(sc.frame(m, m.events.dot2, 3), "dotA2") as { tone: string }).tone).toBe("b2");
+    expect((byId(sc.frame(m, m.events.dot2, 3), "dotA2") as { tone: string }).tone).toBe("paint"); // truck A's paint
   });
 
   it("2002 (owner, 2026-12-16): each velocity vector starts at its vehicle, points along the motion and grows with the acceleration; א reads the speed at each whole second in a fixed place", async () => {
@@ -936,6 +936,40 @@ describe("vehicles and roads from the owner's inspiration photos (owner, 2026-12
       const f = sc.frame(m, 1, p), car = byId(f, "car") as Extract<Item, { kind: "vehicle" }>, moto = byId(f, "moto") as Extract<Item, { kind: "vehicle" }>;
       expect([car.look, moto.look]).toEqual(["sportscar", "policebike"]);
       for (const v of [car, moto]) expect(ARROW_TONES, `${v.id} paint`).not.toContain(v.tone);
+    }
+  });
+
+  it("approved for every scene (owner, 2026-12-20): 2008, 2015 and 2016 in the new look, each paint never an arrow's color", async () => {
+    const want: Record<string, Record<string, string>> = {
+      "bagrut-2008-q1": { car: "sportscar", moto: "policebike" },
+      "bagrut-2015-q1": { truckA: "truck", truckB: "truck" },
+      "bagrut-2016-q1": { toy: "sportscar", toy2: "sportscar" },
+    };
+    for (const [id, looks] of Object.entries(want)) {
+      const sc = await load(id), m = sc.base.formula(), seen = new Set<string>();
+      for (let p = 0; p < sc.parts!.length; p++) for (const t of [0.5, 2]) for (const it of sc.frame(m, t, p)) {
+        if (it.kind !== "vehicle" || !(it.id in looks)) continue;
+        expect(it.look, `${id} ${it.id}`).toBe(looks[it.id]);
+        expect(["paint", "paint2"], `${id} ${it.id}`).toContain(it.tone);
+        expect(ARROW_TONES).not.toContain(it.tone);
+        seen.add(it.id);
+      }
+      expect([...seen].sort(), id).toEqual(Object.keys(looks).sort());
+    }
+    // two vehicles that must be told apart get two different paints, and 2015's board legend uses the same ones
+    const s15 = await load("bagrut-2015-q1"), m15 = s15.base.formula(), f15 = s15.frame(m15, 1, 0);
+    const tA = (byId(f15, "truckA") as { tone: string }).tone, tB = (byId(f15, "truckB") as { tone: string }).tone;
+    expect(tA).not.toBe(tB);
+    const set15 = s15.setting(m15);
+    expect((byId(set15, "rowAL") as Extract<Item, { kind: "label" }>).label.tone).toBe(tA);
+    expect((byId(set15, "rowBL") as Extract<Item, { kind: "label" }>).label.tone).toBe(tB);
+    // the road scenes are on the forest road, and its scenery is never framed
+    const { sceneryIds } = await import("./scenes/_kit");
+    for (const id of ["bagrut-2002-q1", "bagrut-2008-q1", "bagrut-2015-q1"]) {
+      const sc = await load(id), setting = sc.setting(sc.base.formula());
+      expect((byId(setting, "road") as Extract<Item, { kind: "box" }>).look, id).toBe("asphalt");
+      expect(sceneryIds(setting).length, id).toBe(3);
+      for (const sid of sceneryIds(setting)) expect(sc.unframed, `${id} ${sid}`).toContain(sid);
     }
   });
 

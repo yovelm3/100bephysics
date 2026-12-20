@@ -547,3 +547,16 @@ Built (sample on 2002-q1 only; 2008 keeps the approved look until the owner sign
 Verification: `npm test` 1258/1258 (2 new tests), `npm run build` passes, `npm run e2e:3d` on 2002, 2008, 2015: 0 console/WebGL problems; screenshots desktop, dark and phone reviewed.
 
 Open: after the owner approves the sample, move 2008 (car, motorcycle), 2015 (trucks in the same spirit), 2016 (the toy as a small racing car) and batch 2 to the new look. Skipped the `simplify` multi-agent pass (no agents without the user's request); self-reviewed instead.
+
+## Step 17: the inspiration look applied to every vehicle scene (2026-12-20)
+
+The owner reviewed the 2002-q1 sample and approved: "approve and apply to everything". Implemented on branch `claude/3d-animations-pilot`:
+- **2008-q1:** `sportscar` (tone `paint`) and `policebike` on `forestRoad`; arrow heights from `vehicleBox`; the car's graph line in the panel is in the car's paint.
+- **2015-q1:** the `truck` look was rebuilt (sloped cab with windshield and side windows, chrome grille, bumper, headlights, exhaust stack, box trailer with a dark stripe and silver side skirts, five-spoke alloy wheels). Truck A `paint` (racing yellow), truck B the new tone `paint2` (racing green, `--d-paint2`: `#16a34a` light, `#22c55e` dark); the board's row names and GPS pins use the same tones (tested). On `forestRoad`.
+- **2016-q1:** the toys are small radio-controlled `sportscar`s (90 cm, enlarged and documented; A `paint`, the rougher toy of ה `paint2`). ד's force diagram stays on a see-through block in the paint (a see-through car rendered as a flat smear that hid the points of action).
+- `Player3D.tsx` `GraphPanel`: lines in a paint tone are mixed 74% with `--d-label` (as labels are), so a yellow line reads on a white panel.
+- `e2e/3d-console.cjs` now checks all 15 scenes by default.
+
+Verification: `npm test` 1259/1259 (one new test covering 2008, 2015 and 2016; the 2015 ג pin test now expects truck A's paint), `npm run build` passes, `npm run e2e:3d` 15/15 scenes with 0 console/WebGL problems; screenshots desktop, dark and phone reviewed.
+
+Next: batch 2 (the next 10 kinematics questions) in the new look, under every SKILL rule (`STILL_TEXT`, `growing`, `panel.legend`, `paint`/`paint2`, `forestRoad`, `e2e:3d`). The owner also mentioned photos of characters and apparatus that have not been uploaded yet.

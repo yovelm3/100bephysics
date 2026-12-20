@@ -43,8 +43,4 @@ Open (2026-12-16): the pilot scenes and batch 1 apart from 2015 q1 and 2002 q1 s
 bodies or arrows (allowed before the text-never-moves rule). They are owner-approved, so they change only on his word;
 when he asks, move their vector labels into `panel.legend`, paint the names, and add the ids to `STILL_TEXT`.
 
-Open (2026-12-17): the inspiration look (`sportscar`, `policebike`, `forestRoad`) is only on 2002 q1, the owner's
-sample. After his approval, move 2008 q1 (car, motorcycle), 2015 q1 (trucks in the same spirit), 2016 q1 (the toy as a
-small racing car) and every new batch to it.
-
 When a new gap is found, add a line here; when it is fixed, delete it in the same commit.

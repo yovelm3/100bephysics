@@ -19,7 +19,10 @@ function GraphPanel({ g, t }: { g: Graph3; t: number }) {
   const W = 236, H = 150, l = 40, r = 10, top = 12, b = 28;
   const X = (x: number) => l + (x / g.x.max) * (W - l - r);
   const Yv = (y: number) => top + ((g.y.max - y) / (g.y.max - g.y.min)) * (H - top - b);
-  const col = (tone: keyof typeof TONE_VARS) => `var(${TONE_VARS[tone][0]}, ${TONE_VARS[tone][1]})`;
+  // a vehicle's bright paint (yellow, green) is mixed toward the text color, as the labels are, so its line reads on the panel
+  const col = (tone: keyof typeof TONE_VARS) => tone === "paint" || tone === "paint2"
+    ? `color-mix(in srgb, var(${TONE_VARS[tone][0]}, ${TONE_VARS[tone][1]}) 74%, var(--d-label))`
+    : `var(${TONE_VARS[tone][0]}, ${TONE_VARS[tone][1]})`;
   const tc = Math.min(Math.max(t * (g.x.tScale ?? 1), 0), g.x.max), y0 = Yv(Math.min(Math.max(0, g.y.min), g.y.max));
   return (
     <figure className="flex flex-col gap-1">
