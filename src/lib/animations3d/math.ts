@@ -184,6 +184,9 @@ export function followPoints(items: Item[]): V3[] {
       const c = Math.cos(it.tilt ?? 0), sn = Math.sin(it.tilt ?? 0);
       for (const s of [-1, 1]) for (const y of [-flame, H]) { const x = (s * L) / 2; out.push([it.at[0] + x * c - y * sn, it.at[1] + x * sn + y * c, it.at[2]]); }
     }
+    // a rotor's wall and a fan: their outline (they turn in place, so they are framed like structures)
+    else if (it.kind === "drum") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1] - (it.floorDrop ?? 0), it.at[2]], [it.at[0] + s * it.r, it.at[1] + it.h, it.at[2]]);
+    else if (it.kind === "fan") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r * 0.6, it.at[1] + s * it.r * 1.2, it.at[2]], [it.at[0], it.standY, it.at[2]]);
     else if (it.kind === "actor") out.push([it.at[0], it.at[1] - it.height, it.at[2]], [it.at[0], it.at[1] + it.height, it.at[2]]);
     // arrows of forces and motion; the fixed "+" direction marks are not followed
     else if (it.kind === "arrow" && it.tone !== "text" && len(it.vec) > 1e-12) out.push(it.from, add(it.from, it.vec));
@@ -203,7 +206,7 @@ export function structurePoints(items: Item[]): V3[] {
     else if (it.kind === "pin") out.push(it.at, [it.at[0], it.at[1] + it.h, it.at[2]]);
     // an orbit (a ring) and the planet: their edge all around, in their plane
     else if (it.kind === "ring") for (let i = 0; i < 16; i++) { const u = (i / 16) * 2 * Math.PI, c = Math.cos(u) * it.r, s = Math.sin(u) * it.r; out.push(it.normal === "y" ? [it.center[0] + c, it.center[1], it.center[2] + s] : it.normal === "x" ? [it.center[0], it.center[1] + c, it.center[2] + s] : [it.center[0] + c, it.center[1] + s, it.center[2]]); }
-    else if (it.kind === "planet") for (const p of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) out.push([p[0] * it.r, p[1] * it.r, p[2] * it.r]);
+    else if (it.kind === "planet") { const c = it.at ?? [0, 0, 0]; for (const p of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) out.push([c[0] + p[0] * it.r, c[1] + p[1] * it.r, c[2] + p[2] * it.r]); }
   }
   return out;
 }

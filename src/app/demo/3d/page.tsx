@@ -1,35 +1,60 @@
+// reads the search params (round or year view), so it renders on request
+export const instant = false;
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Card, Page } from "@/components/ui";
 import { SCENES3D } from "@/lib/animations3d/scenes";
-import { BATCH, PILOT, TOPIC, type PilotQuestion } from "./content";
+import { examParam, groupByYear } from "@/lib/exam-year";
+import { BATCH, BATCH_2, PILOT, QUESTIONS3D, TOPIC, type PilotQuestion } from "./content";
 
 export const metadata: Metadata = {
   title: "הנפשות תלת-ממד | 100 בפיזיקה",
   robots: { index: false, follow: false },
 };
 
-/** The 3D pilot: one question per topic. Public like /demo: stems and part questions only, no answers. */
-export default function Demo3DIndex() {
+/**
+ * The 3D questions, by round (the default) or by bagrut exam (owner, 2026-12-20: a year's questions in the exam's order,
+ * so a whole exam can be gone through from start to finish). Public like /demo: stems and part questions only.
+ */
+export default async function Demo3DIndex({ searchParams }: PageProps<"/demo/3d">) {
+  const byYear = (await searchParams).view === "year";
+  const ready = (qs: PilotQuestion[]) => qs.filter((q) => q.id in SCENES3D);
+  const tab = (on: boolean, href: string, text: string) => (
+    <Link href={href} aria-current={on ? "page" : undefined} className={`flex min-h-11 flex-1 items-center justify-center rounded-xl px-4 py-2 font-bold ${on ? "bg-accent text-on-accent" : "border border-line bg-surface text-accent"}`}>{text}</Link>
+  );
   return (
     <Page title="הנפשות תלת-ממד">
       <Card>
-        <p>חמש שאלות הפיילוט, ואחריהן שאלות הקינמטיקה של סבב 1. בכל סעיף אפשר לסובב את הציור, להתקרב, ולחזור בלחיצה אחת למבט הרגיל של ספר הלימוד.</p>
+        <p>בכל סעיף אפשר לסובב את הציור, להתקרב, ולחזור בלחיצה אחת למבט הרגיל של ספר הלימוד.</p>
       </Card>
-      <h2 className="text-lg font-bold">פיילוט: שאלה אחת מכל נושא</h2>
-      <List qs={PILOT} />
-      <h2 className="text-lg font-bold">סבב 1: עשר השאלות הראשונות בקינמטיקה</h2>
-      <List qs={BATCH.filter((q) => q.id in SCENES3D)} />
+      <nav className="flex gap-2" aria-label="סדר הרשימה">{tab(!byYear, "/demo/3d", "לפי סבב")}{tab(byYear, "/demo/3d?view=year", "לפי שנת בגרות")}</nav>
+      {byYear ? (
+        groupByYear(ready(QUESTIONS3D).map((q) => ({ ...q, key: q.id }))).map((y) => (
+          <section key={y.year} className="flex flex-col gap-2">
+            <h2 className="text-lg font-bold">בגרות <span className="ltr">{y.year}</span></h2>
+            {y.exams.map((e) => <List key={e.exam} qs={e.items} exam={e.exam} />)}
+          </section>
+        ))
+      ) : (
+        <>
+          <h2 className="text-lg font-bold">סבב 2: בגרות 2019 ו-2018 (מהחדשה לישנה)</h2>
+          <List qs={ready(BATCH_2)} />
+          <h2 className="text-lg font-bold">פיילוט: שאלה אחת מכל נושא</h2>
+          <List qs={PILOT} />
+          <h2 className="text-lg font-bold">סבב 1: עשר השאלות הראשונות בקינמטיקה</h2>
+          <List qs={ready(BATCH)} />
+        </>
+      )}
     </Page>
   );
 }
 
-function List({ qs }: { qs: PilotQuestion[] }) {
+function List({ qs, exam }: { qs: PilotQuestion[]; exam?: string }) {
   return (
     <ul className="flex flex-col gap-3">
       {qs.map((q) => (
         <li key={q.id}>
-          <Link href={`/demo/3d/${q.id}`} className="flex min-h-11 items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 font-bold text-accent">
+          <Link href={`/demo/3d/${q.id}${exam ? `?exam=${examParam(exam)}` : ""}`} className="flex min-h-11 items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 font-bold text-accent">
             <span>{q.label}</span>
             <span className="text-sm font-normal text-muted">{TOPIC[q.id]}</span>
           </Link>

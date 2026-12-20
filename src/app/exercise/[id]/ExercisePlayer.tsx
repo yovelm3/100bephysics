@@ -19,7 +19,7 @@ export type PlayerExercise = {
   topicName: string;
   subtopicName: string;
   subtopicId: string;
-  nav: { index: number; total: number; prev: string | null; next: string | null };
+  nav: { index: number; total: number; prev: string | null; next: string | null; query?: string; exam?: string | null };
 };
 
 /** One database row: a whole part, or one answer box ("slot") of a part that asks for several numbers. */
@@ -297,7 +297,7 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
             {(done || sol || kind === "open") &&
               (isLast ? (
                 exercise.nav.next ? (
-                  <Link href={`/exercise/${exercise.nav.next}`} className="min-h-12 rounded-xl bg-cta px-5 py-3 text-center text-lg font-bold text-on-cta">
+                  <Link href={`/exercise/${exercise.nav.next}${exercise.nav.query ?? ""}`} className="min-h-12 rounded-xl bg-cta px-5 py-3 text-center text-lg font-bold text-on-cta">
                     לשאלה הבאה
                   </Link>
                 ) : (
@@ -330,7 +330,7 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
 
       <nav className="mt-2 flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-3 py-2 text-sm" aria-label="מעבר בין שאלות">
         {exercise.nav.prev ? (
-          <Link href={`/exercise/${exercise.nav.prev}`} className="flex min-h-10 items-center gap-1.5 rounded-lg border border-line px-3 py-2 font-semibold">
+          <Link href={`/exercise/${exercise.nav.prev}${exercise.nav.query ?? ""}`} className="flex min-h-10 items-center gap-1.5 rounded-lg border border-line px-3 py-2 font-semibold">
             <Arrow dir="right" />
             הקודמת
           </Link>
@@ -339,9 +339,10 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
         )}
         <span className="text-muted">
           שאלה <span className="ltr">{exercise.nav.index}</span> מתוך <span className="ltr">{exercise.nav.total}</span>
+          {exercise.nav.exam && <> בבגרות <span className="ltr">{exercise.nav.exam}</span></>}
         </span>
         {exercise.nav.next ? (
-          <Link href={`/exercise/${exercise.nav.next}`} className="flex min-h-10 items-center gap-1.5 rounded-lg border border-line px-3 py-2 font-semibold">
+          <Link href={`/exercise/${exercise.nav.next}${exercise.nav.query ?? ""}`} className="flex min-h-10 items-center gap-1.5 rounded-lg border border-line px-3 py-2 font-semibold">
             הבאה
             <Arrow dir="left" />
           </Link>

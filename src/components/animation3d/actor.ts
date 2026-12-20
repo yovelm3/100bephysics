@@ -178,7 +178,7 @@ class HumanActor implements CharacterActor {
   }
 
   update(it: ActorItem) {
-    const h = it.height, yaw = it.facing === 1 ? 0 : it.facing === -1 ? Math.PI : -Math.PI / 2;
+    const h = it.height, yaw = it.yaw !== undefined ? it.yaw : it.facing === 1 ? 0 : it.facing === -1 ? Math.PI : -Math.PI / 2;
     // the hands' targets in the person's own frame (turned back by the facing)
     let hands: THREE.Vector3[] | null = null;
     if (it.pose === "reach" && it.hands) {

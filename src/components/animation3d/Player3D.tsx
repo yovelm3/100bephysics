@@ -23,7 +23,7 @@ function GraphPanel({ g, t }: { g: Graph3; t: number }) {
   const col = (tone: keyof typeof TONE_VARS) => tone === "paint" || tone === "paint2"
     ? `color-mix(in srgb, var(${TONE_VARS[tone][0]}, ${TONE_VARS[tone][1]}) 74%, var(--d-label))`
     : `var(${TONE_VARS[tone][0]}, ${TONE_VARS[tone][1]})`;
-  const tc = Math.min(Math.max(t * (g.x.tScale ?? 1), 0), g.x.max), y0 = Yv(Math.min(Math.max(0, g.y.min), g.y.max));
+  const tc = Math.min(Math.max(g.x.at ? g.x.at(t) : t * (g.x.tScale ?? 1), 0), g.x.max), y0 = Yv(Math.min(Math.max(0, g.y.min), g.y.max));
   return (
     <figure className="flex flex-col gap-1">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={g.title ?? "הגרף מהשאלה"} style={{ direction: "ltr" }}>

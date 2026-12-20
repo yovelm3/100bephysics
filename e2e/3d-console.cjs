@@ -14,7 +14,9 @@ const BASE = process.env.BASE || "http://localhost:3123";
 // default: every scene on /demo/3d (the pilot and batch 1); pass ids to check only some
 const ALL = ["bagrut-2009-q1", "bagrut-1999-q2", "bagrut-2007-q4", "bagrut-2005-q5", "bagrut-2015-q5",
   "bagrut-2015-q1", "bagrut-2002-q1", "bagrut-2008-q1", "bagrut-2011-q1", "bagrut-2016-q1",
-  "bagrut-1980w-q2", "bagrut-1984c-q2", "bagrut-1981-q1", "bagrut-1984-q1", "bagrut-1988-q1"];
+  "bagrut-1980w-q2", "bagrut-1984c-q2", "bagrut-1981-q1", "bagrut-1984-q1", "bagrut-1988-q1",
+  "bagrut-2019-q1", "bagrut-2019-q2", "bagrut-2019-q3", "bagrut-2019-q4", "bagrut-2019-q5", "bagrut-2019-q6",
+  "bagrut-2018-q1", "bagrut-2018-q2", "bagrut-2018-q3", "bagrut-2018-q4"];
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 const driverNote = /GL Driver Message \([^)]*, Performance,/;
 const relevant = (type, text) => type === "error" || (type === "warning" && /THREE\.|WebGL|Shader|VALIDATE_STATUS/i.test(text) && !driverNote.test(text));

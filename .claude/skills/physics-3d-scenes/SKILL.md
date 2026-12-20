@@ -203,6 +203,21 @@ Apply these in every batch, not only where they were first decided.
   batch. Two vehicles that must be told apart: `paint` and `paint2` (racing green `--d-paint2`), never an arrow color;
   a board or graph legend uses the same tones (graph lines in a paint are mixed toward the text color to stay legible).
   A force diagram's see-through copy stays a plain block (a see-through car is a flat smear).
+- **Force-diagram parts (batch 2, 2026-12-20).** A part that asks the student to draw the force diagram, or to pick the
+  right one from the question's figures, shows no force arrow at all (the arrows would be the answer): 2019 q3 א,
+  2018 q2 א, 2018 q3 א. Likewise a part that asks *whether* there is a net force (2019 q6 ב) or about the direction of
+  the acceleration (2018 q3 ב1, ב2) draws none: give drawing aids instead (the tangent and the radius at the point).
+- **Speeds that are asked anywhere are fixed everywhere.** If any part asks a speed (or a quantity that a speed gives
+  away, like the kinetic energy right after a hit), that body's velocity is a fixed-length arrow in every part
+  (2018 q3, 2018 q4, 2019 q6), with the legend saying "the length does not show the size".
+- **A part outside the verified model** (air friction in 2018 q1 ה, a not-modelled path GL in 2018 q3 ה): never
+  invent the motion. Use a still picture at the moment the model still covers, or draw the unmodelled piece dashed with
+  only the question's data on it (L at 36 m).
+- **A schematic distance from the question's sketch** (2019 q6 ד–ה, Earth–Moon): the true radii, the distance between
+  the centers drawn shorter, documented in the scene and said in a `note` under the picture, only when the question
+  gives no number for that distance.
+- **A graph whose x is not the time** (a force against the distance, 2019 q4): the side graph's cursor uses
+  `x.at(t)` from the verified model, never the time.
 - **Label stability:** never add per-frame label logic in a scene. The viewport lays labels out once per camera or size
   change and keeps each label's correction while playing, clamped inside the picture; labels scale with zoom within
   0.85 to 1.45. The corner positive-direction badge is an obstacle for the layout, and a label clamped onto the edge

@@ -1,6 +1,6 @@
 # Handoff for Gemini: 3D animations pilot, "100 בפיזיקה"
 
-Written by Claude Code on 2026-12-13, last updated 2026-12-15. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
+Written by Claude Code on 2026-12-13, last updated 2026-12-20. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
 ## Project in one paragraph
 
@@ -560,3 +560,28 @@ The owner reviewed the 2002-q1 sample and approved: "approve and apply to everyt
 Verification: `npm test` 1259/1259 (one new test covering 2008, 2015 and 2016; the 2015 ג pin test now expects truck A's paint), `npm run build` passes, `npm run e2e:3d` 15/15 scenes with 0 console/WebGL problems; screenshots desktop, dark and phone reviewed.
 
 Next: batch 2 (the next 10 kinematics questions) in the new look, under every SKILL rule (`STILL_TEXT`, `growing`, `panel.legend`, `paint`/`paint2`, `forestRoad`, `e2e:3d`). The owner also mentioned photos of characters and apparatus that have not been uploaded yet.
+
+## Step 18: new priority order, the By-Year bank, and batch 2 (2026-12-20)
+
+The owner set a new production order (decision logged in `docs/decisions/approved/2026-12-20-3d-priority-by-year.md`, review 2027-01-10):
+1. **Priority 1 (launch):** every Bagrut question 2006–2026, newest first, in batches of 10, skipping finished scenes. The bank only holds questions up to 2019, so priority 1 is **71 questions (2006–2019): 17 done, 54 remaining** after this batch.
+2. **Priority 2:** Bagrut before 2006. **Priority 3:** Mechina.
+
+**By-Year exam view (new feature):**
+- `src/lib/exam-year.ts`: `examOf(label)` reads year, session words (e.g. "חורף", "(רחובות)") and question number from the source label; `groupByYear` sorts years newest first, exams within a year, questions by number. Tested on all 198 labels (`src/lib/exam-year.test.ts`).
+- `/practice?view=year` (tabs `BankTabs`: by topic / by Bagrut year, `src/components/YearTree.tsx`). Links carry `?exam=<year + session>`.
+- `/exercise/[id]?exam=…`: prev/next step through that exam's questions in order (fetched through RLS, so a student only gets what their track may see) and the counter reads "שאלה N מתוך M בבגרות X". Without `?exam=` the topic navigation is unchanged.
+- `/demo/3d`: tabs "by round" / "by Bagrut year"; `/demo/3d/<id>?exam=…` steps through the 3D-ready questions of one exam.
+
+**Batch 2 scenes** (all registered in `scenes/index.ts`, all on the verified 2D model):
+- 2019 q1 (ball thrown up from a 40 m roof, y(t) graph in the panel), q2 (slope + pulley in a workshop, sensor table, string breaks at 1 s), q3 (rotor drum, new `drum` item, top view), q4 (slope, bench and a fan whose force grows with distance, new `fan` item, F(x) graph with `x.at` cursor), q5 (spring platform with a crate, SHM), q6 (Apollo 11 parking orbit; ד–ה a still Earth–Moon sketch with point D, `planet` with `look: "moon"` and `at`).
+- 2018 q1 (three balls from a 100 m tower, B's v(t) graph), q2 (pushed block on a slope with a pulley; slope angle from the table's least-squares trend, the model's), q3 (ski run of two R = 60 m arcs, pins A–G, GL dashed to L at 36 m), q4 (ballistic pendulum: the 3 ms hit, then the swing to 12°).
+- Documented enlargements (CLAUDE.md rule 2): see the batch 2 bullet in `CLAUDE.md`.
+- New permanent patterns (also in `SKILL.md`): no force arrows in "draw/pick the force diagram" parts; no arrow that answers "is there a net force" or "which way is the acceleration" (drawing aids instead); a speed asked anywhere (or giving away an asked energy) is a fixed-length arrow in every part; a part outside the model is a still picture or a dashed piece with only the question's data; a schematic Earth–Moon distance only when the question gives none, with a note.
+- Tests: a new `describe("3D batch 2 …")` in `scenes.test.ts` (positions equal the model in every part, landings/tops/stops are the question's numbers, no force arrows where the diagram is asked, fixed-length asked speeds, camera modes, orange "asked" marks, sketch notes, graph ticks). All 10 ids are in `STILL_TEXT` (no label moves while playing) and in `e2e/3d-console.cjs`.
+
+Verification: `npm test` 1278/1278, `npm run build` passes (after marking `/demo/3d` `instant = false`, since it now reads the search params), `npm run e2e:3d` 25/25 scenes with 0 console/WebGL problems; screenshots desktop light, dark and phone 375 px reviewed.
+
+Known limits: the dimension lines in space (2019 q6 ד–ה) are a dark grey on black and could be brighter; the asked speed arrows do not shrink as a body slows (by rule, their length is fixed).
+
+Next: batch 3 = 2018 q5, q6; 2017 q1, q2, q3, q7, q8; 2016 q2, q3, q4. Wait for the owner's review of batch 2 first.

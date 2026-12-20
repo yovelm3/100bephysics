@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CatalogTree } from "@/components/CatalogTree";
+import { BankTabs, YearTree } from "@/components/YearTree";
 import { Card, Page } from "@/components/ui";
 import { getAccess } from "@/lib/access";
 import { publicCatalog, toTree, type CatalogItem } from "@/lib/catalog";
@@ -15,7 +16,9 @@ export const metadata: Metadata = { title: "תרגול | 100 בפיזיקה" };
 type Row = { topic_id: string; topic_name: string; subtopic_id: string; subtopic_name: string; exercise_count: number };
 type Ex = { id: string; source_label: string | null; difficulty: number; unlocked: boolean };
 
-export default async function PracticePage() {
+export default async function PracticePage({ searchParams }: PageProps<"/practice">) {
+  const view = (await searchParams).view === "year" ? "year" : "topic";
+  const Tree = view === "year" ? YearTree : CatalogTree;
   const access = await getAccess();
   if (access.state === "unconfigured") redirect("/setup-needed");
   if (access.state === "needs-device") redirect("/device?next=/practice");
@@ -36,7 +39,8 @@ export default async function PracticePage() {
             <Link href="/login?next=/practice" className="rounded-xl border-2 border-accent px-5 py-2.5 font-bold">התחברות</Link>
           </div>
         </Card>
-        <CatalogTree topics={topics} />
+        <BankTabs view={view} />
+        <Tree topics={topics} />
       </Page>
     );
   }
@@ -77,7 +81,8 @@ export default async function PracticePage() {
           </p>
         </Card>
       )}
-      <CatalogTree topics={toTree(rows, (id) => bySubtopic.get(id) ?? [])} />
+      <BankTabs view={view} />
+      <Tree topics={toTree(rows, (id) => bySubtopic.get(id) ?? [])} />
     </Page>
   );
 }

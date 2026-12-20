@@ -68,8 +68,23 @@ export type Item =
   | { kind: "track"; id: string; pts: V3[]; width: number; smooth: boolean; floorY?: number }
   /** A steel lattice tower (four legs and cross braces) from the ground up to `top`, `w` wide. */
   | { kind: "tower"; id: string; at: V3; top: number; w: number }
-  /** A planet with latitude and longitude lines; the equator is in the xz plane. */
-  | { kind: "planet"; id: string; r: number; spin: number }
+  /**
+   * A planet; the equator is in the xz plane. `look`: the real Earth (default) or the grey, cratered Moon; `at`: its
+   * center (default the origin).
+   */
+  | { kind: "planet"; id: string; r: number; spin: number; look?: "earth" | "moon"; at?: V3 }
+  /**
+   * An amusement-park rotor (2019 q3): an upright open cylinder of radius `r` and height `h`, standing on its axle;
+   * `at` is the middle of its floor level. The wall is see-through (the person inside is seen from any side), with steel
+   * rims and ribs that turn by `angle` (radians, about +y), so the turning shows. `floorDrop`: how far the floor has
+   * been lowered under the wall (0: the floor is in place).
+   */
+  | { kind: "drum"; id: string; at: V3; r: number; h: number; angle: number; floorDrop?: number }
+  /**
+   * An electric fan on a stand (2019 q4): `at` is the middle of the rotor (the blades' hub), `r` the blades' radius;
+   * the wind blows toward `facing` (−1: to −x). `spin`: the blades' angle (radians), so they turn while it blows.
+   */
+  | { kind: "fan"; id: string; at: V3; r: number; facing: 1 | -1; spin: number; standY: number }
   /** A ring (circle) around a center, in the plane normal to `normal`. */
   | { kind: "ring"; id: string; center: V3; r: number; normal: "x" | "y" | "z"; tone: Tone3; dashed?: boolean }
   /**
@@ -80,7 +95,7 @@ export type Item =
    * forward about it. `character` picks the actor (default: a realistic person),
    * so a site mascot can later play every role without changing the scenes.
    */
-  | { kind: "actor"; id: string; at: V3; facing: 1 | -1 | "z"; height: number; pose: ActorPose; hands?: [V3, V3]; harness?: boolean; lean?: number; character?: string; label?: Label3 }
+  | { kind: "actor"; id: string; at: V3; facing: 1 | -1 | "z"; yaw?: number; height: number; pose: ActorPose; hands?: [V3, V3]; harness?: boolean; lean?: number; character?: string; label?: Label3 }
   /**
    * The body (or part of it) that this part asks about: an orange ring around it, drawn over the picture, never smaller
    * than a finger's width on a phone, so the student sees at once what the question is about (it shows no value).
@@ -167,7 +182,11 @@ export type Legend3 = { tone: Tone3; tex: string; heb: string };
  * part asks the student to draw. `x` is the story time (or `tScale` × story time).
  */
 export type Graph3 = {
-  x: { label: string; max: number; ticks?: number[]; tScale?: number };
+  /**
+   * `at`: where the cursor stands at story time t, for a graph whose x is not the time (e.g. a force against the
+   * distance travelled: the body's distance at that moment, from the verified model).
+   */
+  x: { label: string; max: number; ticks?: number[]; tScale?: number; at?: (t: number) => number };
   y: { label: string; min: number; max: number; ticks?: number[] };
   lines: { pts: [number, number][]; tone: Tone3; name?: string }[];
   /** Hebrew words under the graph (e.g. which graph it is in the question). */

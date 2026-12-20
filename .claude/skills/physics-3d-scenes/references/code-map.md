@@ -6,17 +6,18 @@
 |---|---|
 | Verified 2D model of a question (`formula()`, `simulation()`, parts) | `src/lib/animations/q/<id>.ts`, kits in `src/lib/animations/kits.ts` |
 | Browser-free engine (tested) | `src/lib/animations/engine.ts` |
-| 3D item and scene types (`Item`, `Scene3D` with `growing`, `Part3`, `Graph3`, `Panel3` with `legend: Legend3[]`) | `src/lib/animations3d/types.ts` |
+| 3D item and scene types (`Item`, `Scene3D` with `growing`, `Part3`, `Graph3` with `x.at` for a graph whose x is not the time, `Panel3` with `legend: Legend3[]`) | `src/lib/animations3d/types.ts` |
 | Geometry and layout helpers (`structurePoints`, `followFit`, `layoutLabels` with `pinned` boxes, `preferredCenter`, `vehicleBox`) | `src/lib/animations3d/math.ts` |
 | Scene kit: `exact`, `asked`, `ask`, `trail`, `measure`, `road` (+ `ROAD_LIFT`, light `asphalt`), `forestRoad`, `sceneryIds`, `roadIds`, `meetNote`, `SKETCH_NOTE`, `halo`, `name`, `compact`, `partWindow`, `partHolds`, `partCamera`, `fitPoints`, `partScale`, `isVector` | `src/lib/animations3d/scenes/_kit.ts` |
 | One scene per question, registered in the index | `src/lib/animations3d/scenes/<id>.ts`, `scenes/index.ts` |
-| Meshes and materials (`metallic` + `SHINE` for all metal, no env map; box looks, vehicle with its name plate `VEHICLE_PLATE`, pin, pulley, spring, track, tower, planet) | `src/components/animation3d/primitives.ts` |
+| Meshes and materials (`metallic` + `SHINE` for all metal, no env map; box looks, vehicle with its name plate `VEHICLE_PLATE`, pin, pulley, spring, track, tower, planet with `look: "moon"` and `at`, see-through rotor `drum` with a dropping floor, electric `fan` with turning blades) | `src/components/animation3d/primitives.ts` |
 | Worlds and floors (`FLOOR`, `floorTexture`, `TILE_M`), road scenery (`scenery`: pines, mountains, marker posts) | `src/components/animation3d/environment.ts` |
-| Person | `src/components/animation3d/actor.ts` |
+| Person (`yaw` turns it to any heading, e.g. facing a rotor's axle) | `src/components/animation3d/actor.ts` |
 | Renderer (log depth buffer, studio key and rim lights, no PMREM), camera, labels, bottom strip | `src/components/animation3d/Viewport3D.tsx` |
 | Player UI: parts tabs, play, arrows button, side panel, graph, arrows legend (`LegendRow`) | `src/components/animation3d/Player3D.tsx` |
 | Theme tokens `--d-*` (light and dark) | `src/app/globals.css` (`.anim3d`) |
-| Review pages | `src/app/demo/3d/` (`/demo/3d`, `/demo/3d/<id>`) |
+| Review pages | `src/app/demo/3d/` (`/demo/3d` by round or `?view=year` by Bagrut exam, `/demo/3d/<id>?exam=…` steps through one exam) |
+| Bagrut year and exam of a question (`examOf`, `groupByYear`), shared by `/practice?view=year` and `/demo/3d` | `src/lib/exam-year.ts` |
 | Tests | `src/lib/animations3d/scenes.test.ts` (one `describe` per batch plus the retroactive audit; `STILL_TEXT` lists the scenes whose text must never move) |
 | Browser check: zero console, page and WebGL errors on every part | `e2e/3d-console.cjs` (`npm run e2e:3d -- <ids>`) |
 

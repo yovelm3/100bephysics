@@ -455,6 +455,20 @@ export class SceneGraph {
       }
       case "planet": {
         const g = new THREE.Group();
+        if (it.look === "moon") {
+          // the Moon: grey regolith with darker maria and craters, drawn once on a canvas (no files, no atmosphere)
+          const c = document.createElement("canvas"); c.width = 512; c.height = 256;
+          const x = c.getContext("2d")!;
+          x.fillStyle = "#a3a3a0"; x.fillRect(0, 0, 512, 256);
+          let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+          for (let i = 0; i < 9; i++) { x.fillStyle = "rgba(70,72,76,0.35)"; x.beginPath(); x.ellipse(rnd() * 512, 60 + rnd() * 140, 30 + rnd() * 50, 18 + rnd() * 30, rnd() * 3, 0, 7); x.fill(); }
+          for (let i = 0; i < 160; i++) { const cx = rnd() * 512, cy = rnd() * 256, r = 1.5 + rnd() ** 3 * 14; x.strokeStyle = "rgba(230,230,226,0.45)"; x.lineWidth = 1; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); x.fillStyle = "rgba(60,60,64,0.25)"; x.beginPath(); x.arc(cx + r * 0.2, cy + r * 0.2, r * 0.8, 0, 7); x.fill(); }
+          const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+          const moon = new THREE.Mesh(new THREE.SphereGeometry(it.r, 64, 40), new THREE.MeshStandardMaterial({ map: t, roughness: 1, metalness: 0 }));
+          moon.receiveShadow = true;
+          g.add(moon);
+          return g;
+        }
         // the real Earth (NASA Blue Marble, public domain) with a thin glow of atmosphere
         const earth = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0 });
         new THREE.TextureLoader().load("/textures/earth-blue-marble.jpg", (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; earth.map = t; earth.needsUpdate = true; });
@@ -476,6 +490,46 @@ export class SceneGraph {
         const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
         const l = new THREE.Line(geo, this.mat(it.tone, it.dashed ? "dash" : "line"));
         return l;
+      }
+      case "drum": {
+        // a rotor of radius 1 and height 1 (scaled): a see-through wall, steel rims top and bottom, ribs that turn,
+        // the axle under it and a floor disk that can be lowered
+        const g = new THREE.Group(), turn = new THREE.Group();
+        turn.name = "turn";
+        const wall = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 64, 1, true).translate(0, 0.5, 0),
+          new THREE.MeshStandardMaterial({ color: 0xbfd3e0, roughness: 0.35, metalness: 0.1, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }));
+        turn.add(wall);
+        for (const y of [0, 1]) { const rim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.02, 10, 96).rotateX(Math.PI / 2), this.metal("anodized")); rim.position.y = y; turn.add(rim); }
+        for (let i = 0; i < 12; i++) {
+          const a = (i * Math.PI) / 6, rib = new THREE.Mesh(new THREE.BoxGeometry(0.025, 1, 0.025).translate(0, 0.5, 0), this.metal(i % 3 === 0 ? "chrome" : "galv"));
+          rib.position.set(Math.cos(a), 0, Math.sin(a)); turn.add(rib);
+        }
+        const floor = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.98, 0.03, 64).translate(0, -0.015, 0), this.metal("galv"));
+        floor.name = "floor"; floor.receiveShadow = true;
+        const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 16).translate(0, 0.3, 0), this.metal("chrome"));
+        axle.name = "axle";
+        g.add(turn, floor, axle);
+        return g;
+      }
+      case "fan": {
+        // a floor fan of rotor radius 1 (scaled), blowing toward +x before the facing: a post, a motor, four blades, a guard ring
+        const g = new THREE.Group(), head = new THREE.Group(), blades = new THREE.Group();
+        head.name = "head"; blades.name = "blades";
+        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.55, 24).rotateZ(Math.PI / 2).translate(-0.4, 0, 0), this.metal("anodized"));
+        const hub = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 14), this.metal("chrome"));
+        for (let i = 0; i < 4; i++) {
+          const b = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.86, 0.3).translate(0, 0.5, 0), this.fixedMat("fanBlade", 0xe9edf1, 0.4, 0.1));
+          b.rotation.x = (i * Math.PI) / 2; b.castShadow = true; blades.add(b);
+        }
+        const guard = new THREE.Mesh(new THREE.TorusGeometry(1.04, 0.035, 10, 64).rotateY(Math.PI / 2), this.metal("chrome"));
+        const guard2 = guard.clone(); guard2.position.x = -0.12;
+        head.add(motor, hub, blades, guard, guard2);
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1, 12).translate(0, -0.5, 0), this.metal("chrome"));
+        post.name = "post";
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.55, 0.08, 32), this.metal("anodized"));
+        foot.name = "foot";
+        g.add(head, post, foot);
+        return g;
       }
       case "vehicle": return this.vehicle(it.look, it.tone, it.opacity);
       case "scenery": return scenery(it);
@@ -571,7 +625,21 @@ export class SceneGraph {
       case "pulley": o.position.set(...it.at); o.scale.setScalar(it.r); o.getObjectByName("wheel")!.rotation.z = it.angle; break;
       case "tower": o.position.set(...it.at); break;
       case "track": break;
-      case "planet": o.rotation.y = it.spin; break;
+      case "drum": {
+        o.position.set(...it.at); o.scale.set(it.r, it.h, it.r);
+        o.getObjectByName("turn")!.rotation.y = -it.angle;
+        o.getObjectByName("floor")!.position.y = -(it.floorDrop ?? 0) / it.h;
+        break;
+      }
+      case "fan": {
+        o.position.set(...it.at); o.scale.setScalar(it.r);
+        o.getObjectByName("head")!.rotation.y = it.facing === -1 ? Math.PI : 0;
+        o.getObjectByName("blades")!.rotation.x = it.spin;
+        const H = (it.at[1] - it.standY) / it.r, post = o.getObjectByName("post")!, foot = o.getObjectByName("foot")!;
+        post.scale.y = Math.max(H - 0.04, 1e-3); foot.position.y = -H + 0.04;
+        break;
+      }
+      case "planet": o.rotation.y = it.spin; if (it.at) o.position.set(...it.at); break;
       case "ring": {
         o.position.set(...it.center); o.scale.setScalar(it.r);
         o.rotation.set(it.normal === "y" ? -Math.PI / 2 : 0, it.normal === "x" ? Math.PI / 2 : 0, 0);

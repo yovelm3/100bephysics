@@ -8,13 +8,16 @@ import { Button, Card, Page } from "@/components/ui";
 import { requireUser } from "@/lib/access";
 import { MixedText } from "@/components/MixedText";
 import { isKeyMismatch, reviewNote } from "@/lib/review";
+import { examOf, examParam } from "@/lib/exam-year";
 import { setExerciseStatus, unlockTrial } from "./actions";
 import { ExercisePlayer, type PlayerExercise, type PlayerPart } from "./ExercisePlayer";
 
 export const metadata: Metadata = { title: "תרגיל | 100 בפיזיקה" };
 
-export default async function ExercisePage({ params }: PageProps<"/exercise/[id]">) {
+export default async function ExercisePage({ params, searchParams }: PageProps<"/exercise/[id]">) {
   const { id } = await params;
+  const examQ = (await searchParams).exam;
+  const exam = typeof examQ === "string" && examQ.length < 40 ? examQ : null;
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) notFound();
   const { supabase, profile } = await requireUser(`/exercise/${id}`);
 
@@ -36,7 +39,18 @@ export default async function ExercisePage({ params }: PageProps<"/exercise/[id]
     supabase.from("attempts").select("part_id, result").eq("user_id", profile.id).eq("exercise_id", id).eq("result", "correct"),
   ]);
 
-  const ids = ((list ?? []) as { id: string }[]).map((r) => r.id);
+  // by bagrut exam (owner, 2026-12-20): opened from the year view, "previous" and "next" walk through the same exam in
+  // its order (question 1, 2, 3 …), among the questions this student's track can see (RLS); else the subtopic's list
+  const ref = exam && ex.pool === "bagrut" ? examOf(ex.source_label) : null;
+  let ids = ((list ?? []) as { id: string }[]).map((r) => r.id);
+  if (ref && ref.exam === exam) {
+    const { data: same } = await supabase.from("exercises").select("id, source_label").eq("pool", "bagrut").like("source_label", `${ref.year}%`);
+    ids = ((same ?? []) as { id: string; source_label: string | null }[])
+      .map((r) => ({ id: r.id, ref: examOf(r.source_label) }))
+      .filter((r) => r.ref?.exam === exam)
+      .sort((a, b) => a.ref!.q - b.ref!.q)
+      .map((r) => r.id);
+  }
   const index = ids.indexOf(id);
   const solved = new Set((attempts ?? []).map((a) => a.part_id as string));
   const difficulty = ex.pool === "mechina" && ex.open_to_highschool && profile.track === "highschool" ? Math.max(ex.difficulty, 4) : ex.difficulty;
@@ -54,7 +68,7 @@ export default async function ExercisePage({ params }: PageProps<"/exercise/[id]
     topicName: (sub?.topics as unknown as { name: string } | null)?.name ?? "",
     subtopicName: sub?.name ?? "",
     subtopicId: ex.subtopic_id,
-    nav: { index: index >= 0 ? index + 1 : 1, total: ids.length || 1, prev: index > 0 ? ids[index - 1] : null, next: index >= 0 && index < ids.length - 1 ? ids[index + 1] : null },
+    nav: { index: index >= 0 ? index + 1 : 1, total: ids.length || 1, prev: index > 0 ? ids[index - 1] : null, next: index >= 0 && index < ids.length - 1 ? ids[index + 1] : null, query: ref && ref.exam === exam ? `?exam=${examParam(exam)}` : "", exam: ref && ref.exam === exam ? exam : null },
   };
   const playerParts: PlayerPart[] = (parts ?? []).map((p) => ({
     id: p.id,
