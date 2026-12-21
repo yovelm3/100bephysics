@@ -55,3 +55,11 @@ export const BATCH: PilotQuestion[] = BATCH1.map(pick);
 export const BATCH_2: PilotQuestion[] = BATCH2.map(pick);
 /** Every question with a 3D figure (the demo pages). */
 export const QUESTIONS3D: PilotQuestion[] = [...PILOT, ...BATCH, ...BATCH_2];
+
+/** The full solution of every part (local review only: the demo page passes it on only in development). */
+export type ReviewSolution = { steps: unknown[]; final: string };
+const SOURCES = [...ALL, ...BATCH1, ...BATCH2] as unknown as { id: string; parts: { solution?: unknown[]; finalAnswer?: string }[] }[];
+export function reviewSolutions(id: string): ReviewSolution[] | null {
+  const q = SOURCES.find((x) => x.id === id);
+  return q ? q.parts.map((p) => ({ steps: p.solution ?? [], final: p.finalAnswer ?? "" })) : null;
+}

@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2019-q3";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, compact, exact, tex } from "./_kit";
+import { ask, asked, compact, exact, tex, relevantOnly } from "./_kit";
 
 /**
  * 2019 q3 in 3D (batch 2): an amusement-park rotor, a cylinder of r = 3 m turning about its upright axis OP. A person
@@ -37,7 +37,7 @@ const LEG = {
   N: { tone: "contact", tex: "\\vec N", heb: "הכוח שהדופן מפעילה, אל הציר" } as Legend3,
   f: { tone: "contact", tex: "\\vec f_s", heb: "החיכוך הסטטי, לאורך הדופן (באורך קבוע)" } as Legend3,
 };
-const FORCES = [LEG.v, LEG.w, LEG.N, LEG.f];
+const FORCES = [LEG.w, LEG.N, LEG.f];
 const panel = (a: Row3[], legend: Legend3[], extra: Row3[] = []): Panel3 => ({ given: [...given, ...extra], asked: a, legend });
 
 export const scene: Scene3D = {
@@ -93,27 +93,27 @@ export const scene: Scene3D = {
   parts: [
     {
       continuous: true,
-      caption: "הגליל מסתובב, האדם צמוד לדופן, ומתחת לרגליים כבר אין רצפה. ובכל זאת הוא לא נופל. מה מחזיק אותו? חשבו מי נוגע בו ובאיזה כיוון.",
-      panel: panel([{ heb: "תרשים הכוחות על האדם, עם שם לכל כוח" }], [LEG.v]),
+      caption: "שיטה קבועה לתרשים כוחות: קודם הכובד, ואחר כך כל מי שנוגע בגוף. כאן רק הדופן נוגעת באדם, אבל היא יכולה להפעיל שני כוחות שונים. אילו?",
+      panel: panel([{ heb: "תרשים הכוחות על האדם, עם שם לכל כוח" }], []),
     },
     {
       continuous: true,
-      caption: "שני כיוונים חשובים: למעלה-למטה, ואל הציר של הגליל. בכיוון אחד האדם לא זז בכלל, ובכיוון השני הוא כל הזמן מסתובב. מה זה אומר על הכוחות בכל כיוון?",
+      caption: "שני צירים, שתי שאלות: בציר האנכי האדם לא זז, ובציר הרדיאלי הוא נע במעגל. ובתנועה מעגלית הציר הרדיאלי תמיד מצביע אל מרכז המעגל.",
       panel: panel([{ heb: "משוואות הכוחות בציר האנכי ובציר הרדיאלי" }], FORCES),
     },
     {
       continuous: true,
-      caption: "ככל שהגליל מסתובב מהר יותר, הדופן לוחצת חזק יותר, ואז החיכוך יכול להיות גדול יותר. מה הסיבוב הכי איטי שעוד מחזיק את האדם?",
+      caption: "'הכי איטי שעוד מחזיק' זה מצב גבול: החיכוך הסטטי בדיוק במקסימום שלו. השתמשו בשתי המשוואות מסעיף ב, ובדקו מה מצטמצם בדרך.",
       panel: panel([{ heb: "המהירות הזוויתית הקטנה ביותר:", tex: "\\omega_{min} = ?" }], FORCES),
     },
     {
       continuous: true,
-      caption: "עכשיו אדם כבד יותר. הכובד גדל, אבל גם הלחיצה של הדופן גדלה. האם הגליל צריך להסתובב מהר יותר כדי להחזיק אותו?",
+      caption: "לפני שמחשבים מחדש, הסתכלו על הביטוי שקיבלתם בסעיף ג: האם המסה בכלל מופיעה בו? טריק קטן לבגרות: התשובה מחכה בסעיף הקודם.",
       panel: panel([{ heb: "האם", tex: "\\omega_{min}", then: "משתנה כשהמסה 90 ק\"ג?" }], FORCES, [{ heb: "בסעיף הזה:", tex: "m = 90\\,\\text{kg}" }]),
     },
     {
       continuous: true,
-      caption: "הגליל מסתובב בקצב קבוע, והאדם לא זז ביחס לדופן. החץ הכתום הוא החיכוך. חשבו מה הוא צריך לאזן כדי שהאדם לא יחליק.",
+      caption: "זהירות, מלכודת נפוצה: חיכוך סטטי הוא לא תמיד מקדם כפול נורמלי. זה רק המקסימום שלו. האדם לא זז למטה, אז בדקו מה החיכוך צריך לאזן בציר האנכי.",
       panel: panel([{ heb: "כוח החיכוך הסטטי על אדם של 90 ק\"ג:", tex: "f_s = ?" }], FORCES, [{ heb: "בסעיף הזה:", tex: "m = 90\\,\\text{kg},\\;\\; \\omega = 2.6\\,\\text{s}^{-1}" }]),
     },
   ],
@@ -130,3 +130,6 @@ function turnArrow(): Item[] {
     { kind: "arrow", id: "turnTip", from: tip, vec: [-Math.sin(a1) * 0.3, 0, -Math.cos(a1) * 0.3], tone: "text", label: tex("\\omega", "text") },
   ];
 }
+
+// only the arrows each part is about (owner, 2026-12-21)
+relevantOnly(scene, { 0: ["v"], 1: ["v"], 2: ["v"], 3: ["v"], 4: ["v"] });

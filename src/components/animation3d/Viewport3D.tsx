@@ -4,7 +4,7 @@ import katex from "katex";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { edgeReach, extentOf, followFit, followPoints, layoutLabels, preferredCenter, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
+import { edgeReach, extentOf, followFit, followPoints, layoutLabels, pickAxisColor, preferredCenter, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
@@ -92,8 +92,9 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     const world = new THREE.Scene();
     world.background = palette.paper.clone();
     const camera = new THREE.PerspectiveCamera(FOV.persp, 1, 0.01, 1000);
-    const hemi = new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.25);
-    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    // warm sunlight and a mint-tinted bounce from below: lively, the site's "mint and sun" (owner, 2026-12-21)
+    const hemi = new THREE.HemisphereLight(0xfffaf0, 0xa9cfc0, 1.3);
+    const sun = new THREE.DirectionalLight(0xfff1d6, 1.7);
     const span = Math.max(...views.flat.span);
     const center = new THREE.Vector3(...views.flat.target);
     sun.position.copy(center).add(new THREE.Vector3(span * 0.5, span * 1.1, span * 0.8));
@@ -257,6 +258,27 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       }
       for (const [id, d] of halos) if (!seen.has(id)) { d.remove(); halos.delete(id); }
     };
+    // the positive direction's color is chosen from what is really behind the badge (owner, 2026-12-21): the rendered
+    // pixels there are read once whenever the picture settles in a new pose or size (never every frame), and the
+    // brightest clear color is picked (`pickAxisColor`, never an arrow's color)
+    let axisColorSig = "", axisColorAt = 0;
+    const sampleAxis = () => {
+      const ae = axisEl.current;
+      if (!ae || !axis || !ae.offsetWidth) return;
+      const sig = [camera.position.x, camera.position.y, camera.position.z, w, h].map((v) => v.toFixed(3)).join(",");
+      const now = performance.now();
+      if (sig === axisColorSig || now - axisColorAt < 250) return;
+      axisColorSig = sig; axisColorAt = now;
+      const gl = renderer.getContext(), dpr = renderer.getPixelRatio();
+      const x = Math.max(0, Math.round(ae.offsetLeft * dpr)), bw = Math.max(1, Math.round(ae.offsetWidth * dpr));
+      const bh = Math.max(1, Math.round(ae.offsetHeight * dpr)), y = Math.max(0, Math.round((h - ae.offsetTop - ae.offsetHeight) * dpr));
+      const px = new Uint8Array(bw * bh * 4);
+      try { gl.readPixels(x, y, bw, bh, gl.RGBA, gl.UNSIGNED_BYTE, px); } catch { return; }
+      const sum = [0, 0, 0];
+      for (let i = 0; i < px.length; i += 4) { sum[0] += px[i]; sum[1] += px[i + 1]; sum[2] += px[i + 2]; }
+      const n = px.length / 4;
+      ae.style.color = pickAxisColor([sum[0] / n, sum[1] / n, sum[2] / n]);
+    };
     // the positive direction, once, in the side margin: its screen direction follows the camera
     let axisAngle = NaN;
     const placeAxis = () => {
@@ -393,6 +415,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       graph.tick(now, reduceMotion);
       if (stars) { stars.position.copy(camera.position); stars.scale.setScalar(camera.far * 0.9); }
       renderer.render(world, camera);
+      sampleAxis();
       placeLabels([...setting, ...(lastItems ?? [])]);
       placeHalos(lastItems ?? []);
       placeAxis();

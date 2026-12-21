@@ -37,7 +37,7 @@ export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
   | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "station"; dir?: V3; opacity?: number }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians). */
-  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "road" | "asphalt" | "marking" | "shoulder" | "paper" }
+  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "wood" | "road" | "asphalt" | "marking" | "shoulder" | "paper" }
   /**
    * A helical spring between two points. The coil count and the wire thickness never change: only the pitch does,
    * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units),
@@ -48,7 +48,8 @@ export type Item =
    * A polyline; dashed for trails and markers. `pulse` (a string of width 2 whose tension is asked): it glows and swells
    * smoothly, about once a second, so the student sees at once that the question is about this string.
    */
-  | { kind: "line"; id: string; pts: V3[]; tone: Tone3; dashed?: boolean; width?: number; pulse?: boolean }
+  /** `faint`: a nearly invisible dashed hint (see-through), e.g. the circle that a circular stretch of track belongs to. */
+  | { kind: "line"; id: string; pts: V3[]; tone: Tone3; dashed?: boolean; width?: number; pulse?: boolean; faint?: boolean }
   /**
    * An arrow from a point; `vec` is in world units. An arrow in proportion has `per` (which scale of the scene) and
    * `mag`, the physical size it stands for (N, m/s, m/s²): its length is exactly scale × mag, in the exact direction.
@@ -64,8 +65,13 @@ export type Item =
   | { kind: "ground"; id: string; y: number; center: [number, number]; size: [number, number]; rough: boolean; grid?: number }
   /** A pulley: a disk in the xy plane, turned by `angle` (it rolls with the string). */
   | { kind: "pulley"; id: string; at: V3; r: number; angle: number }
-  /** A track along a curve in the xy plane, `width` deep in z. Smooth tracks are glossy; `floorY`: posts down to the floor. */
-  | { kind: "track"; id: string; pts: V3[]; width: number; smooth: boolean; floorY?: number }
+  /**
+   * A track along a curve in the xy plane, `width` deep in z: a solid deck whose running surface is exactly the curve
+   * (bodies rest on it with no gap and no flicker: the deck has thickness below the surface, on the right-hand side of
+   * the direction of `pts`). Smooth tracks are glossy; `floorY`: posts down to the floor. `look: "ice"`: a skating
+   * track of ice between low white boards (2018 q3), instead of a graphite deck with chrome rails.
+   */
+  | { kind: "track"; id: string; pts: V3[]; width: number; smooth: boolean; floorY?: number; look?: "ice" }
   /** A steel lattice tower (four legs and cross braces) from the ground up to `top`, `w` wide. */
   | { kind: "tower"; id: string; at: V3; top: number; w: number }
   /**
@@ -165,7 +171,13 @@ export type Item3Kind = Item["kind"];
 export type View3 = { target: V3; dir: V3; span: [number, number] };
 
 /** A row of the side panel: Hebrew words, then math (KaTeX, left to right), then more words; never mixed in one string. */
-export type Row3 = { heb?: string; tex?: string; then?: string };
+export type Row3 = { heb?: string; tex?: string; then?: string; table?: Table3 };
+/**
+ * A data table from the question (owner, 2026-12-21: tables never wrap or break into halves). Each row is one
+ * quantity: its name with its unit (KaTeX) and its values. Drawn as one compact table, left to right, on one line per
+ * quantity; on a narrow panel it scrolls sideways instead of wrapping.
+ */
+export type Table3 = { rows: { head: string; cells: (string | number)[] }[] };
 /** The side panel of a part: the question's data, and what this part asks. The 3D picture keeps only bodies and arrows. */
 export type Panel3 = { given: Row3[]; asked: Row3[]; graph?: Graph3; legend?: Legend3[] };
 
@@ -188,7 +200,8 @@ export type Graph3 = {
    */
   x: { label: string; max: number; ticks?: number[]; tScale?: number; at?: (t: number) => number };
   y: { label: string; min: number; max: number; ticks?: number[] };
-  lines: { pts: [number, number][]; tone: Tone3; name?: string }[];
+  /** `dots`: the points alone (measurements), not joined by a line. */
+  lines: { pts: [number, number][]; tone: Tone3; name?: string; dots?: boolean }[];
   /** Hebrew words under the graph (e.g. which graph it is in the question). */
   title?: string;
 };
@@ -226,6 +239,16 @@ export type Part3 = {
   follow?: false | { min: number };
   /** A short line outside the picture, in small print (e.g. that the animation explains and never gives the answer). */
   fine?: string;
+  /**
+   * A graph that reinforces the answer of this part, drawn beside the 3D picture and animated (owner, 2026-12-21), only
+   * once the student has answered this part correctly (`solved` on the player). Never shown before.
+   */
+  afterGraph?: Graph3;
+  /**
+   * A faint dashed outline of the circle that a circular stretch of the track belongs to (owner, 2026-12-21): only the
+   * path's own circle (center and radius in world units, in the xy plane), never a ring around a body.
+   */
+  circle?: { center: V3; r: number };
 };
 
 /**

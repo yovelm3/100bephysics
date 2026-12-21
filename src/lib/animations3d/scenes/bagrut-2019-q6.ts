@@ -1,5 +1,5 @@
 import { spec as base } from "../../animations/q/bagrut-2019-q6";
-import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
+import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { ask, asked, compact, tex } from "./_kit";
 
 /**
@@ -42,6 +42,24 @@ const orbitPanel = (a: Row3[]): Panel3 => ({ given, asked: a, legend: [LEG.v] })
 const linePanel = (a: Row3[]): Panel3 => ({ given: givenLine, asked: a, legend: [LEG.e, LEG.m] });
 
 // the line picture of ד–ה, seen from above like the orbit
+/**
+ * After a correct answer only (owner, 2026-12-21): the net pull per kilogram along the line, from the Earth's surface
+ * to the Moon's (positive toward the Earth, as the question sets it). The Moon's mass (7.35·10²² kg) and the distance
+ * (3.84·10⁸ m) are not in the question: they only shape the curve, and no number is printed on the graph.
+ */
+const GM_E = 6.67e-11 * 5.98e24, GM_M = 6.67e-11 * 7.35e22, DEM = 3.84e8, R_M = 1.737e6;
+const AFTER: Graph3 = {
+  x: { label: "r", max: DEM - R_M, ticks: [] },
+  y: { label: "\\Sigma F_G / m", min: -2, max: 10, ticks: [0] },
+  lines: [{
+    tone: "force",
+    pts: Array.from({ length: 121 }, (_, i): [number, number] => {
+      const x = R * Math.pow((DEM - R_M) / R, i / 120);
+      return [x, GM_E / x ** 2 - GM_M / (DEM - x) ** 2];
+    }),
+  }],
+  title: "השקול לפי המרחק ממרכז כדור הארץ (חיובי: לכיוון כדור הארץ)",
+};
 const LINE_VIEW: Scene3D["views"] = {
   flat: { target: [(XM + RM - R * k) / 2, 0, -2], dir: [0, 1, 0.002], span: [XM + R * k + RM + 3, 22] },
   persp: { target: [(XM + RM - R * k) / 2, 0, -2], dir: [0, 1, 0.3], span: [XM + R * k + RM + 3, 22] },
@@ -99,37 +117,38 @@ export const scene: Scene3D = {
   },
   parts: [
     {
-      caption: "החללית מקיפה את כדור הארץ במעגל, תמיד באותו גובה, ורק כדור הארץ מושך אותה. כמה מהר היא צריכה לטוס כדי להישאר במסלול הזה?",
+      caption: "שיטה קבועה למסלול מעגלי: כוח הכבידה הוא הכוח הרדיאלי. וזהירות: הרדיוס של המסלול נמדד ממרכז כדור הארץ, לא מפני השטח.",
       continuous: true,
       panel: orbitPanel([{ heb: "גודל המהירות של החללית במסלול הביניים:", tex: "V = ?" }]),
     },
     {
-      caption: "גודל המהירות לא משתנה כל הסיבוב. עקבו אחרי הכיוון של חץ המהירות: האם החללית באמת \"בהתמדה\", כמו שהתלמידה אומרת?",
+      caption: "מהירות היא וקטור: יש לה גודל וגם כיוון. עקבו אחרי הכיוון של חץ המהירות לאורך הסיבוב. מה צריך לקרות כדי שגוף יהיה במצב התמדה?",
       continuous: true,
       panel: orbitPanel([{ heb: "האם התלמידה צודקת שהחללית במצב התמדה?" }]),
     },
     {
-      caption: "דמיינו חללית כבדה יותר באותו מסלול בדיוק. כדור הארץ מושך אותה חזק יותר, אבל גם קשה יותר לשנות לה את הכיוון. מה יקרה למהירות?",
+      caption: "כתבו את המשוואה לפני שאתם עונים, ובדקו: האם המסה של החללית נשארת בביטוי של המהירות, או שהיא מצטמצמת?",
       continuous: true,
       panel: orbitPanel([{ heb: "אם המסה הייתה גדולה יותר, גודל המהירות היה גדל, קטן או לא משתנה?" }]),
     },
     {
-      caption: "עכשיו לא המהירות אלא האנרגיה של החללית הכבדה יותר. זהירות עם הסימן: במסלול סביב כדור הארץ האנרגיה הכוללת היא מספר שלילי.",
+      caption: "זהירות עם הסימן! במסלול סביב כדור הארץ האנרגיה הכוללת שלילית. כשמספר שלילי 'גדל בגודלו', האם הוא גדל או קטן?",
       continuous: true,
       panel: orbitPanel([{ heb: "אם המסה הייתה גדולה יותר, האנרגיה המכנית הכוללת הייתה גדלה, קטנה או לא משתנה?" }]),
     },
     {
-      caption: "בדרך לירח החללית עוברת בנקודה D, על הקו בין המרכזים. כדור הארץ מושך אותה אחורה והירח מושך קדימה. מה השקול של שתי המשיכות?",
+      caption: "שני כוחות על אותו קו, בכיוונים הפוכים. התחילו מהכיוון החיובי שנקבע בשאלה, ותנו לכל כוח סימן לפני שאתם מחברים.",
       still: 0,
       views: LINE_VIEW,
       note: "המרחק בין כדור הארץ לירח מצויר קצר בהרבה מהאמיתי, כמו בתרשים של השאלה.",
       panel: linePanel([{ heb: "השקול של כוחות הכבידה על החללית ב-D:", tex: "\\Sigma F_G = ?" }]),
     },
     {
-      caption: "דמיינו את החללית טסה לאורך כל הקו, מליד כדור הארץ ועד ליד הירח. איך משתנה כל אחת מהמשיכות בדרך, ואיפה השקול מחליף סימן?",
+      caption: "בדקו את הקצוות קודם: ליד כדור הארץ מי מושך חזק יותר, וליד הירח? ואז שאלו איפה בדרך השקול חייב לעבור דרך אפס.",
       still: 0,
       views: LINE_VIEW,
       note: "המרחק בין כדור הארץ לירח מצויר קצר בהרבה מהאמיתי, כמו בתרשים של השאלה.",
+      afterGraph: AFTER,
       panel: linePanel([{ heb: "איזה מארבעת הגרפים בשאלה מתאר את השקול לפי המרחק r ממרכז כדור הארץ?" }]),
     },
   ],

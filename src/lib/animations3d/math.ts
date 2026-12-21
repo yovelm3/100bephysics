@@ -242,3 +242,46 @@ export function followFit(points: V3[], dir: V3, aspect: number, fovDeg: number,
   const dist = Math.max(hh / tan, hw / (tan * aspect)) * pad + (hi[2] - lo[2]) / 2;
   return { target, dist };
 }
+
+/** Relative luminance of an sRGB color (0–255 channels), as in WCAG. */
+export function luminance([r, g, b]: [number, number, number]): number {
+  const f = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+/** WCAG contrast ratio between two colors. */
+export const contrast = (a: [number, number, number], b: [number, number, number]) => {
+  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+const hue = ([r, g, b]: [number, number, number]) => {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (d === 0) return 0;
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+};
+const rgbOf = (hex: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
+/**
+ * The candidates for the positive-direction badge: bright, saturated colors that are not an arrow's color (crimson
+ * force, cobalt velocity, teal contact, amber weight, violet acceleration, orange asked) nor a vehicle's paint.
+ */
+export const AXIS_CANDIDATES = ["#e11d9b", "#be185d", "#a3e635", "#65a30d", "#f0abfc", "#ffffff", "#111827"];
+/** The arrows' and paints' colors (light and dark versions): the badge's hue must stay clear of every one of them. */
+export const ARROW_HEXES = ["#dc2626", "#ef4444", "#1d4ed8", "#3b82f6", "#0d9488", "#14b8a6", "#d97706", "#f59e0b", "#7c3aed", "#a78bfa", "#ea580c", "#fb923c", "#facc15"];
+
+/**
+ * The positive-direction badge's color, chosen per scene from what is behind it (owner, 2026-12-21): a bright color
+ * whose hue is far from every arrow's color, with the highest contrast against the background (at least 2.5:1, with a dark outline
+ * and a halo, when any candidate reaches it). White and near-black are the last resort.
+ */
+export function pickAxisColor(bg: [number, number, number]): string {
+  const far = (hex: string) => {
+    const c = rgbOf(hex), mx = Math.max(...c), mn = Math.min(...c);
+    if (mx - mn < 40) return true; // a grey: no hue to clash with
+    const h = hue(c);
+    return ARROW_HEXES.every((a) => { const d = Math.abs(hue(rgbOf(a)) - h); return Math.min(d, 360 - d) >= 28; });
+  };
+  const colored = AXIS_CANDIDATES.filter((c) => far(c) && rgbOf(c).some((v, _, arr) => Math.max(...arr) - Math.min(...arr) >= 40));
+  const best = (list: string[]) => list.reduce((p, c) => (contrast(rgbOf(c), bg) > contrast(rgbOf(p), bg) ? c : p));
+  const pick = best(colored);
+  return contrast(rgbOf(pick), bg) >= 2.5 ? pick : best(AXIS_CANDIDATES.filter(far));
+}

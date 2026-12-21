@@ -8,7 +8,7 @@ import { InlineText } from "@/components/SolutionSteps";
 import { Card, Page } from "@/components/ui";
 import { SCENES3D } from "@/lib/animations3d/scenes";
 import { examOf, examParam } from "@/lib/exam-year";
-import { QUESTIONS3D } from "../content";
+import { QUESTIONS3D, reviewSolutions } from "../content";
 import { Demo3D } from "./Demo3D";
 
 export const metadata: Metadata = {
@@ -20,7 +20,10 @@ export function generateStaticParams() {
   return QUESTIONS3D.map((q) => ({ id: q.id }));
 }
 
-/** One pilot question: the stem, the part tabs and the 3D figure of each part. No answers and no solutions. */
+/**
+ * One question: the stem, the part tabs and the 3D figure of each part. No answers and no solutions on the deployed site;
+ * in local development the owner also sees each part's full solution and can preview the after-answer graph.
+ */
 export default async function Demo3DPage({ params, searchParams }: PageProps<"/demo/3d/[id]">) {
   const { id } = await params;
   const q = QUESTIONS3D.find((x) => x.id === id);
@@ -38,7 +41,8 @@ export default async function Demo3DPage({ params, searchParams }: PageProps<"/d
           <InlineText text={q.stem} />
         </p>
       </Card>
-      <Demo3D id={q.id} parts={q.parts} />
+      {/* the full solutions only on the owner's own computer (local review), never on the deployed site */}
+      <Demo3D id={q.id} parts={q.parts} review={process.env.NODE_ENV === "development" ? reviewSolutions(q.id) : null} />
       {same.length > 0 && (
         <nav className="flex items-center justify-between gap-2">
           {prev ? <Link href={`/demo/3d/${prev.id}?exam=${examParam(exam as string)}`} className="rounded-lg border border-line px-3 py-2 font-semibold">→ {prev.label}</Link> : <span />}

@@ -18,11 +18,13 @@
 | Theme tokens `--d-*` (light and dark) | `src/app/globals.css` (`.anim3d`) |
 | Review pages | `src/app/demo/3d/` (`/demo/3d` by round or `?view=year` by Bagrut exam, `/demo/3d/<id>?exam=…` steps through one exam) |
 | Bagrut year and exam of a question (`examOf`, `groupByYear`), shared by `/practice?view=year` and `/demo/3d` | `src/lib/exam-year.ts` |
+| Owner rules of 2026-12-21: `relevantOnly(scene, {part: ids})` drops arrows a part is not about; `Row3.table` (one data table, never wrapped); `Part3.circle` (faint dashed circle of a circular stretch only); `Part3.afterGraph` (drawn only once the part is solved, `solved` on the player); `pickAxisColor` (axis badge color sampled from the rendered background); track `look: "ice"` (solid deck), box `look: "wood"`, actor `character: "skater"` | `_kit.ts`, `types.ts`, `math.ts`, `Player3D.tsx`, `Viewport3D.tsx`, `primitives.ts`, `actor.ts` |
+| Exercise page: the 3D scene replaces the static figure and the 2D animation; "לפתרון המלא" opens the solution under it | `src/app/exercise/[id]/ExercisePlayer.tsx`, `src/components/animation3d/registry.ts` |
 | Tests | `src/lib/animations3d/scenes.test.ts` (one `describe` per batch plus the retroactive audit; `STILL_TEXT` lists the scenes whose text must never move) |
 | Browser check: zero console, page and WebGL errors on every part | `e2e/3d-console.cjs` (`npm run e2e:3d -- <ids>`) |
 
 Part options (`Part3`): `still`, `continuous`, `holds`, `to`, `pace`, `scale`, `views`, `follow`, `caption`, `note`,
-`fine`, `panel` (`given`, `asked`, `graph`, `legend`).
+`fine`, `panel` (`given`, `asked`, `graph`, `legend`), `circle`, `afterGraph`.
 
 ## Known gaps between this standard and the code
 

@@ -9,7 +9,7 @@ Conventions (owner decisions, see CLAUDE.md):
   - solution rows: X(explain) or S(what, why, tex) / C(...) for a check row. "why" is always filled
   - keyAnswer: the final answer as printed in the source answer key (None if the key has none)
 """
-import json, os, re, sys
+import json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -191,3 +191,58 @@ def E(id, year, label, topic, sub, diff, stem, parts, concepts, summary, note=No
         fh.write("\n")
     REGISTRY.append(ex)
     return ex
+
+
+def R(v, d=3):
+    """A number for a solution line (owner, 2026-12-21, rule 24): an exact number as it is (20, 4.5), otherwise
+    3 digits after the point; from 10,000 up or under 0.001, a power of ten with 3 digits after the point."""
+    v = float(v)
+    if v == 0:
+        return "0"
+    a = abs(v)
+    if a >= 1e4 or a < 1e-3:
+        e = int(math.floor(math.log10(a)))
+        mnt = v / 10 ** e
+        if round(abs(mnt), d) >= 10:
+            mnt /= 10; e += 1
+        return f"{R(mnt, d)}\\times10^{{{e}}}"
+    if abs(v - round(v, d)) < 1e-9 * max(1, a):
+        s = f"{round(v, d):.{d}f}".rstrip("0").rstrip(".")
+    else:
+        s = f"{v:.{d}f}"
+    return s
+
+
+def Q(v, d=3):
+    """'=' when the shown number is exact, '\\approx' when it is rounded."""
+    v = float(v); a = abs(v)
+    if v == 0:
+        return "="
+    if a >= 1e4 or a < 1e-3:
+        e = int(math.floor(math.log10(a))); shown = round(v / 10 ** e, d) * 10 ** e
+    else:
+        shown = round(v, d)
+    return "=" if abs(v - shown) < 1e-9 * max(1.0, a) else "\\approx"
+
+
+def I(v, sig=4):
+    """A number in the middle of a solution: 4 significant digits (the code keeps the exact value; only the final
+    answer is rounded to 3 digits after the point, R)."""
+    v = float(v)
+    if v == 0:
+        return "0"
+    a = abs(v)
+    e = int(math.floor(math.log10(a)))
+    if a >= 1e4 or a < 1e-3:
+        return f"{I(v / 10 ** e, sig)}\\times10^{{{e}}}"
+    s = f"{round(v, sig - 1 - e):.{max(0, sig - 1 - e)}f}"
+    return s.rstrip("0").rstrip(".") if "." in s else s
+
+
+def QI(v, sig=4):
+    """'=' when I(v) shows the exact value, '\\approx' when it is rounded."""
+    v = float(v)
+    if v == 0:
+        return "="
+    e = int(math.floor(math.log10(abs(v))))
+    return "=" if abs(v - round(v, sig - 1 - e)) < 1e-9 * max(1.0, abs(v)) else "\\approx"

@@ -168,13 +168,15 @@ export class SceneGraph {
     return m;
   }
 
-  private mat(tone: Tone3, kind: "solid" | "glossy" | "matte" | "line" | "dash" | "ghost" = "solid"): THREE.Material {
+  private mat(tone: Tone3, kind: "solid" | "glossy" | "matte" | "line" | "dash" | "faint" | "ghost" = "solid"): THREE.Material {
     const key = `${tone}:${kind}`;
     let m = this.mats.get(key);
     if (!m) {
       const color = this.palette[tone].clone();
       if (kind === "line") m = new THREE.LineBasicMaterial({ color });
       else if (kind === "dash") m = new THREE.LineDashedMaterial({ color, dashSize: this.unit * 1.4, gapSize: this.unit * 0.9 });
+      // a hint that is nearly invisible: a see-through dashed outline (the circle of a circular stretch of track)
+      else if (kind === "faint") m = new THREE.LineDashedMaterial({ color, dashSize: this.unit * 2.2, gapSize: this.unit * 1.6, transparent: true, opacity: 0.5, depthWrite: false });
       else if (kind === "ghost") m = new THREE.MeshStandardMaterial({ color, roughness: 0.9, transparent: true, opacity: 0.55, depthWrite: false });
       else m = new THREE.MeshStandardMaterial({ color, roughness: kind === "glossy" ? 0.18 : kind === "matte" ? 1 : 0.55, metalness: kind === "glossy" ? 0.25 : 0.02, side: THREE.DoubleSide });
       m.userData.tone = tone;
@@ -303,7 +305,7 @@ export class SceneGraph {
         return m;
       }
       case "box": {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
@@ -325,7 +327,7 @@ export class SceneGraph {
           }
           return new THREE.Mesh(new THREE.CylinderGeometry(u * 0.12, u * 0.12, 1, 8).translate(0, 0.5, 0), this.mat(it.tone));
         }
-        const l = new THREE.Line(new THREE.BufferGeometry(), this.mat(it.tone, it.dashed ? "dash" : "line"));
+        const l = new THREE.Line(new THREE.BufferGeometry(), this.mat(it.tone, it.faint ? "faint" : it.dashed ? "dash" : "line"));
         return l;
       }
       case "arrow": {
@@ -400,17 +402,49 @@ export class SceneGraph {
         return g;
       }
       case "track": {
-        // a dark graphite running surface between two polished rails, on posts down to the floor
+        // a solid deck: its top is exactly the curve (a body rests on it), with real thickness below the surface, so no
+        // body's face ever lies on the same plane as a paper-thin ribbon (no z-fighting, owner 2026-12-21); one-sided
+        // faces, so nothing is drawn twice where a body touches it
         const g = new THREE.Group();
-        const pts = it.pts.map(v3), half = it.width / 2;
-        const pos: number[] = [], idx: number[] = [];
-        pts.forEach((p, i) => { pos.push(p.x, p.y, -half, p.x, p.y, half); if (i > 0) { const a = 2 * (i - 1); idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-        const ribbon = new THREE.Mesh(geo, this.metal(it.smooth ? "graphite" : "galv"));
-        ribbon.receiveShadow = true;
-        g.add(ribbon);
+        const pts = it.pts.map(v3), half = it.width / 2, ice = it.look === "ice";
+        const th = it.width * (ice ? 0.1 : 0.14);
+        // the side below the surface: right of the direction of travel (left of it is where bodies ride)
+        const down = pts.map((p, i) => {
+          const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+          const d = new THREE.Vector3().subVectors(b, a).normalize();
+          return new THREE.Vector3(d.y, -d.x, 0);
+        });
+        const strip = (A: (i: number) => THREE.Vector3, B: (i: number) => THREE.Vector3) => {
+          const pos: number[] = [], idx: number[] = [];
+          pts.forEach((_, i) => { const a = A(i), b = B(i); pos.push(a.x, a.y, a.z, b.x, b.y, b.z); if (i > 0) { const k = 2 * (i - 1); idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } });
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+          return geo;
+        };
+        const at = (i: number, z: number, depth = 0) => pts[i].clone().addScaledVector(down[i], depth).setZ(pts[i].z + z);
+        const top = new THREE.Mesh(strip((i) => at(i, half), (i) => at(i, -half)), ice ? this.ice() : this.metal(it.smooth ? "graphite" : "galv"));
+        top.receiveShadow = true;
+        // the deck under the surface: the same faces turned the other way, and its two side walls
+        const deckMat = this.deck(ice);
+        const bottom = new THREE.Mesh(strip((i) => at(i, -half, th), (i) => at(i, half, th)), deckMat);
+        const front = new THREE.Mesh(strip((i) => at(i, half, th), (i) => at(i, half)), deckMat);
+        const back = new THREE.Mesh(strip((i) => at(i, -half), (i) => at(i, -half, th)), deckMat);
+        for (const m of [bottom, front, back]) { m.castShadow = true; m.receiveShadow = true; }
+        g.add(top, bottom, front, back);
+        // which way the strips face depends on the curve's direction: make sure the running surface faces up-left
+        const n = (top.geometry.getAttribute("normal") as THREE.BufferAttribute);
+        if (n.count && n.getX(0) * -down[0].x + n.getY(0) * -down[0].y < 0) {
+          for (const m of [top]) { const ix = m.geometry.getIndex()!; const arr = ix.array as Uint16Array | Uint32Array; for (let i = 0; i < arr.length; i += 3) { const t = arr[i + 1]; arr[i + 1] = arr[i + 2]; arr[i + 2] = t; } ix.needsUpdate = true; m.geometry.computeVertexNormals(); }
+        }
         for (const z of [-half, half]) {
+          if (ice) {
+            // low white boards along both edges, like a rink's, with a blue cap
+            const board = new THREE.Mesh(new THREE.TubeGeometry(new PolyCurve(pts.map((p, i) => at(i, z).addScaledVector(down[i], -it.width * 0.06))), pts.length * 2, it.width * 0.05, 6), this.boardMat());
+            const cap = new THREE.Mesh(new THREE.TubeGeometry(new PolyCurve(pts.map((p, i) => at(i, z).addScaledVector(down[i], -it.width * 0.12))), pts.length * 2, it.width * 0.018, 6), this.boardMat(true));
+            board.castShadow = true; cap.castShadow = true;
+            g.add(board, cap);
+            continue;
+          }
           const rail = new THREE.Mesh(new THREE.TubeGeometry(new PolyCurve(pts.map((p) => new THREE.Vector3(p.x, p.y, z))), pts.length * 2, u * 0.3, 8), this.metal("chrome"));
           rail.castShadow = true;
           g.add(rail);
@@ -592,7 +626,7 @@ export class SceneGraph {
         const l = o as THREE.Line;
         l.geometry.dispose();
         l.geometry = new THREE.BufferGeometry().setFromPoints(it.pts.map(v3));
-        if (it.dashed) l.computeLineDistances();
+        if (it.dashed || it.faint) l.computeLineDistances();
         break;
       }
       case "arrow": {
@@ -879,7 +913,7 @@ export class SceneGraph {
     let m = this.extra.get(key);
     if (!m) {
       const p = { chrome: [0xe3e7ec, 0.16, 1], galv: [0xaab2bb, 0.42, 0.75], anodized: [0x2a3442, 0.32, 0.8], graphite: [0x2f3640, 0.55, 0.35] }[kind];
-      m = metallic(p[0], p[1], p[2], { side: kind === "graphite" ? THREE.DoubleSide : THREE.FrontSide });
+      m = metallic(p[0], p[1], p[2], { side: THREE.FrontSide });
       this.extra.set(key, m);
     }
     return m;
@@ -920,6 +954,72 @@ export class SceneGraph {
       m = new THREE.MeshStandardMaterial({ color: p[0], roughness: p[1], metalness: 0 });
       this.extra.set(key, m);
     }
+    return m;
+  }
+
+  /** Skating ice: bright blue-white, glassy, with faint skate scratches (never a body's or a floor's color). */
+  private ice() {
+    let m = this.extra.get("fixed:ice");
+    if (!m) {
+      const c = document.createElement("canvas");
+      c.width = c.height = 256;
+      const g = c.getContext("2d")!;
+      const grad = g.createLinearGradient(0, 0, 256, 256);
+      grad.addColorStop(0, "#d4eefd"); grad.addColorStop(1, "#a8d8f6");
+      g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+      let s = 13;
+      const rnd = () => ((s = (s * 16807) % 2147483647) % 1000) / 1000;
+      for (let i = 0; i < 60; i++) {
+        g.strokeStyle = `rgba(255,255,255,${0.35 + rnd() * 0.4})`; g.lineWidth = 0.5 + rnd();
+        const x = rnd() * 256, y = rnd() * 256, a = rnd() * 0.6 - 0.3, l = 30 + rnd() * 90;
+        g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y + Math.sin(a) * 20, x + l, y + Math.sin(a) * l * 0.2); g.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.08, metalness: 0.05, color: 0xffffff });
+      this.extra.set("fixed:ice", m);
+    }
+    return m;
+  }
+
+  /** A lab bench of warm, light oiled wood (never a crate's darker planks or a floor's tone). */
+  private wood() {
+    let m = this.extra.get("fixed:wood");
+    if (!m) {
+      const c = document.createElement("canvas");
+      c.width = c.height = 256;
+      const g = c.getContext("2d")!;
+      g.fillStyle = "#d9b27c"; g.fillRect(0, 0, 256, 256);
+      let s = 19;
+      const rnd = () => ((s = (s * 16807) % 2147483647) % 1000) / 1000;
+      for (let j = 0; j < 70; j++) {
+        g.strokeStyle = `rgba(150,100,50,${0.08 + rnd() * 0.16})`; g.lineWidth = 0.6 + rnd() * 1.4;
+        const y0 = rnd() * 256, a = 1 + rnd() * 4, f = 0.01 + rnd() * 0.02;
+        g.beginPath();
+        for (let x = 0; x <= 256; x += 8) { const y = y0 + a * Math.sin(x * f + j); if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+        g.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0 });
+      this.extra.set("fixed:wood", m);
+    }
+    return m;
+  }
+
+  /** A rink board: glossy white, with a soft grey-blue cap (never an arrow's color). */
+  private boardMat(cap = false) {
+    const key = cap ? "fixed:boardcap" : "fixed:board";
+    let m = this.extra.get(key);
+    if (!m) { m = new THREE.MeshStandardMaterial({ color: cap ? 0x8fa6ba : 0xfafcff, roughness: 0.3, metalness: 0 }); this.extra.set(key, m); }
+    return m;
+  }
+
+  /** The deck under a track's surface (both faces drawn; it never touches a body): galvanized steel, or packed snow-white under ice. */
+  private deck(ice: boolean) {
+    const key = ice ? "fixed:deck-ice" : "fixed:deck";
+    let m = this.extra.get(key);
+    if (!m) { m = ice ? new THREE.MeshStandardMaterial({ color: 0xc9d6df, roughness: 0.8, side: THREE.DoubleSide }) : metallic(0xaab2bb, 0.42, 0.75, { side: THREE.DoubleSide }); this.extra.set(key, m); }
     return m;
   }
 

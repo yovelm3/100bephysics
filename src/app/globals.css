@@ -201,13 +201,21 @@ header :focus-visible {
   will-change: transform;
 }
 /* the positive direction, once, in the side margin */
-.a3-axis { display: flex; align-items: center; gap: 2px; color: var(--d-label); filter: drop-shadow(0 0 1px var(--d-halo)) drop-shadow(0 0 2px var(--d-halo)); }
+.a3-axis { display: flex; align-items: center; gap: 2px; color: var(--d-label); filter: drop-shadow(0 0 0.6px rgb(0 0 0 / 0.85)) drop-shadow(0 0 1.5px rgb(0 0 0 / 0.5)); }
 .a3-axis svg { transition: transform 0.2s; }
 .a3-axis-plus { font-size: 22px; font-weight: 800; line-height: 1; }
 .a3-fine { color: var(--d-dim); }
 .a3-hold { color: var(--d-runner); background: var(--d-pill); border: 2px solid var(--d-runner); backdrop-filter: blur(3px); }
 .a3-panel h3 { color: var(--d-label); }
 .a3-panel-ask { border: 2px solid var(--d-ask); }
+.a3-after { border: 2px solid var(--key); background: color-mix(in srgb, var(--key) 8%, transparent); }
+.a3-after h3 { color: var(--key); }
+/* the answer's graph draws itself after a correct answer: lines from left to right, the measured points one by one */
+.a3-after-draw polyline { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: a3-draw 1.8s ease-out 0.3s forwards; }
+.a3-after-draw .a3-dot { opacity: 0; animation: a3-pop 0.3s ease-out forwards; }
+@keyframes a3-draw { to { stroke-dashoffset: 0; } }
+@keyframes a3-pop { from { opacity: 0; transform: scale(0.2); transform-box: fill-box; transform-origin: center; } to { opacity: 1; transform: scale(1); transform-box: fill-box; transform-origin: center; } }
+@media (prefers-reduced-motion: reduce) { .a3-after-draw polyline, .a3-after-draw .a3-dot { animation: none; stroke-dashoffset: 0; opacity: 1; } }
 .a3-panel-ask h3 { color: var(--d-ask); }
 .a3-note { border-inline-start: 4px solid var(--d-ask); background: color-mix(in srgb, var(--d-ask) 10%, transparent); }
 .fig .label { font-family: KaTeX_Main, "Times New Roman", serif; font-size: 16px; fill: var(--d-label); }

@@ -161,3 +161,17 @@ export const meetNote = (a: string, b: string) =>
 
 /** Graph-sketch rule (owner, 2026-12-15): every part that asks to sketch a graph carries this note under the picture. */
 export const SKETCH_NOTE = "בשרטוט הגרף, סמנו על הצירים כל זמן חשוב וכל ערך חשוב.";
+
+/**
+ * Only the arrows a part is about (owner, 2026-12-21): `drop[p]` lists the item ids that part `p` leaves out (e.g. the
+ * velocity in a part about the acceleration or the forces). Wraps the scene's `frame` once; returns the scene.
+ */
+export function relevantOnly<S extends { frame: (m: Model, t: number, part: number) => Item[] }>(scene: S, drop: Record<number, string[]>): S {
+  const frame = scene.frame;
+  scene.frame = (m, t, part) => {
+    const ids = drop[part];
+    const items = frame(m, t, part);
+    return ids?.length ? items.filter((i) => !ids.includes(i.id)) : items;
+  };
+  return scene;
+}

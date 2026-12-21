@@ -1,6 +1,6 @@
 # Handoff for Gemini: 3D animations pilot, "100 בפיזיקה"
 
-Written by Claude Code on 2026-12-13, last updated 2026-12-20. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
+Written by Claude Code on 2026-12-13, last updated 2026-12-21. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
 ## Project in one paragraph
 
@@ -604,3 +604,21 @@ Verification: `content:check` 210 valid, `katex-check` 5305 formulas 0 errors, c
 Priority 1 (2006–2026) is now **83 questions: 17 done, 66 remaining**. By "newest first", batch 3 becomes 2026 q1–q6 and 2025 q1–q4; the old batch 3 list moves to batch 4 (`docs/3d-status.md`).
 
 Next: owner reviews the 12 questions on the site (`/admin/review`) and sends 2020–2024; then 3D batch 3.
+
+## Step 20: the owner's decisions of 2026-12-21, applied to batch 2 (2019 q1–q6, 2018 q1–q4)
+
+Rules (logged in `docs/decisions/approved/2026-12-21-3d-and-solution-rules.md`, `CLAUDE.md`, `SKILL.md`, `docs/solution-rules.md` rules 23–26):
+- **The 3D scene replaces the bagrut figure** on the exercise page (and the 2D animation) wherever a 3D scene exists (`ExercisePlayer.tsx`), with a "לפתרון המלא" button next to it that opens and scrolls to the solution. `/demo/3d/<id>` in dev only also shows the full solution and a "as if solved" checkbox.
+- **Look:** warm sun and mint lights; the lab has mint walls, sunny windows, a cream-and-mint tile floor and wood benches (`look: "wood"`). Tracks are a solid deck with thickness (no z-fighting). Ice track (`look: "ice"`) and an ice-skater actor (`character: "skater"`, light-blue dress, white boots, glide pose) in 2018 q3.
+- **Panel:** a data table is one `Row3.table` (never wrapped). The positive-direction badge color is picked per scene from the rendered background (`pickAxisColor`, `readPixels` throttled; only "Performance" driver notes, which `e2e:3d` ignores).
+- **Per-part relevance:** `relevantOnly` drops velocity arrows in parts not about them (2019 q1, q3, q5; 2018 q2, q3), legends follow (tested).
+- **Hints:** a new teen-level hint caption on every part of the 10 questions, never the answer (2018 q3 says "המחליקה", matching the skater the owner chose; the question text and solution keep "הגולש").
+- **Circle:** `Part3.circle` draws a faint dashed circle only for the circular stretch (2018 q3 ב1, ב2).
+- **After a correct answer:** `Part3.afterGraph` draws itself next to the scene (2018 q2 ג–ה: table points and the trend line to the F axis; 2019 q2 א–ב; 2019 q6 ה: ΣF/m against r, true masses, no numbers).
+- **Solutions rewritten** for the 10 questions: one algebraic step per row, every number computed in Python (`R`, `Q`, `I`, `QI` in `mk.py`: final answers 3 decimals, powers of ten from 10,000 or under 0.001; intermediates 4 significant digits). Found and fixed: 2019 q2 ב took the slope from table end points (3.6) but wrote 3.7; it now uses the trend line (3.743), consistent with the answer.
+
+Verification: `npm test` 1362/1362 (new describe "owner's rules of 2026-12-21"), `npm run build` passes, `e2e:3d` 10/10 with 0 console problems, `content:check` 210 valid, `katex-check` 0 errors, consistency 514/0, `figure-check` 479 clean, `solution-overflow` 2288/2288, `compare_key` no new mismatch, answers snapshot unchanged. Screenshots reviewed: 2018 q3 (ice, skater, circle), 2018 q2 ה after-graph dark, 2019 q6 ה after-graph phone and light.
+
+Owner decisions pending: the **Interactive Graph Builder** sketch (artifact "בונה הגרפים: שרטוט", 3 modes: points from a table, trend-line choice with draggable ends, segment-shape v-t/x-t/a-t); approval of the updated batch 2; importing the 12 new 2025/2026 questions into the live DB as drafts; the 2020–2024 PDFs.
+
+Next: after the owner's approval, 3D batch 3 = 2026 q1–q6 and 2025 q1–q4, applying all rules above (and rewriting each question's solution when it gets 3D).

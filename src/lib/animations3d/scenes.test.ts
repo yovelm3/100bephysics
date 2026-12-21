@@ -20,7 +20,7 @@ const questionText = (id: string) => { const j = files[id]; return [j.stem, ...j
 const numbersIn = (s: string) => (s.replace(/[_^]\{[^}]*\}|[_^][0-9a-z*]/gi, "").match(/\d+(?:\.\d+)?/g) ?? []);
 const window = (sc: Scene3D, m: Model, p: number) => partWindow(sc, m, p);
 const renders = (tex: string, where: string) => expect(() => katex.renderToString(tex, { throwOnError: true, strict: "ignore" }), where).not.toThrow();
-const rowText = (r: Row3) => [r.heb ?? "", r.tex ?? "", r.then ?? ""].join(" ");
+const rowText = (r: Row3) => [r.heb ?? "", r.tex ?? "", r.then ?? "", ...(r.table?.rows.flatMap((x) => [x.head, ...x.cells.map(String)]) ?? [])].join(" ");
 const samples = (a: number, b: number, n = 41) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
 const arrows = (items: Item[]) => items.filter((i): i is Arrow => i.kind === "arrow");
 const byId = (items: Item[], id: string) => items.find((i) => i.id === id);
@@ -1102,6 +1102,65 @@ describe("3D batch 2: priority 1, 2019 and 2018 (2026-12-20)", () => {
         if (!g) continue;
         for (const v of [...(g.x.ticks ?? []), ...(g.y.ticks ?? [])]) expect(nums.has(String(v)) || nums.has(String(Math.abs(v))), `${id}: ${v}`).toBe(true);
       }
+    }
+  });
+});
+
+describe("owner's rules of 2026-12-21 (every scene from batch 2 on)", () => {
+  it("only the arrows a part is about: dropped velocities never appear in those parts", async () => {
+    const DROPPED: Record<string, Record<number, string[]>> = {
+      "bagrut-2019-q1": { 2: ["v"] },
+      "bagrut-2019-q3": { 0: ["v"], 1: ["v"], 2: ["v"], 3: ["v"], 4: ["v"] },
+      "bagrut-2019-q5": { 4: ["v"], 5: ["v"], 6: ["v"], 7: ["v"] },
+      "bagrut-2018-q2": { 0: ["v1", "v2"], 1: ["v1", "v2"] },
+      "bagrut-2018-q3": { 0: ["v"], 1: ["v"], 2: ["v"], 4: ["v"] },
+    };
+    for (const [id, drop] of Object.entries(DROPPED)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const [p, ids] of Object.entries(drop)) {
+        const [a, b] = partWindow(sc, m, Number(p));
+        for (let i = 0; i <= 20; i++) {
+          const items = sc.frame(m, a + ((b - a) * i) / 20, Number(p));
+          for (const x of ids) expect(byId(items, x), `${id} ${p} ${x}`).toBeUndefined();
+        }
+        // and the legend does not name a velocity there
+        expect((sc.parts![Number(p)].panel?.legend ?? []).some((l) => l.tone === "vel"), `${id} ${p} legend`).toBe(false);
+      }
+    }
+  });
+
+  it("2018 q3: the ice skater on an ice track, and a faint circle only around the dip's circle in ב1 and ב2", async () => {
+    const sc = await load("bagrut-2018-q3"), m = sc.base.formula();
+    const run = sc.setting!(m).find((x) => x.id === "run") as unknown as { look?: string };
+    expect(run.look).toBe("ice");
+    const skier = byId(sc.frame(m, 0.5, 3), "skier") as unknown as { character?: string };
+    expect(skier.character).toBe("skater");
+    sc.parts!.forEach((q, p) => expect(!!q.circle, `part ${p}`).toBe(p === 1 || p === 2));
+    const c = sc.parts![1].circle!;
+    expect(c.r).toBeCloseTo(60 * sc.k, 9);
+  });
+
+  it("a graph after a correct answer only where it helps (2018 q2 ג–ה, 2019 q2 א–ב, 2019 q6 ה), through the table's points", async () => {
+    const WITH: Record<string, number[]> = { "bagrut-2018-q2": [2, 3, 4], "bagrut-2019-q2": [0, 1], "bagrut-2019-q6": [5] };
+    for (const id of BATCH2) {
+      const sc = await load(id);
+      sc.parts!.forEach((q, p) => expect(!!q.afterGraph, `${id} ${p}`).toBe((WITH[id] ?? []).includes(p)));
+    }
+    const g = (await load("bagrut-2018-q2")).parts![4].afterGraph!;
+    const trend = g.lines.find((l) => !l.dots)!;
+    expect(trend.pts[0][1]).toBeCloseTo(0, 9); // the line meets the F axis: the force of ה
+  });
+
+  it("data tables sit in one table row set (never wrapped text); the axis color is picked against the background", async () => {
+    for (const id of ["bagrut-2018-q2", "bagrut-2019-q2"]) {
+      const sc = await load(id);
+      expect(sc.parts![0].panel!.given.some((r) => r.table && r.table.rows.length === 2), id).toBe(true);
+    }
+    const { pickAxisColor, contrast } = await import("./math");
+    const rgb = (h: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+    for (const bg of ["#ffffff", "#000000", "#7d8f6a", "#2f5d4a", "#eef6f1", "#87b8de"]) {
+      const c = pickAxisColor(rgb(bg));
+      expect(contrast(rgb(c), rgb(bg)), bg).toBeGreaterThanOrEqual(2.5);
     }
   });
 });

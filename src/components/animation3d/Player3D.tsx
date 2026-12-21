@@ -15,7 +15,7 @@ const num = (n: number) => String(Math.round(n * 1e6) / 1e6).replace("-", "−")
  * The graph that the question gives (data), in the side panel: axes, the printed numbers only, its lines, and a thin
  * line at the current moment of the animation. Colors from the page's `--d-*` variables (light and dark).
  */
-function GraphPanel({ g, t }: { g: Graph3; t: number }) {
+function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: boolean }) {
   const W = 236, H = 150, l = 40, r = 10, top = 12, b = 28;
   const X = (x: number) => l + (x / g.x.max) * (W - l - r);
   const Yv = (y: number) => top + ((g.y.max - y) / (g.y.max - g.y.min)) * (H - top - b);
@@ -43,10 +43,10 @@ function GraphPanel({ g, t }: { g: Graph3; t: number }) {
             <text x={l - 6} y={Yv(y) + 3.5} textAnchor="end" fontSize="9.5" fill="var(--d-dim)">{num(y)}</text>
           </g>
         ))}
-        {g.lines.map((ln, i) => (
-          <polyline key={i} points={ln.pts.map(([x, y]) => `${X(x)},${Yv(y)}`).join(" ")} fill="none" stroke={col(ln.tone)} strokeWidth="2.4" strokeLinejoin="round" />
-        ))}
-        <line x1={X(tc)} y1={top - 4} x2={X(tc)} y2={H - b + 4} stroke="var(--d-runner)" strokeWidth="1.2" strokeDasharray="3 3" />
+        {g.lines.map((ln, i) => ln.dots
+          ? ln.pts.map(([x, y], j) => <circle key={`${i}-${j}`} className="a3-dot" style={{ animationDelay: `${0.15 * j}s` }} cx={X(x)} cy={Yv(y)} r="3.4" fill={col(ln.tone)} />)
+          : <polyline key={i} pathLength={1000} points={ln.pts.map(([x, y]) => `${X(x)},${Yv(y)}`).join(" ")} fill="none" stroke={col(ln.tone)} strokeWidth="2.4" strokeLinejoin="round" />)}
+        {cursor && <line x1={X(tc)} y1={top - 4} x2={X(tc)} y2={H - b + 4} stroke="var(--d-runner)" strokeWidth="1.2" strokeDasharray="3 3" />}
         <foreignObject x={l + 4} y={0} width={W - l} height={18}><div style={{ fontSize: 10, color: "var(--d-label)" }} dangerouslySetInnerHTML={{ __html: tex(g.y.label) }} /></foreignObject>
         <foreignObject x={W - 62} y={H - 16} width={62} height={16}><div style={{ fontSize: 10, color: "var(--d-label)", textAlign: "right" }} dangerouslySetInnerHTML={{ __html: tex(g.x.label) }} /></foreignObject>
       </svg>
@@ -62,8 +62,38 @@ function GraphPanel({ g, t }: { g: Graph3; t: number }) {
   );
 }
 
+/**
+ * The graph of a part's answer, drawn beside the 3D picture only once the student has answered the part correctly
+ * (owner, 2026-12-21): its lines draw themselves from left to right, as a short reinforcement. Never shown before.
+ */
+function AfterGraph({ g }: { g: Graph3 }) {
+  return (
+    <section className="a3-after rounded-lg p-2" aria-label="הגרף של התשובה">
+      <h3 className="mb-1 font-bold">כל הכבוד! ככה זה נראה בגרף</h3>
+      <div className="a3-after-draw"><GraphPanel g={g} t={0} cursor={false} /></div>
+    </section>
+  );
+}
+
 /** One row of the side panel: Hebrew right to left, math left to right (KaTeX), never in one string. */
 function PanelRow({ row }: { row: Row3 }) {
+  if (row.table) return (
+    <li>
+      {/* a data table: one line per quantity, never wrapped or split; on a narrow panel it scrolls sideways */}
+      <div className="a3-table overflow-x-auto" dir="ltr">
+        <table className="ltr border-collapse whitespace-nowrap text-[0.95em] tabular-nums">
+          <tbody>
+            {row.table.rows.map((r, i) => (
+              <tr key={i} className={i === 0 ? "border-b border-[var(--d-line)]" : ""}>
+                <th scope="row" className="border-e border-[var(--d-line)] py-0.5 pe-2 text-start font-normal" dangerouslySetInnerHTML={{ __html: tex(r.head) }} />
+                {r.cells.map((c, j) => <td key={j} className="px-1.5 py-0.5 text-center">{String(c)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </li>
+  );
   return (
     <li className="flex flex-wrap items-baseline gap-x-1.5">
       {row.heb && <span>{row.heb}</span>}
@@ -93,7 +123,7 @@ function LegendRow({ row }: { row: Legend3 }) {
  * same rules (stepPlayback). The question's data and what the part asks are in a side panel, so the picture keeps only
  * the bodies, their names and the arrows. Shows what happens and marks what is asked; never draws answers.
  */
-export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
+export function Player3D({ scene, part, solved = false, onSolution }: { scene: Scene3D; part: number; solved?: boolean; onSolution?: () => void }) {
   // remounted for each part by its parent (key), so the clock always starts at the part's own beginning
   const model = useMemo(() => scene.base.formula(), [scene]);
   const p = Math.min(Math.max(part, 0), scene.base.parts.length - 1);
@@ -137,6 +167,9 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
     const all = scene.frame(model, t, p);
     // the student may hide every vector (and its label) to see the motion alone
     const out = vectors ? all : all.filter((it) => !isVector(it));
+    // a circular stretch of the track: the faint outline of its own circle (never around a body)
+    const c = scene.parts?.[p]?.circle;
+    if (c) out.push({ kind: "line", id: "circleHint", tone: "line", faint: true, pts: Array.from({ length: 121 }, (_, i) => [c.center[0] + c.r * Math.cos((i * Math.PI) / 60), c.center[1] + c.r * Math.sin((i * Math.PI) / 60), c.center[2]] as [number, number, number]) });
     // the key moment: a dashed ring at the place (or its short mark), as in the 2D player
     if (hold?.where) {
       const at: [number, number, number] = scene.place ? scene.place(hold.where[0], hold.where[1]) : [hold.where[0] * scene.k, hold.where[1] * scene.k, 0];
@@ -145,6 +178,12 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
     }
     return out;
   }, [scene, model, t, p, hold, size, vectors]);
+  const after = solved ? P3?.afterGraph : undefined;
+  const solutionButton = onSolution && (
+    <button type="button" onClick={onSolution} className="min-h-11 rounded-lg border-2 border-accent px-4 text-sm font-bold text-accent">
+      לפתרון המלא
+    </button>
+  );
 
   const play = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setPb({ ...startPlayback(win), t: end }); return; }
@@ -190,6 +229,7 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
                 <ul className="flex flex-col gap-1">{panel.given.map((r, i) => <PanelRow key={i} row={r} />)}</ul>
               </section>
             )}
+            {after && <AfterGraph g={after} />}
             {panel.graph && <GraphPanel g={panel.graph} t={t} />}
             {panel.legend && panel.legend.length > 0 && (
               <section>
@@ -210,7 +250,7 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
       {still ? (
         <>
           <p className="text-xs text-muted">הגופים במנוחה, לכן זה ציור קבוע. גוררים כדי לסובב, צובטים או גוללים כדי להתקרב.</p>
-          <div className="flex flex-wrap items-center gap-2">{vecButton}</div>
+          <div className="flex flex-wrap items-center gap-2">{vecButton}{solutionButton}</div>
         </>
       ) : (
         <>
@@ -226,6 +266,7 @@ export function Player3D({ scene, part }: { scene: Scene3D; part: number }) {
               הילוך איטי
             </button>
             {vecButton}
+            {solutionButton}
             {!P.hideClock && <span className="ltr ms-auto rounded-md bg-accent-soft px-2.5 py-1 font-mono text-sm">t = {t.toFixed(2)} s</span>}
           </div>
         </>

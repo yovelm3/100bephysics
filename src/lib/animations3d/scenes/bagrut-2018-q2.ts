@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2018-q2";
-import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
+import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, compact, exact, SKETCH_NOTE } from "./_kit";
+import { ask, asked, compact, exact, SKETCH_NOTE, relevantOnly } from "./_kit";
 
 /**
  * 2018 q2 in 3D (batch 2), in a lab: m₁ on a smooth slope (rising to the right), tied over a pulley at the top to m₂,
@@ -41,8 +41,8 @@ const given: Row3[] = [
   { heb: "מדרון חלק בזווית", tex: "\\alpha", then: ". הגלגלת והחוט בלי חיכוך ובלי מסה." },
   { heb: "הכוח", tex: "F", then: "דוחף את הגוף שעל המדרון במורד המדרון (הכיוון החיובי)." },
   { heb: "הטבלה של הניסויים:" },
-  // the table in two halves, so it fits the side panel on a phone
-  ...[0, 3].map((i): Row3 => ({ tex: `\\begin{array}{r|ccc} F\\,(\\text{N}) & ${F.slice(i, i + 3).join(" & ")} \\\\ \\hline a\\,(\\tfrac{\\text{m}}{\\text{s}^2}) & ${A_.slice(i, i + 3).join(" & ")} \\end{array}` })),
+  // one table, never split or wrapped (owner, 2026-12-21)
+  { table: { rows: [{ head: "F\\,(\\text{N})", cells: F }, { head: "a\\,(\\tfrac{\\text{m}}{\\text{s}^2})", cells: A_ }] } },
 ];
 const L_ = {
   v: { tone: "vel", tex: "\\vec v", heb: "המהירות של כל גוף (לידו)" } as Legend3,
@@ -53,6 +53,19 @@ const L_ = {
   T: { tone: "contact", tex: "\\vec T", heb: "המתיחות בחוט, על כל גוף (באורך קבוע)" } as Legend3,
 };
 const panel = (a: Row3[], legend: Legend3[]): Panel3 => ({ given, asked: a, legend });
+/**
+ * After a correct answer only (owner, 2026-12-21): the table's points and the trend line, drawn back to the F axis
+ * (where a = 0: the force of ה). The line is the least-squares line above, the same as the 2D model's.
+ */
+const AFTER: Graph3 = {
+  x: { label: "F (N)", max: 70, ticks: [0, 20, 40, 60] },
+  y: { label: "a (m/s²)", min: 0, max: 14, ticks: [0, 5, 10] },
+  lines: [
+    { pts: [[F0, 0], [70, am + slope * (70 - fm)]], tone: "data" },
+    { pts: F.map((f, i): [number, number] => [f, A_[i]]), tone: "force", dots: true },
+  ],
+  title: "התאוצה לפי הכוח: נקודות הטבלה והקו הישר",
+};
 
 export const scene: Scene3D = {
   id: base.id,
@@ -71,7 +84,7 @@ export const scene: Scene3D = {
   setting: () => [
     { kind: "ground", id: "floor", y: 0, center: [1, 0], size: [8, 5], rough: false },
     // the bench ends under the top of the slope, so m₂ hangs beside it, clear of it
-    { kind: "box", id: "bench", at: [(TOP[0] - 0.7) / 2, BENCH / 2, 0], size: [TOP[0] + 0.7, BENCH, 1.0], tone: "soft", look: "steel" },
+    { kind: "box", id: "bench", at: [(TOP[0] - 0.7) / 2, BENCH / 2, 0], size: [TOP[0] + 0.7, BENCH, 1.0], tone: "soft", look: "wood" },
     { kind: "track", id: "slope", pts: [FOOT, TOP], width: 0.5, smooth: true, floorY: BENCH },
   ],
   frame: (m, t, part) => {
@@ -113,26 +126,32 @@ export const scene: Scene3D = {
   },
   parts: [
     {
-      caption: "התלמידה דוחפת את הגוף שעל המדרון למטה, והגוף התלוי עולה. כאן אין חצי כוחות, כי אתם מציירים אותם: מי נוגע בכל גוף, ומי מושך אותו?",
-      panel: panel([{ heb: "תרשים כוחות לכל אחד משני הגופים, עם שם לכל כוח" }], [L_.v]),
+      caption: "טריק לתרשים כוחות: עברו על כל דבר שנוגע בגוף (משטח, חוט, יד), ועוד הכובד, שפועל תמיד. כל מגע הוא כוח אחד. אל תשכחו לתת לכל כוח שם.",
+      panel: panel([{ heb: "תרשים כוחות לכל אחד משני הגופים, עם שם לכל כוח" }], []),
     },
     {
-      caption: "עכשיו החצים בכיוונים הנכונים, אבל לא באורך הנכון, כי המסות לא ידועות. כתבו משוואה לכל גוף לאורך התנועה שלו, וחברו אותן.",
-      panel: panel([{ heb: "התאוצה כפונקציה של הכוח, בצורה", tex: "a = AF + B" }], [L_.v, L_.F, L_.w, L_.N, L_.T]),
+      caption: "החוק השני של ניוטון לכל גוף בנפרד, כל אחד לאורך התנועה שלו. כשמחברים את שתי המשוואות, המתיחות נעלמת. אחר כך מסדרים לצורה a = AF + B, שלב אחרי שלב.",
+      panel: panel([{ heb: "התאוצה כפונקציה של הכוח, בצורה", tex: "a = AF + B" }], [L_.F, L_.w, L_.N, L_.T]),
     },
     {
-      caption: "כל ניסוי בטבלה הוא דחיפה בכוח אחר, והחץ האדום באורך של הכוח. כאן הניסוי הראשון. מסמנים את חמש הנקודות, ובודקים אם הן על קו ישר.",
+      caption: "גרף ניסוי: מסמנים כל נקודה מהטבלה, ואז מעבירים קו ישר אחד שעובר הכי קרוב לכולן. לא מחברים נקודה לנקודה!",
       panel: panel([{ heb: "גרף של", tex: "a", then: "לפי הכוח F" }], [L_.v, L_.F]),
       note: SKETCH_NOTE,
+      afterGraph: AFTER,
     },
     {
-      caption: "דחיפה חזקה יותר, והגופים צוברים מהירות מהר יותר. השיפוע של הקו בגרף קשור למסות. אם המסות שוות, מה המסה?",
+      caption: "השוו את המשוואה מסעיף ב לקו הישר שבגרף: איזה ביטוי במשוואה שווה לשיפוע? מחשבים שיפוע משתי נקודות רחוקות על הקו, לא מנקודות הטבלה.",
       panel: panel([{ heb: "המסות שוות. המסה לפי הגרף:", tex: "m = ?" }], [L_.v, L_.F]),
+      afterGraph: AFTER,
     },
     {
-      caption: "יש כוח שבו הגופים לא מאיצים בכלל: אם הם נעים, הם ממשיכים באותה מהירות. איפה מוצאים אותו בגרף?",
+      caption: "מהירות קבועה פירושה תאוצה אפס. איפה על הקו בגרף התאוצה היא אפס? ייתכן שצריך להאריך את הקו עד שהוא פוגש את הציר.",
       still: 0,
       panel: panel([{ heb: "הכוח שבו המערכת נעה במהירות קבועה:", tex: "F = ?" }], [L_.Fq]),
+      afterGraph: AFTER,
     },
   ],
 };
+
+// only the arrows each part is about (owner, 2026-12-21)
+relevantOnly(scene, { 0: ["v1", "v2"], 1: ["v1", "v2"] });

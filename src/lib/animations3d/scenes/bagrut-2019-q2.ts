@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2019-q2";
-import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
+import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, compact, exact, SKETCH_NOTE } from "./_kit";
+import { ask, asked, compact, exact, SKETCH_NOTE, relevantOnly } from "./_kit";
 
 /**
  * 2019 q2 in 3D (batch 2), in a workshop: m₁ (0.5 kg) on a smooth 30° slope, tied over a pulley at the top to m₂, which
@@ -36,8 +36,8 @@ const given: Row3[] = [
   { heb: "מסת הגוף על המדרון:", tex: "m_1 = 0.5\\,\\text{kg}" },
   { heb: "מדרון חלק בזווית", tex: "\\alpha = 30^\\circ" },
   { heb: "הטבלה של החיישן:" },
-  // the table in two halves, so it fits the side panel on a phone
-  ...[0, 3].map((i): Row3 => ({ tex: `\\begin{array}{r|ccc} t\\,(\\text{s}) & ${TT.slice(i, i + 3).join(" & ")} \\\\ \\hline v\\,(\\text{m/s}) & ${VV.slice(i, i + 3).join(" & ")} \\end{array}` })),
+  // one table, never split or wrapped (owner, 2026-12-21)
+  { table: { rows: [{ head: "t\\,(\\text{s})", cells: TT }, { head: "v\\,(\\tfrac{\\text{m}}{\\text{s}})", cells: VV }] } },
 ];
 const L_ = {
   v: { tone: "vel", tex: "\\vec v", heb: "המהירות של כל גוף (לידו)" } as Legend3,
@@ -49,6 +49,18 @@ const L_ = {
 };
 const FORCES = [L_.w1, L_.N, L_.T, L_.w2];
 const panel = (a: Row3[], legend: Legend3[]): Panel3 => ({ given, asked: a, legend });
+/** After a correct answer only (owner, 2026-12-21): the table's points and the least-squares line through them. */
+const tm = TT.reduce((a, b) => a + b) / TT.length, vm = VV.reduce((a, b) => a + b) / VV.length;
+const SL = TT.reduce((acc, t, i) => acc + (t - tm) * (VV[i] - vm), 0) / TT.reduce((acc, t) => acc + (t - tm) ** 2, 0);
+const AFTER: Graph3 = {
+  x: { label: "t (s)", max: 0.7, ticks: [0, 0.2, 0.4, 0.6] },
+  y: { label: "v (m/s)", min: 0, max: 2.5, ticks: [0, 1, 2] },
+  lines: [
+    { pts: [[0, vm - SL * tm], [0.7, vm + SL * (0.7 - tm)]], tone: "data" },
+    { pts: TT.map((t, i): [number, number] => [t, VV[i]]), tone: "vel", dots: true },
+  ],
+  title: "המהירות לפי הזמן: נקודות הטבלה והקו הישר",
+};
 
 export const scene: Scene3D = {
   id: base.id,
@@ -120,32 +132,37 @@ export const scene: Scene3D = {
   },
   parts: [
     {
-      caption: "משחררים את הגוף שעל המדרון, והוא מתחיל לטפס. החיישן בתחתית מודד את המהירות שלו כל עשירית שנייה. מהטבלה בצד בונים את הגרף.",
+      caption: "החיישן מודד את המהירות כל עשירית שנייה, והטבלה בצד היא הנקודות שלכם. לפני שמחברים: האם הנקודות נראות כמו קו ישר? אם כן, מעבירים קו אחד שעובר הכי קרוב לכולן.",
       panel: panel([{ heb: "גרף המהירות של", tex: "m_1", then: "לפי הזמן, לפי הטבלה" }], [L_.v]),
+      afterGraph: AFTER,
       note: SKETCH_NOTE,
     },
     {
-      caption: "חץ המהירות של הגוף שעל המדרון גדל באותו קצב כל הזמן. החצים המקווקווים הם התאוצה. מה אומר השיפוע של הגרף על התנועה?",
+      caption: "שיפוע בגרף מהירות-זמן הוא תמיד שאלה של כמה המהירות משתנה בכל שנייה. הסתכלו על חץ המהירות שגדל באותו קצב: איזה גודל פיזיקלי מתאר את הקצב הזה?",
       panel: panel([{ heb: "השיפוע של הגרף והמשמעות שלו:", tex: "\\frac{\\Delta v}{\\Delta t} = ?" }], [L_.v, L_.a]),
+      afterGraph: AFTER,
     },
     {
       continuous: true,
-      caption: "כל גוף לחוד: על הגוף שעל המדרון פועלים הכובד, המדרון והחוט, ועל הגוף התלוי פועלים הכובד והחוט. סובבו את הציור, ובחרו ציר לכל גוף לפי כיוון התנועה שלו.",
-      panel: panel([{ heb: "משוואות הכוחות של כל אחד מהגופים" }], [L_.v, ...FORCES]),
+      caption: "כל גוף לחוד, וציר לכל גוף לפי כיוון התנועה שלו, כמו שנקבע בשאלה. אל תנחשו את הכיוון של התאוצה: תסתכלו מי מהכוחות 'מנצח' במשיכה על הציר הזה.",
+      panel: panel([{ heb: "משוואות הכוחות של כל אחד מהגופים" }], FORCES),
     },
     {
       continuous: true,
-      caption: "החוט המהבהב מושך את שני הגופים באותו כוח. הוא מושך גוף אחד במעלה המדרון ואת הגוף התלוי כלפי מעלה. כמה חזק?",
-      panel: panel([{ heb: "המתיחות בחוט בזמן התנועה:", tex: "T = ?" }], [L_.v, ...FORCES]),
+      caption: "החוט המהבהב מושך את שני הגופים באותו כוח. טריק קטן לבגרות: את התאוצה כבר מצאתם בסעיף ב. הציבו אותה במשוואה של הגוף הפשוט יותר.",
+      panel: panel([{ heb: "המתיחות בחוט בזמן התנועה:", tex: "T = ?" }], FORCES),
     },
     {
-      caption: "בשנייה 1 החוט נקרע. מעכשיו כל גוף לבד: הגוף שעל המדרון מאט, והגוף התלוי נופל. החצים המקווקווים מראים את כיוון התאוצה של כל אחד.",
-      panel: panel([{ heb: "היחס בין התאוצות אחרי הקריעה:", tex: "\\frac{a_1}{a_2} = ?" }], [L_.v, L_.a]),
+      caption: "ברגע שהחוט נקרע, כל גוף לבד, ומשוואת הכוחות של כל אחד משתנה. כתבו מחדש מי פועל על כל גוף אחרי הקריעה, בלי המתיחות.",
+      panel: panel([{ heb: "היחס בין התאוצות אחרי הקריעה:", tex: "\\frac{a_1}{a_2} = ?" }], [L_.a]),
     },
     {
       continuous: true,
-      caption: "מהרגע שהחוט נקרע ועד שהגוף שעל המדרון נעצר לרגע. הסתכלו על שני חצי המהירות: אחד מתקצר והשני מתארך. איזה גרף מתאר את זה?",
+      caption: "הסתכלו על שני חצי המהירות מהרגע שהחוט נקרע: מה קורה לכל אחד? בגרף מהירות-זמן, תאוצה קבועה היא קו ישר. בדקו גם את הכיוון החיובי של כל גוף.",
       panel: panel([{ heb: "איזה מהגרפים 1-4 מתאר את המהירויות מרגע הקריעה?" }], [L_.v]),
     },
   ],
 };
+
+// only the arrows each part is about (owner, 2026-12-21)
+relevantOnly(scene, { 2: ["v1", "v2"], 3: ["v1", "v2"], 4: ["v1", "v2"] });

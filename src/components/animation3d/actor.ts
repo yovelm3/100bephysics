@@ -16,7 +16,13 @@ export interface CharacterActor {
   dispose(): void;
 }
 
-export const ACTORS: Record<string, () => CharacterActor> = { human: () => new HumanActor() };
+export const ACTORS: Record<string, () => CharacterActor> = {
+  human: () => new HumanActor(),
+  /** A figure skater (owner, 2026-12-21, from his reference photo, 2018 q3): a girl in a light-blue skating dress with
+   * long sleeves and a short flared skirt, skin-tone tights, white skate boots with steel blades and a hair bun, gliding
+   * with her arms out. */
+  skater: () => new HumanActor("skater"),
+};
 export const createActor = (character?: string): CharacterActor => (ACTORS[character ?? "human"] ?? ACTORS.human)();
 
 // ───────────── a realistic person: natural proportions (height 1), facing +x, right side toward +z ─────────────
@@ -47,7 +53,7 @@ type Joints = {
 };
 
 /** The pose, in the person's own units. `hands` (reach) are targets for the left (−z) and right (+z) hands. */
-function solve(pose: ActorItem["pose"], hands: THREE.Vector3[] | null): Joints {
+function solve(pose: ActorItem["pose"], hands: THREE.Vector3[] | null, glide = false): Joints {
   let crouch = 0, lean = 0, handT: THREE.Vector3[];
   let ankle = [V(0, 0.04, -0.08), V(0.02, 0.04, 0.085)];
   if (pose === "reach" && hands) {
@@ -61,6 +67,11 @@ function solve(pose: ActorItem["pose"], hands: THREE.Vector3[] | null): Joints {
     // falling: arms up and out, legs a little bent
     handT = [V(0.05, 1.0, -0.36), V(0.05, 1.0, 0.36)];
     ankle = [V(-0.04, 0.07, -0.075), V(-0.02, 0.07, 0.075)];
+  } else if (glide) {
+    // gliding on skates: knees a little bent, a slight forward lean, arms held out to the sides
+    handT = [V(0.12, 0.74, -0.44), V(0.1, 0.78, 0.44)];
+    crouch = 0.12; lean = 0.12;
+    ankle = [V(-0.03, 0.06, -0.07), V(0.05, 0.06, 0.07)];
   } else {
     // standing, relaxed: weight a little on one leg, arms by the sides
     handT = [V(0.03, 0.47, -0.17), V(0.04, 0.47, 0.17)];
@@ -80,6 +91,8 @@ function solve(pose: ActorItem["pose"], hands: THREE.Vector3[] | null): Joints {
 }
 
 const COLORS = { skin: 0xc68d6a, shirt: 0x7a3b4f, jeans: 0x56708d, shoe: 0xeef0f2, sole: 0x5b6470, hair: 0x352720, lips: 0x9a5a4a, eye: 0x1f1a17, strap: 0x1f2937, steel: 0xc7ccd2 };
+/** The skater's outfit: a light-blue dress (never the cobalt of a velocity arrow), tights, white boots, steel blades. */
+const SKATER = { ...COLORS, skin: 0xe2b394, shirt: 0xa9d8f2, jeans: 0xe9c3a6, shoe: 0xfbfbfd, sole: 0xd5dbe2, hair: 0x5a3a24, lips: 0xb8606a };
 
 class HumanActor implements CharacterActor {
   readonly root = new THREE.Group();
@@ -90,8 +103,9 @@ class HumanActor implements CharacterActor {
   private parts: Record<string, THREE.Object3D> = {};
   private harness = new THREE.Group();
 
-  constructor() {
-    this.mats = Object.fromEntries(Object.entries(COLORS).map(([k, c]) => [k, new THREE.MeshStandardMaterial({
+  constructor(private readonly style: "casual" | "skater" = "casual") {
+    const palette = style === "skater" ? SKATER : COLORS;
+    this.mats = Object.fromEntries(Object.entries(palette).map(([k, c]) => [k, new THREE.MeshStandardMaterial({
       color: c, roughness: k === "steel" ? 0.3 : k === "hair" ? 0.55 : k === "skin" ? 0.62 : 0.88, metalness: k === "steel" ? 0.85 : 0,
     })])) as HumanActor["mats"];
     this.root.add(this.pivot);
@@ -144,6 +158,22 @@ class HumanActor implements CharacterActor {
       const sole = this.mesh(`sole${s}`, this.geo(new THREE.BoxGeometry(0.15, 0.014, 0.058)), "sole", shoe);
       sole.position.set(0.035, -0.028, 0);
     }
+    if (this.style === "skater") {
+      // a short flared skirt from the waist, long sleeves (the arms in the dress's color), a hair bun, tall boots and blades
+      const skirt = this.mesh("skirt", this.geo(new THREE.LatheGeometry([[0.07, 0.02], [0.1, -0.03], [0.15, -0.1], [0.16, -0.11]].map(([r, y]) => new THREE.Vector2(r, y)), 28)), "shirt");
+      skirt.scale.set(0.78, 1, 1.15);
+      (skirt.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+      for (const s of ["L", "R"]) {
+        (this.parts[`upper${s}`] as THREE.Mesh).material = this.mats.shirt;
+        (this.parts[`fore${s}`] as THREE.Mesh).material = this.mats.shirt;
+        (this.parts[`elbow${s}`] as THREE.Mesh).material = this.mats.shirt;
+        const shoe = this.parts[`shoe${s}`];
+        const boot = this.mesh(`boot${s}`, this.geo(new THREE.CylinderGeometry(0.034, 0.036, 0.11, 14)), "shoe", shoe);
+        boot.position.set(0.0, 0.045, 0);
+        const blade = this.mesh(`blade${s}`, this.geo(new THREE.BoxGeometry(0.17, 0.022, 0.008)), "steel", shoe);
+        blade.position.set(0.035, -0.05, 0);
+      }
+    }
     // the head: skull, hair, ears and a face (eyes, brows, nose, mouth); the face looks along +x
     const head = new THREE.Group(); head.name = "head"; this.body.add(head); this.parts.head = head;
     const skull = this.mesh("skull", this.geo(new THREE.SphereGeometry(0.062, 28, 20)), "skin", head);
@@ -162,6 +192,10 @@ class HumanActor implements CharacterActor {
     nose.position.set(0.068, -0.004, 0);
     const mouth = this.mesh("mouth", this.geo(new THREE.BoxGeometry(0.004, 0.0045, 0.022)), "lips", head);
     mouth.position.set(0.062, -0.027, 0);
+    if (this.style === "skater") {
+      const bun = this.mesh("bun", this.geo(new THREE.SphereGeometry(0.03, 16, 12)), "hair", head);
+      bun.position.set(-0.055, 0.05, 0);
+    }
     // a bungee harness: a waist belt, two leg loops and a steel ring in front of the waist (where the spring is tied)
     this.body.add(this.harness);
     const strap = (r: number) => this.geo(new THREE.TorusGeometry(r, 0.01, 8, 28).rotateX(Math.PI / 2));
@@ -187,7 +221,7 @@ class HumanActor implements CharacterActor {
       // the left hand is the one on the −z side
       if (hands[0].z > hands[1].z) hands.reverse();
     }
-    const J = solve(it.pose, hands);
+    const J = solve(it.pose, hands, this.style === "skater" && it.pose === "stand");
     this.root.position.set(...it.at);
     this.root.scale.setScalar(h);
     this.root.rotation.y = yaw;
@@ -200,7 +234,7 @@ class HumanActor implements CharacterActor {
       this.body.position.set(0, 0, 0);
     }
     const lean = -J.lean;
-    for (const n of ["shirt", "hips", "belt"]) { const o = this.parts[n]; o.position.copy(J.pelvis); o.rotation.z = lean; }
+    for (const n of ["shirt", "hips", "belt", "skirt"]) { const o = this.parts[n]; if (!o) continue; o.position.copy(J.pelvis); o.rotation.z = lean; }
     this.place("neck", J.neck.clone().sub(V(Math.sin(J.lean), Math.cos(J.lean), 0).multiplyScalar(0.02)), J.head.clone().sub(V(Math.sin(J.headLean), Math.cos(J.headLean), 0).multiplyScalar(0.05)));
     const head = this.parts.head;
     head.position.copy(J.head); head.rotation.z = -J.headLean;

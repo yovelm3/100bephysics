@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
+import { ANIMATIONS_3D } from "@/components/animation3d/registry";
 import { ANIMATIONS } from "@/components/animations/registry";
 import { InlineText, SolutionSteps, type SolutionStep } from "@/components/SolutionSteps";
 import { ZoomFigure } from "@/components/ZoomFigure";
@@ -77,7 +78,10 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
   const section = sections[current];
   const first = section.rows[0];
   const kind = first.answerType;
-  const Animation = ANIMATIONS[exercise.id];
+  // a question with a 3D scene: the 3D picture replaces the static figure and the 2D animation (owner, 2026-12-21)
+  const Animation3D = ANIMATIONS_3D[exercise.id];
+  const Animation = Animation3D ? undefined : ANIMATIONS[exercise.id];
+  const solutionRef = useRef<HTMLElement>(null);
   const sol = solutions[first.id];
   const isLast = current === sections.length - 1;
   const sectionSolved = (s: Section) => s.rows.every((r) => solved[r.id]);
@@ -153,7 +157,7 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
               קושי <span className="ltr">{exercise.difficulty}/5</span>
             </span>
           </h1>
-          {exercise.figure && (
+          {exercise.figure && !Animation3D && (
             <figure className="m-0 w-full" aria-label={exercise.figure.alt}>
               {/* Our own reviewed SVG drawings (checked at import: no scripts or external links). */}
               <ZoomFigure svg={exercise.figure.svg} alt={exercise.figure.alt} />
@@ -204,6 +208,10 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
           </div>
 
           {Animation && <Animation key={current} part={current} />}
+          {Animation3D && (
+            <Animation3D key={current} part={current} solved={done}
+              onSolution={() => { openSolution().then(() => setTimeout(() => solutionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50)); }} />
+          )}
 
           <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
             <p className="font-semibold">
@@ -316,7 +324,7 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
 
       {/* Full solution of the active part: below the question, full width (owner's decision). Opens only on request. */}
       {sol && (
-        <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 md:p-5" aria-label={`פתרון סעיף ${section.label}`}>
+        <section ref={solutionRef} className="flex scroll-mt-4 flex-col gap-3 rounded-2xl border border-line bg-surface p-4 md:p-5" aria-label={`פתרון סעיף ${section.label}`}>
           <h2 className="text-lg font-bold text-accent">פתרון מלא · סעיף {section.label}</h2>
           <SolutionSteps steps={sol.solution} />
           <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-line pt-3 font-bold">

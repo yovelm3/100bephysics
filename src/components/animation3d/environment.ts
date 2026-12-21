@@ -9,7 +9,7 @@ import type { Item, World3 } from "@/lib/animations3d/types";
 export type Surface = "grass" | "concrete" | "tile" | "rock";
 
 /** The color where the sky meets the ground (fog fades the far floor into it). */
-export const HORIZON: Record<World3, number> = { outdoor: 0xdfe6ea, workshop: 0x4a4e54, lab: 0xe9ecef, space: 0x02040a, planet: 0x141018 };
+export const HORIZON: Record<World3, number> = { outdoor: 0xdfe6ea, workshop: 0x4a4e54, lab: 0xeef6f1, space: 0x02040a, planet: 0x141018 };
 
 /** The floor of each world: never the tone of the bodies, pulleys, tracks or springs that stand on it. */
 export const FLOOR: Record<World3, Surface | null> = { outdoor: "grass", workshop: "concrete", lab: "tile", space: null, planet: "rock" };
@@ -81,22 +81,40 @@ function workshop() {
   return equirect(c);
 }
 
-/** A bright physics lab: pale walls, a green chalkboard band and shelves, a light floor at the bottom. */
+/**
+ * A bright, sunny physics lab in the site's "mint and sun" feel (owner, 2026-12-21: lively, never flat grey): soft mint
+ * walls, tall windows with warm sunlight, a green chalkboard, shelves with colorful flasks, a mint-teal wainscot band.
+ */
 function lab() {
   const [c, g] = canvas(2048, 1024);
   const grad = g.createLinearGradient(0, 0, 0, 1024);
-  grad.addColorStop(0, "#f7f8fa"); grad.addColorStop(0.48, "#eceff3"); grad.addColorStop(0.5, "#c9ced6"); grad.addColorStop(0.53, "#e2e6eb"); grad.addColorStop(1, "#e9ecef");
+  grad.addColorStop(0, "#f4fbf7"); grad.addColorStop(0.45, "#e3f4ec"); grad.addColorStop(0.49, "#9fd3c1"); grad.addColorStop(0.51, "#7cc2ad"); grad.addColorStop(0.53, "#eef6f1"); grad.addColorStop(1, "#f1ede4");
   g.fillStyle = grad; g.fillRect(0, 0, 2048, 1024);
-  // a chalkboard with faint chalk lines, and shelves
-  for (const x0 of [180, 1200]) {
-    g.fillStyle = "#2f4a3c"; g.fillRect(x0, 300, 560, 170);
-    g.strokeStyle = "#8b6b45"; g.lineWidth = 8; g.strokeRect(x0, 300, 560, 170);
-    g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 2;
-    for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(x0 + 40, 340 + k * 30); g.lineTo(x0 + 200 + k * 60, 340 + k * 30); g.stroke(); }
+  // tall windows with warm sunlight
+  for (const x0 of [40, 860, 1560]) {
+    const w = g.createLinearGradient(0, 150, 0, 440);
+    w.addColorStop(0, "#fff7d6"); w.addColorStop(1, "#ffe8a3");
+    g.fillStyle = w; g.fillRect(x0, 150, 150, 290);
+    g.strokeStyle = "#ffffff"; g.lineWidth = 8; g.strokeRect(x0, 150, 150, 290);
+    g.lineWidth = 4; g.beginPath(); g.moveTo(x0 + 75, 150); g.lineTo(x0 + 75, 440); g.moveTo(x0, 295); g.lineTo(x0 + 150, 295); g.stroke();
+    // the sun's glow around the window
+    const glow = g.createRadialGradient(x0 + 75, 300, 40, x0 + 75, 300, 260);
+    glow.addColorStop(0, "rgba(255,226,140,0.35)"); glow.addColorStop(1, "rgba(255,226,140,0)");
+    g.fillStyle = glow; g.fillRect(x0 - 200, 60, 550, 480);
   }
-  for (const x0 of [860, 1880]) {
-    g.fillStyle = "#b9c0c9";
-    for (let k = 0; k < 3; k++) g.fillRect(x0, 300 + k * 60, 260, 6);
+  // a chalkboard in a wooden frame, with faint chalk lines
+  for (const x0 of [260, 1100]) {
+    g.fillStyle = "#2f5a48"; g.fillRect(x0, 280, 520, 190);
+    g.strokeStyle = "#b88a52"; g.lineWidth = 9; g.strokeRect(x0, 280, 520, 190);
+    g.strokeStyle = "rgba(255,255,255,0.4)"; g.lineWidth = 2;
+    for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(x0 + 40, 320 + k * 32); g.lineTo(x0 + 200 + k * 60, 320 + k * 32); g.stroke(); }
+  }
+  // shelves with colorful flasks (sun yellow, mint, coral, sky)
+  const r = rng(53), flask = ["#ffc83d", "#34b88f", "#ff8a65", "#7cc6ee", "#f6a8c8"];
+  for (const x0 of [1660, 1820]) for (let k = 0; k < 2; k++) {
+    const y = 470 - k * 0;
+    g.fillStyle = "#c9a173"; g.fillRect(x0 - 40 + k * 0, y + k * -60 - 20, 200, 7);
+    for (let f = 0; f < 4; f++) { g.fillStyle = flask[Math.floor(r() * flask.length)]; const fx = x0 - 30 + f * 46, fy = y + k * -60 - 20; g.fillRect(fx, fy - 26, 18, 26); g.beginPath(); g.arc(fx + 9, fy - 26, 7, 0, Math.PI * 2); g.fill(); }
   }
   return equirect(c);
 }
@@ -176,14 +194,15 @@ export function floorTexture(s: Surface) {
     }
     for (let i = 0; i < 6000; i++) { const k = r(); g.fillStyle = k > 0.5 ? `rgba(190,180,165,${0.1 + k * 0.15})` : `rgba(25,22,20,${0.1 + k * 0.2})`; g.fillRect(r() * 512, r() * 512, 1.5, 1.5); }
   } else {
-    // light grey vinyl lab tiles with a faint fleck and thin dark seams
+    // warm cream lab tiles with a mint tile in the checker (the site's "mint and sun"), a faint fleck and thin seams
     for (let row = 0; row < 2; row++) for (let col = 0; col < 2; col++) {
-      const k = 0.96 + r() * 0.05;
-      g.fillStyle = `rgb(${Math.round(214 * k)},${Math.round(218 * k)},${Math.round(223 * k)})`;
+      const k = 0.97 + r() * 0.04, mint = (row + col) % 2 === 1;
+      const base = mint ? [204, 232, 219] : [243, 236, 222];
+      g.fillStyle = `rgb(${base.map((v) => Math.round(v * k)).join(",")})`;
       g.fillRect(col * 256, row * 256, 256, 256);
     }
-    for (let i = 0; i < 7000; i++) { const k = r(); g.fillStyle = k > 0.5 ? `rgba(255,255,255,${0.2 * k})` : `rgba(80,88,98,${0.12 * k})`; g.fillRect(r() * 512, r() * 512, 1.5, 1.5); }
-    g.fillStyle = "rgba(70,78,88,0.55)";
+    for (let i = 0; i < 7000; i++) { const k = r(); g.fillStyle = k > 0.5 ? `rgba(255,255,255,${0.22 * k})` : `rgba(90,98,88,${0.1 * k})`; g.fillRect(r() * 512, r() * 512, 1.5, 1.5); }
+    g.fillStyle = "rgba(120,130,120,0.45)";
     for (const v of [0, 256]) { g.fillRect(v, 0, 2, 512); g.fillRect(0, v, 512, 2); }
   }
   const t = new THREE.CanvasTexture(c);

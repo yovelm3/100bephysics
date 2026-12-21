@@ -2,7 +2,7 @@ import { spec as base } from "../../animations/q/bagrut-2018-q3";
 import { arc } from "../../animations/kits";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, at2, compact, exact, measure, tex } from "./_kit";
+import { ask, asked, at2, compact, exact, measure, tex, relevantOnly } from "./_kit";
 
 /**
  * 2018 q3 in 3D (batch 2): a ski run on ice. AC is an arc over a hill and CG an arc through a dip, both of R = 60 m;
@@ -35,12 +35,12 @@ const Z_PIN = WIDTH / 2 + 0.6;
 const given: Row3[] = [
   { heb: "הקטעים", tex: "AC", then: "ו-CG הם קשתות של מעגלים ברדיוס R, בלי חיכוך." },
   { heb: "מ-G והלאה יש חיכוך. הקטע GL לא מעגלי." },
-  { heb: "הגולש יוצא ממנוחה מ-A, שנמצאת בגובה R מעל הקרקע, ולא מתנתק מהמסלול." },
+  { heb: "המחליקה יוצאת ממנוחה מ-A, שנמצאת בגובה R מעל הקרקע, ולא מתנתקת מהמסלול." },
 ];
 const givenC: Row3[] = [
   ...given,
   { heb: "הרדיוס:", tex: "R = 60\\,\\text{m}" },
-  { heb: "מסת הגולש עם הציוד:", tex: "m = 80\\,\\text{kg}" },
+  { heb: "מסת המחליקה עם הציוד:", tex: "m = 80\\,\\text{kg}" },
   { heb: "גובה הנקודה E מעל הקרקע:", tex: "h_1 = 32\\,\\text{m}" },
 ];
 const givenE: Row3[] = [
@@ -49,10 +49,10 @@ const givenE: Row3[] = [
   { heb: "גובה הנקודה L:", tex: "h_2 = 36\\,\\text{m}" },
 ];
 const L_ = {
-  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגולש (האורך לא מראה את הגודל)" } as Legend3,
-  w: { tone: "weight", tex: "m\\vec g", heb: "הכובד על הגולש" } as Legend3,
-  N: { tone: "contact", tex: "\\vec N", heb: "הכוח שהמסלול מפעיל על הגולש (באורך קבוע)" } as Legend3,
-  F: { tone: "ask", tex: "\\vec F", heb: "הכוח שהגולש מפעיל על המסלול (באורך קבוע)" } as Legend3,
+  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של המחליקה (האורך לא מראה את הגודל)" } as Legend3,
+  w: { tone: "weight", tex: "m\\vec g", heb: "הכובד על המחליקה" } as Legend3,
+  N: { tone: "contact", tex: "\\vec N", heb: "הכוח שהמסלול מפעיל על המחליקה (באורך קבוע)" } as Legend3,
+  F: { tone: "ask", tex: "\\vec F", heb: "הכוח שהמחליקה מפעילה על המסלול (באורך קבוע)" } as Legend3,
 };
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = [L_.v]): Panel3 => ({ given: gv, asked: q, legend });
 const pt = (n: string): V3 => { const p = PATH[IDX[n]]; return P(p[0], p[1]); };
@@ -71,7 +71,7 @@ export const scene: Scene3D = {
   },
   setting: () => compact([
     { kind: "ground", id: "ground", y: 0, center: [7, 0], size: [26, 14], rough: true },
-    { kind: "track", id: "run", pts: PATH.filter((_, i) => i % 4 === 0 || i === PATH.length - 1).map(([x, y]) => P(x, y)), width: WIDTH * k, smooth: true, floorY: 0 },
+    { kind: "track", id: "run", pts: PATH.filter((_, i) => i % 4 === 0 || i === PATH.length - 1).map(([x, y]) => P(x, y)), width: WIDTH * k, smooth: true, floorY: 0, look: "ice" },
     { kind: "line", id: "GL", pts: [pt("G"), P(LX, hL)], tone: "line", dashed: true },
     ...["A", "B", "C", "D", "E", "G"].map((n): Item => ({ kind: "pin", id: `pin${n}`, at: add(pt(n), [0, 0, Z_PIN * k]), h: 2.4 * k, tone: "data", label: tex(n, "data") })),
     { kind: "pin", id: "pinL", at: P(LX, hL, Z_PIN), h: 2.4 * k, tone: "data", label: tex("L", "data") },
@@ -83,7 +83,7 @@ export const scene: Scene3D = {
     const chest = add(feet, [0, 0.62 * PERSON * k, 0]);
     const reached = (n: string) => t >= m.events[n] - 1e-9;
     const items: Item[] = compact([
-      { kind: "actor", id: "skier", at: feet, facing: 1, height: PERSON * k, pose: "stand" },
+      { kind: "actor", id: "skier", at: feet, facing: 1, height: PERSON * k, pose: "stand", character: "skater" },
       sp > 1e-6 && asked("v", add(chest, [0, 0.35 * PERSON * k, 0]), tan, 16 * k, undefined, part === 3 ? "ask" : "vel"),
     ]);
     if (part === 0) items.push(ask("askB", add(pt("B"), [0, 13 * k, 0]), "\\Sigma \\vec F_B\\;?", [0, 0]));
@@ -116,28 +116,33 @@ export const scene: Scene3D = {
   },
   parts: [
     {
-      caption: "הגולש יוצא ממנוחה מ-A ומתחיל להחליק על ראש הגבעה. כשהוא עובר ב-B: מי פועל עליו? בחרו מבין ארבעת האיורים בשאלה.",
-      panel: panel(given, [{ heb: "איזה איור מציג נכון את הכוחות על הגולש ב-B?" }]),
+      caption: "מי נוגע במחליקה ב-B? רק המסלול. ומה פועל תמיד? הכובד. בלי חיכוך ובלי התנגדות אוויר, אז כל כוח נוסף באיור הוא כוח שלא קיים.",
+      panel: panel(given, [{ heb: "איזה איור מציג נכון את הכוחות על המחליקה ב-B?" }], []),
     },
     {
-      caption: "בתחתית הגומה הגולש נע במעגל. ב-D הוא עדיין יורד, ומהירותו עוד גדלה. האם יש לתאוצה שלו רכיב לאורך המסלול?",
-      panel: panel(given, [{ heb: "האם לתאוצה ב-D יש רכיב משיקי?" }]),
+      caption: "רכיב משיקי של התאוצה משנה את גודל המהירות, ורכיב רדיאלי משנה את הכיוון. שאלו את עצמכם: ב-D, האם המחליקה עוד מאיצה?",
+      panel: panel(given, [{ heb: "האם לתאוצה ב-D יש רכיב משיקי?" }], []),
+      circle: { center: P(O2[0], O2[1]), r: R * k },
     },
     {
-      caption: "הקווים המקווקווים ב-D: המשיק למסלול והרדיוס למרכז המעגל. התאוצה מורכבת מחלק לאורך כל אחד מהם. לאן היא פונה בסך הכול?",
-      panel: panel(given, [{ heb: "חץ שמתאר את התאוצה הכוללת ב-D" }]),
+      caption: "שרטטו את שני הרכיבים מנקודה D: אחד לאורך המשיק, ואחד לאורך הרדיוס, אל מרכז המעגל. התאוצה הכוללת היא האלכסון של המלבן שהם יוצרים.",
+      panel: panel(given, [{ heb: "חץ שמתאר את התאוצה הכוללת ב-D" }], []),
+      circle: { center: P(O2[0], O2[1]), r: R * k },
     },
     {
-      caption: "מ-A, בגובה R, ועד E, הנקודה הנמוכה ביותר. אין חיכוך בדרך. כמה מהר הגולש טס בתחתית?",
+      caption: "בלי חיכוך האנרגיה המכנית נשמרת. כתבו אנרגיה ב-A ואנרגיה ב-E, והשוו. שימו לב שהגובה של E אינו אפס: בחרו קודם איפה הגובה אפס.",
       panel: panel(givenC, [{ heb: "גודל המהירות ב-E:", tex: "v_E = ?" }]),
     },
     {
-      caption: "ב-E הגולש בתחתית המעגל, והמסלול צריך גם להחזיק אותו וגם לכופף לו את הדרך כלפי מעלה. באיזה כוח הוא לוחץ על המסלול?",
-      panel: panel(givenC, [{ heb: "הכוח שהגולש מפעיל על המסלול ב-E (גודל וכיוון):", tex: "\\vec F = ?" }], [L_.v, L_.w, L_.N, L_.F]),
+      caption: "בתחתית מעגל, הכוח השקול חייב להצביע אל המרכז, כלפי מעלה. אז מי גדול יותר: הנורמל או הכובד? ואז החוק השלישי: המחליקה לוחצת על המסלול בכוח שווה והפוך.",
+      panel: panel(givenC, [{ heb: "הכוח שהמחליקה מפעילה על המסלול ב-E (גודל וכיוון):", tex: "\\vec F = ?" }], [L_.w, L_.N, L_.F]),
     },
     {
-      caption: "מ-G מתחיל חיכוך, והוא לוקח מהגולש אנרגיה עד שהוא נעצר. האם תישאר לו מספיק אנרגיה כדי להגיע ל-L?",
-      panel: panel(givenE, [{ heb: "האם הגולש מגיע לנקודה L?" }]),
+      caption: "החיכוך רק לוקח אנרגיה, אף פעם לא מוסיף. השוו את הגובה של L לגובה של A, שממנו המחליקה יצאה ממנוחה. האם אפשר לעלות גבוה יותר עם פחות אנרגיה?",
+      panel: panel(givenE, [{ heb: "האם המחליקה מגיעה לנקודה L?" }]),
     },
   ],
 };
+
+// only the arrows each part is about (owner, 2026-12-21)
+relevantOnly(scene, { 0: ["v"], 1: ["v"], 2: ["v"], 4: ["v"] });

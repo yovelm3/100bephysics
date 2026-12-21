@@ -224,6 +224,41 @@ Apply these in every batch, not only where they were first decided.
   steps down past the badge and past any other label, so labels anchored above the picture (high lanes) never pile
   up in the corner.
 
+## Owner rules of 2026-12-21 (every existing and future scene)
+
+- **The 3D scene IS the figure.** On the question page a question with a 3D scene never shows the static drawing of the
+  original exam: the 3D scene replaces it (and the 2D animation). Build every scene as a rich, faithful picture of the
+  story in the question text (its setting, gear and people), so it is what sets this site apart.
+- **Lively, brand-feel worlds.** Warm sunlight and a mint-tinted bounce light; the lab has soft mint walls, sunny
+  windows, a cream-and-mint tiled floor and oiled-wood benches (`look: "wood"`). Never a flat grey box for furniture.
+- **Story fidelity.** Match the setting and gear exactly: 2018 q3 is a figure skater (girl, light-blue skating dress,
+  white skates with blades: `character: "skater"`) on an ice track (`track` with `look: "ice"`: bright ice between low
+  white boards), not a skier, not a roller coaster, not snow.
+- **No flicker, ever.** A body never shares a plane with a paper-thin, double-sided surface: tracks are solid decks
+  (one-sided running surface exactly on the curve, thickness below it), so a crate resting on a slope never flickers.
+  Check every new scene for z-fighting, shadow acne, near/far clipping and jitter while orbiting.
+- **Tables never break.** A data table in the side panel is one `table` row (`Row3.table`): one line per quantity, all
+  columns, no split halves; it scrolls sideways on a narrow phone instead of wrapping.
+- **Positive-direction badge color is chosen per scene** from the pixels really behind it (`pickAxisColor`): a bright
+  color whose hue is far from every arrow color, with the best contrast. Never hard-coded.
+- **Only the arrows the part is about.** A part shows and names only the vectors that matter to what it asks. A part
+  about the acceleration (2018 q3 ב1, ב2) shows no velocity arrow and its legend never names one; a part about forces
+  shows the forces; a part about motion may show the velocity.
+- **Circle hint.** On a circular stretch of track (2018 q3 ב1, ב2: the dip CG) the part draws a faint, see-through
+  dashed outline of that path's own circle (`Part3.circle`: its center and radius). Never a ring around the moving body.
+- **Graph after a correct answer.** `Part3.afterGraph`: the graph of the answer (data points, trend line, v–t…), drawn
+  beside the 3D picture and animated, only once the part is answered correctly (`solved` on the player). Never before.
+- **The caption under the picture is a teaching hint for ages 15–18** (warm, clear Hebrew, "you" in plural): it points
+  to the recurring way of thinking (the positive direction, the area under v–t, which force "wins" on an axis, where the
+  kinetic energy is largest, reuse an earlier part's result), never the answer or a formula to plug in. Approved
+  examples: "שימו לב לכיוון החיובי שסומן. כשגוף נע נגדו, איך זה נראה בגרף מהירות-זמן — מעל הציר או מתחת?";
+  "עצרו שנייה לפני שאתם מחשבים: איזה חלק בגרף מהירות-זמן שווה למרחק שהגוף עבר?"; "אל תנחשו את הכיוון של התאוצה —
+  תסתכלו מי מהכוחות 'מנצח' במשיכה על הציר הזה."; "טריק קטן לבגרות: לפני שמתחילים נוסחה חדשה, בדקו מה שכבר מצאתם
+  בסעיפים הקודמים — כנראה שהתשובה מחכה שם."
+- **Full solution beside the animation.** Every 3D player on the question page has a "לפתרון המלא" button that opens
+  the part's full solution under it. The solution shows every algebraic step and rounds only the final answer
+  (`docs/solution-rules.md`, rules 23–26).
+
 ## Pillar 5 – Mandatory verification and companion skills
 
 Run this workflow for every new scene and every fix. Stop at the end and show the owner.
