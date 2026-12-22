@@ -676,6 +676,6 @@ Done:
 - Checks: `npm test` 1433 passed, `tsc` clean, `npm run build` passes. Screenshots of the helper (desktop + 375 px) with a mocked reply. No live Gemini call was possible (no key here).
 
 Open / next:
-- Owner: approve applying the chat migration to live Supabase; create a Gemini key in Google AI Studio and add `GEMINI_API_KEY` in Vercel (Production + Preview); add a privacy-policy line (questions are sent to Google; free tier may use them for training; users are minors).
+- Owner added `GEMINI_API_KEY` in Vercel (Secret, Production + Preview) on 2026-12-22. Still:  add a privacy-policy line (questions are sent to Google; free tier may use them for training; users are minors).
 - After the key: one real conversation test on the preview site (tone, refusal of answers, Hebrew quality), then tune the prompt.
 - Still open from before: run `e2e:3d` on 2026 q3 before batch 4; part intros on the exercise page (needs a migration); rule 27 sweep; 2024 q6 and 2023–2020; owner photos for 2026 q3 graphics.
