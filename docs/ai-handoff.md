@@ -672,7 +672,7 @@ Done:
   - Server: `src/lib/chat/assistant.ts` (Hebrew system prompt, turn cleaning, Gemini REST `generateContent`, key in `x-goog-api-key` header, 429/503 → "busy"), tests `assistant.test.ts` (mocked fetch). Routes: `POST /api/chat`, `POST /api/chat/feedback`, `GET|POST /api/video-request`.
   - UI: `src/components/QuestionHelper.tsx` in `ExercisePlayer` beside the full-solution button: text, mic (Web Speech `he-IL`), read-aloud with a browser voice picker (Hebrew first, saved in localStorage), remaining count, "סיימתי" → improve/keep feedback, a "request a solution video" button when a credit exists, the video link when sent. Conversations are never stored.
   - Admin: `/admin/feedback` (reward/dismiss feedback, paste a video link for a request), linked from `/admin`.
-  - Env: `GEMINI_API_KEY` (server only), optional `GEMINI_MODEL` (default `gemini-flash-latest`) in `.env.example`.
+  - Env: `GEMINI_API_KEY` (server only), optional `GEMINI_MODEL` (default `gemini-flash-latest`, then `gemini-flash-lite-latest` on quota, overload or not-found; the admin sees Google's reason in the chat) in `.env.example`.
 - Checks: `npm test` 1433 passed, `tsc` clean, `npm run build` passes. Screenshots of the helper (desktop + 375 px) with a mocked reply. No live Gemini call was possible (no key here).
 
 Open / next:

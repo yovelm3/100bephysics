@@ -29,6 +29,7 @@ export async function POST(request: NextRequest) {
   if (typeof left !== "number" || left < 0) return Response.json({ error: "limit" }, { status: 429, headers: { "Cache-Control": "private, no-store" } });
 
   const reply = await askGemini(ctx as PartContext, turns);
-  if (!reply.ok) return Response.json({ error: reply.reason, left }, { status: reply.reason === "busy" ? 503 : 502, headers: { "Cache-Control": "private, no-store" } });
+  // the admin sees Google's own reason, to fix the setup; students see only a friendly line
+  if (!reply.ok) return Response.json({ error: reply.reason, left, ...(user.profile.role === "admin" && reply.detail ? { detail: reply.detail } : {}) }, { status: reply.reason === "busy" ? 503 : 502, headers: { "Cache-Control": "private, no-store" } });
   return Response.json({ text: reply.text, left }, { headers: { "Cache-Control": "private, no-store" } });
 }

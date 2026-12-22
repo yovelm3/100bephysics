@@ -62,25 +62,63 @@ export function readGemini(json: unknown): string | null {
   return text ? text.replace(/[*#`]/g, "").replace(/\$/g, "") : null;
 }
 
-export type ChatResult = { ok: true; text: string } | { ok: false; reason: "busy" | "error" | "config" };
+export type ChatResult = { ok: true; text: string } | { ok: false; reason: "busy" | "error" | "config"; detail?: string };
 
-/** Calls Gemini (model from GEMINI_MODEL, a "latest" alias by default). The key is only read on the server. */
-export async function askGemini(c: PartContext, turns: ChatTurn[], fetchImpl: typeof fetch = fetch): Promise<ChatResult> {
+/** Google's own reason for a refusal (status and message), for the admin only. Never holds the key. */
+async function errorDetail(res: Response, model: string) {
+  let msg = "";
+  try {
+    const j = (await res.json()) as { error?: { status?: string; message?: string } };
+    msg = [j.error?.status, j.error?.message].filter(Boolean).join(": ");
+  } catch {
+    // not JSON
+  }
+  return `${model} → ${res.status} ${msg}`.slice(0, 400);
+}
+
+/** Models tried in order: GEMINI_MODEL (or the "flash latest" alias), then the light model, which has a larger free quota. */
+export function models() {
+  const first = process.env.GEMINI_MODEL || "gemini-flash-latest";
+  return [...new Set([first, "gemini-flash-lite-latest"])];
+}
+
+/**
+ * Calls Gemini. On a refusal that another try may fix (quota 429, overloaded 503, model not found 404) it moves to
+ * the next model, after a short wait on the same one for 503. The key is only read on the server and goes in a header.
+ */
+export async function askGemini(c: PartContext, turns: ChatTurn[], fetchImpl: typeof fetch = fetch, wait = 1200): Promise<ChatResult> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return { ok: false, reason: "config" };
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
-  try {
-    const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify(geminiBody(c, turns)),
-      signal: AbortSignal.timeout(25000),
-    });
-    if (res.status === 429 || res.status === 503) return { ok: false, reason: "busy" };
-    if (!res.ok) return { ok: false, reason: "error" };
-    const text = readGemini(await res.json());
-    return text ? { ok: true, text } : { ok: false, reason: "error" };
-  } catch {
-    return { ok: false, reason: "error" };
+  const body = JSON.stringify(geminiBody(c, turns));
+  let last: ChatResult = { ok: false, reason: "error" };
+  for (const model of models()) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          body,
+          signal: AbortSignal.timeout(25000),
+        });
+        if (res.ok) {
+          const text = readGemini(await res.json());
+          if (text) return { ok: true, text };
+          last = { ok: false, reason: "error", detail: `${model} → empty reply` };
+          break;
+        }
+        const detail = await errorDetail(res, model);
+        last = { ok: false, reason: res.status === 429 || res.status === 503 ? "busy" : "error", detail };
+        if (res.status === 503 && attempt === 0) {
+          await new Promise((r) => setTimeout(r, wait));
+          continue;
+        }
+        if (![429, 503, 404].includes(res.status)) return last; // a bad key or request: another model will not help
+        break;
+      } catch (e) {
+        last = { ok: false, reason: "error", detail: `${model} → ${(e as Error).name}` };
+        break;
+      }
+    }
   }
+  return last;
 }

@@ -112,7 +112,7 @@ export function QuestionHelper({ partId, exerciseId, partLabel }: { partId: stri
       const data = await res.json().catch(() => ({}));
       if (typeof data.left === "number") setLeft(data.left);
       if (!res.ok || typeof data.text !== "string") {
-        setError(ERRORS[data.error] ?? ERRORS.default);
+        setError((ERRORS[data.error] ?? ERRORS.default) + (typeof data.detail === "string" ? ` (למנהל: ${data.detail})` : ""));
         return;
       }
       setTurns([...next, { role: "assistant", text: data.text }]);

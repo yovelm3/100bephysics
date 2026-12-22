@@ -46,11 +46,18 @@ describe("Gemini request and reply", () => {
 
   it("the free quota ran out (429): busy; a good reply: the text; the key goes in a header, not the URL", async () => {
     vi.stubEnv("GEMINI_API_KEY", "k-test");
-    const busy = vi.fn(async () => new Response("{}", { status: 429 }));
-    expect(await askGemini(ctx, [{ role: "user", text: "היי" }], busy as unknown as typeof fetch)).toEqual({ ok: false, reason: "busy" });
+    const busy = vi.fn(async () => Response.json({ error: { status: "RESOURCE_EXHAUSTED", message: "quota" } }, { status: 429 }));
+    const r = await askGemini(ctx, [{ role: "user", text: "היי" }], busy as unknown as typeof fetch, 0);
+    expect(r).toMatchObject({ ok: false, reason: "busy" });
+    expect(!r.ok && r.detail).toContain("RESOURCE_EXHAUSTED");
+    expect(busy).toHaveBeenCalledTimes(2); // the second model was tried
+    expect(JSON.stringify(r)).not.toContain("k-test");
     const good = vi.fn(async (url: string, init: RequestInit) => (void url, void init, Response.json({ candidates: [{ content: { parts: [{ text: "בטח" }] } }] })));
     expect(await askGemini(ctx, [{ role: "user", text: "היי" }], good as unknown as typeof fetch)).toEqual({ ok: true, text: "בטח" });
     const [url, init] = good.mock.calls[0];
+    const bad = vi.fn(async () => Response.json({ error: { status: "PERMISSION_DENIED", message: "API key not valid" } }, { status: 403 }));
+    expect(await askGemini(ctx, [{ role: "user", text: "היי" }], bad as unknown as typeof fetch, 0)).toMatchObject({ reason: "error" });
+    expect(bad).toHaveBeenCalledTimes(1); // a bad key: no other model is tried
     expect(url).not.toContain("k-test");
     expect((init.headers as Record<string, string>)["x-goog-api-key"]).toBe("k-test");
   });
