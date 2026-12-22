@@ -23,6 +23,16 @@ import b2018q1 from "../../../../content/bagrut/kinematics/bagrut-2018-q1.json";
 import b2018q2 from "../../../../content/bagrut/dynamics/bagrut-2018-q2.json";
 import b2018q3 from "../../../../content/bagrut/circular/bagrut-2018-q3.json";
 import b2018q4 from "../../../../content/bagrut/momentum/bagrut-2018-q4.json";
+import c2026q1 from "../../../../content/bagrut/kinematics/bagrut-2026-q1.json";
+import c2026q2 from "../../../../content/bagrut/dynamics/bagrut-2026-q2.json";
+import c2026q3 from "../../../../content/bagrut/energy/bagrut-2026-q3.json";
+import c2026q4 from "../../../../content/bagrut/energy/bagrut-2026-q4.json";
+import c2026q5 from "../../../../content/bagrut/momentum/bagrut-2026-q5.json";
+import c2026q6 from "../../../../content/bagrut/gravitation/bagrut-2026-q6.json";
+import c2025q1 from "../../../../content/bagrut/kinematics/bagrut-2025-q1.json";
+import c2025q2 from "../../../../content/bagrut/dynamics/bagrut-2025-q2.json";
+import c2025q3 from "../../../../content/bagrut/circular/bagrut-2025-q3.json";
+import c2025q4 from "../../../../content/bagrut/momentum/bagrut-2025-q4.json";
 
 /**
  * The questions with a 3D figure: the 5 pilot questions (one per topic), then batch 1 (the first 10 kinematics
@@ -32,6 +42,8 @@ const ALL = [q2009, q1999, q2007, q2005, q2015];
 const BATCH1 = [k2015, k2002, k2008, k2011, k2016, k1980w, k1984c, k1981, k1984, k1988];
 /** Batch 2 (2026-12-20): priority 1 is the last 20 years of bagrut, newest first: 2019 q1–q6, then 2018 q1–q4. */
 const BATCH2 = [b2019q1, b2019q2, b2019q3, b2019q4, b2019q5, b2019q6, b2018q1, b2018q2, b2018q3, b2018q4];
+/** Batch 3 (2026-12-22): priority 1 continues, newest first: 2026 q1–q6, then 2025 q1–q4. */
+const BATCH3 = [c2026q1, c2026q2, c2026q3, c2026q4, c2026q5, c2026q6, c2025q1, c2025q2, c2025q3, c2025q4];
 const TOPIC_NAME: Record<string, string> = { kinematics: "קינמטיקה", dynamics: "דינמיקה", circular: "תנועה מעגלית", energy: "עבודה ואנרגיה", harmonic: "תנועה הרמונית", gravitation: "כבידה", momentum: "מתקף ותנע" };
 export const TOPIC: Record<string, string> = {
   "bagrut-2009-q1": "קינמטיקה",
@@ -40,7 +52,7 @@ export const TOPIC: Record<string, string> = {
   "bagrut-2005-q5": "עבודה ואנרגיה (קפיץ, תנועה הרמונית)",
   "bagrut-2015-q5": "כבידה",
   ...Object.fromEntries(BATCH1.map((q) => [q.id, q.subtopic === "kin-graphs" ? "קינמטיקה: גרפים של תנועה" : "קינמטיקה: תנועה בקו ישר"])),
-  ...Object.fromEntries(BATCH2.map((q) => [q.id, TOPIC_NAME[q.topic] ?? q.topic])),
+  ...Object.fromEntries([...BATCH2, ...BATCH3].map((q) => [q.id, TOPIC_NAME[q.topic] ?? q.topic])),
 };
 export type PilotQuestion = { id: string; label: string; stem: string; parts: { label: string; question: string; intro?: string }[] };
 type Src = { id: string; source: { label: string }; stem: string; parts: unknown[] };
@@ -53,12 +65,13 @@ const pick = (q: Src): PilotQuestion => ({
 export const PILOT: PilotQuestion[] = ALL.map(pick);
 export const BATCH: PilotQuestion[] = BATCH1.map(pick);
 export const BATCH_2: PilotQuestion[] = BATCH2.map(pick);
+export const BATCH_3: PilotQuestion[] = BATCH3.map(pick);
 /** Every question with a 3D figure (the demo pages). */
-export const QUESTIONS3D: PilotQuestion[] = [...PILOT, ...BATCH, ...BATCH_2];
+export const QUESTIONS3D: PilotQuestion[] = [...PILOT, ...BATCH, ...BATCH_2, ...BATCH_3];
 
 /** The full solution of every part (local review only: the demo page passes it on only in development). */
 export type ReviewSolution = { steps: unknown[]; final: string };
-const SOURCES = [...ALL, ...BATCH1, ...BATCH2] as unknown as { id: string; parts: { solution?: unknown[]; finalAnswer?: string }[] }[];
+const SOURCES = [...ALL, ...BATCH1, ...BATCH2, ...BATCH3] as unknown as { id: string; parts: { solution?: unknown[]; finalAnswer?: string }[] }[];
 export function reviewSolutions(id: string): ReviewSolution[] | null {
   const q = SOURCES.find((x) => x.id === id);
   return q ? q.parts.map((p) => ({ steps: p.solution ?? [], final: p.finalAnswer ?? "" })) : null;

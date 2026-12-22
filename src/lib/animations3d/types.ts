@@ -300,4 +300,9 @@ export type Scene3D = {
    * comparison the lengths would settle (2015's trucks stay fixed: ה asks whether the speeds are ever equal).
    */
   growing?: string[];
+  /**
+   * A motion in a horizontal plane that the question itself draws from above (2026 q5, "במבט מלמעלה"): the camera looks
+   * down on the floor, like an orbit seen from above (rule 1), instead of level and from the front.
+   */
+  plan?: boolean;
 };

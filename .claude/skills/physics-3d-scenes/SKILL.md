@@ -218,6 +218,11 @@ Apply these in every batch, not only where they were first decided.
   gives no number for that distance.
 - **A graph whose x is not the time** (a force against the distance, 2019 q4): the side graph's cursor uses
   `x.at(t)` from the verified model, never the time.
+- **Batch 3 rules (2026-12-22).** A motion in a horizontal plane that the question draws from above (2026 q5) sets
+  `plan: true` on the scene and opens from above (tested, y/l > 0.85). Name experiments or cases in the panel in words
+  ("הניסוי הראשון"), never with a number the question does not print. When the 2D story holds a body in place after its
+  last phase (2025 q4: B after the release), end the 3D part at the moment it asks about (`to`), never show a still body
+  with a velocity arrow. "On the verge of moving" means a zero net force: a definition, so 0 may sit in `allowNumbers`.
 - **Label stability:** never add per-frame label logic in a scene. The viewport lays labels out once per camera or size
   change and keeps each label's correction while playing, clamped inside the picture; labels scale with zoom within
   0.85 to 1.45. The corner positive-direction badge is an obstacle for the layout, and a label clamped onto the edge

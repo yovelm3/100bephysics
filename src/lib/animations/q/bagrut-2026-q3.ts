@@ -8,15 +8,15 @@ import { arc, askLabel, fallPhase, joinSpecs, storySpec, trackMotion } from "../
  * whose end is 0.3 m high and tilted 37° (radius 0.3/(1 − cos 37°)); only heights matter on a smooth track.
  * Part ד2: released from H1 = 2.5r (the least height), the speed at D is √(g·r). Parts ג, ה: the flight after E.
  */
-const g = 10, r = 0.1, h = 0.3, vE = 4, al = (37 * Math.PI) / 180, H = h + vE * vE / (2 * g), H1 = 2.5 * r;
+export const g = 10, r = 0.1, h = 0.3, vE = 4, al = (37 * Math.PI) / 180, H = h + vE * vE / (2 * g), H1 = 2.5 * r;
 const tail = (p: [number, number][]) => p.slice(1);
 const descent = (Hs: number, Rd: number) => { const a0 = Math.acos((Rd - Hs) / Rd); return arc(0, Rd, Rd, -a0, 0, 300); };
 const loop = tail(arc(0, r, r, 0, 2 * Math.PI, 600));
-const gap = 0.12, Re = h / (1 - Math.cos(al));
+export const gap = 0.12, Re = h / (1 - Math.cos(al));
 const exit: [number, number][] = [[gap, 0], ...tail(arc(gap, Re, Re, 0, al, 300))];
-const main = [...descent(H, 1.2), ...loop, ...exit];
-const iB = 300, iC = iB + Math.round((600 * (Math.PI / 2 + (40 * Math.PI) / 180)) / (2 * Math.PI)), iD = iB + 300;
-const xE = exit[exit.length - 1][0];
+export const main = [...descent(H, 1.2), ...loop, ...exit];
+export const iB = 300, iC = iB + Math.round((600 * (Math.PI / 2 + (40 * Math.PI) / 180)) / (2 * Math.PI)), iD = iB + 300;
+export const xE = exit[exit.length - 1][0];
 const trackDraw = (P: Painter, Hs: number) => {
   P.ground(0, -1.3, 1.2);
   P.mono(0, r, "O", { tone: "data", size: 10, dxPx: 8 });
@@ -37,7 +37,7 @@ const one = trackMotion({
   ],
   extra: (P) => trackDraw(P, H),
 });
-const low = [...descent(H1, 0.5), ...loop];
+export const low = [...descent(H1, 0.5), ...loop];
 const two = trackMotion({
   id: "bagrut-2026-q3", path: low, points: { D: 300 + 300 },
   answers: { "v@D": [Math.sqrt(g * r), 2e-3] },

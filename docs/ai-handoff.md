@@ -622,3 +622,24 @@ Verification: `npm test` 1362/1362 (new describe "owner's rules of 2026-12-21"),
 Owner decisions pending: the **Interactive Graph Builder** sketch (artifact "בונה הגרפים: שרטוט", 3 modes: points from a table, trend-line choice with draggable ends, segment-shape v-t/x-t/a-t); approval of the updated batch 2; importing the 12 new 2025/2026 questions into the live DB as drafts; the 2020–2024 PDFs.
 
 Next: after the owner's approval, 3D batch 3 = 2026 q1–q6 and 2025 q1–q4, applying all rules above (and rewriting each question's solution when it gets 3D).
+
+## Step 21: batch 2 approved, 3D batch 3 (2026 q1–q6, 2025 q1–q4) (2026-12-22)
+
+Owner approved batch 2 and the graph-builder sketch as a plan (modes 1 and 2 first, built later): `docs/decisions/approved/2026-12-22-batch2-and-graph-builder.md`, review 2027-01-22.
+
+Batch 3, on each question's verified 2D model, with every rule of Steps 18–20 (fit camera, text never moves = `STILL_TEXT`, relevant arrows only, asked speeds fixed-length, no force arrows in force-diagram parts, one-row data tables, teen hint captions, `circle` only around a circular path, `afterGraph` where it helps):
+- **2026 q1** ball bouncing off a lab table: strobe ghosts at table A's readings, wooden ruler, table A in one row; ד2 draws table B's points and the trend line after a correct answer.
+- **2026 q2** Atwood machine: crates 30 cm, pulley 40 cm across, pulley turns with the string; no velocity in א–ב2; the string flashes in ה.
+- **2026 q3** loop track and flight: the loop drifts 3 cm sideways so entry and exit do not overlap; tangent/radius aids at C; circle in ב, ד1, ד2.
+- **2026 q4** four friction experiments on one slope; experiments named in words; ה ends before the answer place.
+- **2026 q5** bullet into a block on a string, top view: new `Scene3D.plan` flag (from above, tested y/l > 0.85).
+- **2026 q6** satellites (space): ellipse with P, O, Q; two rings 2R, 4R; radial escape; the question's graph in the panel.
+- **2025 q1** javelin (4 m × 30 cm in racing yellow, the second throw green, the model point is the tip); **2025 q2** block on a tilting plank (א–ג2 still pictures, ד slide); **2025 q3** ball on two strings around a turning rod (level front view, the path ring, T_A fixed, the flashing string per part); **2025 q4** spring release then elastic hit (carts at the model's widths, taller and deeper for the phone; a 2.5 cm bumper inside C takes the model's stiff-contact overlap; ב and ג end at the separation because the 2D story holds B in place afterwards).
+- Tests: new describe "3D batch 3" (registration, positions vs the model at 25 samples per part, the question's numbers, no forces in force-diagram parts, fixed asked arrows, fit camera, orange ask, no halos, sketch notes, afterGraph and circle placement, dropped arrows in 2026 q2).
+- **Solutions of the 10 questions rewritten** (rules 23–26): one algebraic step per row, all numbers from Python (`R`, `Q`, `I`, `QI`); variables that shadowed `mk.R` renamed (`RP` in 2026 q6, `RAD` in 2025 q3).
+
+Verification: `npm test` 1380/1380, `tsc` clean, `content:check` 210 valid, `katex-check` 5430/0, consistency 514/0, `figure-check` 479 clean, answers snapshot unchanged, `compare_key` only the 10 known old mismatches. `e2e:3d` 10/10 with 0 console problems, `npm run build` passes, `solution-overflow` 2367/2367.
+
+Pending with the owner: review of batch 3; importing the 12 2025/2026 questions into the live DB; the 2020–2024 PDFs; "גולש" vs "המחליקה" in 2018 q3; an optional close-up on the loop in 2026 q3 (needs his approval).
+
+Next: batch 4 = 2025 q5–q6, 2018 q5–q6, 2017 q1, q2, q3, q7, q8, 2016 q2.
