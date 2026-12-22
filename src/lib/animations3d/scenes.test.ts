@@ -1327,3 +1327,14 @@ describe("owner's notes on 2026 q1 (2026-12-22)", () => {
     for (const x of g) expect([...(x.x.ticks ?? []), ...(x.y.ticks ?? [])].length).toBe(0);
   });
 });
+
+describe("owner's notes on 2026 q3 (2026-12-22)", () => {
+  it("ב shows the question's four direction pictures; ג draws the flight path dashed, from the model, E to the floor", async () => {
+    const sc = await load("bagrut-2026-q3"), m = sc.base.formula();
+    expect(sc.parts![1].panel!.picks!.map((p) => p.arrow.deg)).toEqual([-90, -135, -110, 170]);
+    const T = m.events["f:land"], f = sc.frame(m, T, 2), path = byId(f, "flightPath") as Extract<Item, { kind: "line" }>;
+    expect(path.dashed).toBe(true);
+    const body0 = byId(sc.frame(m, 0, 2), "body") as Extract<Item, { kind: "sphere" }>, body1 = byId(f, "body") as Extract<Item, { kind: "sphere" }>;
+    for (const [a, b] of [[path.pts[0], body0.at], [path.pts[path.pts.length - 1], body1.at]]) for (let i = 0; i < 3; i++) close(a[i], b[i], 1e-9);
+  });
+});

@@ -4,7 +4,7 @@ import katex from "katex";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { extentOf, startPlayback, stepPlayback, windowHolds, type Playback } from "@/lib/animations3d/math";
 import { fitPoints, isVector, partCamera, partHolds, partPace, partViews, partWindow } from "@/lib/animations3d/scenes/_kit";
-import type { Graph3, Item, Legend3, Row3, Scene3D } from "@/lib/animations3d/types";
+import type { Graph3, Item, Legend3, Pick3, Row3, Scene3D } from "@/lib/animations3d/types";
 import { TONE_VARS } from "./primitives";
 import { Viewport3D, type ViewMode } from "./Viewport3D";
 
@@ -66,6 +66,29 @@ function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: bo
  * The graph of a part's answer, drawn beside the 3D picture only once the student has answered the part correctly
  * (owner, 2026-12-21): its lines draw themselves from left to right, as a short reinforcement. Never shown before.
  */
+/** One of the question's direction pictures (a choice part): dashed guides, dots with names, one arrow. Ink colors only. */
+function PickPanel({ p }: { p: Pick3 }) {
+  const Y = (y: number) => 100 - y, a = (p.arrow.deg * Math.PI) / 180, [x0, y0] = p.arrow.from, L = 34;
+  const x1 = x0 + L * Math.cos(a), y1 = y0 + L * Math.sin(a), h = 8, w = 0.45;
+  const head = [[x1, y1], [x1 - h * Math.cos(a - w), y1 - h * Math.sin(a - w)], [x1 - h * Math.cos(a + w), y1 - h * Math.sin(a + w)]].map(([x, y]) => `${x},${Y(y)}`).join(" ");
+  return (
+    <figure className="flex flex-col items-center gap-1">
+      <svg viewBox="0 0 100 100" className="w-full max-w-28" role="img" aria-label={p.title}>
+        {(p.guides ?? []).map(([ax, ay, bx, by], i) => <line key={i} x1={ax} y1={Y(ay)} x2={bx} y2={Y(by)} stroke="var(--d-line)" strokeWidth={1} strokeDasharray="4 3" />)}
+        {(p.dots ?? []).map((d, i) => (
+          <g key={i}>
+            <circle cx={d.at[0]} cy={Y(d.at[1])} r={2.4} fill="var(--d-label)" />
+            {d.tex && <text x={d.at[0] + 5} y={Y(d.at[1]) - 4} fontSize={11} fontStyle="italic" fill="var(--d-label)">{d.tex}</text>}
+          </g>
+        ))}
+        <line x1={x0} y1={Y(y0)} x2={x1} y2={Y(y1)} stroke="var(--d-label)" strokeWidth={2.2} />
+        <polygon points={head} fill="var(--d-label)" />
+      </svg>
+      <figcaption className="text-sm">{p.title}</figcaption>
+    </figure>
+  );
+}
+
 function AfterGraph({ g }: { g: Graph3 }) {
   return (
     <section className="a3-after rounded-lg p-2" aria-label="הגרף של התשובה">
@@ -252,6 +275,12 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
               <section aria-label="הגרפים מהשאלה">
                 <h3 className="mb-1 font-bold">הגרפים מהשאלה</h3>
                 <div className="grid grid-cols-2 gap-2">{panel.graphs.map((g, i) => <GraphPanel key={i} g={g} t={0} cursor={false} />)}</div>
+              </section>
+            )}
+            {panel.picks && panel.picks.length > 0 && (
+              <section aria-label="התרשימים מהשאלה">
+                <h3 className="mb-1 font-bold">התרשימים מהשאלה</h3>
+                <div className="grid grid-cols-2 gap-2">{panel.picks.map((p, i) => <PickPanel key={i} p={p} />)}</div>
               </section>
             )}
             {panel.legend && panel.legend.length > 0 && (

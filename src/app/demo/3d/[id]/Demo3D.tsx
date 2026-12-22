@@ -29,7 +29,7 @@ export function Demo3D({ id, parts, review = null }: { id: string; parts: { labe
         ))}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-      {p.intro && <p className="leading-relaxed"><InlineText text={p.intro} /></p>}
+      {p.intro && <p className="font-semibold leading-relaxed">{/* the text the exam prints before a part, as bold as the part (owner, 2026-12-22) */}<InlineText text={p.intro} /></p>}
       <p className="font-semibold">
         {p.label}. <InlineText text={p.question} />
       </p>

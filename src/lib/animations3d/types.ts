@@ -184,7 +184,9 @@ export type Table3 = { rows: { head: string; cells: (string | number)[] }[] };
  * owner 2026-12-22), with no time cursor. `drawOn`: empty axes for a part that asks to sketch a graph, with only the
  * question's numbers on them: the student's sheet, never the answer (the answer's graph is `Part3.afterGraph`).
  */
-export type Panel3 = { given: Row3[]; asked: Row3[]; graph?: Graph3; graphs?: Graph3[]; drawOn?: Graph3; legend?: Legend3[] };
+/** One of the question's direction pictures (2026 q3 ב): dashed guides and dots, and one arrow from a point, in a 100 × 100 box, y up. */
+export type Pick3 = { title: string; guides?: [number, number, number, number][]; dots?: { at: [number, number]; tex?: string }[]; arrow: { from: [number, number]; deg: number } };
+export type Panel3 = { given: Row3[]; asked: Row3[]; graph?: Graph3; graphs?: Graph3[]; drawOn?: Graph3; picks?: Pick3[]; legend?: Legend3[] };
 
 /**
  * One row of the arrows' legend in the side panel: a short arrow in the tone's color, its name and what it is. Text

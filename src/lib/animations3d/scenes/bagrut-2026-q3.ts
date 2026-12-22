@@ -1,5 +1,5 @@
 import { spec as base, h, iB, iC, iD, low, main, r, xE } from "../../animations/q/bagrut-2026-q3";
-import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
+import type { Item, Legend3, Panel3, Pick3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
 import { ask, asked, compact, measure, tex } from "./_kit";
 
@@ -54,6 +54,13 @@ const given: Row3[] = [
   { heb: "המהירות ב-E:", tex: "V_E = 4\\,\\text{m/s}", then: "בזווית של 37° מעל האופק." },
 ];
 const givenD: Row3[] = [...given, { heb: "במקרה אחר משחררים ממנוחה מגובה", tex: "H_1 < H" }];
+/** ב: the question's four direction pictures 1–4 (the same arrows as the question's figure): C at the middle, O at the lower left. */
+const PICKS: Pick3[] = [-90, -135, -110, 170].map((deg, i) => ({
+  title: `תרשים ${i + 1}`,
+  guides: [[16, 16, 84, 84], [16, 84, 84, 16]],
+  dots: [{ at: [50, 50], tex: "C" }, { at: [20, 20], tex: "O" }],
+  arrow: { from: [50, 50], deg },
+}));
 const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (האורך לא מראה את הגודל)" }];
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = LEG): Panel3 => ({ given: gv, asked: q, legend });
 /** Which story each part plays: the whole track, the low release, or the flight after E. */
@@ -105,6 +112,10 @@ export const scene: Scene3D = {
       items.push(ask("askC", [0.35, 0.42, 0], "\\vec a_C\\;?", [0, 0]));
     }
     if (part === 2) {
+      // the flight's path after E, dashed (owner, 2026-12-22): sampled from the verified model, E to the floor
+      const T = m.events["f:land"], path: V3[] = [];
+      for (let j = 0; j <= 40; j++) { const q = m.state((T * j) / 40)["f:b"]; path.push(inFlight(q.x, q.y)); }
+      items.push({ kind: "line", id: "flightPath", pts: path, tone: "data", dashed: true });
       items.push({ kind: "dim", id: "hE", from: [xE - 0.1, 0.005, DZ], to: [xE - 0.1, h, DZ], text: "h" });
       if (t >= m.events["f:land"] - 1e-9) items.push(ask("askV", [m.state(m.events["f:land"])["f:b"].x, 0.22, DZ], "\\vec v = ?", [0, 0]));
     }
@@ -121,7 +132,7 @@ export const scene: Scene3D = {
     },
     {
       caption: "בנקודה C התאוצה בנויה משני חלקים: אחד מסובב את הכיוון, אל המרכז, ואחד משנה את גודל המהירות, לאורך המשיק. האם הגוף ב-C מאט או מאיץ?",
-      panel: panel(given, [{ heb: "איזה מהתרשימים 1 עד 4 מתאר את כיוון התאוצה ב-C?" }], []),
+      panel: { ...panel(given, [{ heb: "איזה מהתרשימים 1 עד 4 מתאר את כיוון התאוצה ב-C?" }], []), picks: PICKS },
       circle: { center: O, r },
     },
     {

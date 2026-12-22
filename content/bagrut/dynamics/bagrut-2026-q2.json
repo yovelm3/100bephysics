@@ -206,11 +206,11 @@
       ],
       "solution": [
         {
-          "explain": "כיוון חיובי: למסה הראשונה כלפי מטה (בחרנו). מהמרחק והזמן מוצאים את התאוצה, ואז את היחס מהביטוי של הסעיף הקודם."
+          "explain": "כיוון חיובי: למסה הראשונה כלפי מטה, ולמסה השנייה כלפי מעלה (בחרנו). קודם מוצאים את התאוצה מהמרחק ומהזמן. אחר כך כותבים משוואת כוחות לכל מסה, מצמצמים את המתיחות, ומבודדים את היחס בין המסות."
         },
         {
           "what": "משוואת המקום של המסה הראשונה",
-          "why": "המערכת מתחילה ממנוחה, ולכן המהירות ההתחלתית אפס. ההעתק בשנייה הראשונה הוא מטר אחד",
+          "why": "המערכת מתחילה ממנוחה, ולכן המהירות ההתחלתית אפס",
           "tex": "\\Delta x = \\tfrac{1}{2}a t^2",
           "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
         },
@@ -220,44 +220,69 @@
           "tex": "1 = \\tfrac{1}{2}a \\cdot 1^2"
         },
         {
-          "what": "מכפילים את שני האגפים בשתיים",
-          "why": "כך נשארת התאוצה לבדה",
+          "what": "מבודדים את התאוצה",
+          "why": "מכפילים את שני האגפים בשתיים",
           "tex": "a = 2\\,\\text{m/s}^2"
         },
         {
-          "what": "מציבים בביטוי של הסעיף הקודם",
-          "why": "עם תאוצת הכובד עשר",
-          "tex": "2 = \\frac{m_1 - m_2}{m_1 + m_2} \\cdot 10"
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המסה m1: מתיחות החוט כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי של m1 כלפי מטה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"258\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"282\" text-anchor=\"middle\">m₁g</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">יורד</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על המסה m₁"
         },
         {
-          "what": "מכפילים את שני האגפים בסכום המסות",
-          "why": "כך נעלם השבר",
-          "tex": "2(m_1 + m_2) = 10(m_1 - m_2)"
+          "what": "משוואת כוחות למסה הראשונה",
+          "why": "החוק השני של ניוטון: בכיוון החיובי הכובד, ונגדו המתיחות",
+          "tex": "m_1 g - T = m_1 a",
+          "eq": "\\Sigma\\vec F = m\\vec a"
         },
         {
-          "what": "פותחים סוגריים",
-          "why": "כופלים כל איבר",
-          "tex": "2m_1 + 2m_2 = 10m_1 - 10m_2"
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המסה m2: מתיחות החוט כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי של m2 כלפי מעלה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"223\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"247\" text-anchor=\"middle\">m₂g</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">עולה</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על המסה m₂"
+        },
+        {
+          "what": "משוואת כוחות למסה השנייה",
+          "why": "בכיוון החיובי המתיחות, ונגדה הכובד",
+          "tex": "T - m_2 g = m_2 a"
+        },
+        {
+          "what": "מחברים את שתי המשוואות",
+          "why": "המתיחות מופיעה עם סימנים הפוכים ומצטמצמת",
+          "tex": "m_1 g - m_2 g = m_1 a + m_2 a"
         },
         {
           "what": "מעבירים אגפים",
-          "why": "איברי המסה השנייה לצד שמאל, ואיברי המסה הראשונה לצד ימין, עם סימן הפוך",
-          "tex": "2m_2 + 10m_2 = 10m_1 - 2m_1"
+          "why": "איברי המסה הראשונה לצד שמאל, ואיברי המסה השנייה לצד ימין",
+          "tex": "m_1 g - m_1 a = m_2 g + m_2 a"
         },
         {
-          "what": "מכנסים איברים",
-          "why": "מחברים את המקדמים בכל צד",
-          "tex": "12m_2 = 8m_1"
+          "what": "מוציאים גורם משותף",
+          "why": "בכל צד המסה מופיעה בשני האיברים",
+          "tex": "m_1 (g - a) = m_2 (g + a)"
         },
         {
-          "what": "מחלקים את שני האגפים",
-          "why": "במקדם של המסה הראשונה ובמסה השנייה",
-          "tex": "\\frac{m_1}{m_2} = \\frac{12}{8}"
+          "what": "מחלקים את שני האגפים במסה השנייה",
+          "why": "כך מופיע היחס בין המסות בצד שמאל",
+          "tex": "\\frac{m_1}{m_2}(g - a) = g + a"
+        },
+        {
+          "what": "מחלקים את שני האגפים בגורם שבסוגריים",
+          "why": "כך נשאר היחס לבדו",
+          "tex": "\\frac{m_1}{m_2} = \\frac{g + a}{g - a}"
+        },
+        {
+          "what": "מציבים",
+          "why": "תאוצת הכובד עשר, והתאוצה שמצאנו",
+          "tex": "\\frac{m_1}{m_2} = \\frac{10 + 2}{10 - 2} = \\frac{12}{8}"
         },
         {
           "what": "מחשבים",
           "why": "היחס בין המסות",
           "tex": "\\frac{m_1}{m_2} = 1.5"
+        },
+        {
+          "what": "בדיקה",
+          "why": "מציבים את היחס בביטוי לתאוצה מסעיף ג, וחוזרת התאוצה שמצאנו מהתנועה",
+          "tex": "\\frac{1.5 - 1}{1.5 + 1} \\cdot 10 = 2\\ \\checkmark",
+          "check": true
         }
       ],
       "finalAnswer": "$\\frac{m_1}{m_2} = 1.5$",
