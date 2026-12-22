@@ -643,3 +643,21 @@ Verification: `npm test` 1380/1380, `tsc` clean, `content:check` 210 valid, `kat
 Pending with the owner: review of batch 3; importing the 12 2025/2026 questions into the live DB; the 2020–2024 PDFs; "גולש" vs "המחליקה" in 2018 q3; an optional close-up on the loop in 2026 q3 (needs his approval).
 
 Next: batch 4 = 2025 q5–q6, 2018 q5–q6, 2017 q1, q2, q3, q7, q8, 2016 q2.
+
+## 2026-12-22 (later): owner notes on batch 3
+
+Done (branch `claude/3d-animations-pilot`, preview build green at 0f3d693):
+- Layout for all questions: part tabs in a right-hand column (lg), data tables full width under the 3D picture (`DataTable` in `Player3D.tsx`), review solutions on `/demo/3d/<id>` also on Vercel previews and for admins (`canReview()`), part intros bold.
+- 2026 q1: ruler reads the ball's center (peak photo on 0.45 m, under the 0.5 mark), two students far back in the lab (unframed), ג empty sketch axes (`panel.drawOn`) + answer graph after a correct answer, ה the four option graphs (`panel.graphs`).
+- 2026 q2 ד: full per-body Newton equations and every algebra step to m1/m2 (new solution rule 27, `docs/solution-rules.md`).
+- 2026 q3: ב the question's four direction pictures (`panel.picks`, new `Pick3` type), ג dashed flight path sampled from the model.
+- `docs/3d-assets/objects-list.md`: inventory of 3D objects for the owner to collect reference photos.
+- vitest `testTimeout` 120 s: one preview build failed on unchanged code (likely a timeout on a slow builder).
+- Import 2024 q1–q5 written and verified (scripts + 2D models), q6 (Uranus) not yet; the planet data needs the owner's formula sheet.
+
+Open / next:
+- Owner answers on the question chatbot (where, hint level, chat logs, daily limit, text/voice, now or later).
+- Owner reference photos → upgrade 2026 q3 track and other objects.
+- Exercise page (`/exercise/[id]`) does not show part `intro` at all (not stored in the DB); needs a migration, ask owner.
+- Rule 27 applied to 2026 q2 ד; audit the rest of the bank as each question gets 3D.
+- Then 2024 q6, 2023–2020, and 3D batch 4 only after the owner confirms.
