@@ -1338,3 +1338,18 @@ describe("owner's notes on 2026 q3 (2026-12-22)", () => {
     for (const [a, b] of [[path.pts[0], body0.at], [path.pts[path.pts.length - 1], body1.at]]) for (let i = 0; i < 3; i++) close(a[i], b[i], 1e-9);
   });
 });
+
+describe("owner's notes on 2026 q3, part ג and א (2026-12-22)", () => {
+  it("ג: at the floor the velocity arrow stays, in the model's direction of impact; א plays 3 times slower than 2D", async () => {
+    const sc = await load("bagrut-2026-q3"), m = sc.base.formula(), T = m.events["f:land"];
+    const arrow = sc.frame(m, T + 0.05, 2).find((i) => i.kind === "arrow") as Extract<Item, { kind: "arrow" }>;
+    expect(arrow).toBeDefined();
+    const v = m.state(T - 1e-6)["f:b"], sp = Math.hypot(v.vx, v.vy);
+    const L = Math.hypot(arrow.vec[0], arrow.vec[1]);
+    close(arrow.vec[0] / L, v.vx / sp, 1e-6);
+    close(arrow.vec[1] / L, v.vy / sp, 1e-6);
+    expect(arrow.fixed).toBe(true);
+    expect(v.vy).toBeLessThan(0);
+    expect(sc.parts![0].pace).toBe(6);
+  });
+});

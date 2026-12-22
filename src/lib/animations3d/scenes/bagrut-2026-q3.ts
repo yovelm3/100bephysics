@@ -80,14 +80,19 @@ export const scene: Scene3D = {
   frame: (m, t, part) => {
     const run = RUN[part], s = m.state(t)[`${run}:b`];
     const c = run === "f" ? inFlight(s.x, s.y) : onTrack(s.x, s.y, (s as unknown as { s: number }).s, run === "l" ? "low" : "main");
-    const sp = Math.hypot(s.vx, s.vy);
+    // ג (owner, 2026-12-22): the velocity at the moment of impact stays drawn on the body at the floor (the model
+    // freezes the body after landing, so the direction is the model's just before it)
+    const landed = run === "f" && t >= m.events["f:land"] - 1e-9;
+    const v = landed ? m.state(m.events["f:land"] - 1e-6)["f:b"] : s;
+    const sp = Math.hypot(v.vx, v.vy);
     const items: Item[] = compact([
       run === "l"
         ? { kind: "track", id: "lowTrack", pts: LOW3, width: WIDTH, smooth: true, floorY: 0 }
         : { kind: "track", id: "track", pts: MAIN3, width: WIDTH, smooth: true, floorY: 0 },
       run === "l" && { kind: "track", id: "exitTrack", pts: EXIT3, width: WIDTH, smooth: true, floorY: 0 },
       { kind: "sphere", id: "body", at: c, r: R_BALL, tone: "body", look: "ball" },
-      sp > 1e-6 && asked("v", c, [s.vx / sp, s.vy / sp, 0], 0.16, undefined, "vel"),
+      // at the floor the arrow ends at the point of impact (pointing into the floor it would be hidden by it)
+      sp > 1e-6 && asked("v", landed ? add(c, mul([v.vx / sp, v.vy / sp, 0], -0.42)) : c, [v.vx / sp, v.vy / sp, 0], run === "f" ? 0.42 : 0.16, undefined, "vel"),
     ]);
     // the points' names, still, beside the track (outside the loop)
     const name = (id: string, at: V3, L: string, off: [number, number]) => items.push({ kind: "label", id, at, label: tex(L, "data"), offsetPx: off });
@@ -127,6 +132,8 @@ export const scene: Scene3D = {
   parts: [
     {
       continuous: true,
+      // slower than the 2D (owner, 2026-12-22: the body ran too fast to follow): the same verified motion, played 3 times slower
+      pace: 6,
       caption: "מסילה חלקה ובלי התנגדות אוויר: האנרגיה המכנית נשמרת לאורך כל הדרך. מה יש לגוף ב-A, כשהוא במנוחה, ומה יש לו ב-E?",
       panel: panel(given, [{ heb: "הגובה של A מעל הקרקע:", tex: "H = ?" }]),
     },
