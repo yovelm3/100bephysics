@@ -75,25 +75,32 @@ function AfterGraph({ g }: { g: Graph3 }) {
   );
 }
 
+/**
+ * A data table of the question (owner, 2026-12-22): under the picture, across its whole width, every value in one
+ * clean table that never scrolls sideways and never breaks a row. The cells share the width equally (`table-fixed`),
+ * and the font steps down on a narrow phone so a table of 12 columns still fits in 343 px.
+ */
+function DataTable({ row }: { row: Row3 }) {
+  const t = row.table!;
+  const cols = Math.max(...t.rows.map((r) => r.cells.length)) + 1;
+  return (
+    <div className="a3-table rounded-xl border border-line bg-[var(--d-paper)] p-2 text-[var(--d-label)]" dir="ltr">
+      <table className="ltr w-full table-fixed border-collapse tabular-nums" style={{ fontSize: cols > 9 ? "clamp(10px, 2.6vw, 15px)" : "clamp(12px, 3.2vw, 15px)" }}>
+        <tbody>
+          {t.rows.map((r, i) => (
+            <tr key={i} className={i === 0 ? "border-b border-[var(--d-line)]" : ""}>
+              <th scope="row" className="w-[4.2em] border-e border-[var(--d-line)] px-1 py-1 text-start font-normal" dangerouslySetInnerHTML={{ __html: tex(r.head) }} />
+              {r.cells.map((c, j) => <td key={j} className="px-0 py-1 text-center">{String(c)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** One row of the side panel: Hebrew right to left, math left to right (KaTeX), never in one string. */
 function PanelRow({ row }: { row: Row3 }) {
-  if (row.table) return (
-    <li>
-      {/* a data table: one line per quantity, never wrapped or split; on a narrow panel it scrolls sideways */}
-      <div className="a3-table overflow-x-auto" dir="ltr">
-        <table className="ltr border-collapse whitespace-nowrap text-[0.95em] tabular-nums">
-          <tbody>
-            {row.table.rows.map((r, i) => (
-              <tr key={i} className={i === 0 ? "border-b border-[var(--d-line)]" : ""}>
-                <th scope="row" className="border-e border-[var(--d-line)] py-0.5 pe-2 text-start font-normal" dangerouslySetInnerHTML={{ __html: tex(r.head) }} />
-                {r.cells.map((c, j) => <td key={j} className="px-1.5 py-0.5 text-center">{String(c)}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </li>
-  );
   return (
     <li className="flex flex-wrap items-baseline gap-x-1.5">
       {row.heb && <span>{row.heb}</span>}
@@ -198,11 +205,14 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
   );
   const caption = P3?.caption ?? P.caption;
   const panel = P3?.panel;
+  // tables go under the picture, at full width; the other rows stay in the side panel
+  const tables = panel?.given.filter((r) => r.table) ?? [];
+  const given = panel?.given.filter((r) => !r.table) ?? [];
 
   return (
     <div className="anim3d flex flex-col gap-2">
       <div className="flex flex-col gap-2 lg:flex-row">
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-line bg-surface sm:aspect-[4/3] lg:flex-1">
+        <div className={`relative w-full overflow-hidden rounded-xl border border-line bg-surface lg:flex-1 lg:self-start ${tables.length ? "aspect-[1/1] sm:aspect-[16/10]" : "aspect-[4/5] sm:aspect-[4/3]"}`}>
           <Viewport3D scene={scene} views={views} items={items} view={view} label={caption} follow={follow} fit={fit} axis={scene.axis?.dir ?? null} />
           {hold && (
             <p dir="rtl" className="a3-hold pointer-events-none absolute inset-x-0 top-3 mx-auto w-fit max-w-[90%] rounded-lg px-3 py-1 text-center text-sm font-bold">
@@ -223,14 +233,27 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
         {panel && (
           <aside className="a3-panel flex flex-col gap-3 rounded-xl border border-line bg-[var(--d-paper)] p-3 text-sm text-[var(--d-label)] lg:w-64" aria-label="נתונים ומה נשאל">
             {/* its own paper and ink (--d-*): readable when a host page switches to dark */}
-            {panel.given.length > 0 && (
+            {given.length > 0 && (
               <section>
                 <h3 className="mb-1 font-bold">נתונים</h3>
-                <ul className="flex flex-col gap-1">{panel.given.map((r, i) => <PanelRow key={i} row={r} />)}</ul>
+                <ul className="flex flex-col gap-1">{given.map((r, i) => <PanelRow key={i} row={r} />)}</ul>
+                {tables.length > 0 && <p className="mt-1 text-xs">הטבלה מתחת להנפשה.</p>}
               </section>
             )}
             {after && <AfterGraph g={after} />}
             {panel.graph && <GraphPanel g={panel.graph} t={t} />}
+            {panel.drawOn && !after && (
+              <section aria-label="מערכת צירים לשרטוט">
+                <h3 className="mb-1 font-bold">משרטטים כאן</h3>
+                <GraphPanel g={panel.drawOn} t={0} cursor={false} />
+              </section>
+            )}
+            {panel.graphs && panel.graphs.length > 0 && (
+              <section aria-label="הגרפים מהשאלה">
+                <h3 className="mb-1 font-bold">הגרפים מהשאלה</h3>
+                <div className="grid grid-cols-2 gap-2">{panel.graphs.map((g, i) => <GraphPanel key={i} g={g} t={0} cursor={false} />)}</div>
+              </section>
+            )}
             {panel.legend && panel.legend.length > 0 && (
               <section>
                 <h3 className="mb-1 font-bold">החצים</h3>
@@ -244,6 +267,7 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
           </aside>
         )}
       </div>
+      {tables.map((r, i) => <DataTable key={i} row={r} />)}
       <p className="leading-relaxed">{caption}</p>
       {P3?.note && <p className="a3-note rounded-lg px-3 py-2 text-sm font-bold">{P3.note}</p>}
       {P3?.fine && <p className="a3-fine text-xs">{P3.fine}</p>}

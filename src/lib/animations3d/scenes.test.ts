@@ -1284,7 +1284,7 @@ describe("3D batch 3: priority 1, 2026 and 2025 (2026-12-22)", () => {
       const sc = await load(id);
       sc.parts!.forEach((q, p) => {
         expect(q.note === SKETCH_NOTE, `${id} ${p} sketch`).toBe(/[סש]רטטו.*(גרף|דיאגרמ)/.test(files[id].parts[p].question));
-        expect(!!q.afterGraph, `${id} ${p} graph`).toBe(id === "bagrut-2026-q1" && p === 4);
+        expect(!!q.afterGraph, `${id} ${p} graph`).toBe(id === "bagrut-2026-q1" && (p === 2 || p === 4));
         expect(!!q.circle, `${id} ${p} circle`).toBe((CIRCLE[id] ?? []).includes(p));
       });
     }
@@ -1296,5 +1296,34 @@ describe("3D batch 3: priority 1, 2026 and 2025 (2026-12-22)", () => {
       const [a, b] = window(sc, m, p);
       for (const t of samples(a, b, 15)) for (const x of ["v1", "v2"]) expect(byId(sc.frame(m, t, p), x), `${p} ${x}`).toBeUndefined();
     }
+  });
+});
+
+describe("owner's notes on 2026 q1 (2026-12-22)", () => {
+  it("the ruler reads the ball's center: the highest photograph sits on 0.45 m, clearly under the 0.5 m mark", async () => {
+    const sc = await load("bagrut-2026-q1"), { R_BALL } = await import("./scenes/bagrut-2026-q1");
+    const m = sc.base.formula(), set = sc.setting(m), all = sc.frame(m, 0.4, 1);
+    const tick = (y: number) => (byId(set, `tick${Math.round(y * 20)}`) as Extract<Item, { kind: "line" }>).pts[0][1];
+    const shots = all.filter((i) => i.kind === "sphere" && i.id.startsWith("shot")) as Extract<Item, { kind: "sphere" }>[];
+    const top = Math.max(...shots.map((s) => s.at[1]));
+    close(top, tick(0.45), 1e-12);
+    expect(top + R_BALL).toBeLessThan(tick(0.5));
+    close(tick(0), R_BALL, 1e-12);
+    // the moving ball's center reads the model's height on the ruler at every moment
+    for (const t of [0, 0.1, 0.2, 0.3]) close((byId(sc.frame(m, t, 1), "ball") as Extract<Item, { kind: "sphere" }>).at[1], m.state(t).b.y + tick(0), 1e-12);
+  });
+  it("the story's students are in the lab, outside the fixed picture's fit", async () => {
+    const sc = await load("bagrut-2026-q1"), set = sc.setting(sc.base.formula());
+    const actors = set.filter((i) => i.kind === "actor");
+    expect(actors.length).toBe(2);
+    for (const a of actors) expect(sc.unframed).toContain(a.id);
+  });
+  it("ג: empty axes to sketch on and the answer only after a correct answer; ה: the question's four graphs, no numbers", async () => {
+    const sc = await load("bagrut-2026-q1");
+    expect(sc.parts![2].panel!.drawOn!.lines.length).toBe(0);
+    expect(sc.parts![2].afterGraph).toBeDefined();
+    const g = sc.parts![5].panel!.graphs!;
+    expect(g.length).toBe(4);
+    for (const x of g) expect([...(x.x.ticks ?? []), ...(x.y.ticks ?? [])].length).toBe(0);
   });
 });

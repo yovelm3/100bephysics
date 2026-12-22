@@ -179,7 +179,12 @@ export type Row3 = { heb?: string; tex?: string; then?: string; table?: Table3 }
  */
 export type Table3 = { rows: { head: string; cells: (string | number)[] }[] };
 /** The side panel of a part: the question's data, and what this part asks. The 3D picture keeps only bodies and arrows. */
-export type Panel3 = { given: Row3[]; asked: Row3[]; graph?: Graph3; legend?: Legend3[] };
+/**
+ * `graphs`: several small graphs from the question side by side (the option graphs 1 to 4 of a "which graph" part,
+ * owner 2026-12-22), with no time cursor. `drawOn`: empty axes for a part that asks to sketch a graph, with only the
+ * question's numbers on them: the student's sheet, never the answer (the answer's graph is `Part3.afterGraph`).
+ */
+export type Panel3 = { given: Row3[]; asked: Row3[]; graph?: Graph3; graphs?: Graph3[]; drawOn?: Graph3; legend?: Legend3[] };
 
 /**
  * One row of the arrows' legend in the side panel: a short arrow in the tone's color, its name and what it is. Text

@@ -190,9 +190,9 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
           )}
         </section>
 
-        {/* The active part */}
-        <section className="flex min-w-0 flex-col gap-3" aria-label={`סעיף ${section.label}`}>
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="סעיפים">
+        {/* The active part; its tabs on the right side (owner, 2026-12-22): a column on a wide screen, a row on a phone */}
+        <section className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-start" aria-label={`סעיף ${section.label}`}>
+          <div className="flex flex-wrap gap-2 lg:sticky lg:top-4 lg:w-24 lg:shrink-0 lg:flex-col" aria-orientation="vertical" role="tablist" aria-label="סעיפים">
             {sections.map((s, i) => (
               <button
                 key={s.label}
@@ -200,12 +200,13 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
                 type="button"
                 aria-selected={i === current}
                 onClick={() => select(i)}
-                className={`min-h-11 min-w-16 flex-1 rounded-xl border text-sm font-bold ${i === current ? "border-cta bg-cta text-on-cta" : "border-line bg-surface text-muted"}`}
+                className={`min-h-11 min-w-16 flex-1 lg:flex-none rounded-xl border text-sm font-bold ${i === current ? "border-cta bg-cta text-on-cta" : "border-line bg-surface text-muted"}`}
               >
                 סעיף {s.label} {sectionSolved(s) && "✓"}
               </button>
             ))}
           </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-3">
 
           {Animation && <Animation key={current} part={current} />}
           {Animation3D && (
@@ -318,6 +319,7 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
                   לסעיף {sections[current + 1].label}
                 </button>
               ))}
+          </div>
           </div>
         </section>
       </div>

@@ -18,15 +18,17 @@ export function Demo3D({ id, parts, review = null }: { id: string; parts: { labe
   const sol = review?.[current];
   const select = (i: number) => { setCurrent(i); setOpen(false); setSolved(false); };
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap gap-2" role="tablist">
+    // the part tabs on the right side (owner, 2026-12-22): a column beside the part on a wide screen, a row on a phone
+    <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
+      <div className="flex flex-wrap gap-2 lg:sticky lg:top-4 lg:w-28 lg:shrink-0 lg:flex-col" role="tablist" aria-orientation="vertical" aria-label="סעיפים">
         {parts.map((x, i) => (
           <button key={x.label} role="tab" aria-selected={i === current} onClick={() => select(i)}
-            className={`min-h-11 min-w-14 flex-1 rounded-xl border px-3 py-2 font-bold ${i === current ? "border-cta bg-cta text-on-cta" : "border-line bg-surface text-accent"}`}>
+            className={`min-h-11 min-w-14 flex-1 rounded-xl border px-3 py-2 font-bold lg:flex-none ${i === current ? "border-cta bg-cta text-on-cta" : "border-line bg-surface text-accent"}`}>
             סעיף {x.label}
           </button>
         ))}
       </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
       {p.intro && <p className="leading-relaxed"><InlineText text={p.intro} /></p>}
       <p className="font-semibold">
         {p.label}. <InlineText text={p.question} />
@@ -50,6 +52,7 @@ export function Demo3D({ id, parts, review = null }: { id: string; parts: { labe
           )}
         </section>
       )}
+      </div>
     </div>
   );
 }
