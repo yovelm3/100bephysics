@@ -149,7 +149,9 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
 
       {adminPanel}
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+      {/* With a 3D animation the question runs across the whole width and the part (tabs, animation, panel) gets a
+          full-width row under it, like the review page; the two columns squeezed the animation (owner, 2026-12-22) */}
+      <div className={`grid items-start gap-5 ${Animation3D ? "" : "lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"}`}>
         {/* Stem: one compact block, like the source booklets */}
         <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4" aria-label="נוסח השאלה">
           <h1 className="flex items-baseline justify-between gap-2 text-base font-bold">
