@@ -40,4 +40,15 @@ export const SCENES3D: Record<string, () => Promise<{ scene: Scene3D }>> = {
   "bagrut-2025-q2": () => import("./bagrut-2025-q2"),
   "bagrut-2025-q3": () => import("./bagrut-2025-q3"),
   "bagrut-2025-q4": () => import("./bagrut-2025-q4"),
+  // batch 4 (2026-12-22): priority 1 continues, newest first: 2025 q5–q6, 2018 q5–q6, 2017 q1–q3, q7, q8, 2016 q2
+  "bagrut-2025-q5": () => import("./bagrut-2025-q5"),
+  "bagrut-2025-q6": () => import("./bagrut-2025-q6"),
+  "bagrut-2018-q5": () => import("./bagrut-2018-q5"),
+  "bagrut-2018-q6": () => import("./bagrut-2018-q6"),
+  "bagrut-2017-q1": () => import("./bagrut-2017-q1"),
+  "bagrut-2017-q2": () => import("./bagrut-2017-q2"),
+  "bagrut-2017-q3": () => import("./bagrut-2017-q3"),
+  "bagrut-2017-q7": () => import("./bagrut-2017-q7"),
+  "bagrut-2017-q8": () => import("./bagrut-2017-q8"),
+  "bagrut-2016-q2": () => import("./bagrut-2016-q2"),
 };

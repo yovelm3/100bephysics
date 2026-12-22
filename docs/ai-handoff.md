@@ -679,3 +679,19 @@ Open / next:
 - Owner added `GEMINI_API_KEY` in Vercel (Secret, Production + Preview) on 2026-12-22. Still:  add a privacy-policy line (questions are sent to Google; free tier may use them for training; users are minors).
 - After the key: one real conversation test on the preview site (tone, refusal of answers, Hebrew quality), then tune the prompt.
 - Still open from before: run `e2e:3d` on 2026 q3 before batch 4; part intros on the exercise page (needs a migration); rule 27 sweep; 2024 q6 and 2023–2020; owner photos for 2026 q3 graphics.
+
+## 2026-12-22 (night): 3D batch 4 and its solutions
+
+Done:
+- **10 new 3D scenes** (`src/lib/animations3d/scenes/`): 2025 q5 (block on a spring, x–F table, sketch note on ב1), 2025 q6 (elliptic orbit then two circles, `e:b` / `c:b`), 2018 q5 (cart on a spring with a ruler, photo marks every 0.1 s, the question's t–x table), 2018 q6 (VENµS: 720 km and 410 km rings, 6900 km in ד), 2017 q1 (Panenka penalty, real goal 2.44 m high, 40 cm ball), 2017 q2 (box, basket with rising sand, the question's f–W graph with a cursor from the model), 2017 q3 (two crates pushed apart by a spring, then the ramp to C, `h_C = 0.1 m`), 2017 q7 (cart on a spring, pins B/O/A), 2017 q8 (Earth–Moon in units of R, seen from above, O shown only after part א), 2016 q2 (three Atwood machines, h–t–a table, a–Δm graph). Registered in `scenes/index.ts` and on `/demo/3d` ("סבב 4").
+- **Tests:** a "3D batch 4" block in `scenes.test.ts` (positions against the model, the question's numbers, no-arrow parts, fixed asked arrows, fit camera, orange asks, no rings, one "+", sketch notes), all 10 in `STILL_TEXT`.
+- **Visual fixes after screenshots:** 2017 q1 goal line and net are `unframed`, the 2.44 m measure moved to the far post; 2018 q5 ruler prints only 10/20/30 (0, 35, 40 clashed with B₁, C, B₂); bigger satellites and arrows in 2018 q6, 2025 q6 and 2017 q8; distance labels moved off the badges; smaller pins on the lab benches; 2017 q3's given height is a dashed data line, not the orange measure.
+- **Solutions rewritten (rules 23–27)** in `scripts/authoring/*/` for all 10: one algebra step per line, every number from Python via `R(...)`, rounding only in the final line; equations for each body plus force diagrams in 2017 q2 ג and 2016 q2 א, ה. In `g31_2018-q6.py` the Earth radius variable was renamed `R` → `RE` (it shadowed the rounding helper).
+- **Checks:** `tsc` clean; `npm test` 1449 passed; `npm run build` passes; `e2e:3d` on the 10 ids, 0 console problems; content checks: answers snapshot 0 problems, consistency 532/0, KaTeX 5754/0, figures 493/0, solution overflow 2586/0; `compare_key.py` mismatches identical to before (no new ones). Screenshots looked at: desktop light, dark, phone 375 px.
+
+Counts: bagrut 2024 q1–q5 are in the bank, so priority 1 is 88 questions: 37 done, 51 left. Batch 5 (newest first): 2024 q1–q5, 2016 q3–q5, 2015 q2–q3.
+
+Open / next:
+- Owner review of batch 4 (and batch 3, still waiting).
+- Question helper is slow to answer (owner, 2026-12-22): measure Gemini latency on the preview site, consider streaming the reply and not counting a message when Gemini fails.
+- Still open: 2024 q6 and 2023–2020; part intros on the exercise page (needs a migration); rule 27 sweep over the rest of the bank; owner photos.

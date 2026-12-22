@@ -203,6 +203,12 @@ Apply these in every batch, not only where they were first decided.
   batch. Two vehicles that must be told apart: `paint` and `paint2` (racing green `--d-paint2`), never an arrow color;
   a board or graph legend uses the same tones (graph lines in a paint are mixed toward the text color to stay legible).
   A force diagram's see-through copy stays a plain block (a see-through car is a flat smear).
+- **Rulers, given measures and space lines (batch 4, 2026-12-22).** A ruler drawn in the scene prints only the numbers
+  that do not fall under a pin's name (2018 q5: 10, 20, 30; plain ticks elsewhere), so names and numbers never pile up.
+  A given measure (60R, 0.1 m, 2.44 m) is a plain `dim` or a dashed line with a data-tone label, never the orange
+  `measure`, which is kept for what is asked. A space scene with two bodies on a line (2017 q8, Earth and Moon) is seen
+  from above like an orbit (the camera test requires it). A satellite drawn in a space scene is enlarged (documented)
+  and its asked arrows are long enough to read on a phone.
 - **Force-diagram parts (batch 2, 2026-12-20).** A part that asks the student to draw the force diagram, or to pick the
   right one from the question's figures, shows no force arrow at all (the arrows would be the answer): 2019 q3 א,
   2018 q2 א, 2018 q3 א. Likewise a part that asks *whether* there is a net force (2019 q6 ב) or about the direction of
