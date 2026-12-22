@@ -70,6 +70,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         )}
         <div className="flex flex-wrap gap-2">
           <Link href="/admin/review" className="rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-on-cta hover:opacity-90">בדיקת התרגילים ואישור</Link>
+          <Link href="/admin/feedback" className="rounded-lg border border-line px-4 py-2.5 text-sm font-semibold hover:bg-accent-soft">משובים וסרטוני פתרון</Link>
           <form action={importContentAction}>
             <Button type="submit" variant="ghost">טעינת התרגילים מהמאגר</Button>
           </form>

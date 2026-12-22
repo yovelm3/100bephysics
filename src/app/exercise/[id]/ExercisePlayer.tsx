@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { ANIMATIONS_3D } from "@/components/animation3d/registry";
 import { ANIMATIONS } from "@/components/animations/registry";
+import { QuestionHelper } from "@/components/QuestionHelper";
 import { InlineText, SolutionSteps, type SolutionStep } from "@/components/SolutionSteps";
 import { ZoomFigure } from "@/components/ZoomFigure";
 import { speakable } from "@/lib/speak";
@@ -296,6 +297,8 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
                   לפתרון המלא של סעיף {section.label}
                 </button>
               )}
+              {/* the question helper, beside the full-solution button (owner, 2026-12-22) */}
+              <QuestionHelper key={section.rows[0].id} partId={section.rows[0].id} exerciseId={exercise.id} partLabel={section.label} />
             </div>
             {solutionError && !sol && (
               <p role="alert" className="rounded-lg bg-warn-soft px-3 py-2 text-sm font-semibold text-warn">

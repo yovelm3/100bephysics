@@ -661,3 +661,21 @@ Open / next:
 - Exercise page (`/exercise/[id]`) does not show part `intro` at all (not stored in the DB); needs a migration, ask owner.
 - Rule 27 applied to 2026 q2 ד; audit the rest of the bank as each question gets 3D.
 - Then 2024 q6, 2023–2020, and 3D batch 4 only after the owner confirms.
+
+## 2026-12-22 (evening): question helper (chatbot) built, 2026 q3 owner notes
+
+Done:
+- **2026 q3** (owner): part א plays 3× slower than the 2D (`pace: 6`); part ג keeps the velocity arrow at the moment of impact, in the model's direction just before landing, tip at the impact point (pointing into the floor it was hidden). Tested in `scenes.test.ts`.
+- **Question helper (chatbot), Gemini only** (owner's choice; no Claude, no fallback). Decision: `docs/decisions/approved/2026-12-22-question-chatbot.md`.
+  - DB: `supabase/migrations/20261222000001_chat.sql` — `chat_usage` + `chat_take(part)` (daily allowance from `profiles.daily_chat_limit`, 30; -1 when spent or no access), `chat_context(part)` (stem, part question, concepts, solution step names only: no numbers, no final answer), `chat_feedback` + `submit_chat_feedback` (max 5/day), `video_requests` + `video_credits()` + `request_solution_video`, admin `admin_list_feedback`, `admin_review_feedback`, `admin_list_video_requests`, `admin_send_video` (https only). RLS: own rows only, no direct writes. PGlite tests: `src/test/chat.test.ts` (9).
+  - **NOT applied to the live Supabase yet** — waiting for the owner's OK.
+  - Server: `src/lib/chat/assistant.ts` (Hebrew system prompt, turn cleaning, Gemini REST `generateContent`, key in `x-goog-api-key` header, 429/503 → "busy"), tests `assistant.test.ts` (mocked fetch). Routes: `POST /api/chat`, `POST /api/chat/feedback`, `GET|POST /api/video-request`.
+  - UI: `src/components/QuestionHelper.tsx` in `ExercisePlayer` beside the full-solution button: text, mic (Web Speech `he-IL`), read-aloud with a browser voice picker (Hebrew first, saved in localStorage), remaining count, "סיימתי" → improve/keep feedback, a "request a solution video" button when a credit exists, the video link when sent. Conversations are never stored.
+  - Admin: `/admin/feedback` (reward/dismiss feedback, paste a video link for a request), linked from `/admin`.
+  - Env: `GEMINI_API_KEY` (server only), optional `GEMINI_MODEL` (default `gemini-flash-latest`) in `.env.example`.
+- Checks: `npm test` 1433 passed, `tsc` clean, `npm run build` passes. Screenshots of the helper (desktop + 375 px) with a mocked reply. No live Gemini call was possible (no key here).
+
+Open / next:
+- Owner: approve applying the chat migration to live Supabase; create a Gemini key in Google AI Studio and add `GEMINI_API_KEY` in Vercel (Production + Preview); add a privacy-policy line (questions are sent to Google; free tier may use them for training; users are minors).
+- After the key: one real conversation test on the preview site (tone, refusal of answers, Hebrew quality), then tune the prompt.
+- Still open from before: run `e2e:3d` on 2026 q3 before batch 4; part intros on the exercise page (needs a migration); rule 27 sweep; 2024 q6 and 2023–2020; owner photos for 2026 q3 graphics.
