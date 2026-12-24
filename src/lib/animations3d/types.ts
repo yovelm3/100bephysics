@@ -35,7 +35,7 @@ export type OnBody = boolean | "only";
 
 export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
-  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "station"; dir?: V3; opacity?: number }
+  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "football" | "station"; dir?: V3; opacity?: number }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians). */
   | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "wood" | "road" | "asphalt" | "marking" | "shoulder" | "paper" }
   /**
@@ -62,7 +62,7 @@ export type Item =
   /** A dimension line with end ticks and a data label (given data only, never a computed value). */
   | { kind: "dim"; id: string; from: V3; to: V3; text: string; tone?: Tone3 }
   /** Ground/floor: a horizontal surface at height y, centered at (x, z). Rough surfaces look matte and grainy. */
-  | { kind: "ground"; id: string; y: number; center: [number, number]; size: [number, number]; rough: boolean; grid?: number }
+  | { kind: "ground"; id: string; y: number; center: [number, number]; size: [number, number]; rough: boolean; grid?: number; look?: "pitch" }
   /** A pulley: a disk in the xy plane, turned by `angle` (it rolls with the string). */
   | { kind: "pulley"; id: string; at: V3; r: number; angle: number }
   /**
@@ -101,7 +101,7 @@ export type Item =
    * forward about it. `character` picks the actor (default: a realistic person),
    * so a site mascot can later play every role without changing the scenes.
    */
-  | { kind: "actor"; id: string; at: V3; facing: 1 | -1 | "z"; yaw?: number; height: number; pose: ActorPose; hands?: [V3, V3]; harness?: boolean; lean?: number; character?: string; label?: Label3 }
+  | { kind: "actor"; id: string; at: V3; facing: 1 | -1 | "z"; yaw?: number; height: number; pose: ActorPose; hands?: [V3, V3]; harness?: boolean; lean?: number; phase?: number; character?: string; label?: Label3 }
   /**
    * The body (or part of it) that this part asks about: an orange ring around it, drawn over the picture, never smaller
    * than a finger's width on a phone, so the student sees at once what the question is about (it shows no value).
@@ -131,6 +131,8 @@ export type Item =
    */
   | { kind: "scenery"; id: string; type: "pines"; x0: number; x1: number; z0: number; z1: number; h: number }
   | { kind: "scenery"; id: string; type: "mountains"; x0: number; x1: number; z: number; h: number }
+  /** A goal's net: a flat quad of white mesh (corners in order), `cell` world units per square. Never a body, never framed. */
+  | { kind: "net"; id: string; corners: [V3, V3, V3, V3]; cell: number }
   | { kind: "scenery"; id: string; type: "posts"; x0: number; x1: number; z: number; step: number; h: number };
 
 /**
@@ -154,7 +156,8 @@ export function vehicleBox(look: VehicleLook, len: number): V3 {
   }
 }
 
-export type ActorPose = "stand" | "reach" | "fall";
+/** `kick`: a footballer's kick, timed by `phase` (seconds since the foot meets the ball). */
+export type ActorPose = "stand" | "reach" | "fall" | "kick";
 
 /**
  * Where a bungee harness ties to the spring, in the actor's own units (feet at the origin, facing +x, height 1): just in

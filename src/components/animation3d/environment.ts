@@ -295,3 +295,24 @@ export function scenery(it: Extract<Item, { kind: "scenery" }>): THREE.Object3D 
   ridge(it.z * 0.72, it.h * 0.55, 0x7e927f, false, 5);
   return g;
 }
+
+/** A goal's net (2017 q1): a quad of white cord, see-through between the cords, the same in both themes. */
+export function net(it: Extract<Item, { kind: "net" }>): THREE.Object3D {
+  const [a, b, c, d] = it.corners.map((p) => new THREE.Vector3(...p));
+  const w = a.distanceTo(b) / it.cell, h = a.distanceTo(d) / it.cell;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute([...a.toArray(), ...b.toArray(), ...c.toArray(), ...d.toArray()], 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, w, 0, w, h, 0, h], 2));
+  g.setIndex([0, 1, 2, 0, 2, 3]);
+  g.computeVertexNormals();
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 32;
+  const x = cv.getContext("2d")!;
+  x.strokeStyle = "#ffffff"; x.lineWidth = 3;
+  x.strokeRect(0, 0, 32, 32);
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xf4f6f4, map: t, alphaMap: t, transparent: true, alphaTest: 0.3, side: THREE.DoubleSide, roughness: 0.9, depthWrite: false }));
+  m.name = it.id;
+  return m;
+}

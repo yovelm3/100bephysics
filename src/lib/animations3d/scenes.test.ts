@@ -1471,3 +1471,23 @@ describe("3D batch 4: priority 1, 2025, 2018, 2017 and 2016 (2026-12-22)", () =>
   });
 });
 
+
+describe("characters (owner, 2026-12-24): the Rocketbox footballer of 2017 q1", () => {
+  it("kicks in every part, timed by the story clock, with his files and credits in place", async () => {
+    const fs = await import("node:fs");
+    const sc = await load("bagrut-2017-q1"), m = sc.base.formula();
+    for (let part = 0; part < (sc.parts ?? []).length; part++) for (const t of [0, 0.2, 1, 2]) {
+      const a = sc.frame(m, t, part).find((i) => i.id === "kicker") as Extract<Item, { kind: "actor" }>;
+      expect(a, `part ${part}`).toBeDefined();
+      expect(a.character).toBe("footballer");
+      expect(a.pose).toBe("kick");
+      expect(a.phase).toBe(t);
+      // he stands behind the ball, his right side (+z) toward it, so the right foot meets it at the kick
+      expect(a.at[0]).toBeLessThan(0);
+      expect(a.at[2]).toBeLessThan(0);
+      expect(a.at[2]).toBeGreaterThan(-0.3);
+    }
+    for (const f of ["footballer.fbx", "body.jpg", "head.jpg", "hair.png"]) expect(fs.existsSync(`public/characters/footballer/${f}`), f).toBe(true);
+    expect(fs.readFileSync("public/characters/CREDITS.md", "utf8")).toMatch(/MIT License[\s\S]*Microsoft/);
+  });
+});

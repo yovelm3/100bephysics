@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createActor, type CharacterActor } from "./actor";
-import { floorTexture, scenery, TILE_M, type Surface } from "./environment";
+import { floorTexture, net, scenery, TILE_M, type Surface } from "./environment";
 import { helixPoints } from "@/lib/animations3d/math";
 import { vehicleBox, type Item, type Label3, type Tone3, type V3, type VehicleLook } from "@/lib/animations3d/types";
 
@@ -300,7 +300,7 @@ export class SceneGraph {
       }
       case "sphere": {
         if (it.look === "station") return this.station();
-        const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), it.opacity ? this.ghost(it.opacity) : it.look === "ball" ? this.steel(it.tone) : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), it.opacity ? this.ghost(it.opacity) : it.look === "ball" ? this.steel(it.tone) : it.look === "football" ? this.football() : this.mat(it.tone));
         m.castShadow = true;
         return m;
       }
@@ -361,7 +361,7 @@ export class SceneGraph {
           return g;
         }
         const mat = it.rough ? (this.mat("ground", "matte") as THREE.MeshStandardMaterial).clone() : this.mat("ground", "glossy");
-        if (it.rough) { (mat as THREE.MeshStandardMaterial).map = this.grainTexture(); mat.userData.tone = "ground"; this.mats.set(`ground:rough:${it.id}`, mat); }
+        if (it.rough) { (mat as THREE.MeshStandardMaterial).map = it.look === "pitch" ? this.pitchTexture(it.size[0]) : this.grainTexture(); mat.userData.tone = "ground"; this.mats.set(`ground:rough:${it.id}`, mat); }
         const plane = new THREE.Mesh(new THREE.PlaneGeometry(it.size[0], it.size[1]).rotateX(-Math.PI / 2), mat);
         plane.receiveShadow = true;
         g.add(plane);
@@ -567,6 +567,7 @@ export class SceneGraph {
       }
       case "vehicle": return this.vehicle(it.look, it.tone, it.opacity);
       case "scenery": return scenery(it);
+      case "net": return net(it);
       case "actor": {
         const a = createActor(it.character);
         a.root.userData.actor = a;
@@ -1157,6 +1158,47 @@ export class SceneGraph {
     for (const z of [-1, 1]) for (const dx of [-0.2, 0.2]) add(new THREE.BoxGeometry(0.3, 0.008, 0.95), panel, [-0.05 + dx, 0.22, z * 1.55]);
     for (const z of [-1, 1]) add(new THREE.BoxGeometry(0.008, 0.26, 0.42), radiator, [-0.05, 0.05, z * 0.62]);
     return g;
+  }
+
+  /** A football (2017 q1): white with the twelve black pentagons of a real ball, drawn once on an equirectangular map. */
+  private footballMat?: THREE.MeshStandardMaterial;
+  private football() {
+    if (this.footballMat) return this.footballMat;
+    const W = 256, H = 128, c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d")!, img = g.createImageData(W, H);
+    // the twelve vertices of an icosahedron: the centers of the black patches
+    const p = (1 + Math.sqrt(5)) / 2, vs = [[-1, p, 0], [1, p, 0], [-1, -p, 0], [1, -p, 0], [0, -1, p], [0, 1, p], [0, -1, -p], [0, 1, -p], [p, 0, -1], [p, 0, 1], [-p, 0, -1], [-p, 0, 1]]
+      .map(([x, y, z]) => new THREE.Vector3(x, y, z).normalize());
+    const d = new THREE.Vector3();
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const lon = (i / W) * 2 * Math.PI, lat = Math.PI * (j / H);
+      d.set(-Math.cos(lon) * Math.sin(lat), Math.cos(lat), Math.sin(lon) * Math.sin(lat));
+      let best = 0;
+      for (const v of vs) best = Math.max(best, d.dot(v));
+      const a = Math.acos(Math.min(1, best)), k = (j * W + i) * 4;
+      const v = a < 0.3 ? 28 : a > 0.545 && a < 0.565 ? 150 : 246;
+      img.data[k] = img.data[k + 1] = img.data[k + 2] = v; img.data[k + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    this.footballMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.5, metalness: 0 });
+    return this.footballMat;
+  }
+
+  /** Mowed grass (2017 q1): light and dark bands across the pitch, about 5 m each, over the grain. The ground's tone
+   * gives the color, so both themes keep their green. */
+  private pitchTexture(len: number) {
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    const g = c.getContext("2d")!;
+    g.drawImage(this.grainTexture().image as HTMLCanvasElement, 0, 0, 256, 256);
+    g.fillStyle = "rgba(0,0,0,0.13)";
+    g.fillRect(0, 0, 128, 256);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(len / 10, 1); t.colorSpace = THREE.SRGBColorSpace;
+    return t;
   }
 
   private grainTexture() {

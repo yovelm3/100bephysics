@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { ACTOR_WAIST, type Item } from "@/lib/animations3d/types";
+import { RocketboxActor } from "./rocketbox";
 
 /**
  * The characters of the 3D scenes. A scene only says where a character stands, how tall it is and what its hands do
@@ -22,6 +23,8 @@ export const ACTORS: Record<string, () => CharacterActor> = {
    * long sleeves and a short flared skirt, skin-tone tights, white skate boots with steel blades and a hair bun, gliding
    * with her arms out. */
   skater: () => new HumanActor("skater"),
+  /** A footballer from the Rocketbox library (owner, 2026-12-24): a realistic invented person in a yellow jersey. */
+  footballer: () => new RocketboxActor("footballer"),
 };
 export const createActor = (character?: string): CharacterActor => (ACTORS[character ?? "human"] ?? ACTORS.human)();
 
