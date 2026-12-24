@@ -30,7 +30,7 @@ def scatter(line=False):
         X, Y = g.graph(60, 300, 350, 270, "x (m)", "F (N)", xticks=[(v / 10, f"{v / 10:g}") for v in range(-6, 7, 2)], yticks=[(v, str(v)) for v in range(-10, 11, 5)], xmin=-0.6, xmax=0.7, ymin=-10, ymax=10)
         g.line(X(0), Y(-10), X(0), Y(10), width=1.2)
         if line:
-            g.curve(X, Y, lambda x: slope * x, -0.6, 0.62, stroke="var(--d-accent)")
+            g.curve(X, Y, lambda x: slope * x, -0.6, 0.62, stroke="var(--d-force)")
         for a, b in zip(XS, FS):
             g.circle(X(a), Y(b), 4.5)
         return g
