@@ -695,3 +695,11 @@ Open / next:
 - Owner review of batch 4 (and batch 3, still waiting).
 - Question helper is slow to answer (owner, 2026-12-22): measure Gemini latency on the preview site, consider streaming the reply and not counting a message when Gemini fails.
 - Still open: 2024 q6 and 2023–2020; part intros on the exercise page (needs a migration); rule 27 sweep over the rest of the bank; owner photos.
+
+## Step: owner Q&A, part intros live, character library (2026-12-24)
+- Angular momentum: no bagrut question in the bank deals with it; closest is Kepler's second law (2013 q5, 2025 q6, 2026 q6).
+- Part intros: new column `exercise_parts.intro` (migration `20261224000001_part_intro.sql`, applied live with owner approval); `rows.ts` writes it on the part's first answer box; the exercise page selects it and shows it bold above the part (list and active part). 65 live rows filled; the other 34 belong to exercises not yet imported live (2024–2026).
+- Owner decisions (`docs/decisions/approved/2026-12-24-characters-and-open-items.md`): realistic invented people (never a real person's likeness), characters before batch 5, sample 2017 q1; rule 27 sweep only for the last ten years; merge to main only after the last ten years are done; B-Master player later.
+- Proposed character source: Microsoft Rocketbox (115 rigged realistic avatars, MIT; three.js GLB conversion at github.com/ch-bas/rocketbox-threejs, live gallery ch-bas.github.io/rocketbox-threejs). The converted shared clips are everyday actions only; run/kick/throw clips must come from the upstream 417 Rocketbox animations or be retargeted. Owner reviews before use.
+- Reference photo gallery for objects: `docs/3d-assets/reference-gallery.html` (remote images, links to sources; take style only).
+- Next: owner reviews library + gallery and batches 3–4; then the 2017 q1 character sample; then batch 5.
