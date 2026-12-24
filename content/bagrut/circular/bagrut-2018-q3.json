@@ -69,9 +69,33 @@
           "why": "החוק השני של ניוטון בציר הרדיאלי (חיובי תמיד לכיוון מרכז המעגל): יש תאוצה רדיאלית. בכיוון החיובי רכיב הכובד שבכיוון הרדיוס, ונגדו הכוח הנורמלי. הגולש נע, ולכן הכוח הנורמלי קטן מהרכיב הזה",
           "tex": "mg\\cos\\theta - N = m\\,\\frac{V^2}{R} > 0 \\;\\Rightarrow\\; N < mg",
           "eq": "a_R = \\frac{v^2}{r}"
+        },
+        {
+          "explain": "בדיקה במספרים: הנתונים מסעיף ג, $R = 60\\,\\text{m}$ ו-$m = 80\\,\\text{kg}$. השאלה לא נותנת את המקום של B, ולכן בוחרים לדוגמה שהרדיוס לנקודה B יוצר זווית $20^\\circ$ עם האנך שעובר דרך A."
+        },
+        {
+          "what": "כמה הגולש ירד עד B",
+          "why": "על קשת ברדיוס R, בזווית הזו מהנקודה העליונה",
+          "tex": "\\Delta h = 60\\,(1 - \\cos 20^\\circ) \\approx 3.618\\,\\text{m}"
+        },
+        {
+          "what": "ריבוע המהירות בנקודה B",
+          "why": "שימור אנרגיה: הגולש יצא ממנוחה ואין חיכוך",
+          "tex": "V^2 = 2 \\cdot 10 \\cdot 3.618 \\approx 72.369\\,\\text{m}^2/\\text{s}^2",
+          "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
+        },
+        {
+          "what": "מבודדים את הכוח הנורמלי",
+          "why": "ממשוואת הכוחות בכיוון המרכז",
+          "tex": "N = 80 \\cdot 10 \\cos 20^\\circ - 80 \\cdot \\frac{72.369}{60}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "הכוח הנורמלי יוצא קטן מהמשקל, 800 ניוטון, כמו באיור 1",
+          "tex": "N \\approx 655.262\\,\\text{N} < 800\\,\\text{N}"
         }
       ],
-      "finalAnswer": "איור 1: כוח נורמלי קצר מ-$mg$, ניצב למסלול",
+      "finalAnswer": "איור 1: כוח נורמלי קצר מ-$mg$, ניצב למסלול (בדוגמה $N \\approx 655.262\\,\\text{N}$)",
       "keyAnswer": "גרף 1",
       "rubric": [
         "בנקודה B פועלים רק הכובד והכוח הנורמלי, ניצב למסלול",
@@ -107,9 +131,17 @@
           "what": "מחלקים את משוואת הכוחות במסה",
           "why": "המסה מצטמצמת. בנקודה D הזווית של המסלול לא אפס, ולכן גם הרכיב המשיקי לא אפס",
           "tex": "a_t = g\\sin\\theta \\ne 0"
+        },
+        {
+          "explain": "בדיקה במספרים: הנתונים מסעיף ג, $R = 60\\,\\text{m}$, $h_1 = 32\\,\\text{m}$, ו-A בגובה $60\\,\\text{m}$. השאלה לא נותנת את המקום של D, ולכן בוחרים לדוגמה שהמסלול ב-D נוטה ב-$15^\\circ$, כלומר הרדיוס ל-D יוצר זווית $15^\\circ$ עם האנך שעובר דרך E."
+        },
+        {
+          "what": "מציבים",
+          "why": "התאוצה המשיקית שמצאנו",
+          "tex": "a_t = 10\\sin 15^\\circ \\approx 2.588\\,\\text{m/s}^2 \\ne 0"
         }
       ],
-      "finalAnswer": "כן: המהירות גדלה בירידה",
+      "finalAnswer": "כן: המהירות גדלה בירידה (בדוגמה $a_t \\approx 2.588\\,\\text{m/s}^2$)",
       "keyAnswer": "כן",
       "rubric": [
         "בנקודה D המסלול עדיין יורד",
@@ -138,9 +170,44 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים התשובה: הקשת CG, שהמרכז שלה מעליה, ובנקודה D חץ כתום של התאוצה הכוללת. החץ נוטה למעלה, אל מרכז הקשת, וקדימה, בכיוון התנועה במורד\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<path d=\"M 86.8,158.6 L 92.5,165.1 L 98.6,171.4 L 104.9,177.5 L 111.4,183.2 L 118.2,188.7 L 125.3,193.8 L 132.5,198.7 L 140.0,203.2 L 147.7,207.4 L 155.5,211.3 L 163.5,214.8 L 171.6,217.9 L 179.9,220.7 L 188.2,223.2 L 196.7,225.3 L 205.3,227.0 L 213.9,228.3 L 222.6,229.2 L 231.3,229.8 L 240.0,230.0 L 248.7,229.8 L 257.4,229.2 L 266.1,228.3 L 274.7,227.0 L 283.3,225.3 L 291.8,223.2 L 300.1,220.7 L 308.4,217.9 L 316.5,214.8 L 324.5,211.3 L 332.3,207.4 L 340.0,203.2 L 347.5,198.7 L 354.7,193.8 L 361.8,188.7 L 368.6,183.2 L 375.1,177.5 L 381.4,171.4 L 387.5,165.1 L 393.2,158.6\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<circle cx=\"240\" cy=\"30\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"248\" y=\"34\" text-anchor=\"start\">O</text>\n<circle cx=\"155.5\" cy=\"211.3\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"145.5\" y=\"227.3\" text-anchor=\"end\">D</text>\n<text class=\"label\" x=\"78.8\" y=\"162.6\" text-anchor=\"end\">C</text>\n<text class=\"label\" x=\"401.2\" y=\"162.6\" text-anchor=\"start\">G</text>\n<line x1=\"240\" y1=\"30\" x2=\"155.5\" y2=\"211.3\" stroke=\"var(--d-dim)\" stroke-width=\"1\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n<line x1=\"155.5\" y1=\"211.3\" x2=\"208.4\" y2=\"183\" stroke=\"var(--d-ask)\" stroke-width=\"2.8\" marker-end=\"url(#f-ask)\"/>\n<text class=\"label\" x=\"223.2\" y=\"178.3\" text-anchor=\"start\" style=\"fill:var(--d-ask)\">a</text>\n<line x1=\"155.5\" y1=\"211.3\" x2=\"200.8\" y2=\"232.4\" stroke=\"var(--d-label)\" stroke-width=\"2\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"208\" y=\"249.8\" text-anchor=\"middle\">v</text>\n</svg>\n",
           "caption": "התרשים: התאוצה הכוללת בנקודה D"
+        },
+        {
+          "explain": "בדיקה במספרים: הנתונים מסעיף ג, $R = 60\\,\\text{m}$, $h_1 = 32\\,\\text{m}$, ו-A בגובה $60\\,\\text{m}$. השאלה לא נותנת את המקום של D, ולכן בוחרים לדוגמה שהמסלול ב-D נוטה ב-$15^\\circ$, כלומר הרדיוס ל-D יוצר זווית $15^\\circ$ עם האנך שעובר דרך E."
+        },
+        {
+          "what": "הגובה של D",
+          "why": "D מעל הנקודה הנמוכה E, על קשת ברדיוס R",
+          "tex": "h_D = 32 + 60\\,(1 - \\cos 15^\\circ) \\approx 34.044\\,\\text{m}"
+        },
+        {
+          "what": "ריבוע המהירות ב-D",
+          "why": "שימור אנרגיה מ-A, שבגובה 60 מטר",
+          "tex": "V^2 = 2 \\cdot 10 \\cdot (60 - 34.044) \\approx 519.111\\,\\text{m}^2/\\text{s}^2",
+          "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
+        },
+        {
+          "what": "הרכיב הרדיאלי",
+          "why": "ריבוע המהירות חלקי הרדיוס, אל המרכז",
+          "tex": "a_R = \\frac{519.111}{60} \\approx 8.652\\,\\text{m/s}^2",
+          "eq": "a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "הרכיב המשיקי",
+          "why": "מסעיף ב1",
+          "tex": "a_t \\approx 2.588\\,\\text{m/s}^2"
+        },
+        {
+          "what": "גודל התאוצה הכוללת",
+          "why": "שני הרכיבים ניצבים זה לזה, ולכן משתמשים בפיתגורס",
+          "tex": "a = \\sqrt{8.652^2 + 2.588^2} \\approx 9.031\\,\\text{m/s}^2"
+        },
+        {
+          "what": "כיוון התאוצה הכוללת",
+          "why": "הזווית מהרדיוס, לכיוון התנועה",
+          "tex": "\\tan\\varphi = \\frac{2.588}{8.652} \\;\\Rightarrow\\; \\varphi \\approx 16.654^\\circ"
         }
       ],
-      "finalAnswer": "חץ שנוטה למעלה, אל המרכז, וקדימה, בכיוון התנועה",
+      "finalAnswer": "חץ שנוטה למעלה, אל המרכז, וקדימה, בכיוון התנועה (בדוגמה $a \\approx 9.031\\,\\text{m/s}^2$, בזווית $\\approx 16.654^\\circ$ מהרדיוס)",
       "keyAnswer": null
     },
     {
