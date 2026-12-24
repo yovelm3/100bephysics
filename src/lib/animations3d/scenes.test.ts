@@ -1496,6 +1496,7 @@ describe("characters (owner, 2026-12-24, after approving 2017 q1): the older sce
   const CAST: Record<string, string[]> = {
     "bagrut-1999-q2": ["worker"], "bagrut-2018-q1": ["student"], "bagrut-2019-q1": ["thrower"],
     "bagrut-2019-q3": ["rider"], "bagrut-2026-q1": ["filmer", "watcher"],
+    "bagrut-2005-q5": ["jumper"], "bagrut-2018-q3": ["skater"],
   };
   it("each person is a library character with its files, model, textures and credit line", async () => {
     const credits = readFileSync(join(process.cwd(), "public/characters/CREDITS.md"), "utf8");

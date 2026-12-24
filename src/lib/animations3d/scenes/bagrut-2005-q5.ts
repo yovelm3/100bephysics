@@ -124,7 +124,7 @@ export const scene: Scene3D = {
       feet && { kind: "box", id: "step", at: P((DECK_EDGE - 1.2) / 2, (DECK_TOP + H) / 2), size: [(1.2 + DECK_EDGE) * k, (H - DECK_TOP) * k, 1.6 * k], tone: "line", look: "steel" },
       // ב asks the spring's own length: the spring is orange in that part
       { kind: "spring", id: "spring", from: P(0, anchor, anchorZ), to: P(0, yb), coils: 18, radius: 0.45 * k, wire: 0.09 * k, tone: part === 1 ? "ask" : "body", slack, side: sag },
-      { kind: "actor", id: "jumper", at: P(0, yb), facing: 1, height: person * k, pose: tj < 1e-9 ? "stand" : "fall", harness: true, lean },
+      { kind: "actor", id: "jumper", at: P(0, yb), facing: 1, height: person * k, pose: tj < 1e-9 ? "stand" : "fall", harness: true, lean, character: "jumper" },
       part !== 0 && trail("trail", m, "b", from, t, (x, yy) => P(x + 6, yy)),
       // no orange ring around him (owner, 2026-12-14): he is the only body, and a ring would cover the 2 m in ג
       part !== 0 && shown && Math.abs(s.vy) > 0.3 && exact(sc, "V", P(4.5, yb), [0, s.vy, 0], "vel", "vel", "\\vec V"),

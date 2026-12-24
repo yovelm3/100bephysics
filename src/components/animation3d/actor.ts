@@ -19,10 +19,10 @@ export interface CharacterActor {
 
 export const ACTORS: Record<string, () => CharacterActor> = {
   human: () => new HumanActor(),
-  /** A figure skater (owner, 2026-12-21, from his reference photo, 2018 q3): a girl in a light-blue skating dress with
-   * long sleeves and a short flared skirt, skin-tone tights, white skate boots with steel blades and a hair bun, gliding
-   * with her arms out. */
-  skater: () => new HumanActor("skater"),
+  /** A figure skater (owner, 2026-12-21, from his reference photo, 2018 q3), a library person since 2026-12-24: a light-
+   * blue top (never the cobalt of a velocity arrow), skin-tone tights, white skate boots with steel blades, gliding with
+   * her arms out. */
+  skater: () => new RocketboxActor("skater"),
   /** A footballer from the Rocketbox library (owner, 2026-12-24): a realistic invented person in a yellow jersey. */
   footballer: () => new RocketboxActor("footballer"),
   /** The people of the older scenes (owner, 2026-12-24, after approving the 2017 q1 sample): realistic invented
@@ -33,6 +33,8 @@ export const ACTORS: Record<string, () => CharacterActor> = {
   rider: () => new RocketboxActor("rider"),
   filmer: () => new RocketboxActor("filmer"),
   watcher: () => new RocketboxActor("watcher"),
+  /** Yitzhak on the bungee (2005 q5): a man in a grey hoodie and sneakers, with a webbing harness and a steel ring. */
+  jumper: () => new RocketboxActor("jumper"),
 };
 export const createActor = (character?: string): CharacterActor => (ACTORS[character ?? "human"] ?? ACTORS.human)();
 

@@ -20,6 +20,8 @@ From the same library and license, the model files unchanged, the textures resiz
 | `rider/` | the rider in the rotor (2019 q3) | Male_Adult_02 |
 | `filmer/` | the student who films the ball (2026 q1) | Female_Adult_12 |
 | `watcher/` | the friend who watches (2026 q1) | Male_Adult_11 |
+| `jumper/` | Yitzhak on the bungee (2005 q5); a webbing harness and a steel ring are drawn in code | Male_Adult_04 |
+| `skater/` | the figure skater (2018 q3); the body texture repainted: a light-blue top, skin-tone tights and white boots, as in the owner's reference photo; steel blades drawn in code | Female_Adult_17 |
 
 ---
 

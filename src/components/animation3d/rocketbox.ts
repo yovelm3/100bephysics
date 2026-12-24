@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
 import type { ActorItem, CharacterActor } from "./actor";
+import { ACTOR_WAIST } from "@/lib/animations3d/types";
 
 /**
  * A realistic person from the Microsoft Rocketbox library (MIT license, `public/characters/CREDITS.md`), owner's
@@ -15,7 +16,7 @@ import type { ActorItem, CharacterActor } from "./actor";
 /** A person from the library, by role: files in `public/characters/<look>/` (`model.fbx`, `body.jpg`, `head.jpg`, and
  * `hair.png` when the avatar has hair cards). Which avatar plays which role is listed in `public/characters/CREDITS.md`. */
 type Look = { dir: string; file: string };
-export const LOOKS = ["footballer", "worker", "student", "thrower", "rider", "filmer", "watcher"] as const;
+export const LOOKS = ["footballer", "worker", "student", "thrower", "rider", "filmer", "watcher", "jumper", "skater"] as const;
 const lookOf = (name: string): Look => ({ dir: `/characters/${(LOOKS as readonly string[]).includes(name) ? name : "footballer"}/`, file: "model.fbx" });
 /** The library names its materials `<avatar>_body`, `_head` and `_opacity` (the hair cards). */
 const MAPS: [RegExp, string, boolean][] = [[/_body$/, "body.jpg", false], [/_head$/, "head.jpg", false], [/_opacity$/, "hair.png", true]];
@@ -65,6 +66,8 @@ function load(look: Look): Promise<THREE.Group> {
 }
 
 const D = Math.PI / 180;
+/** The skate blade's height under the boot, in the model's centimetres. */
+const BLADE = 3.2;
 const X = new THREE.Vector3(1, 0, 0), Z = new THREE.Vector3(0, 0, 1);
 const lerp = (a: number, b: number, s: number) => a + (b - a) * s;
 const smooth = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
@@ -94,6 +97,14 @@ function poseAt(t: number): Pose {
 
 export class RocketboxActor implements CharacterActor {
   readonly root = new THREE.Group();
+  /** Turns about the harness ring (the item's `at`) when the person hangs from a bungee spring. */
+  private pivot = new THREE.Group();
+  /** The person's own frame (height 1, feet on y = 0), moved so the ring sits on the pivot when hanging. */
+  private body = new THREE.Group();
+  private harness = new THREE.Group();
+  private blades: THREE.Mesh[] = [];
+  private inner: THREE.Group | null = null;
+  private readonly look: string;
   private model: THREE.Object3D | null = null;
   private bones: Record<string, THREE.Bone> = {};
   private rest = new Map<THREE.Bone, THREE.Quaternion>();
@@ -103,6 +114,11 @@ export class RocketboxActor implements CharacterActor {
   private alive = true;
 
   constructor(look: string) {
+    this.look = look;
+    this.root.add(this.pivot);
+    this.pivot.add(this.body);
+    this.body.add(this.harness);
+    this.buildHarness();
     load(lookOf(look)).then((src) => {
       if (!this.alive) return;
       // a deep clone with its own skeleton (SkeletonUtils.clone, done by hand to keep the import small)
@@ -115,7 +131,9 @@ export class RocketboxActor implements CharacterActor {
       inner.add(m);
       m.traverse((o) => { const b = o as THREE.Bone; if (b.isBone) { this.bones[b.name] = b; this.rest.set(b, b.quaternion.clone()); } });
       this.model = m;
-      this.root.add(inner);
+      this.body.add(inner);
+      this.inner = inner;
+      if (look === "skater") this.buildBlades(inner);
       m.updateMatrixWorld(true);
       this.restFoot = this.lowY(m);
       if (this.last) this.update(this.last);
@@ -137,6 +155,62 @@ export class RocketboxActor implements CharacterActor {
     let low = Infinity;
     for (const n of both ? ["Bip01_L_Toe0", "Bip01_L_Foot", "Bip01_R_Toe0", "Bip01_R_Foot"] : ["Bip01_L_Toe0", "Bip01_L_Foot"]) { const b = this.bones[n]; if (b) { b.getWorldPosition(p).applyMatrix4(inv); low = Math.min(low, p.y); } }
     return low;
+  }
+
+  /** A bungee harness (2005 q5): a dark webbing belt, two leg loops and a steel ring in front of the waist, where the
+   * spring is tied (`ACTOR_WAIST`, the point the scene puts on the model). Placed on the posed body every frame. */
+  private buildHarness() {
+    const web = new THREE.MeshStandardMaterial({ color: 0x2a2e35, roughness: 0.85 });
+    const steel = new THREE.MeshStandardMaterial({ color: 0xc8ccd2, roughness: 0.3, metalness: 0.8 });
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.011, 8, 28), web);
+    belt.name = "belt"; belt.rotation.x = Math.PI / 2; belt.scale.set(1, 0.72, 1);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.007, 8, 20), steel);
+    ring.name = "ring";
+    const legs = [0, 1].map((i) => { const o = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.009, 8, 22), web); o.name = `leg${i}`; return o; });
+    this.harness.add(belt, ring, ...legs);
+    for (const o of this.harness.children) o.castShadow = true;
+    this.harness.visible = false;
+  }
+  /** Ice-skating blades (2018 q3): a steel runner under each white boot, on short dark stanchions. */
+  private buildBlades(inner: THREE.Group) {
+    const steel = new THREE.MeshStandardMaterial({ color: 0xd5d9de, roughness: 0.25, metalness: 0.85 });
+    for (let i = 0; i < 2; i++) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.6, BLADE, 27), steel);
+      b.castShadow = true;
+      inner.add(b);
+      this.blades.push(b);
+    }
+  }
+  private placeHarness(m: THREE.Object3D) {
+    this.root.updateMatrixWorld(true);
+    const inBody = (n: string) => this.body.worldToLocal(this.bones[n].getWorldPosition(new THREE.Vector3()));
+    const pelvis = inBody("Bip01_Pelvis"), spine = inBody("Bip01_Spine");
+    const belt = this.harness.getObjectByName("belt")!, ring = this.harness.getObjectByName("ring")!;
+    belt.position.copy(pelvis.clone().lerp(spine, 0.6));
+    const up = spine.clone().sub(pelvis).normalize();
+    belt.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+    belt.rotateX(Math.PI / 2);
+    ring.position.set(...ACTOR_WAIST);
+    ring.rotation.set(0, Math.PI / 2, 0);
+    (["L", "R"] as const).forEach((side, i) => {
+      const a = inBody(`Bip01_${side}_Thigh`), b = inBody(`Bip01_${side}_Calf`), o = this.harness.getObjectByName(`leg${i}`)!;
+      o.position.copy(a.clone().lerp(b, 0.22));
+      o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), b.clone().sub(a).normalize());
+    });
+    void m;
+  }
+  private placeBlades(m: THREE.Object3D) {
+    const inner = this.inner;
+    if (!inner || !this.blades.length) return;
+    inner.updateMatrixWorld(true);
+    const inInner = (n: string) => inner.worldToLocal(this.bones[n].getWorldPosition(new THREE.Vector3()));
+    (["L", "R"] as const).forEach((side, i) => {
+      const heel = inInner(`Bip01_${side}_Foot`), toe = inInner(`Bip01_${side}_Toe0`), b = this.blades[i];
+      const mid = heel.clone().lerp(toe, 0.35);
+      b.position.set(mid.x, BLADE / 2, mid.z);
+      b.rotation.set(0, Math.atan2(toe.x - heel.x, toe.z - heel.z), 0);
+    });
+    void m;
   }
 
   /** Turns a bone by `deg` about an axis given in the model's frame. */
@@ -176,6 +250,11 @@ export class RocketboxActor implements CharacterActor {
     this.root.position.set(...it.at);
     this.root.rotation.set(0, yaw, 0);
     this.root.scale.setScalar(it.height);
+    // hanging from the spring: turn about the harness ring, which is `at` (as the drawn person of the pilot did)
+    this.pivot.rotation.set(0, 0, it.harness ? -(it.lean ?? 0) : 0);
+    if (it.harness) this.body.position.set(-ACTOR_WAIST[0], -ACTOR_WAIST[1], -ACTOR_WAIST[2]);
+    else this.body.position.set(0, 0, 0);
+    this.harness.visible = !!it.harness;
     const m = this.model;
     if (!m) return;
     for (const [b, q] of this.rest) b.quaternion.copy(q);
@@ -187,6 +266,13 @@ export class RocketboxActor implements CharacterActor {
       if (hands[0].z > hands[1].z) hands.reverse();
     }
     const P = it.pose === "kick" ? poseAt(it.phase ?? 0) : { ...REST };
+    if (it.pose === "fall") {
+      // falling on the bungee: arms up and out, legs a little bent, feet still level (so the soles mark the feet)
+      Object.assign(P, { armR: -105, armL: -105, swR: -10, swL: -10, thR: -14, caR: 22, ftR: -8, thL: -8, caL: 16, ftL: -8, spine: 4, head: 6 });
+    } else if (this.look === "skater" && it.pose === "stand") {
+      // gliding on skates: knees a little bent, a slight forward lean, arms held out to the sides, blades flat on the ice
+      Object.assign(P, { armR: -32, armL: -32, swR: 8, swL: 8, thR: -16, caR: 26, ftR: -10, thL: -16, caL: 26, ftL: -10, spine: 10, head: -6 });
+    }
     if (hands) {
       // low hands: lean forward from the hips and bend the knees, as a person pressing on a crate does
       const low = smooth((0.62 - (hands[0].y + hands[1].y) / 2) / 0.3), far = smooth((Math.max(hands[0].x, hands[1].x) - 0.3) / 0.25);
@@ -212,8 +298,10 @@ export class RocketboxActor implements CharacterActor {
     // keep the standing foot (both feet, unless kicking) on the ground: bent knees lower the body
     m.position.y = 0;
     m.updateMatrixWorld(true);
-    m.position.y = this.restFoot - this.supportY(m, it.pose !== "kick");
+    m.position.y = this.restFoot - this.supportY(m, it.pose !== "kick") + (this.blades.length ? BLADE : 0);
     m.updateMatrixWorld(true);
+    this.placeBlades(m);
+    if (it.harness) this.placeHarness(m);
     if (hands) {
       // into the model's frame: x_model = −z, z_model = x (the inner turn), in centimetres, less the lift above
       const toModel = (h: THREE.Vector3) => new THREE.Vector3(-h.z, h.y, h.x).divideScalar(this.scale).sub(m.position);
