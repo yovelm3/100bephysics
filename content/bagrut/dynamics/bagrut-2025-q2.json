@@ -129,9 +129,22 @@
           "what": "משווים",
           "why": "הסינוס קטן כשהזווית קטנה, ולכן גם החיכוך קטן",
           "tex": "\\alpha_1 < \\alpha_0 \\;\\Rightarrow\\; \\sin\\alpha_1 < \\sin\\alpha_0 \\;\\Rightarrow\\; f_{s1} < f_{s0}"
+        },
+        {
+          "explain": "בדיקה במספרים: הדוגמה מסעיף א, $m = 1\\,\\text{kg}$ ו-$\\alpha_0 = 15^\\circ$, ומקטינים לדוגמה ל-$\\alpha_1 = 10^\\circ$."
+        },
+        {
+          "what": "החיכוך לפני",
+          "why": "מציבים",
+          "tex": "f_{s0} = 10\\sin 15^\\circ \\approx 2.588\\,\\text{N}"
+        },
+        {
+          "what": "החיכוך אחרי",
+          "why": "מציבים",
+          "tex": "f_{s1} = 10\\sin 10^\\circ \\approx 1.736\\,\\text{N}"
         }
       ],
-      "finalAnswer": "קטן",
+      "finalAnswer": "קטן (בדוגמה מ-$\\approx 2.588\\,\\text{N}$ ל-$\\approx 1.736\\,\\text{N}$)",
       "keyAnswer": "קטן",
       "intro": "מקטינים את זווית השיפוע של המישור לזווית $\\alpha_1$, ומתקיים $\\alpha_0 > \\alpha_1$.",
       "rubric": [

@@ -117,7 +117,7 @@
           "tex": "\\text{same direction}"
         }
       ],
-      "finalAnswer": "באותו כיוון: שתיהן ימינה",
+      "finalAnswer": "באותו כיוון: שתיהן ימינה, ב-$8\\,\\text{m/s}$",
       "keyAnswer": "באותו כיוון",
       "intro": "ענו על שני תת-הסעיפים ב1 ו-ב2 עבור הרגע $t = 10\\,\\text{s}$.",
       "rubric": [
@@ -161,7 +161,7 @@
           "tex": "x_A = 100\\,\\text{m} > x_B = 40\\,\\text{m}"
         }
       ],
-      "finalAnswer": "גדול",
+      "finalAnswer": "גדול: $x_A = 100\\,\\text{m}$ ו-$x_B = 40\\,\\text{m}$",
       "keyAnswer": "גדול",
       "rubric": [
         "השטח מתחת לגרף המהירות הוא ההעתק",

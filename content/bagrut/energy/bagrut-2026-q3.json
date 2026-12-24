@@ -415,7 +415,7 @@
           "check": true
         }
       ],
-      "finalAnswer": "קטן",
+      "finalAnswer": "קטן: הגובה המרבי $\\approx 0.590\\,\\text{m}$, לעומת $H \\approx 1.1\\,\\text{m}$",
       "keyAnswer": "קטן מ-H",
       "intro": "הגוף שוחרר ממנוחה מהנקודה $A$.",
       "rubric": [
