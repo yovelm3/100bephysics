@@ -30,6 +30,8 @@ export type PlayerPart = {
   label: string;
   slot: string | null;
   question: string;
+  /** the exam's text printed before this part, shown in bold (owner, 2026-12-22) */
+  intro: string | null;
   answerType: "number" | "choice" | "open";
   unit: string | null;
   choices: string[] | null;
@@ -37,7 +39,7 @@ export type PlayerPart = {
 };
 
 /** What the student sees as one part ("סעיף ב"): one row, or several slots with the same label. */
-type Section = { label: string; question: string; rows: PlayerPart[] };
+type Section = { label: string; question: string; intro: string | null; rows: PlayerPart[] };
 
 type Feedback = { result: string; message: string } | null;
 type Solution = { solution: SolutionStep[]; final_answer: string } | null;
@@ -49,7 +51,7 @@ function toSections(parts: PlayerPart[]): Section[] {
   for (const p of parts) {
     const last = out[out.length - 1];
     if (last && last.label === p.label) last.rows.push(p);
-    else out.push({ label: p.label, question: p.question, rows: [p] });
+    else out.push({ label: p.label, question: p.question, intro: p.intro, rows: [p] });
   }
   return out;
 }
@@ -172,6 +174,7 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
           <ol className="flex flex-col gap-1">
             {sections.map((s, i) => (
               <li key={s.label}>
+                {s.intro && <p className="px-2 pt-1 font-semibold leading-relaxed"><InlineText text={s.intro} /></p>}
                 <button
                   type="button"
                   onClick={() => select(i)}
@@ -218,6 +221,7 @@ export function ExercisePlayer({ exercise, parts, adminPanel }: { exercise: Play
           )}
 
           <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+            {section.intro && <p className="font-semibold leading-relaxed"><InlineText text={section.intro} /></p>}
             <p className="font-semibold">
               <b>{section.label}.</b> <InlineText text={section.question} />
             </p>

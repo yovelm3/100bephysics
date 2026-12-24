@@ -43,6 +43,8 @@ export function exerciseRows(e: Exercise, svg: string | null = null) {
     label: p.label,
     slot,
     question: p.question,
+    // the exam's text before this part; only on the part's first answer box
+    intro: i === 0 || slots[i - 1].p !== p ? (p.intro ?? null) : null,
     answer_type: p.answer.type === "multi" ? "number" : p.answer.type,
     unit,
     choices: p.answer.type === "choice" ? p.answer.choices : null,

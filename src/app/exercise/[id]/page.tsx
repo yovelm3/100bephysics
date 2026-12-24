@@ -33,7 +33,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
   if (!ex) notFound();
 
   const [{ data: parts }, { data: sub }, { data: list }, { data: attempts }] = await Promise.all([
-    supabase.from("exercise_parts").select("id, position, label, slot, question, answer_type, unit, choices").eq("exercise_id", id).order("position"),
+    supabase.from("exercise_parts").select("id, position, label, slot, question, intro, answer_type, unit, choices").eq("exercise_id", id).order("position"),
     supabase.from("subtopics").select("id, name, topics(name)").eq("id", ex.subtopic_id).single(),
     supabase.rpc("list_exercises", { p_subtopic: ex.subtopic_id }),
     supabase.from("attempts").select("part_id, result").eq("user_id", profile.id).eq("exercise_id", id).eq("result", "correct"),
@@ -75,6 +75,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
     label: p.label,
     slot: (p.slot as string | null) ?? null,
     question: p.question,
+    intro: (p.intro as string | null) ?? null,
     answerType: p.answer_type,
     unit: p.unit,
     choices: (p.choices as string[] | null) ?? null,
