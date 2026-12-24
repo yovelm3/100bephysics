@@ -611,7 +611,10 @@ const BATCH3 = ["bagrut-2026-q1", "bagrut-2026-q2", "bagrut-2026-q3", "bagrut-20
 /** Batch 4 (2026-12-22): 2025 q5–q6, 2018 q5–q6, 2017 q1–q3, q7, q8, 2016 q2. */
 const BATCH4 = ["bagrut-2025-q5", "bagrut-2025-q6", "bagrut-2018-q5", "bagrut-2018-q6", "bagrut-2017-q1", "bagrut-2017-q2",
   "bagrut-2017-q3", "bagrut-2017-q7", "bagrut-2017-q8", "bagrut-2016-q2"];
-const STILL_TEXT = ["bagrut-2015-q1", "bagrut-2002-q1", ...BATCH2, ...BATCH3, ...BATCH4];
+/** Batch 5 (2026-12-24): 2024 q1–q5, 2016 q3–q5, 2015 q2–q3. */
+const BATCH5 = ["bagrut-2024-q1", "bagrut-2024-q2", "bagrut-2024-q3", "bagrut-2024-q4", "bagrut-2024-q5",
+  "bagrut-2016-q3", "bagrut-2016-q4", "bagrut-2016-q5", "bagrut-2015-q2", "bagrut-2015-q3"];
+const STILL_TEXT = ["bagrut-2015-q1", "bagrut-2002-q1", ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5];
 const BATCH1 = ["bagrut-2015-q1", "bagrut-2002-q1", "bagrut-2008-q1", "bagrut-2011-q1", "bagrut-2016-q1",
   "bagrut-1980w-q2", "bagrut-1984c-q2", "bagrut-1981-q1", "bagrut-1984-q1", "bagrut-1988-q1"];
 type At = { at: V3 };
@@ -1334,7 +1337,7 @@ describe("owner's notes on 2026 q1 (2026-12-22)", () => {
 describe("owner's notes on 2026 q3 (2026-12-22)", () => {
   it("ב shows the question's four direction pictures; ג draws the flight path dashed, from the model, E to the floor", async () => {
     const sc = await load("bagrut-2026-q3"), m = sc.base.formula();
-    expect(sc.parts![1].panel!.picks!.map((p) => p.arrow.deg)).toEqual([-90, -135, -110, 170]);
+    expect(sc.parts![1].panel!.picks!.map((p) => p.arrow!.deg)).toEqual([-90, -135, -110, 170]);
     const T = m.events["f:land"], f = sc.frame(m, T, 2), path = byId(f, "flightPath") as Extract<Item, { kind: "line" }>;
     expect(path.dashed).toBe(true);
     const body0 = byId(sc.frame(m, 0, 2), "body") as Extract<Item, { kind: "sphere" }>, body1 = byId(f, "body") as Extract<Item, { kind: "sphere" }>;
@@ -1467,6 +1470,141 @@ describe("3D batch 4: priority 1, 2025, 2018, 2017 and 2016 (2026-12-22)", () =>
         expect(asks, `${id} part ${p}: something in orange says what is asked`).toBe(true);
         expect(sc.parts![p].note === SKETCH_NOTE, `${id} ${p} sketch`).toBe(/[סש]רטטו.*(גרף|דיאגרמ)/.test(files[id].parts[p].question));
       }
+    }
+  });
+});
+
+
+describe("3D batch 5: priority 1, 2024, 2016 and 2015 (2026-12-24)", () => {
+  it("every batch question has a registered scene on its verified 2D model, with the same parts", async () => {
+    for (const id of BATCH5) {
+      expect(SCENES3D[id], id).toBeDefined();
+      const sc = await load(id);
+      expect(verifySpec(sc.base).problems, id).toEqual([]);
+      expect(sc.parts?.length, id).toBe(sc.base.parts.length);
+    }
+  });
+
+  it("every moving body is exactly where the verified model puts it, in every part, at every moment", async () => {
+    const q1 = await import("./scenes/bagrut-2024-q1"), q2 = await import("./scenes/bagrut-2024-q2"), q3 = await import("./scenes/bagrut-2024-q3");
+    const q4 = await import("./scenes/bagrut-2024-q4"), q5 = await import("./scenes/bagrut-2024-q5"), d3 = await import("./scenes/bagrut-2016-q3");
+    const d4 = await import("./scenes/bagrut-2016-q4"), d5 = await import("./scenes/bagrut-2016-q5"), f2 = await import("./scenes/bagrut-2015-q2");
+    const WHERE: Record<string, (m: Model, t: number, p: number) => [string, V3][]> = {
+      "bagrut-2024-q1": (m, t) => [["carA", q1.carA(m.state(t).a.x)], ["carB", q1.carB(m.state(t).b.x)]],
+      "bagrut-2024-q2": (m, t, p) => [["crate", q2.crateAt(m.state(t)[p === 6 ? "b.b" : "a.b"].x)]],
+      "bagrut-2024-q3": (m, t) => [["ball", q3.ballAt(m.state(t).b.x, m.state(t).b.y)]],
+      "bagrut-2024-q4": (m, t) => [["A", q4.boxA(m.state(t).a.x)], ["B", q4.boxB(m.state(t).b.x)]],
+      "bagrut-2024-q5": (m, t) => [["crate", q5.crateAt(m.state(t).b.x)]],
+      "bagrut-2016-q3": (m, t, p) => { const arc = p <= 2 || p === 4, b = m.state(t)[arc ? "arc:b" : "floor:b"]; return [["block", d3.blockAt(b.x, b.y, arc).at]]; },
+      "bagrut-2016-q4": (m, t) => [["m", d4.boxM(m.state(t).a.x)], ["M", d4.boxBig(m.state(t).b.x)]],
+      "bagrut-2016-q5": (m, t) => [["shuttle", [m.state(t).b.x * 1e-6, 0, -m.state(t).b.y * 1e-6]]],
+      "bagrut-2015-q2": (m, t) => [0, 1, 2, 3, 4].map((i): [string, V3] => [`b${i}`, f2.blockAt(m.state(t)[`m${i}.b`].x, i)]),
+    };
+    for (const [id, where] of Object.entries(WHERE)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const [a, b] = window(sc, m, p);
+        for (const t of samples(a, b, 25)) {
+          const items = sc.frame(m, t, p);
+          for (const [body, want] of where(m, t, p)) {
+            const got = at(items, body);
+            expect(got, `${id} part ${p}: ${body}`).toBeDefined();
+            want.forEach((v, j) => close(got![j], v, 1e-9));
+          }
+        }
+      }
+    }
+  });
+
+  it("the stops, contacts, circles and readings are the question's numbers", async () => {
+    const ev = async (id: string) => { const sc = await load(id); return { sc, m: sc.base.formula() }; };
+    // 2024 q1: at 10 s A is at 100 m and B at 40 m, both at 8 m/s; both stop at the bus stop (180 m), A at 30 s, B at 45 s
+    { const { m } = await ev("bagrut-2024-q1"); const s = m.state(10); close(s.a.x, 100, 1e-6); close(s.b.x, 40, 1e-6); close(s.a.vx, 8, 1e-6); close(s.b.vx, 8, 1e-6);
+      close(m.state(m.events.stopA).a.x, 180, 1e-6); close(m.events.stopA, 30, 1e-6); close(m.state(m.events.stopB).b.x, 180, 1e-6); close(m.events.stopB, 45, 1e-6); }
+    // 2024 q2: the string's end goes down exactly as far as the crate moves; F = 1.5 N leaves the crate at rest
+    { const { sc, m } = await ev("bagrut-2024-q2"); const q2 = await import("./scenes/bagrut-2024-q2"); const T = window(sc, m, 1)[1], x = m.state(T)["a.b"].x;
+      close(q2.endAt(0)[1] - q2.endAt(x)[1], x, 1e-12); close(x, 0.3, 1e-6); close(m.state(1)["b.b"].x, 0, 1e-12); }
+    // 2024 q3: the circle is 3.5 m around the axis, the string 1 m from A at 30° to the vertical
+    { const { sc, m } = await ev("bagrut-2024-q3"); for (const t of [0, 1, 2.5]) { const b = m.state(t).b; close(Math.hypot(b.x, b.y), 3.5, 1e-9);
+        const f = sc.frame(m, t, 1), s = byId(f, "string") as Extract<Item, { kind: "line" }>, [A, C] = s.pts;
+        close(Math.hypot(A[0] - C[0], A[1] - C[1], A[2] - C[2]), 1, 1e-9); close(Math.atan2(Math.hypot(A[0] - C[0], A[2] - C[2]), A[1] - C[1]), Math.PI / 6, 1e-9); } }
+    // 2024 q4: they touch at 5 ms and part at 10 ms; A at 1 m/s and B at 5.5 m/s after
+    { const { m } = await ev("bagrut-2024-q4"); close(m.events.touch, 5e-3, 1e-7); close(m.events.apart, 10e-3, 1e-7); close(m.state(0.012).a.vx, 1, 1e-6); close(m.state(0.012).b.vx, 5.5, 1e-6); }
+    // 2024 q5: F stops at A (5 m), the crate stops at B (8.75 m)
+    { const { m } = await ev("bagrut-2024-q5"); close(m.state(m.events.A).b.x, 5, 1e-6); close(m.state(m.events.B).b.x, 8.75, 1e-6); }
+    // 2016 q3: released at A (level with the center), stops at D, 2R after C
+    { const { m } = await ev("bagrut-2016-q3"); close(m.state(0)["arc:b"].y, 1, 1e-9); close(m.state(m.events["floor:stop"])["floor:b"].x, 2, 1e-9); }
+    // 2016 q4: they touch at 1 ms and part at 3 ms, as in the question's graph; m back at 1.2 m/s, M on at 0.8 m/s
+    { const { m } = await ev("bagrut-2016-q4"); close(m.events.hit, 1e-3, 1e-9); close(m.events.sep, 3e-3, 1e-9); close(m.state(3.4e-3).a.vx, -1.2, 1e-9); close(m.state(3.4e-3).b.vx, 0.8, 1e-9); }
+    // 2016 q5: the rover drives at V = 1.25·10⁴ m/s on the rim (the planet's radius), and stands still in א
+    { const d5 = await import("./scenes/bagrut-2016-q5"); const R = 1.5318627450980391e7; close((d5.roverAngle(10, true) - d5.roverAngle(0, true)) * R / 10, 1.25e4, 1e-6); close(d5.roverAngle(10, false), Math.PI / 2, 1e-12); }
+    // 2015 q2: every run starts 4 m up the slope, from rest, at the table's accelerations
+    { const { m } = await ev("bagrut-2015-q2"); [2.5, 2.0, 1.6, 1.1, 0.6].forEach((a, i) => { close(m.state(0)[`m${i}.b`].x, 4, 1e-12); expect(Math.abs(-m.state(1.2)[`m${i}.b`].vx / 1.2 - a)).toBeLessThan(0.15); }); }
+    // 2015 q3: the display reads the question's graph: 50, 47.5, 50, 52.5, 50 kg
+    { const f3 = await import("./scenes/bagrut-2015-q3"); expect([1, 4, 7, 10, 12].map(f3.reading)).toEqual([50, 47.5, 50, 52.5, 50]);
+      const sc = await load("bagrut-2015-q3"), m = sc.base.formula(), d = byId(sc.frame(m, 4, 0), "display") as Extract<Item, { kind: "label" }>;
+      expect((d.label as { tex: string }).tex).toBe("47.5\\,\\text{kg}"); }
+  });
+
+  it("force-diagram parts and parts about a direction or a pair of forces show no force; asked speeds keep a fixed length", async () => {
+    const NONE: [string, number, string[]][] = [["bagrut-2024-q2", 0, ["F", "a"]], ["bagrut-2024-q3", 0, ["T", "mg"]], ["bagrut-2024-q4", 4, ["F"]],
+      ["bagrut-2016-q4", 3, ["F"]], ["bagrut-2015-q2", 0, []], ["bagrut-2015-q3", 0, []], ["bagrut-2015-q3", 2, []]];
+    for (const [id, p, ids] of NONE) {
+      const sc = await load(id), m = sc.base.formula(), [a, b] = window(sc, m, p);
+      for (const t of samples(a, b, 20)) {
+        const xs = arrows(sc.frame(m, t, p));
+        if (ids.length) for (const x of xs) expect(ids.includes(x.id), `${id} ${p}: ${x.id}`).toBe(false);
+        else expect(xs.filter((x) => x.per === "force" || x.per === "acc" || x.tone === "ask").map((x) => x.id), `${id} ${p}`).toEqual([]);
+      }
+    }
+    const FIXED: [string, string[]][] = [["bagrut-2024-q3", ["v", "T"]], ["bagrut-2024-q5", ["v"]], ["bagrut-2016-q3", ["v"]], ["bagrut-2016-q5", ["vS", "vR"]]];
+    for (const [id, ids] of FIXED) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const [a, b] = window(sc, m, p);
+        for (const t of samples(a, b, 15)) for (const x of arrows(sc.frame(m, t, p))) if (ids.includes(x.id)) { expect(x.fixed, `${id} ${p} ${x.id}`).toBe(true); expect(x.per).toBeUndefined(); }
+      }
+    }
+    // 2024 q1 ה: the drops never stay as a trace (the trace is the answer): at most one, under the car, for a moment
+    { const sc = await load("bagrut-2024-q1"), m = sc.base.formula();
+      for (const t of samples(0, 45, 181)) expect(sc.frame(m, t, 6).filter((i) => i.id === "drop").length).toBeLessThanOrEqual(1);
+      expect(byId(sc.frame(m, 4.5, 6), "drop")).toBeUndefined(); }
+    // the parts outside the model (2024 q2 ה at rest, 2024 q5 ה slanted pull, 2016 q4 ו another box) are still pictures
+    for (const [id, p] of [["bagrut-2024-q2", 6], ["bagrut-2024-q5", 4], ["bagrut-2016-q4", 5]] as const) expect((await load(id)).parts![p].still, `${id} ${p}`).toBe(0);
+  });
+
+  it("every part opens on the fixed whole-case picture, with no follow camera", async () => {
+    for (const id of BATCH5) {
+      const sc = await load(id);
+      for (const p of allParts(sc)) expect(partCamera(sc, p).mode, `${id} part ${p}`).toBe("fit");
+      expect(sc.parts!.some((q) => q.follow), id).toBe(false);
+    }
+  });
+
+  it("every part marks what it asks in orange; one '+' per scene; no ring around a body; sketch notes exactly on sketch parts", async () => {
+    const { SKETCH_NOTE } = await import("./scenes/_kit");
+    for (const id of BATCH5) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const [a, b] = window(sc, m, p);
+        let asks = false;
+        for (const t of samples(a, b, 20)) {
+          const items = [...sc.setting(m), ...sc.frame(m, t, p)];
+          expect(items.some((i) => i.kind === "halo"), `${id} part ${p}`).toBe(false);
+          expect(items.filter((i) => (i.kind === "label" || i.kind === "arrow") && i.label && "tex" in i.label && i.label.tex === "+").length).toBeLessThanOrEqual(1);
+          asks ||= items.some((i) => (i.kind === "label" && i.label.tone === "ask") || (i.kind === "arrow" && i.tone === "ask"));
+        }
+        expect(asks, `${id} part ${p}: something in orange says what is asked`).toBe(true);
+        expect(sc.parts![p].note === SKETCH_NOTE, `${id} ${p} sketch`).toBe(/[סש]רטטו.*(גרף|דיאגרמ)/.test(files[id].parts[p].question));
+      }
+    }
+  });
+
+  it("the people are Rocketbox characters with their feet on the floor or the scale", async () => {
+    for (const [id, look] of [["bagrut-2024-q2", "filmer"], ["bagrut-2015-q3", "filmer"]] as const) {
+      const sc = await load(id), m = sc.base.formula(), [t0] = window(sc, m, 0);
+      const actors = [...sc.setting(m), ...sc.frame(m, t0, 0)].filter((i) => i.kind === "actor") as Extract<Item, { kind: "actor" }>[];
+      expect(actors.map((a) => a.character), id).toEqual([look]);
     }
   });
 });

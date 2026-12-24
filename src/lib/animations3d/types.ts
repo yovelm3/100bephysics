@@ -36,8 +36,8 @@ export type OnBody = boolean | "only";
 export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
   | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "football" | "station"; dir?: V3; opacity?: number }
-  /** A box: center, size, rotation about the z axis (the angle of an incline, radians). */
-  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "wood" | "road" | "asphalt" | "marking" | "shoulder" | "paper" }
+  /** A box: center, size, rotation about the z axis (the angle of an incline, radians), or about the vertical (`rotY`, a turning arm). */
+  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; rotY?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "wood" | "road" | "asphalt" | "marking" | "shoulder" | "paper" }
   /**
    * A helical spring between two points. The coil count and the wire thickness never change: only the pitch does,
    * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units),
@@ -187,8 +187,8 @@ export type Table3 = { rows: { head: string; cells: (string | number)[] }[] };
  * owner 2026-12-22), with no time cursor. `drawOn`: empty axes for a part that asks to sketch a graph, with only the
  * question's numbers on them: the student's sheet, never the answer (the answer's graph is `Part3.afterGraph`).
  */
-/** One of the question's direction pictures (2026 q3 ב): dashed guides and dots, and one arrow from a point, in a 100 × 100 box, y up. */
-export type Pick3 = { title: string; guides?: [number, number, number, number][]; dots?: { at: [number, number]; tex?: string }[]; arrow: { from: [number, number]; deg: number } };
+/** One of the question's pictures for a choice part, in a 100 × 100 box, y up: dashed guides, dots and one arrow from a point (2026 q3 ב), or several arrows with their own lengths (`arrows`, a force diagram of the question: 2024 q3 א), or a row of dots alone, drawn wide (`wide`, a 100 × 20 strip: the paint traces of 2024 q1 ה). */
+export type Pick3 = { title: string; guides?: [number, number, number, number][]; dots?: { at: [number, number]; tex?: string }[]; arrow?: { from: [number, number]; deg: number }; arrows?: { from: [number, number]; to: [number, number] }[]; wide?: boolean };
 export type Panel3 = { given: Row3[]; asked: Row3[]; graph?: Graph3; graphs?: Graph3[]; drawOn?: Graph3; picks?: Pick3[]; legend?: Legend3[] };
 
 /**

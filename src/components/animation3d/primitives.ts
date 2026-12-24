@@ -593,7 +593,7 @@ export class SceneGraph {
         break;
       }
       case "box": {
-        o.position.set(...it.at); o.scale.set(...it.size); o.rotation.z = it.rotZ ?? 0; o.userData.r = Math.max(it.size[0], it.size[1]) / 2;
+        o.position.set(...it.at); o.scale.set(...it.size); o.rotation.set(0, it.rotY ?? 0, it.rotZ ?? 0); o.userData.r = Math.max(it.size[0], it.size[1]) / 2;
         // its name painted in the middle of the front face (a square plate, whatever the box's proportions)
         const name = nameText(it.label), plate = this.plate(o, name);
         if (plate) {

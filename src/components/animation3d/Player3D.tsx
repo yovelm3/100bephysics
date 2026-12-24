@@ -68,23 +68,31 @@ function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: bo
  */
 /** One of the question's direction pictures (a choice part): dashed guides, dots with names, one arrow. Ink colors only. */
 function PickPanel({ p }: { p: Pick3 }) {
-  const Y = (y: number) => 100 - y, a = (p.arrow.deg * Math.PI) / 180, [x0, y0] = p.arrow.from, L = 34;
-  const x1 = x0 + L * Math.cos(a), y1 = y0 + L * Math.sin(a), h = 8, w = 0.45;
-  const head = [[x1, y1], [x1 - h * Math.cos(a - w), y1 - h * Math.sin(a - w)], [x1 - h * Math.cos(a + w), y1 - h * Math.sin(a + w)]].map(([x, y]) => `${x},${Y(y)}`).join(" ");
+  // a wide strip (a row of trace dots) is 100 × 20; a direction picture is 100 × 100
+  const H = p.wide ? 20 : 100, Y = (y: number) => H - y;
+  // one arrow by its direction (fixed length), or several from point to point (their lengths are the question's)
+  const segs: [number, number, number, number][] = [
+    ...(p.arrow ? [((a, [x0, y0]) => [x0, y0, x0 + 34 * Math.cos(a), y0 + 34 * Math.sin(a)] as [number, number, number, number])((p.arrow.deg * Math.PI) / 180, p.arrow.from)] : []),
+    ...(p.arrows ?? []).map((q) => [...q.from, ...q.to] as [number, number, number, number]),
+  ];
+  const arrow = segs.map(([x0, y0, x1, y1], i) => {
+    const a = Math.atan2(y1 - y0, x1 - x0), h = 8, w = 0.45;
+    const head = [[x1, y1], [x1 - h * Math.cos(a - w), y1 - h * Math.sin(a - w)], [x1 - h * Math.cos(a + w), y1 - h * Math.sin(a + w)]].map(([x, y]) => `${x.toFixed(2)},${Y(y).toFixed(2)}`).join(" "); // rounded: the server and the browser agree
+    return <g key={i}><line x1={x0} y1={Y(y0)} x2={x1} y2={Y(y1)} stroke="var(--d-label)" strokeWidth={2.2} /><polygon points={head} fill="var(--d-label)" /></g>;
+  });
   return (
-    <figure className="flex flex-col items-center gap-1">
-      <svg viewBox="0 0 100 100" className="w-full max-w-28" role="img" aria-label={p.title}>
-        {(p.guides ?? []).map(([ax, ay, bx, by], i) => <line key={i} x1={ax} y1={Y(ay)} x2={bx} y2={Y(by)} stroke="var(--d-line)" strokeWidth={1} strokeDasharray="4 3" />)}
+    <figure className={p.wide ? "flex w-full items-center gap-2" : "flex flex-col items-center gap-1"}>
+      <svg viewBox={`0 0 100 ${H}`} className={p.wide ? "w-full" : "w-full max-w-28"} role="img" aria-label={p.title} style={{ direction: "ltr" }}>
+        {(p.guides ?? []).map(([ax, ay, bx, by], i) => <line key={i} x1={ax} y1={Y(ay)} x2={bx} y2={Y(by)} stroke="var(--d-line)" strokeWidth={p.wide ? 0.6 : 1} strokeDasharray="4 3" />)}
         {(p.dots ?? []).map((d, i) => (
           <g key={i}>
-            <circle cx={d.at[0]} cy={Y(d.at[1])} r={2.4} fill="var(--d-label)" />
+            <circle cx={d.at[0]} cy={Y(d.at[1])} r={p.wide ? 1.3 : 2.4} fill="var(--d-label)" />
             {d.tex && <text x={d.at[0] + 5} y={Y(d.at[1]) - 4} fontSize={11} fontStyle="italic" fill="var(--d-label)">{d.tex}</text>}
           </g>
         ))}
-        <line x1={x0} y1={Y(y0)} x2={x1} y2={Y(y1)} stroke="var(--d-label)" strokeWidth={2.2} />
-        <polygon points={head} fill="var(--d-label)" />
+        {arrow}
       </svg>
-      <figcaption className="text-sm">{p.title}</figcaption>
+      <figcaption className="shrink-0 text-sm">{p.title}</figcaption>
     </figure>
   );
 }
@@ -280,7 +288,7 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
             {panel.picks && panel.picks.length > 0 && (
               <section aria-label="התרשימים מהשאלה">
                 <h3 className="mb-1 font-bold">התרשימים מהשאלה</h3>
-                <div className="grid grid-cols-2 gap-2">{panel.picks.map((p, i) => <PickPanel key={i} p={p} />)}</div>
+                <div className={panel.picks.every((p) => p.wide) ? "grid grid-cols-1 gap-1" : "grid grid-cols-2 gap-2"}>{panel.picks.map((p, i) => <PickPanel key={i} p={p} />)}</div>
               </section>
             )}
             {panel.legend && panel.legend.length > 0 && (
