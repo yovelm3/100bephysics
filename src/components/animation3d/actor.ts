@@ -25,6 +25,14 @@ export const ACTORS: Record<string, () => CharacterActor> = {
   skater: () => new HumanActor("skater"),
   /** A footballer from the Rocketbox library (owner, 2026-12-24): a realistic invented person in a yellow jersey. */
   footballer: () => new RocketboxActor("footballer"),
+  /** The people of the older scenes (owner, 2026-12-24, after approving the 2017 q1 sample): realistic invented
+   * people from the same library, each in everyday clothes that are never an arrow's color. */
+  worker: () => new RocketboxActor("worker"),
+  student: () => new RocketboxActor("student"),
+  thrower: () => new RocketboxActor("thrower"),
+  rider: () => new RocketboxActor("rider"),
+  filmer: () => new RocketboxActor("filmer"),
+  watcher: () => new RocketboxActor("watcher"),
 };
 export const createActor = (character?: string): CharacterActor => (ACTORS[character ?? "human"] ?? ACTORS.human)();
 

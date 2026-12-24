@@ -12,24 +12,22 @@ import type { ActorItem, CharacterActor } from "./actor";
  * height 1, facing +x, right side toward +z: the inner model turns +90° about y and scales by 1 / its height.
  */
 
-type Look = { dir: string; file: string; maps: Record<string, { map: string; alpha?: boolean }> };
-
-const LOOKS: Record<string, Look> = {
-  /** A footballer (2017 q1): library avatar Male_Adult_01, the shirt repainted as a plain racing-yellow jersey and
-   * the shorts black (never an arrow color), the library's sneakers. */
-  footballer: {
-    dir: "/characters/footballer/", file: "footballer.fbx",
-    maps: { m002_body: { map: "body.jpg" }, m002_head: { map: "head.jpg" }, m002_opacity: { map: "hair.png", alpha: true } },
-  },
-};
+/** A person from the library, by role: files in `public/characters/<look>/` (`model.fbx`, `body.jpg`, `head.jpg`, and
+ * `hair.png` when the avatar has hair cards). Which avatar plays which role is listed in `public/characters/CREDITS.md`. */
+type Look = { dir: string; file: string };
+export const LOOKS = ["footballer", "worker", "student", "thrower", "rider", "filmer", "watcher"] as const;
+const lookOf = (name: string): Look => ({ dir: `/characters/${(LOOKS as readonly string[]).includes(name) ? name : "footballer"}/`, file: "model.fbx" });
+/** The library names its materials `<avatar>_body`, `_head` and `_opacity` (the hair cards). */
+const MAPS: [RegExp, string, boolean][] = [[/_body$/, "body.jpg", false], [/_head$/, "head.jpg", false], [/_opacity$/, "hair.png", true]];
 
 /** A 1×1 transparent image, for texture paths inside the model file. */
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 const cache = new Map<string, Promise<THREE.Group>>();
 function load(look: Look): Promise<THREE.Group> {
-  let p = cache.get(look.file);
+  let p = cache.get(look.dir);
   if (!p) {
+    const key = look.dir;
     p = new Promise((resolve, reject) => {
       // the file names its own .tga textures: they are replaced below, so they are never fetched
       const mgr = new THREE.LoadingManager();
@@ -43,14 +41,15 @@ function load(look: Look): Promise<THREE.Group> {
           m.frustumCulled = false;
           const old = ([] as THREE.Material[]).concat(m.material);
           const mats = old.map((om) => {
-            const spec = look.maps[om.name];
+            const spec = MAPS.find(([re]) => re.test(om.name));
             const mat = new THREE.MeshStandardMaterial({ name: om.name, roughness: 0.78, metalness: 0 });
             if (spec) {
-              const t = tl.load(look.dir + spec.map);
+              const [, file, alpha] = spec;
+              const t = tl.load(look.dir + file);
               t.colorSpace = THREE.SRGBColorSpace;
               t.anisotropy = 4;
               mat.map = t;
-              if (spec.alpha) { mat.transparent = true; mat.alphaTest = 0.35; mat.side = THREE.DoubleSide; mat.depthWrite = false; mat.roughness = 0.6; }
+              if (alpha) { mat.transparent = true; mat.alphaTest = 0.35; mat.side = THREE.DoubleSide; mat.depthWrite = false; mat.roughness = 0.6; }
             }
             om.dispose();
             return mat;
@@ -60,7 +59,7 @@ function load(look: Look): Promise<THREE.Group> {
         resolve(g);
       }, undefined, reject);
     });
-    cache.set(look.file, p);
+    cache.set(key, p);
   }
   return p;
 }
@@ -104,7 +103,7 @@ export class RocketboxActor implements CharacterActor {
   private alive = true;
 
   constructor(look: string) {
-    load(LOOKS[look] ?? LOOKS.footballer).then((src) => {
+    load(lookOf(look)).then((src) => {
       if (!this.alive) return;
       // a deep clone with its own skeleton (SkeletonUtils.clone, done by hand to keep the import small)
       const m = cloneSkinned(src);
@@ -133,23 +132,42 @@ export class RocketboxActor implements CharacterActor {
     }
     return low;
   }
-  private supportY(m: THREE.Object3D) {
+  private supportY(m: THREE.Object3D, both: boolean) {
     const inv = new THREE.Matrix4().copy(m.matrixWorld).invert(), p = new THREE.Vector3();
     let low = Infinity;
-    for (const n of ["Bip01_L_Toe0", "Bip01_L_Foot"]) { const b = this.bones[n]; if (b) { b.getWorldPosition(p).applyMatrix4(inv); low = Math.min(low, p.y); } }
+    for (const n of both ? ["Bip01_L_Toe0", "Bip01_L_Foot", "Bip01_R_Toe0", "Bip01_R_Foot"] : ["Bip01_L_Toe0", "Bip01_L_Foot"]) { const b = this.bones[n]; if (b) { b.getWorldPosition(p).applyMatrix4(inv); low = Math.min(low, p.y); } }
     return low;
   }
 
   /** Turns a bone by `deg` about an axis given in the model's frame. */
   private turn(name: string, axis: THREE.Vector3, deg: number) {
+    if (deg) this.turnQ(name, new THREE.Quaternion().setFromAxisAngle(axis, deg * D));
+  }
+  /** Turns a bone by a rotation given in the model's frame. */
+  private turnQ(name: string, q: THREE.Quaternion) {
     const b = this.bones[name], m = this.model;
-    if (!b || !m || !deg) return;
+    if (!b || !m) return;
     // the parent's rotation relative to the model
     const pq = new THREE.Quaternion();
     for (let o = b.parent; o && o !== m; o = o.parent) pq.premultiply(o.quaternion);
-    const q = new THREE.Quaternion().setFromAxisAngle(axis, deg * D);
-    const local = pq.clone().invert().multiply(q).multiply(pq);
-    b.quaternion.premultiply(local);
+    b.quaternion.premultiply(pq.clone().invert().multiply(q).multiply(pq));
+  }
+  /** A bone's place in the model's frame. */
+  private at(name: string, m: THREE.Object3D) {
+    return this.bones[name].getWorldPosition(new THREE.Vector3()).applyMatrix4(new THREE.Matrix4().copy(m.matrixWorld).invert());
+  }
+  /** Brings a hand to `target` (model frame): a few rounds of cyclic coordinate descent on forearm and upper arm. */
+  private reach(side: "L" | "R", target: THREE.Vector3, m: THREE.Object3D) {
+    const hand = `Bip01_${side}_Hand`, chain = [`Bip01_${side}_Forearm`, `Bip01_${side}_UpperArm`];
+    for (let k = 0; k < 10; k++) for (const j of chain) {
+      m.updateMatrixWorld(true);
+      const o = this.at(j, m), a = this.at(hand, m).sub(o), b = target.clone().sub(o);
+      if (a.lengthSq() < 1e-6 || b.lengthSq() < 1e-6) continue;
+      const q = new THREE.Quaternion().setFromUnitVectors(a.normalize(), b.normalize());
+      // small steps keep the elbow from flipping
+      this.turnQ(j, new THREE.Quaternion().slerp(q, 0.6));
+    }
+    m.updateMatrixWorld(true);
   }
 
   update(it: ActorItem) {
@@ -161,7 +179,21 @@ export class RocketboxActor implements CharacterActor {
     const m = this.model;
     if (!m) return;
     for (const [b, q] of this.rest) b.quaternion.copy(q);
-    const P = it.pose === "kick" ? poseAt(it.phase ?? 0) : REST;
+    // the hands' targets in the person's own frame (height 1, facing +x, right toward +z), the left hand first
+    let hands: THREE.Vector3[] | null = null;
+    if (it.pose === "reach" && it.hands) {
+      const back = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -yaw);
+      hands = it.hands.map((p) => new THREE.Vector3(...p).sub(new THREE.Vector3(...it.at)).divideScalar(it.height).applyQuaternion(back));
+      if (hands[0].z > hands[1].z) hands.reverse();
+    }
+    const P = it.pose === "kick" ? poseAt(it.phase ?? 0) : { ...REST };
+    if (hands) {
+      // low hands: lean forward from the hips and bend the knees, as a person pressing on a crate does
+      const low = smooth((0.62 - (hands[0].y + hands[1].y) / 2) / 0.3), far = smooth((Math.max(hands[0].x, hands[1].x) - 0.3) / 0.25);
+      P.spine = 38 * low + 10 * far;
+      P.thR = P.thL = -32 * low; P.caR = P.caL = 4 + 60 * low; P.ftR = P.ftL = -26 * low;
+      P.armR = P.armL = 30;
+    }
     // top down, so each turn is about the axis as the parent now stands
     this.turn("Bip01_Spine", X, P.spine);
     this.turn("Bip01_Head", X, P.head * -0.5);
@@ -177,11 +209,17 @@ export class RocketboxActor implements CharacterActor {
     this.turn("Bip01_L_Thigh", X, P.thL);
     this.turn("Bip01_L_Calf", X, P.caL);
     this.turn("Bip01_L_Foot", X, P.ftL);
-    // keep the standing foot on the grass: the bent knee lowers the body
+    // keep the standing foot (both feet, unless kicking) on the ground: bent knees lower the body
     m.position.y = 0;
     m.updateMatrixWorld(true);
-    m.position.y = this.restFoot - this.supportY(m);
+    m.position.y = this.restFoot - this.supportY(m, it.pose !== "kick");
     m.updateMatrixWorld(true);
+    if (hands) {
+      // into the model's frame: x_model = −z, z_model = x (the inner turn), in centimetres, less the lift above
+      const toModel = (h: THREE.Vector3) => new THREE.Vector3(-h.z, h.y, h.x).divideScalar(this.scale).sub(m.position);
+      this.reach("L", toModel(hands[0]), m);
+      this.reach("R", toModel(hands[1]), m);
+    }
   }
 
   dispose() {

@@ -96,7 +96,7 @@ export const scene: Scene3D = {
       (part === 1 || part === 3) && halo("haloA", P(xA, cA), 0.56),
       (part === 1 || part === 3 || part === 4) && halo("haloB", P(xB, cB), 0.47),
       // the person: holds B's back face (until 2 s), presses on its top (2 s to 4 s), then lets go and stands
-      { kind: "actor", id: "person", at: P(xB, platY, feetZ), facing: "z", height: person,
+      { kind: "actor", id: "person", at: P(xB, platY, feetZ), facing: "z", height: person, character: "worker",
         pose: after ? "stand" : "reach",
         hands: holding ? [P(xB - 0.13, cB, -wB / 2 - 0.01), P(xB + 0.13, cB, -wB / 2 - 0.01)] : [P(xB - 0.13, topB + 0.015, -0.08), P(xB + 0.13, topB + 0.015, -0.08)] },
     ]);

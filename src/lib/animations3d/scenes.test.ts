@@ -1487,7 +1487,30 @@ describe("characters (owner, 2026-12-24): the Rocketbox footballer of 2017 q1", 
       expect(a.at[2]).toBeLessThan(0);
       expect(a.at[2]).toBeGreaterThan(-0.3);
     }
-    for (const f of ["footballer.fbx", "body.jpg", "head.jpg", "hair.png"]) expect(fs.existsSync(`public/characters/footballer/${f}`), f).toBe(true);
+    for (const f of ["model.fbx", "body.jpg", "head.jpg", "hair.png"]) expect(fs.existsSync(`public/characters/footballer/${f}`), f).toBe(true);
     expect(fs.readFileSync("public/characters/CREDITS.md", "utf8")).toMatch(/MIT License[\s\S]*Microsoft/);
+  });
+});
+
+describe("characters (owner, 2026-12-24, after approving 2017 q1): the older scenes' people from the same library", () => {
+  const CAST: Record<string, string[]> = {
+    "bagrut-1999-q2": ["worker"], "bagrut-2018-q1": ["student"], "bagrut-2019-q1": ["thrower"],
+    "bagrut-2019-q3": ["rider"], "bagrut-2026-q1": ["filmer", "watcher"],
+  };
+  it("each person is a library character with its files, model, textures and credit line", async () => {
+    const credits = readFileSync(join(process.cwd(), "public/characters/CREDITS.md"), "utf8");
+    for (const [id, cast] of Object.entries(CAST)) {
+      const sc = await load(id), m = sc.base.formula(), seen = new Set<string>();
+      for (let part = 0; part < (sc.parts ?? []).length; part++) {
+        const [t0] = partWindow(sc, m, part);
+        for (const it of [...(sc.setting?.(m) ?? []), ...sc.frame(m, t0, part)] as Item[]) if (it.kind === "actor") seen.add(String(it.character));
+      }
+      expect([...seen].sort(), id).toEqual([...cast].sort());
+      for (const c of cast) {
+        const files = readdirSync(join(process.cwd(), "public/characters", c));
+        for (const f of ["model.fbx", "body.jpg", "head.jpg"]) expect(files, `${c}/${f}`).toContain(f);
+        expect(credits, c).toContain(c);
+      }
+    }
   });
 });

@@ -69,7 +69,7 @@ export const scene: Scene3D = {
   setting: () => [
     { kind: "ground", id: "ground", y: 0, center: [0, -10 * k], size: [90 * k, 60 * k], rough: true },
     { kind: "box", id: "building", at: P(-7, 20), size: [14 * k, 40 * k, 12 * k], tone: "soft", look: "building" },
-    { kind: "actor", id: "person", at: P(-1.6, 40), facing: 1, height: PERSON * k, pose: "stand" },
+    { kind: "actor", id: "person", at: P(-1.6, 40), facing: 1, height: PERSON * k, pose: "stand", character: "thrower" },
   ],
   frame: (m, t, part) => {
     const b = m.state(t).b, y = b.x, c = P(X_BALL, y + R_BALL), side = P(X_BALL + R_BALL * 1.6, y + R_BALL), right = P(X_BALL + R_BALL * 4.2, y + R_BALL);

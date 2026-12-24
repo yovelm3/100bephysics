@@ -96,9 +96,9 @@ export const scene: Scene3D = {
       { kind: "box", id: "ruler", at: [X_RULER, 0.28, Z_RULER], size: [0.04, 0.56, 0.008], tone: "soft", look: "wood" },
       { kind: "ground", id: "floor", y: -0.75, center: [0, -1], size: [6, 4], rough: false },
       // the students of the story, at the back of the lab: one films the bounce with a phone, one watches
-      { kind: "actor", id: "filmer", at: [-1.45, -0.75, -4.6], facing: 1, height: 1.65, pose: "reach", hands: [[-1.18, 0.42, -4.45], [-1.18, 0.36, -4.45]] },
+      { kind: "actor", id: "filmer", at: [-1.45, -0.75, -4.6], facing: 1, height: 1.65, pose: "reach", hands: [[-1.18, 0.42, -4.45], [-1.18, 0.36, -4.45]], character: "filmer" },
       { kind: "box", id: "phone", at: [-1.17, 0.39, -4.45], size: [0.012, 0.14, 0.07], tone: "line", look: "steel" },
-      { kind: "actor", id: "watcher", at: [1.55, -0.75, -4.8], facing: -1, height: 1.6, pose: "stand" },
+      { kind: "actor", id: "watcher", at: [1.55, -0.75, -4.8], facing: -1, height: 1.6, pose: "stand", character: "watcher" },
     ];
     // the marks read the ball's center: zero at the center of the ball resting on the table
     for (let i = 0; i <= 10; i++) {

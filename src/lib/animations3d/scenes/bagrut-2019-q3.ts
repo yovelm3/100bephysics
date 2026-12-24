@@ -72,7 +72,7 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "drum", id: "drum", at: [0, FLOOR_Y, 0], r: R, h: DRUM_H, angle: ang, floorDrop: DROP },
       // facing the axle, the back to the wall
-      { kind: "actor", id: "person", at: feet, facing: 1, yaw: Math.atan2(-inward[2], inward[0]), height: PERSON, pose: "stand" },
+      { kind: "actor", id: "person", at: feet, facing: 1, yaw: Math.atan2(-inward[2], inward[0]), height: PERSON, pose: "stand", character: "rider" },
       exact(scene, "v", add(chest, mul(inward, 0.35)), [b.vx, 0, -b.vy], "vel", "vel"),
     ]);
     if (part !== 0) {

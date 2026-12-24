@@ -5,7 +5,21 @@
 Avatar **Male_Adult_01** from the [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox),
 under the MIT license (below). Changes made here: the body texture's shirt was repainted as a plain yellow jersey and
 the shorts black; the textures were resized to 1024 px (body, head) and 512 px (hair) and converted to JPEG/PNG. The
-model file itself is unchanged. The face is the library's invented face, not a real person's.
+model file itself is unchanged (renamed `model.fbx`). The face is the library's invented face, not a real person's.
+
+## The other people (2026-12-24)
+
+From the same library and license, the model files unchanged, the textures resized to 1024 px (body, head) and 512 px
+(hair) and converted to JPEG/PNG, the clothes as the library made them. The faces are the library's invented faces.
+
+| Folder | Role | Avatar |
+|---|---|---|
+| `worker/` | the worker who holds crate B (1999 q2) | Male_Adult_05 |
+| `student/` | the student on the tower (2018 q1) | Male_Adult_09 |
+| `thrower/` | the person who throws from the roof (2019 q1) | Male_Adult_08 |
+| `rider/` | the rider in the rotor (2019 q3) | Male_Adult_02 |
+| `filmer/` | the student who films the ball (2026 q1) | Female_Adult_12 |
+| `watcher/` | the friend who watches (2026 q1) | Male_Adult_11 |
 
 ---
 

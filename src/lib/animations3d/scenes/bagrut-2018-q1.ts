@@ -60,7 +60,7 @@ export const scene: Scene3D = {
   setting: () => [
     { kind: "ground", id: "ground", y: 0, center: [0, -10 * k], size: [140 * k, 80 * k], rough: true },
     { kind: "box", id: "tower", at: P(22, H / 2), size: [20 * k, H * k, 16 * k], tone: "soft", look: "building" },
-    { kind: "actor", id: "student", at: P(15, H), facing: -1, height: PERSON * k, pose: "stand" },
+    { kind: "actor", id: "student", at: P(15, H), facing: -1, height: PERSON * k, pose: "stand", character: "student" },
   ],
   frame: (m, t, part) => {
     const s = m.state(t);
