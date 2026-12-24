@@ -45,18 +45,33 @@
         "unit": "m/s^2",
         "tolerancePct": 1
       },
-      "finalAnswer": "$\\approx 7.9\\,\\text{m/s}^2$, אל מרכז כדור הארץ",
+      "finalAnswer": "$\\approx 7.935\\,\\text{m/s}^2$, אל מרכז כדור הארץ",
       "solution": [
         {
           "what": "רדיוס המסלול",
           "why": "מודדים מהמרכז: הרדיוס ועוד הגובה",
-          "tex": "r_1 = 6.37 \\times 10^6 + 7.2 \\times 10^5 = 7.09 \\times 10^6\\,\\text{m}"
+          "tex": "r_1 = 6.37 \\times 10^6 + 7.2 \\times 10^5 = 7.09\\times10^{6}\\,\\text{m}"
         },
         {
           "what": "תאוצת הכבידה",
           "why": "החוק השני של ניוטון: הכבידה היא הכוח היחיד על הלוויין, ולכן התאוצה שלו היא תאוצת הכבידה. היא מכוונת אל מרכז כדור הארץ",
-          "tex": "g^* = \\frac{GM}{r_1^2} = \\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24}}{(7.09 \\times 10^6)^2} \\approx 7.9\\,\\text{m/s}^2",
+          "tex": "g^* = \\frac{GM}{r_1^2}",
           "eq": "g^* = \\frac{GM}{r^2}"
+        },
+        {
+          "what": "מציבים",
+          "why": "קבוע הכבידה, מסת כדור הארץ ורדיוס המסלול",
+          "tex": "g^* = \\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24}}{(7.09\\times10^{6})^2}"
+        },
+        {
+          "what": "מחשבים את המונה ואת המכנה",
+          "why": "המכנה הוא ריבוע הרדיוס",
+          "tex": "g^* = \\frac{3.989\\times10^{14}}{5.027\\times10^{13}}"
+        },
+        {
+          "what": "מחלקים",
+          "why": "מעגלים רק כאן",
+          "tex": "g^* \\approx 7.935\\,\\text{m/s}^2"
         }
       ],
       "rubric": null,
@@ -89,12 +104,12 @@
           }
         ]
       },
-      "finalAnswer": "$T \\approx 1.54\\,\\text{h}$, $V \\approx 7670\\,\\text{m/s}$",
+      "finalAnswer": "$T \\approx 1.543\\,\\text{h}$, $V \\approx 7670.058\\,\\text{m/s}$",
       "solution": [
         {
           "what": "רדיוס המסלול",
           "why": "הרדיוס ועוד הגובה של השלב השני",
-          "tex": "r_2 = 6.37 \\times 10^6 + 4.1 \\times 10^5 = 6.78 \\times 10^6\\,\\text{m}"
+          "tex": "r_2 = 6.37 \\times 10^6 + 4.1 \\times 10^5 = 6.78\\times10^{6}\\,\\text{m}"
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הלוויין: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"bagrut-2018-q6-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2018-q6-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2018-q6-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2018-q6-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2018-q6-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2018-q6-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2018-q6-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2018-q6-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>",
@@ -108,19 +123,44 @@
         },
         {
           "what": "מחלקים את משוואת הכוחות במסה",
-          "why": "המסה של הלוויין מופיעה בשני האגפים ומצטמצמת. מבודדים את המהירות ומציבים",
-          "tex": "V = \\sqrt{\\frac{GM}{r_2}} = \\sqrt{\\frac{3.99 \\times 10^{14}}{6.78 \\times 10^6}} \\approx 7.67 \\times 10^3\\,\\text{m/s}"
+          "why": "המסה של הלוויין מופיעה בשני האגפים ומצטמצמת",
+          "tex": "\\frac{GM}{r_2^2} = \\frac{V^2}{r_2}"
         },
         {
-          "what": "היקף חלקי מהירות",
-          "why": "גודל המהירות קבוע",
-          "tex": "T = \\frac{2\\pi r_2}{V} = \\frac{2\\pi \\cdot 6.78 \\times 10^6}{7670} \\approx 5.55 \\times 10^3\\,\\text{s}",
+          "what": "מכפילים את שני האגפים ברדיוס",
+          "why": "כך נשאר ריבוע המהירות לבד",
+          "tex": "V^2 = \\frac{GM}{r_2}"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "המהירות חיובית",
+          "tex": "V = \\sqrt{\\frac{GM}{r_2}}"
+        },
+        {
+          "what": "מציבים",
+          "why": "קבוע הכבידה כפול מסת כדור הארץ, ורדיוס השלב השני",
+          "tex": "V = \\sqrt{\\frac{3.989\\times10^{14}}{6.78\\times10^{6}}} = \\sqrt{5.883\\times10^{7}}"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "מעגלים רק את התשובה",
+          "tex": "V \\approx 7670.058\\,\\text{m/s}"
+        },
+        {
+          "what": "זמן המחזור",
+          "why": "גודל המהירות קבוע, ולכן היקף המעגל חלקי המהירות",
+          "tex": "T = \\frac{2\\pi r_2}{V}",
           "eq": "v = \\frac{2\\pi r}{T}"
         },
         {
+          "what": "מציבים",
+          "why": "הרדיוס והמהירות המלאים",
+          "tex": "T = \\frac{2\\pi \\cdot 6.78\\times10^{6}}{7670.058} \\approx 5554.064\\,\\text{s}"
+        },
+        {
           "what": "בשעות",
-          "why": "בשעה שלושת אלפים ושש מאות שניות",
-          "tex": "T \\approx \\frac{5550}{3600} \\approx 1.54\\,\\text{h}"
+          "why": "מחלקים ב-3600 שניות לשעה, ומעגלים רק כאן",
+          "tex": "T = \\frac{5554.064}{3600} \\approx 1.543\\,\\text{h}"
         }
       ],
       "rubric": null,
@@ -144,13 +184,31 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "נכון",
+      "finalAnswer": "נכון: $\\frac{U_1}{m} \\approx -5.626\\times10^{7}\\,\\text{J/kg} > \\frac{U_2}{m} \\approx -5.883\\times10^{7}\\,\\text{J/kg}$",
       "solution": [
         {
           "what": "האנרגיה הפוטנציאלית",
           "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). לכן היא שלילית, ומתקרבת לאפס ככל שהרדיוס גדל. בשלב הראשון הרדיוס גדול יותר",
           "tex": "U_G = -\\frac{GMm}{r},\\qquad r_1 > r_2 \\;\\Rightarrow\\; U_1 > U_2",
           "eq": "U_G = -\\frac{GMm}{r}"
+        },
+        {
+          "explain": "בדיקה במספרים: המסה של הלוויין לא נתונה, ולכן מחשבים לכל קילוגרם. הרדיוסים: $r_1 = 6.37\\times10^{6} + 7.2\\times10^{5} = 7.09\\times10^{6}\\,\\text{m}$ ו-$r_2 = 6.37\\times10^{6} + 4.1\\times10^{5} = 6.78\\times10^{6}\\,\\text{m}$, ו-$GM \\approx 3.989\\times10^{14}\\,\\text{m}^3/\\text{s}^2$."
+        },
+        {
+          "what": "בשלב הראשון",
+          "why": "מציבים את הרדיוס הראשון",
+          "tex": "\\frac{U_1}{m} = -\\frac{3.989\\times10^{14}}{7.09\\times10^{6}} \\approx -5.626\\times10^{7}\\,\\text{J/kg}"
+        },
+        {
+          "what": "בשלב השני",
+          "why": "מציבים את הרדיוס השני",
+          "tex": "\\frac{U_2}{m} = -\\frac{3.989\\times10^{14}}{6.78\\times10^{6}} \\approx -5.883\\times10^{7}\\,\\text{J/kg}"
+        },
+        {
+          "what": "משווים",
+          "why": "המספר הראשון פחות שלילי, ולכן גדול יותר",
+          "tex": "-5.626\\times10^{7} > -5.883\\times10^{7}"
         }
       ],
       "rubric": [
@@ -177,12 +235,40 @@
         ],
         "correct": 1
       },
-      "finalAnswer": "לא נכון",
+      "finalAnswer": "לא נכון: $\\frac{E_{k1}}{m} \\approx 2.813\\times10^{7}\\,\\text{J/kg} < \\frac{E_{k2}}{m} \\approx 2.941\\times10^{7}\\,\\text{J/kg}$",
       "solution": [
         {
-          "what": "המהירות במסלול",
-          "why": "ממשוואת הכוחות, האנרגיה הקינטית הפוכה לרדיוס. ככל שהרדיוס קטן, המהירות גדלה",
-          "tex": "E_k = \\frac{GMm}{2r},\\qquad r_1 > r_2 \\;\\Rightarrow\\; E_{k1} < E_{k2}"
+          "what": "משוואת כוחות בציר הרדיאלי",
+          "why": "החוק השני של ניוטון: הכבידה היא הכוח היחיד, אל המרכז",
+          "tex": "\\frac{GMm}{r^2} = m\\frac{v^2}{r}"
+        },
+        {
+          "what": "מכפילים ברדיוס ומחלקים בשתיים",
+          "why": "כך מופיעה האנרגיה הקינטית",
+          "tex": "E_k = \\tfrac{1}{2}mv^2 = \\frac{GMm}{2r}"
+        },
+        {
+          "what": "משווים",
+          "why": "האנרגיה הקינטית הפוכה לרדיוס. בשלב הראשון הרדיוס גדול יותר",
+          "tex": "r_1 > r_2 \\;\\Rightarrow\\; E_{k1} < E_{k2}"
+        },
+        {
+          "explain": "בדיקה במספרים: המסה של הלוויין לא נתונה, ולכן מחשבים לכל קילוגרם. הרדיוסים: $r_1 = 6.37\\times10^{6} + 7.2\\times10^{5} = 7.09\\times10^{6}\\,\\text{m}$ ו-$r_2 = 6.37\\times10^{6} + 4.1\\times10^{5} = 6.78\\times10^{6}\\,\\text{m}$, ו-$GM \\approx 3.989\\times10^{14}\\,\\text{m}^3/\\text{s}^2$."
+        },
+        {
+          "what": "בשלב הראשון",
+          "why": "מציבים בביטוי",
+          "tex": "\\frac{E_{k1}}{m} = \\frac{3.989\\times10^{14}}{2 \\cdot 7.09\\times10^{6}} \\approx 2.813\\times10^{7}\\,\\text{J/kg}"
+        },
+        {
+          "what": "בשלב השני",
+          "why": "מציבים בביטוי",
+          "tex": "\\frac{E_{k2}}{m} = \\frac{3.989\\times10^{14}}{2 \\cdot 6.78\\times10^{6}} \\approx 2.941\\times10^{7}\\,\\text{J/kg}"
+        },
+        {
+          "what": "משווים",
+          "why": "בשלב הראשון האנרגיה הקינטית קטנה יותר",
+          "tex": "2.813\\times10^{7} < 2.941\\times10^{7}"
         }
       ],
       "rubric": [
@@ -210,12 +296,40 @@
         ],
         "correct": 1
       },
-      "finalAnswer": "לא נכון: האנרגיה הכוללת בשלב הראשון גדולה יותר",
+      "finalAnswer": "לא נכון: האנרגיה הכוללת בשלב הראשון גדולה יותר ($\\approx -2.813\\times10^{7}\\,\\text{J/kg}$ לעומת $\\approx -2.941\\times10^{7}\\,\\text{J/kg}$)",
       "solution": [
         {
           "what": "האנרגיה הכוללת במסלול",
-          "why": "היא תלויה ברדיוס. ברדיוס גדול היא פחות שלילית, כלומר גדולה יותר",
-          "tex": "E = -\\frac{GMm}{2r},\\qquad r_1 > r_2 \\;\\Rightarrow\\; E_1 > E_2"
+          "why": "האנרגיה הקינטית מסעיף ג2 ועוד הפוטנציאלית",
+          "tex": "E = \\frac{GMm}{2r} - \\frac{GMm}{r}"
+        },
+        {
+          "what": "מכנסים איברים",
+          "why": "חצי פחות אחד הוא מינוס חצי",
+          "tex": "E = -\\frac{GMm}{2r}"
+        },
+        {
+          "what": "משווים",
+          "why": "ברדיוס גדול האנרגיה פחות שלילית, כלומר גדולה יותר",
+          "tex": "r_1 > r_2 \\;\\Rightarrow\\; E_1 > E_2"
+        },
+        {
+          "explain": "בדיקה במספרים: המסה של הלוויין לא נתונה, ולכן מחשבים לכל קילוגרם. הרדיוסים: $r_1 = 6.37\\times10^{6} + 7.2\\times10^{5} = 7.09\\times10^{6}\\,\\text{m}$ ו-$r_2 = 6.37\\times10^{6} + 4.1\\times10^{5} = 6.78\\times10^{6}\\,\\text{m}$, ו-$GM \\approx 3.989\\times10^{14}\\,\\text{m}^3/\\text{s}^2$."
+        },
+        {
+          "what": "בשלב הראשון",
+          "why": "מינוס האנרגיה הקינטית",
+          "tex": "\\frac{E_1}{m} = -\\frac{3.989\\times10^{14}}{2 \\cdot 7.09\\times10^{6}} \\approx -2.813\\times10^{7}\\,\\text{J/kg}"
+        },
+        {
+          "what": "בשלב השני",
+          "why": "מינוס האנרגיה הקינטית",
+          "tex": "\\frac{E_2}{m} = -\\frac{3.989\\times10^{14}}{2 \\cdot 6.78\\times10^{6}} \\approx -2.941\\times10^{7}\\,\\text{J/kg}"
+        },
+        {
+          "what": "משווים",
+          "why": "המספרים שונים, והראשון פחות שלילי",
+          "tex": "-2.813\\times10^{7} > -2.941\\times10^{7}"
         }
       ],
       "rubric": [
@@ -240,7 +354,7 @@
         "unit": "J",
         "tolerancePct": 1
       },
-      "finalAnswer": "$\\approx 8.67 \\times 10^9\\,\\text{J}$",
+      "finalAnswer": "$\\approx 8.671\\times10^{9}\\,\\text{J}$",
       "solution": [
         {
           "what": "האנרגיה הכוללת במסלול",
@@ -251,7 +365,22 @@
         {
           "what": "להגיע לאנרגיה אפס",
           "why": "אחרי תוספת האנרגיה האנרגיה המכנית נשמרת: הכבידה היא כוח משמר, והיא הכוח היחיד שעושה עבודה. באנרגיה המזערית הלוויין מגיע לאינסוף בלי מהירות, כלומר באנרגיה כוללת אפס",
-          "tex": "\\Delta E = 0 - E = \\frac{GMm}{2r} = \\frac{3.99 \\times 10^{14} \\cdot 300}{2 \\cdot 6.9 \\times 10^6} \\approx 8.67 \\times 10^9\\,\\text{J}"
+          "tex": "\\Delta E = 0 - E"
+        },
+        {
+          "what": "מציבים את האנרגיה במסלול",
+          "why": "מינוס של מינוס הוא פלוס",
+          "tex": "\\Delta E = \\frac{GMm}{2r}"
+        },
+        {
+          "what": "מציבים מספרים",
+          "why": "מסת הלוויין 300 ק\"ג, והרדיוס 6900 ק\"מ, כלומר 6.9 כפול 10 בחזקת 6 מטר",
+          "tex": "\\Delta E = \\frac{3.989\\times10^{14} \\cdot 300}{2 \\cdot 6.9 \\times 10^6}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "מעגלים רק כאן",
+          "tex": "\\Delta E \\approx 8.671\\times10^{9}\\,\\text{J}"
         }
       ],
       "rubric": null,

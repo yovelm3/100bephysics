@@ -42,7 +42,7 @@
       "answer": {
         "type": "open"
       },
-      "finalAnswer": "$m_1$: כובד, כוח נורמלי, מתיחות ו-$F$. $m_2$: כובד ומתיחות",
+      "finalAnswer": "$m_1$: כובד ($\\approx 21.645\\,\\text{N}$), כוח נורמלי ($\\approx 16.774\\,\\text{N}$), מתיחות ($\\approx 37.662\\,\\text{N}$) ו-$F = 40\\,\\text{N}$. $m_2$: כובד ומתיחות (בדוגמה של השורה $F = 40\\,\\text{N}$)",
       "solution": [
         {
           "explain": "כיוון חיובי: לגוף m₁ במורד המדרון (נקבע בשאלה), ולגוף m₂ כלפי מעלה."
@@ -64,6 +64,30 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף m2: מתיחות החוט כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי כלפי מעלה\">\n<defs>\n<pattern id=\"bagrut-2018-q2-3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2018-q2-3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2018-q2-3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2018-q2-3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2018-q2-3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2018-q2-3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2018-q2-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"226.5\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2018-q2-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"250.5\" text-anchor=\"middle\">m₂g</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2018-q2-3-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">עולה</text>\n</svg>",
           "caption": "תרשים הכוחות על הגוף m₂"
+        },
+        {
+          "explain": "בדיקה במספרים: המסה מסעיף ד, $m_1 = m_2 = m \\approx 2.165\\,\\text{kg}$. מהחיתוך של הגרף עם ציר התאוצה, $\\frac{(\\sin\\alpha - 1)g}{2} \\approx -1.84$, יוצא $\\sin\\alpha \\approx 0.632$. לוקחים את השורה בטבלה שבה $F = 40\\,\\text{N}$."
+        },
+        {
+          "what": "כוח הכובד על כל גוף",
+          "why": "אותה מסה לשני הגופים",
+          "tex": "m g \\approx 2.165 \\cdot 10 \\approx 21.645\\,\\text{N}"
+        },
+        {
+          "what": "הכוח הנורמלי על m₁",
+          "why": "בציר הניצב למדרון אין תאוצה",
+          "tex": "N = m g\\cos\\alpha \\approx 21.645 \\cdot 0.775 \\approx 16.774\\,\\text{N}",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "התאוצה",
+          "why": "מהביטוי של סעיף ב",
+          "tex": "a = \\frac{40}{2 \\cdot 2.165} + (-1.84) \\approx 7.4\\,\\text{m/s}^2"
+        },
+        {
+          "what": "המתיחות",
+          "why": "ממשוואת הכוחות של m₂",
+          "tex": "T = m\\,(g + a) \\approx 2.165 \\cdot (10 + 7.4) \\approx 37.662\\,\\text{N}"
         }
       ],
       "rubric": null,
@@ -89,7 +113,7 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "$a = \\frac{F}{m_1 + m_2} + \\frac{m_1\\sin\\alpha - m_2}{m_1 + m_2}g$",
+      "finalAnswer": "$a = \\frac{F}{m_1 + m_2} + \\frac{m_1\\sin\\alpha - m_2}{m_1 + m_2}g$ (ב-$F = 40\\,\\text{N}$: $a \\approx 7.4\\,\\text{m/s}^2$)",
       "solution": [
         {
           "explain": "הכיוון החיובי לגוף m₁ נקבע בשאלה: במורד המדרון. לגוף m₂ בוחרים כלפי מעלה, כי כש-m₁ יורד, m₂ עולה. כך לשניהם אותה תאוצה."
@@ -106,14 +130,37 @@
           "tex": "T - m_2 g = m_2 a"
         },
         {
-          "what": "מחברים",
-          "why": "המתיחות מתבטלת",
+          "what": "מחברים את שתי המשוואות",
+          "why": "מחברים אגף שמאל לאגף שמאל ואגף ימין לאגף ימין",
+          "tex": "F + m_1 g\\sin\\alpha - T + T - m_2 g = m_1 a + m_2 a"
+        },
+        {
+          "what": "מצמצמים",
+          "why": "המתיחות מופיעה פעם עם פלוס ופעם עם מינוס, ולכן מתבטלת. מוציאים את התאוצה ואת g כגורם משותף",
           "tex": "F + (m_1\\sin\\alpha - m_2)\\,g = (m_1 + m_2)\\,a"
         },
         {
           "what": "מחלקים את משוואת הכוחות במסה",
-          "why": "מחלקים במסה הכוללת. השיפוע הוא המקדם של הכוח, והחיתוך הוא האיבר החופשי",
+          "why": "מחלקים את שני האגפים במסה הכוללת",
+          "tex": "a = \\frac{F + (m_1\\sin\\alpha - m_2)\\,g}{m_1 + m_2}"
+        },
+        {
+          "what": "מפרקים לשני שברים",
+          "why": "כך רואים את הצורה y = Ax + B: השיפוע הוא המקדם של הכוח, והחיתוך הוא האיבר החופשי",
           "tex": "a = \\frac{1}{m_1 + m_2}\\,F + \\frac{m_1\\sin\\alpha - m_2}{m_1 + m_2}\\,g"
+        },
+        {
+          "explain": "בדיקה במספרים: המסה מסעיף ד, $m_1 = m_2 = m \\approx 2.165\\,\\text{kg}$. מהחיתוך של הגרף עם ציר התאוצה, $\\frac{(\\sin\\alpha - 1)g}{2} \\approx -1.84$, יוצא $\\sin\\alpha \\approx 0.632$. לוקחים את השורה בטבלה שבה $F = 40\\,\\text{N}$."
+        },
+        {
+          "what": "מציבים בביטוי",
+          "why": "שתי המסות שוות",
+          "tex": "a = \\frac{40}{2 \\cdot 2.165} + \\frac{(0.632 - 1) \\cdot 10}{2}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "יוצא בדיוק מה שנמדד בטבלה בשורה הזו",
+          "tex": "a \\approx 7.4\\,\\text{m/s}^2 \\approx 7.4\\,\\text{m/s}^2"
         }
       ],
       "rubric": null,
@@ -130,20 +177,20 @@
       "answer": {
         "type": "open"
       },
-      "finalAnswer": "קו ישר עם שיפוע $\\approx 0.231$ וחיתוך $\\approx -1.84$",
+      "finalAnswer": "קו ישר עם שיפוע $0.231$ וחיתוך $-1.84$",
       "solution": [
         {
           "explain": "כיוון חיובי: לגוף m₁ במורד המדרון (נקבע בשאלה), ולגוף m₂ כלפי מעלה."
         },
         {
           "what": "הנקודות",
-          "why": "כל זוג מהטבלה",
-          "tex": "(20,\\ 3.0),\\ (30,\\ 5.0),\\ \\dots,\\ (60,\\ 12.5)"
+          "why": "כל זוג מהטבלה הוא נקודה: הכוח על הציר האופקי, והתאוצה על הציר האנכי",
+          "tex": "(20,\\ 3.0),\\ (30,\\ 5.0),\\ (40,\\ 7.4),\\ (50,\\ 9.1),\\ (60,\\ 12.5)"
         },
         {
           "what": "קו מגמה",
-          "why": "הנקודות כמעט על קו ישר. ממשיכים אותו עד ציר הכוח",
-          "tex": "a \\approx 0.231\\,F - 1.84"
+          "why": "הנקודות כמעט על קו ישר, כמו שהביטוי מסעיף ב צופה. מעבירים קו ישר אחד שעובר הכי קרוב לכל הנקודות, וממשיכים אותו עד ציר הכוח",
+          "tex": "a = 0.231\\,F - 1.84"
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 300\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התשובה: התאוצה כפונקציה של הכוח. חמש נקודות מהטבלה על קו ישר, שחותך את ציר הכוח בערך ב-8 ניוטון\">\n<defs>\n<pattern id=\"bagrut-2018-q2-4-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2018-q2-4-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2018-q2-4-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2018-q2-4-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2018-q2-4-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2018-q2-4-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"122.5\" y1=\"260\" x2=\"122.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"201.2\" y1=\"260\" x2=\"201.2\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"266.9\" y1=\"260\" x2=\"266.9\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"332.5\" y1=\"260\" x2=\"332.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"398.1\" y1=\"260\" x2=\"398.1\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"463.8\" y1=\"260\" x2=\"463.8\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"227.4\" x2=\"490\" y2=\"227.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"194.8\" x2=\"490\" y2=\"194.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"162.2\" x2=\"490\" y2=\"162.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"129.6\" x2=\"490\" y2=\"129.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"97\" x2=\"490\" y2=\"97\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"64.4\" x2=\"490\" y2=\"64.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"260\" x2=\"508\" y2=\"260\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2018-q2-4-f-axis)\"/>\n<line x1=\"70\" y1=\"260\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2018-q2-4-f-axis)\"/>\n<line x1=\"122.5\" y1=\"256\" x2=\"122.5\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"122.5\" y=\"278\" text-anchor=\"middle\">8</text>\n<line x1=\"201.2\" y1=\"256\" x2=\"201.2\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"201.2\" y=\"278\" text-anchor=\"middle\">20</text>\n<line x1=\"266.9\" y1=\"256\" x2=\"266.9\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"266.9\" y=\"278\" text-anchor=\"middle\">30</text>\n<line x1=\"332.5\" y1=\"256\" x2=\"332.5\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"332.5\" y=\"278\" text-anchor=\"middle\">40</text>\n<line x1=\"398.1\" y1=\"256\" x2=\"398.1\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"398.1\" y=\"278\" text-anchor=\"middle\">50</text>\n<line x1=\"463.8\" y1=\"256\" x2=\"463.8\" y2=\"264\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"463.8\" y=\"278\" text-anchor=\"middle\">60</text>\n<line x1=\"66\" y1=\"227.4\" x2=\"74\" y2=\"227.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"231.4\" text-anchor=\"end\">2</text>\n<line x1=\"66\" y1=\"194.8\" x2=\"74\" y2=\"194.8\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"198.8\" text-anchor=\"end\">4</text>\n<line x1=\"66\" y1=\"162.2\" x2=\"74\" y2=\"162.2\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"166.2\" text-anchor=\"end\">6</text>\n<line x1=\"66\" y1=\"129.6\" x2=\"74\" y2=\"129.6\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"133.6\" text-anchor=\"end\">8</text>\n<line x1=\"66\" y1=\"97\" x2=\"74\" y2=\"97\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"101\" text-anchor=\"end\">10</text>\n<line x1=\"66\" y1=\"64.4\" x2=\"74\" y2=\"64.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"68.4\" text-anchor=\"end\">12</text>\n<text class=\"label\" x=\"506\" y=\"250\" text-anchor=\"end\">F (N)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">a (m/s²)</text>\n<polyline points=\"122.3,260 476.9,56.6\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<circle cx=\"201.2\" cy=\"211.1\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"266.9\" cy=\"178.5\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"332.5\" cy=\"139.4\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"398.1\" cy=\"111.7\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"463.8\" cy=\"56.3\" r=\"5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"122.3\" cy=\"260\" r=\"4.5\" fill=\"var(--d-ask)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>",
@@ -168,20 +215,30 @@
         "unit": "kg",
         "tolerancePct": 4
       },
-      "finalAnswer": "$\\approx 2.16\\,\\text{kg}$",
+      "finalAnswer": "$m \\approx 2.165\\,\\text{kg}$",
       "solution": [
         {
           "explain": "כיוון חיובי: לגוף m₁ במורד המדרון (נקבע בשאלה), ולגוף m₂ כלפי מעלה."
         },
         {
-          "what": "השיפוע",
-          "why": "לפי הביטוי מסעיף ב, השיפוע הוא אחד חלקי המסה הכוללת, כלומר אחד חלקי פעמיים המסה",
-          "tex": "\\frac{1}{2m} \\approx 0.231\\,\\text{kg}^{-1}"
+          "what": "השיפוע בביטוי",
+          "why": "לפי הביטוי מסעיף ב, השיפוע הוא אחד חלקי המסה הכוללת. המסות שוות, אז המסה הכוללת היא פעמיים m",
+          "tex": "A = \\frac{1}{m + m} = \\frac{1}{2m}"
         },
         {
-          "what": "מבודדים את המסה",
-          "why": "הופכים ומחלקים בשתיים",
-          "tex": "m \\approx \\frac{1}{2 \\cdot 0.231} \\approx 2.16\\,\\text{kg}"
+          "what": "השיפוע מהגרף",
+          "why": "השיפוע של קו המגמה מסעיף ג",
+          "tex": "\\frac{1}{2m} = 0.231\\,\\text{kg}^{-1}"
+        },
+        {
+          "what": "כופלים את שני האגפים ב-2m",
+          "why": "כדי שהמסה לא תהיה במכנה",
+          "tex": "1 = 2m \\cdot 0.231"
+        },
+        {
+          "what": "מחלקים את שני האגפים",
+          "why": "מחלקים ב-2 כפול 0.231",
+          "tex": "m = \\frac{1}{2 \\cdot 0.231} \\approx 2.165\\,\\text{kg}"
         }
       ],
       "rubric": null,
@@ -201,20 +258,35 @@
         "unit": "N",
         "tolerancePct": 4
       },
-      "finalAnswer": "$\\approx 8\\,\\text{N}$",
+      "finalAnswer": "$F \\approx 7.965\\,\\text{N}$",
       "solution": [
         {
           "explain": "כיוון חיובי: לגוף m₁ במורד המדרון (נקבע בשאלה), ולגוף m₂ כלפי מעלה."
         },
         {
           "what": "מהירות קבועה",
-          "why": "אין תאוצה",
+          "why": "מהירות קבועה פירושה שהמהירות לא משתנה, כלומר אין תאוצה",
           "tex": "a = 0"
         },
         {
-          "what": "החיתוך עם ציר הכוח",
-          "why": "מציבים תאוצה אפס בקו המגמה",
-          "tex": "0 = 0.231\\,F - 1.84 \\;\\Rightarrow\\; F = \\frac{1.84}{0.231} \\approx 8\\,\\text{N}"
+          "what": "מציבים בקו המגמה",
+          "why": "מציבים תאוצה אפס במשוואת הקו מסעיף ג",
+          "tex": "0 = 0.231\\,F - 1.84"
+        },
+        {
+          "what": "מעבירים אגף",
+          "why": "מעבירים את האיבר החופשי לאגף שמאל, עם סימן הפוך",
+          "tex": "1.84 = 0.231\\,F"
+        },
+        {
+          "what": "מחלקים את שני האגפים",
+          "why": "מחלקים ב-0.231",
+          "tex": "F = \\frac{1.84}{0.231} \\approx 7.965\\,\\text{N}"
+        },
+        {
+          "what": "בגרף",
+          "why": "זו בדיוק הנקודה שבה קו המגמה חותך את ציר הכוח",
+          "tex": "(F,\\ a) \\approx (7.965,\\ 0)"
         }
       ],
       "rubric": [

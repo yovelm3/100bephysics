@@ -1,0 +1,399 @@
+{
+  "id": "bagrut-2025-q2",
+  "topic": "dynamics",
+  "subtopic": "dyn-incline",
+  "position": 40,
+  "source": {
+    "year": 2025,
+    "label": "2025 שאלה 2",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": null,
+  "summary": "גוף על מישור משופע שזוויתו משתנה: חיכוך סטטי במנוחה, זווית סף התנועה $\\tan\\alpha_2 = \\mu_s$, מהירות בתחתית עם חיכוך קינטי, ותאוצה בעלייה מול ירידה.",
+  "concepts": [
+    "תרשים כוחות",
+    "חיכוך סטטי",
+    "סף תנועה",
+    "חיכוך קינטי",
+    "מישור משופע"
+  ],
+  "authorNote": null,
+  "stem": "גוף קטן שמסתו $m$ מונח בגובה $h$ על מישור משופע, שאת זווית השיפוע שלו $\\alpha$ אפשר לשנות (ראו תרשים). כשהזווית היא $\\alpha_0$, הגוף נמצא במנוחה. מקדם החיכוך הסטטי בין הגוף למישור הוא $\\mu_s$, ומקדם החיכוך הקינטי הוא $\\mu_k$.",
+  "figure": {
+    "file": "bagrut-2025-q2.svg",
+    "alt": "גוף קטן m על מישור משופע בזווית אלפא לאופק, בגובה h מעל הקרקע. למטה שלושה גרפים של גודל התאוצה כפונקציה של הזמן, עם קו מקווקו בין העלייה לירידה. בתרשים 1 התאוצה בעלייה a u קטנה מהתאוצה בירידה a d. בתרשים 2 התאוצות שוות. בתרשים 3 התאוצה בעלייה גדולה מהתאוצה בירידה"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "סרטטו תרשים של הכוחות שפועלים על הגוף. ליד כל כוח רשמו את שמו וציינו מי מפעיל אותו.",
+      "skills": [
+        "fbd"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "כובד (כדור הארץ), נורמלי (המישור), חיכוך סטטי במעלה המישור (המישור). בדוגמה: $10\\,\\text{N}$, $\\approx 9.659\\,\\text{N}$ ו-$\\approx 2.588\\,\\text{N}$",
+      "solution": [
+        {
+          "explain": "הגוף במנוחה, ולכן לפי החוק הראשון של ניוטון סכום הכוחות עליו אפס. שלושה כוחות פועלים עליו."
+        },
+        {
+          "what": "כוח הכובד",
+          "why": "כדור הארץ מפעיל אותו, כלפי מטה",
+          "tex": "m\\vec g"
+        },
+        {
+          "what": "הכוח הנורמלי",
+          "why": "המישור מפעיל אותו, בניצב למישור",
+          "tex": "\\vec N"
+        },
+        {
+          "what": "כוח החיכוך הסטטי",
+          "why": "המישור מפעיל אותו, לאורך המישור כלפי מעלה. בלעדיו רכיב הכובד היה מזיז את הגוף במורד",
+          "tex": "\\vec f_s"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף במנוחה על המישור המשופע: כוח הכובד כלפי מטה, הכוח הנורמלי ניצב למישור, וכוח החיכוך הסטטי לאורך המישור כלפי מעלה\">\n<defs>\n<pattern id=\"bagrut-2025-q2-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2025-q2-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2025-q2-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2025-q2-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2025-q2-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2025-q2-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"79.2\" y1=\"226.6\" x2=\"357.3\" y2=\"114.2\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"88.4\" y1=\"222.8\" x2=\"85.3\" y2=\"233.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"107\" y1=\"215.4\" x2=\"103.9\" y2=\"226.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"125.5\" y1=\"207.9\" x2=\"122.4\" y2=\"218.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"144.1\" y1=\"200.4\" x2=\"140.9\" y2=\"211.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"162.6\" y1=\"192.9\" x2=\"159.5\" y2=\"203.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"181.2\" y1=\"185.4\" x2=\"178\" y2=\"196.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"199.7\" y1=\"177.9\" x2=\"196.6\" y2=\"188.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"218.2\" y1=\"170.4\" x2=\"215.1\" y2=\"181.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"236.8\" y1=\"162.9\" x2=\"233.7\" y2=\"173.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"255.3\" y1=\"155.4\" x2=\"252.2\" y2=\"166.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"273.9\" y1=\"147.9\" x2=\"270.8\" y2=\"158.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"292.4\" y1=\"140.4\" x2=\"289.3\" y2=\"151.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"311\" y1=\"132.9\" x2=\"307.8\" y2=\"143.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"329.5\" y1=\"125.4\" x2=\"326.4\" y2=\"136.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"348\" y1=\"118\" x2=\"344.9\" y2=\"128.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"176.9,142.9 228.8,121.9 243.1,157.1 191.2,178.1\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"251\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"275\" text-anchor=\"middle\">mg</text>\n<line x1=\"210\" y1=\"150\" x2=\"176.1\" y2=\"66.1\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-2-f-force)\"/>\n<text class=\"force\" x=\"169.4\" y=\"55.4\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"271.2\" y2=\"125.3\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-2-f-force)\"/>\n<text class=\"force\" x=\"287.9\" y=\"124.5\" text-anchor=\"middle\">fₛ</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">במנוחה</text>\n</svg>",
+          "caption": "תרשים הכוחות על הגוף במנוחה"
+        },
+        {
+          "explain": "בדיקה במספרים: השאלה לא נותנת מספרים לסעיף הזה, ולכן בוחרים לדוגמה $m = 1\\,\\text{kg}$ ו-$\\alpha_0 = 15^\\circ$."
+        },
+        {
+          "what": "כוח הכובד",
+          "why": "המסה כפול תאוצת הכובד",
+          "tex": "mg = 1 \\cdot 10 = 10\\,\\text{N}"
+        },
+        {
+          "what": "הכוח הנורמלי",
+          "why": "בניצב למישור אין תאוצה",
+          "tex": "N = mg\\cos 15^\\circ \\approx 9.659\\,\\text{N}",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "החיכוך הסטטי",
+          "why": "לאורך המישור אין תאוצה, ולכן החיכוך מאזן את רכיב הכובד",
+          "tex": "f_s = mg\\sin 15^\\circ \\approx 2.588\\,\\text{N}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": "מקטינים את זווית השיפוע של המישור לזווית $\\alpha_1$, ומתקיים $\\alpha_0 > \\alpha_1$.",
+      "prompt": "קבעו אם אחרי הקטנת הזווית גודל כוח החיכוך שפועל על הגוף גדל, קטן או לא השתנה. נמקו.",
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גדל",
+          "קטן",
+          "לא השתנה"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "קטן (בדוגמה מ-$\\approx 2.588\\,\\text{N}$ ל-$\\approx 1.736\\,\\text{N}$)",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: במעלה המישור (בחרנו). הגוף עדיין במנוחה, ולכן החיכוך הסטטי שווה בגודלו לרכיב הכובד שלאורך המישור."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף במנוחה על המישור המשופע: כוח הכובד כלפי מטה, הכוח הנורמלי ניצב למישור, וכוח החיכוך הסטטי לאורך המישור כלפי מעלה\">\n<defs>\n<pattern id=\"bagrut-2025-q2-3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2025-q2-3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2025-q2-3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2025-q2-3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2025-q2-3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2025-q2-3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"79.2\" y1=\"226.6\" x2=\"357.3\" y2=\"114.2\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"88.4\" y1=\"222.8\" x2=\"85.3\" y2=\"233.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"107\" y1=\"215.4\" x2=\"103.9\" y2=\"226.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"125.5\" y1=\"207.9\" x2=\"122.4\" y2=\"218.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"144.1\" y1=\"200.4\" x2=\"140.9\" y2=\"211.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"162.6\" y1=\"192.9\" x2=\"159.5\" y2=\"203.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"181.2\" y1=\"185.4\" x2=\"178\" y2=\"196.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"199.7\" y1=\"177.9\" x2=\"196.6\" y2=\"188.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"218.2\" y1=\"170.4\" x2=\"215.1\" y2=\"181.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"236.8\" y1=\"162.9\" x2=\"233.7\" y2=\"173.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"255.3\" y1=\"155.4\" x2=\"252.2\" y2=\"166.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"273.9\" y1=\"147.9\" x2=\"270.8\" y2=\"158.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"292.4\" y1=\"140.4\" x2=\"289.3\" y2=\"151.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"311\" y1=\"132.9\" x2=\"307.8\" y2=\"143.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"329.5\" y1=\"125.4\" x2=\"326.4\" y2=\"136.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"348\" y1=\"118\" x2=\"344.9\" y2=\"128.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"176.9,142.9 228.8,121.9 243.1,157.1 191.2,178.1\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"251\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"275\" text-anchor=\"middle\">mg</text>\n<line x1=\"210\" y1=\"150\" x2=\"176.1\" y2=\"66.1\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-3-f-force)\"/>\n<text class=\"force\" x=\"169.4\" y=\"55.4\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"271.2\" y2=\"125.3\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-3-f-force)\"/>\n<text class=\"force\" x=\"287.9\" y=\"124.5\" text-anchor=\"middle\">fₛ</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">במנוחה</text>\n</svg>",
+          "caption": "תרשים הכוחות אחרי הקטנת הזווית"
+        },
+        {
+          "what": "משוואת כוחות לאורך המישור",
+          "why": "החוק הראשון של ניוטון: הגוף במנוחה. בכיוון החיובי החיכוך, ונגדו רכיב הכובד",
+          "tex": "f_s - mg\\sin\\alpha_1 = 0",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מעבירים אגף",
+          "why": "רכיב הכובד עובר לצד ימין עם סימן הפוך",
+          "tex": "f_s = mg\\sin\\alpha_1"
+        },
+        {
+          "what": "משווים",
+          "why": "הסינוס קטן כשהזווית קטנה, ולכן גם החיכוך קטן",
+          "tex": "\\alpha_1 < \\alpha_0 \\;\\Rightarrow\\; \\sin\\alpha_1 < \\sin\\alpha_0 \\;\\Rightarrow\\; f_{s1} < f_{s0}"
+        },
+        {
+          "explain": "בדיקה במספרים: הדוגמה מסעיף א, $m = 1\\,\\text{kg}$ ו-$\\alpha_0 = 15^\\circ$, ומקטינים לדוגמה ל-$\\alpha_1 = 10^\\circ$."
+        },
+        {
+          "what": "החיכוך לפני",
+          "why": "מציבים",
+          "tex": "f_{s0} = 10\\sin 15^\\circ \\approx 2.588\\,\\text{N}"
+        },
+        {
+          "what": "החיכוך אחרי",
+          "why": "מציבים",
+          "tex": "f_{s1} = 10\\sin 10^\\circ \\approx 1.736\\,\\text{N}"
+        }
+      ],
+      "rubric": [
+        "הגוף במנוחה גם אחרי השינוי, ולכן החיכוך הסטטי שווה לרכיב הכובד לאורך המישור",
+        "רכיב הכובד לאורך המישור הוא המסה כפול תאוצת הכובד כפול סינוס הזווית",
+        "כשהזווית קטנה הסינוס קטן, ולכן גודל החיכוך קטן"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג1",
+      "intro": "מגדילים את זווית השיפוע של המישור לזווית $\\alpha_2$, שבה הגוף נמצא על סף תנועה.",
+      "prompt": "רשמו את שתי המשוואות של הכוחות שפועלים על הגוף כשהוא על סף תנועה.",
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "$\\mu_s N = mg\\sin\\alpha_2$ ו-$N = mg\\cos\\alpha_2$",
+      "solution": [
+        {
+          "explain": "על סף תנועה הגוף עדיין במנוחה, אבל החיכוך הסטטי בגודלו המרבי. בוחרים צירים: לאורך המישור כלפי מעלה, ובניצב למישור כלפי חוץ."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף על סף תנועה: כוח הכובד כלפי מטה, הכוח הנורמלי ניצב למישור, וכוח החיכוך הסטטי המרבי לאורך המישור כלפי מעלה\">\n<defs>\n<pattern id=\"bagrut-2025-q2-4-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2025-q2-4-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2025-q2-4-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2025-q2-4-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2025-q2-4-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2025-q2-4-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"79.2\" y1=\"226.6\" x2=\"357.3\" y2=\"114.2\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"88.4\" y1=\"222.8\" x2=\"85.3\" y2=\"233.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"107\" y1=\"215.4\" x2=\"103.9\" y2=\"226.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"125.5\" y1=\"207.9\" x2=\"122.4\" y2=\"218.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"144.1\" y1=\"200.4\" x2=\"140.9\" y2=\"211.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"162.6\" y1=\"192.9\" x2=\"159.5\" y2=\"203.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"181.2\" y1=\"185.4\" x2=\"178\" y2=\"196.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"199.7\" y1=\"177.9\" x2=\"196.6\" y2=\"188.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"218.2\" y1=\"170.4\" x2=\"215.1\" y2=\"181.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"236.8\" y1=\"162.9\" x2=\"233.7\" y2=\"173.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"255.3\" y1=\"155.4\" x2=\"252.2\" y2=\"166.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"273.9\" y1=\"147.9\" x2=\"270.8\" y2=\"158.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"292.4\" y1=\"140.4\" x2=\"289.3\" y2=\"151.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"311\" y1=\"132.9\" x2=\"307.8\" y2=\"143.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"329.5\" y1=\"125.4\" x2=\"326.4\" y2=\"136.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"348\" y1=\"118\" x2=\"344.9\" y2=\"128.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"176.9,142.9 228.8,121.9 243.1,157.1 191.2,178.1\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"251\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-4-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"275\" text-anchor=\"middle\">mg</text>\n<line x1=\"210\" y1=\"150\" x2=\"176.1\" y2=\"66.1\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-4-f-force)\"/>\n<text class=\"force\" x=\"169.4\" y=\"55.4\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"277.7\" y2=\"122.7\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-4-f-force)\"/>\n<text class=\"force\" x=\"294.4\" y=\"121.9\" text-anchor=\"middle\">fₛ,max</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"47.5\" y1=\"249.5\" x2=\"84.5\" y2=\"234.5\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2025-q2-4-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"95.7\" y=\"224\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">על סף תנועה</text>\n</svg>",
+          "caption": "תרשים הכוחות על סף תנועה"
+        },
+        {
+          "what": "לאורך המישור",
+          "why": "החוק הראשון של ניוטון: עדיין אין תאוצה. בכיוון החיובי החיכוך המרבי, ונגדו רכיב הכובד",
+          "tex": "\\mu_s N - mg\\sin\\alpha_2 = 0",
+          "eq": "f_{s,max} = \\mu_s N"
+        },
+        {
+          "what": "בניצב למישור",
+          "why": "בכיוון החיובי הכוח הנורמלי, ונגדו הרכיב הניצב של הכובד",
+          "tex": "N - mg\\cos\\alpha_2 = 0"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג2",
+      "intro": null,
+      "prompt": "בטאו את גודל הזווית $\\alpha_2$ באמצעות נתוני השאלה.",
+      "skills": [
+        "algebra"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$\\alpha_2 = \\tan^{-1}\\mu_s$",
+          "$\\alpha_2 = \\tan^{-1}\\mu_k$",
+          "$\\alpha_2 = \\sin^{-1}\\mu_s$",
+          "$\\alpha_2 = \\tan^{-1}\\frac{1}{\\mu_s}$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "$\\tan\\alpha_2 = \\mu_s$ (בדוגמה $\\mu_s = 0.4$: $\\alpha_2 \\approx 21.801^\\circ$)",
+      "solution": [
+        {
+          "explain": "מציבים את הכוח הנורמלי מהמשוואה השנייה בראשונה, והמסה מצטמצמת."
+        },
+        {
+          "what": "מציבים",
+          "why": "הכוח הנורמלי מהמשוואה בניצב למישור",
+          "tex": "\\mu_s mg\\cos\\alpha_2 = mg\\sin\\alpha_2"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה ובתאוצת הכובד",
+          "why": "שניהם מופיעים בשני האגפים ומצטמצמים",
+          "tex": "\\mu_s\\cos\\alpha_2 = \\sin\\alpha_2"
+        },
+        {
+          "what": "מחלקים את שני האגפים בקוסינוס",
+          "why": "סינוס חלקי קוסינוס הוא טנגנס",
+          "tex": "\\tan\\alpha_2 = \\mu_s"
+        },
+        {
+          "what": "הפונקציה ההפוכה",
+          "why": "הזווית שהטנגנס שלה הוא מקדם החיכוך הסטטי",
+          "tex": "\\alpha_2 = \\tan^{-1}\\mu_s"
+        },
+        {
+          "explain": "בדיקה במספרים: השאלה לא נותנת את מקדם החיכוך הסטטי, ולכן בוחרים לדוגמה $\\mu_s = 0.4$."
+        },
+        {
+          "what": "מציבים",
+          "why": "בביטוי שמצאנו",
+          "tex": "\\alpha_2 = \\tan^{-1} 0.4 \\approx 21.801^\\circ"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": "מגדילים שוב את זווית השיפוע של המישור, לזווית $\\alpha_3$, שבה הגוף נע במורד המישור. נתון: $\\mu_k = 0.24$, $\\alpha_3 = 22^\\circ$, $h = 0.3\\,\\text{m}$.",
+      "prompt": "חשבו את גודל מהירות הגוף ברגע שהגיע לתחתית המישור המשופע.",
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 1.5607289742554706,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$1.561\\,\\text{m/s}$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: במורד המישור (בחרנו, בכיוון התנועה). מוצאים את התאוצה מהחוק השני של ניוטון, ואת אורך המסלול מהגובה. הגוף מתחיל ממנוחה."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף שנע במורד המישור: כוח הכובד כלפי מטה, הכוח הנורמלי ניצב למישור, וכוח החיכוך הקינטי לאורך המישור כלפי מעלה, נגד התנועה. הכיוון החיובי במורד המישור\">\n<defs>\n<pattern id=\"bagrut-2025-q2-5-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2025-q2-5-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2025-q2-5-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2025-q2-5-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2025-q2-5-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2025-q2-5-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"79.2\" y1=\"226.6\" x2=\"357.3\" y2=\"114.2\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"88.4\" y1=\"222.8\" x2=\"85.3\" y2=\"233.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"107\" y1=\"215.4\" x2=\"103.9\" y2=\"226.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"125.5\" y1=\"207.9\" x2=\"122.4\" y2=\"218.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"144.1\" y1=\"200.4\" x2=\"140.9\" y2=\"211.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"162.6\" y1=\"192.9\" x2=\"159.5\" y2=\"203.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"181.2\" y1=\"185.4\" x2=\"178\" y2=\"196.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"199.7\" y1=\"177.9\" x2=\"196.6\" y2=\"188.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"218.2\" y1=\"170.4\" x2=\"215.1\" y2=\"181.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"236.8\" y1=\"162.9\" x2=\"233.7\" y2=\"173.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"255.3\" y1=\"155.4\" x2=\"252.2\" y2=\"166.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"273.9\" y1=\"147.9\" x2=\"270.8\" y2=\"158.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"292.4\" y1=\"140.4\" x2=\"289.3\" y2=\"151.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"311\" y1=\"132.9\" x2=\"307.8\" y2=\"143.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"329.5\" y1=\"125.4\" x2=\"326.4\" y2=\"136.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"348\" y1=\"118\" x2=\"344.9\" y2=\"128.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"176.9,142.9 228.8,121.9 243.1,157.1 191.2,178.1\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"251\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-5-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"275\" text-anchor=\"middle\">mg</text>\n<line x1=\"210\" y1=\"150\" x2=\"176.1\" y2=\"66.1\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-5-f-force)\"/>\n<text class=\"force\" x=\"169.4\" y=\"55.4\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"261.5\" y2=\"129.2\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2025-q2-5-f-force)\"/>\n<text class=\"force\" x=\"278.1\" y=\"128.5\" text-anchor=\"middle\">fₖ</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"84.5\" y1=\"234.5\" x2=\"47.5\" y2=\"249.5\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2025-q2-5-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"36.3\" y=\"248\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">יורד</text>\n</svg>",
+          "caption": "תרשים הכוחות כשהגוף נע במורד"
+        },
+        {
+          "what": "בניצב למישור",
+          "why": "החוק הראשון של ניוטון: בכיוון הזה אין תנועה",
+          "tex": "N = mg\\cos\\alpha_3"
+        },
+        {
+          "what": "לאורך המישור",
+          "why": "החוק השני של ניוטון: בכיוון החיובי רכיב הכובד, ונגדו החיכוך הקינטי",
+          "tex": "mg\\sin\\alpha_3 - f_k = ma",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מציבים את החיכוך",
+          "why": "החיכוך הקינטי הוא המקדם כפול הכוח הנורמלי",
+          "tex": "mg\\sin\\alpha_3 - \\mu_k mg\\cos\\alpha_3 = ma",
+          "eq": "f_k = \\mu_k N"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה מופיעה בכל האיברים ומצטמצמת",
+          "tex": "g\\sin\\alpha_3 - \\mu_k g\\cos\\alpha_3 = a"
+        },
+        {
+          "what": "מציבים",
+          "why": "הזווית ומקדם החיכוך מנתוני הסעיף",
+          "tex": "a = 10 \\cdot 0.3746 - 0.24 \\cdot 10 \\cdot 0.9272"
+        },
+        {
+          "what": "מחשבים",
+          "why": "התאוצה במורד המישור",
+          "tex": "a = 3.746 - 2.225 \\approx 1.521\\,\\text{m/s}^2"
+        },
+        {
+          "what": "אורך המסלול",
+          "why": "הגובה הוא הניצב שמול הזווית, והמסלול הוא היתר",
+          "tex": "\\Delta x = \\frac{h}{\\sin\\alpha_3} = \\frac{0.3}{0.3746} \\approx 0.8008\\,\\text{m}"
+        },
+        {
+          "what": "משוואה בלי זמן",
+          "why": "הגוף מתחיל ממנוחה",
+          "tex": "V^2 = 0 + 2a\\,\\Delta x",
+          "eq": "v^2 = v_0^2 + 2a(x - x_0)"
+        },
+        {
+          "what": "מציבים",
+          "why": "התאוצה ואורך המסלול",
+          "tex": "V^2 = 2 \\cdot 1.521 \\cdot 0.8008 \\approx 2.436"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "גודל המהירות חיובי",
+          "tex": "V \\approx 1.561\\,\\text{m/s}"
+        },
+        {
+          "what": "בדיקה באנרגיה",
+          "why": "האנרגיה הפוטנציאלית בהתחלה פחות עבודת החיכוך שווה לאנרגיה הקינטית בתחתית. המסה מצטמצמת",
+          "tex": "10 \\cdot 0.3 - 0.24 \\cdot 10 \\cdot 0.9272 \\cdot 0.8008 \\approx 1.218 = \\tfrac{1}{2}V^2 \\;\\Rightarrow\\; V \\approx 1.561\\ \\checkmark",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": "מקנים לגוף מהירות התחלתית במעלה המישור המשופע. מסמנים ב-$a_u$ את גודל התאוצה של הגוף כשהוא נע במעלה המישור, וב-$a_d$ את גודל התאוצה כשהוא נע במורד המישור.",
+      "prompt": "בתרשימים $1$ עד $3$ מוצגים גרפים איכותיים של גודל התאוצה של הגוף בעלייה ובירידה, כפונקציה של הזמן. קבעו איזה תרשים מתאר נכון את גודל התאוצה של הגוף בעלייה ובירידה.",
+      "skills": [
+        "fbd",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "תרשים 1",
+          "תרשים 2",
+          "תרשים 3"
+        ],
+        "correct": 2
+      },
+      "finalAnswer": "תרשים 3: בנתונים של סעיף ד $a_u \\approx 5.971\\,\\text{m/s}^2$ ו-$a_d \\approx 1.521\\,\\text{m/s}^2$",
+      "solution": [
+        {
+          "explain": "כיוון חיובי: בכיוון התנועה בכל שלב (בחרנו). החיכוך הקינטי תמיד נגד התנועה, ולכן הכיוון שלו מתהפך בין העלייה לירידה."
+        },
+        {
+          "what": "בעלייה",
+          "why": "החוק השני של ניוטון: החיכוך ורכיב הכובד שניהם במורד המישור, נגד התנועה, ולכן הם מצטרפים",
+          "tex": "a_u = g(\\sin\\alpha_3 + \\mu_k\\cos\\alpha_3)",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "בירידה",
+          "why": "רכיב הכובד במורד, והחיכוך במעלה, ולכן הם מחסירים זה מזה",
+          "tex": "a_d = g(\\sin\\alpha_3 - \\mu_k\\cos\\alpha_3)"
+        },
+        {
+          "what": "משווים",
+          "why": "בעלייה התאוצה גדולה יותר, ובכל שלב היא קבועה. זה תרשים שלוש",
+          "tex": "a_u > a_d"
+        },
+        {
+          "explain": "בדיקה במספרים: הנתונים מסעיף ד, $\\mu_k = 0.24$ ו-$\\alpha_3 = 22^\\circ$."
+        },
+        {
+          "what": "התאוצה בעלייה",
+          "why": "מציבים בביטוי",
+          "tex": "a_u = 10\\,(\\sin 22^\\circ + 0.24\\cos 22^\\circ) \\approx 5.971\\,\\text{m/s}^2"
+        },
+        {
+          "what": "התאוצה בירידה",
+          "why": "מציבים בביטוי",
+          "tex": "a_d = 10\\,(\\sin 22^\\circ - 0.24\\cos 22^\\circ) \\approx 1.521\\,\\text{m/s}^2"
+        },
+        {
+          "what": "משווים",
+          "why": "בעלייה התאוצה גדולה פי כמה מבירידה",
+          "tex": "5.971 > 1.521"
+        }
+      ],
+      "rubric": [
+        "החיכוך הקינטי תמיד נגד התנועה",
+        "בעלייה החיכוך ורכיב הכובד באותו כיוון, ובירידה בכיוונים הפוכים",
+        "לכן התאוצה בעלייה גדולה מהתאוצה בירידה, וכל אחת קבועה: תרשים 3"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

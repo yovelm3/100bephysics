@@ -60,15 +60,25 @@
         {
           "what": "מקצה לקצה",
           "why": "העגלה עוברת מקצה אחד לקצה השני בחצי מחזור. לפי הטבלה זה לוקח שנייה",
-          "tex": "\\frac{T}{2} = 1.0\\,\\text{s} \\;\\Rightarrow\\; T = 2\\,\\text{s}"
+          "tex": "\\frac{T}{2} = 1.0\\,\\text{s}"
+        },
+        {
+          "what": "מכפילים את שני האגפים בשתיים",
+          "why": "כך נשאר זמן המחזור לבד",
+          "tex": "T = 2 \\cdot 1.0 = 2\\,\\text{s}"
         },
         {
           "explain": "ציר איקס לפי הסרגל, חיובי ימינה, הרחק מהקיר. בהתחלה, באפס, הקפיץ מכווץ עשרים סנטימטר, ולכן הוא רפוי בעשרים סנטימטר. זו נקודת שיווי המשקל."
         },
         {
-          "what": "חצי מהמרחק בין הקצוות",
-          "why": "לפי הטבלה העגלה נעה בין אפס לארבעים סנטימטרים. נקודת שיווי המשקל באמצע",
-          "tex": "A = \\frac{40 - 0}{2} = 20\\,\\text{cm}"
+          "what": "המרחק בין הקצוות",
+          "why": "לפי הטבלה העגלה נעה בין אפס לארבעים סנטימטרים",
+          "tex": "40 - 0 = 40\\,\\text{cm}"
+        },
+        {
+          "what": "המשרעת: חצי מהמרחק בין הקצוות",
+          "why": "המשרעת נמדדת מנקודת שיווי המשקל, שנמצאת באמצע, עד קצה",
+          "tex": "A = \\frac{40}{2} = 20\\,\\text{cm}"
         }
       ],
       "rubric": null,
@@ -89,24 +99,39 @@
         "unit": "cm/s",
         "tolerancePct": 2
       },
-      "finalAnswer": "$\\approx 62.8\\,\\text{cm/s}$",
+      "finalAnswer": "$\\approx 62.832\\,\\text{cm/s}$",
       "solution": [
         {
           "what": "המהירות הזוויתית",
           "why": "מזמן המחזור",
-          "tex": "\\omega = \\frac{2\\pi}{2} = \\pi\\,\\text{rad/s}",
+          "tex": "\\omega = \\frac{2\\pi}{T}",
           "eq": "\\omega = \\frac{2\\pi}{T}"
         },
         {
+          "what": "מציבים",
+          "why": "זמן המחזור מסעיף א, 2 שניות",
+          "tex": "\\omega = \\frac{2\\pi}{2} = \\pi\\,\\text{rad/s}"
+        },
+        {
           "what": "המהירות המרבית",
-          "why": "היא בנקודת שיווי המשקל",
-          "tex": "V_{\\max} = 20\\,\\pi \\approx 62.8\\,\\text{cm/s}",
+          "why": "היא בנקודת שיווי המשקל, ושווה למשרעת כפול המהירות הזוויתית",
+          "tex": "V_{\\max} = A\\omega",
           "eq": "v_{\\max} = A\\omega"
+        },
+        {
+          "what": "מציבים",
+          "why": "המשרעת 20 ס\"מ מסעיף א",
+          "tex": "V_{\\max} = 20\\,\\pi\\,\\text{cm/s}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "כופלים בפאי, ומעגלים רק כאן",
+          "tex": "V_{\\max} \\approx 62.832\\,\\text{cm/s}"
         },
         {
           "what": "בדיקה מהטבלה",
           "why": "מהירות ממוצעת בשתי עשיריות השנייה שסביב נקודת שיווי המשקל",
-          "tex": "\\frac{26.2 - 13.8}{0.2} = 62\\,\\text{cm/s}",
+          "tex": "\\frac{26.2 - 13.8}{0.2} = \\frac{12.4}{0.2} = 62\\,\\text{cm/s}",
           "eq": "\\bar v = \\frac{\\Delta x}{\\Delta t}",
           "check": true
         }
@@ -129,13 +154,38 @@
         "unit": "N/m",
         "tolerancePct": 1
       },
-      "finalAnswer": "$\\approx 29.6\\,\\text{N/m}$",
+      "finalAnswer": "$\\approx 29.609\\,\\text{N/m}$",
       "solution": [
         {
           "what": "זמן המחזור של מסה על קפיץ",
-          "why": "מעלים בריבוע ומבודדים את הקבוע",
-          "tex": "K = \\frac{4\\pi^2 M}{T^2} = \\frac{4\\pi^2 \\cdot 3}{2^2} \\approx 29.6\\,\\text{N/m}",
+          "why": "תלוי במסה ובקבוע הקפיץ",
+          "tex": "T = 2\\pi\\sqrt{\\frac{M}{K}}",
           "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}}"
+        },
+        {
+          "what": "מעלים את שני האגפים בריבוע",
+          "why": "כדי להיפטר מהשורש",
+          "tex": "T^2 = 4\\pi^2\\,\\frac{M}{K}"
+        },
+        {
+          "what": "מכפילים את שני האגפים בקבוע הקפיץ",
+          "why": "כך הקבוע עובר למונה בצד שמאל",
+          "tex": "K\\,T^2 = 4\\pi^2 M"
+        },
+        {
+          "what": "מחלקים את שני האגפים בריבוע זמן המחזור",
+          "why": "כך נשאר הקבוע לבד",
+          "tex": "K = \\frac{4\\pi^2 M}{T^2}"
+        },
+        {
+          "what": "מציבים",
+          "why": "מסת העגלה 3 ק\"ג וזמן המחזור 2 שניות מסעיף א",
+          "tex": "K = \\frac{4\\pi^2 \\cdot 3}{2^2} = 3\\pi^2"
+        },
+        {
+          "what": "מחשבים",
+          "why": "מעגלים רק כאן",
+          "tex": "K \\approx 29.609\\,\\text{N/m}"
         }
       ],
       "rubric": null,
@@ -152,7 +202,7 @@
       "answer": {
         "type": "open"
       },
-      "finalAnswer": "כוח הכובד, הכוח הנורמלי, וכוח הקפיץ אל הקיר",
+      "finalAnswer": "כוח הכובד ($30\\,\\text{N}$), הכוח הנורמלי ($30\\,\\text{N}$), וכוח הקפיץ אל הקיר ($\\approx 4.767\\,\\text{N}$)",
       "solution": [
         {
           "what": "הכוחות האנכיים",
@@ -168,6 +218,19 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על העגלה בנקודה C: כוח הקפיץ אל הקיר, הכוח הנורמלי כלפי מעלה וכוח הכובד כלפי מטה\">\n<defs>\n<pattern id=\"bagrut-2018-q5-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2018-q5-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2018-q5-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2018-q5-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2018-q5-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2018-q5-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"147.5\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2018-q5-2-f-force)\"/>\n<text class=\"force\" x=\"129.5\" y=\"156\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">sp</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2018-q5-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"237\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2018-q5-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"261\" text-anchor=\"middle\">Mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>",
           "caption": "תרשים הכוחות על העגלה בנקודה C"
+        },
+        {
+          "explain": "בדיקה במספרים: $M = 3\\,\\text{kg}$, וכוח הקפיץ ב-C מהסעיף הקודם."
+        },
+        {
+          "what": "הכובד והכוח הנורמלי",
+          "why": "שווים",
+          "tex": "Mg = N = 3 \\cdot 10 = 30\\,\\text{N}"
+        },
+        {
+          "what": "כוח הקפיץ",
+          "why": "מהסעיף הקודם",
+          "tex": "F_{sp} \\approx 4.767\\,\\text{N}"
         }
       ],
       "rubric": null,
@@ -188,18 +251,28 @@
         "unit": "N",
         "tolerancePct": 1
       },
-      "finalAnswer": "$\\approx 4.77\\,\\text{N}$, שמאלה, אל הקיר ואל נקודת שיווי המשקל",
+      "finalAnswer": "$\\approx 4.767\\,\\text{N}$, שמאלה, אל הקיר ואל נקודת שיווי המשקל",
       "solution": [
         {
           "what": "ההעתק מנקודת שיווי המשקל",
           "why": "קוראים את המקום בטבלה. נקודת שיווי המשקל בעשרים סנטימטרים",
-          "tex": "x = 36.1 - 20 = 16.1\\,\\text{cm}"
+          "tex": "x = 36.1 - 20 = 16.1\\,\\text{cm} = 0.161\\,\\text{m}"
         },
         {
           "what": "הכוח השקול",
           "why": "החוק השני של ניוטון בציר איקס, חיובי ימינה: הכוחות האנכיים מתבטלים. בכיוון החיובי אין כוח, ולכן המשוואה נראית כך: הקפיץ מתוח ומושך נגד הכיוון החיובי, אל הקיר ואל נקודת שיווי המשקל",
-          "tex": "\\Sigma F = 0 - Kx = -29.6 \\cdot 0.161 \\approx -4.77\\,\\text{N}",
+          "tex": "\\Sigma F = 0 - Kx",
           "eq": "F_{sp} = K\\Delta\\ell"
+        },
+        {
+          "what": "מציבים",
+          "why": "קבוע הקפיץ מסעיף ג, בערך המדויק שלו",
+          "tex": "\\Sigma F = -3\\pi^2 \\cdot 0.161"
+        },
+        {
+          "what": "מחשבים",
+          "why": "מעגלים רק כאן. הסימן השלילי אומר: אל הקיר",
+          "tex": "\\Sigma F \\approx -4.767\\,\\text{N}"
         }
       ],
       "rubric": null,
@@ -227,8 +300,18 @@
           "tex": "\\Sigma F = -Kx \\;\\Rightarrow\\; x(t_2) = x_C"
         },
         {
+          "what": "מ-C עד הקצה",
+          "why": "לפי הטבלה, מ-C עד הקצה עוברות שתי עשיריות השנייה",
+          "tex": "\\Delta t_1 = 1.0 - 0.8 = 0.2\\,\\text{s}"
+        },
+        {
           "what": "סימטריה",
-          "why": "מהנקודה עד הקצה לוקח שתי עשיריות השנייה, ובחזרה עוד שתי עשיריות",
+          "why": "מהקצה חזרה ל-C לוקח אותו זמן",
+          "tex": "\\Delta t_2 = 0.2\\,\\text{s}"
+        },
+        {
+          "what": "מחברים",
+          "why": "הרגע של C ועוד שני הקטעים",
           "tex": "t_2 = 0.8 + 0.2 + 0.2 = 1.2\\,\\text{s}"
         }
       ],
@@ -259,10 +342,15 @@
       "finalAnswer": "יגדל, פי $\\sqrt{2}$",
       "solution": [
         {
-          "what": "זמן המחזור פרופורציוני לשורש של המסה",
-          "why": "המסה כפולה",
-          "tex": "T_1 = 2\\pi\\sqrt{\\frac{2M}{K}} = \\sqrt{2}\\,T",
+          "what": "זמן המחזור עם המסה החדשה",
+          "why": "מציבים מסה כפולה, והקפיץ לא השתנה",
+          "tex": "T_1 = 2\\pi\\sqrt{\\frac{2M}{K}}",
           "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}}"
+        },
+        {
+          "what": "מוציאים את השתיים מהשורש",
+          "why": "שורש של מכפלה הוא מכפלת השורשים",
+          "tex": "T_1 = \\sqrt{2}\\cdot 2\\pi\\sqrt{\\frac{M}{K}} = \\sqrt{2}\\,T"
         }
       ],
       "rubric": [
@@ -289,13 +377,21 @@
         ],
         "correct": 2
       },
-      "finalAnswer": "לא ישתנה",
+      "finalAnswer": "לא ישתנה: $T \\approx 2\\,\\text{s}$ בשני המקרים",
       "solution": [
         {
           "what": "זמן המחזור לא תלוי במשרעת",
           "why": "רק המשרעת קטנה. המסה והקבוע לא השתנו",
           "tex": "T = 2\\pi\\sqrt{\\frac{M}{K}}",
           "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}}"
+        },
+        {
+          "explain": "בדיקה במספרים: $M = 3\\,\\text{kg}$ וקבוע הקפיץ $K \\approx 29.609\\,\\text{N/m}$."
+        },
+        {
+          "what": "זמן המחזור",
+          "why": "אותו מספר בכל משרעת",
+          "tex": "T = 2\\pi\\sqrt{\\frac{3}{29.609}} \\approx 2\\,\\text{s}"
         }
       ],
       "rubric": [
@@ -325,10 +421,15 @@
       "finalAnswer": "יקטן, פי $\\sqrt{2}$",
       "solution": [
         {
-          "what": "זמן המחזור הפוך לשורש של הקבוע",
-          "why": "קפיץ קשה יותר",
-          "tex": "T_1 = 2\\pi\\sqrt{\\frac{M}{2K}} = \\frac{T}{\\sqrt{2}}",
+          "what": "זמן המחזור עם הקפיץ החדש",
+          "why": "מציבים קבוע כפול, והמסה לא השתנתה",
+          "tex": "T_1 = 2\\pi\\sqrt{\\frac{M}{2K}}",
           "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}}"
+        },
+        {
+          "what": "מוציאים את השתיים מהשורש",
+          "why": "שתיים במכנה יוצאת כאחד חלקי שורש שתיים",
+          "tex": "T_1 = \\frac{1}{\\sqrt{2}}\\cdot 2\\pi\\sqrt{\\frac{M}{K}} = \\frac{T}{\\sqrt{2}}"
         }
       ],
       "rubric": [

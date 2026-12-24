@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" direction="ltr" role="img" aria-label="למעלה: מסלול אליפטי של לוויין סביב כוכב לכת דמיוני. על הציר הארוך שלוש נקודות: המוקד P משמאל, המרכז O והמוקד Q מימין. על המסלול הנקודות A בחלק העליון השמאלי, B בחלק העליון הימני ו-C בקצה הימני. למטה: גרף של עוצמת שדה הכבידה g* בניוטון לקילוגרם כפונקציה של אחד חלקי r בריבוע, בעשר בחזקת מינוס 14 חלקי מטר בריבוע: קו ישר מהראשית עד הנקודה 2.4 בציר האופקי ו-9.5 בציר האנכי">
+<defs>
+<pattern id="bagrut-2026-q6-1-f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="bagrut-2026-q6-1-f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="bagrut-2026-q6-1-f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="bagrut-2026-q6-1-f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="bagrut-2026-q6-1-f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="bagrut-2026-q6-1-f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<ellipse cx="320" cy="100" rx="200" ry="78" fill="none" stroke="var(--d-line)" stroke-width="2"/>
+<line x1="120" y1="100" x2="520" y2="100" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="135.8" cy="100" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="135.8" y="120" text-anchor="middle">P</text>
+<circle cx="320" cy="100" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="320" y="120" text-anchor="middle">O</text>
+<circle cx="504.2" cy="100" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="504.2" y="120" text-anchor="middle">Q</text>
+<circle cx="205.3" cy="36.1" r="6" fill="var(--d-body)" stroke="none" stroke-width="2"/>
+<text class="label" x="193.3" y="28.1" text-anchor="end">A</text>
+<circle cx="388.4" cy="26.7" r="6" fill="var(--d-body)" stroke="none" stroke-width="2"/>
+<text class="label" x="400.4" y="18.7" text-anchor="start">B</text>
+<circle cx="515.6" cy="83.8" r="6" fill="var(--d-body)" stroke="none" stroke-width="2"/>
+<text class="label" x="527.6" y="75.8" text-anchor="start">C</text>
+<line x1="90" y1="390" x2="90" y2="220" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="154.8" y1="390" x2="154.8" y2="220" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="219.7" y1="390" x2="219.7" y2="220" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="284.5" y1="390" x2="284.5" y2="220" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="349.3" y1="390" x2="349.3" y2="220" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="414.1" y1="390" x2="414.1" y2="220" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="479" y1="390" x2="479" y2="220" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="543.8" y1="390" x2="543.8" y2="220" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="390" x2="560" y2="390" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="359.1" x2="560" y2="359.1" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="328.2" x2="560" y2="328.2" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="297.3" x2="560" y2="297.3" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="266.4" x2="560" y2="266.4" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="235.5" x2="560" y2="235.5" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="390" x2="578" y2="390" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#bagrut-2026-q6-1-f-axis)"/>
+<line x1="90" y1="390" x2="90" y2="202" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#bagrut-2026-q6-1-f-axis)"/>
+<line x1="90" y1="386" x2="90" y2="394" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="90" y="408" text-anchor="middle">0</text>
+<line x1="154.8" y1="386" x2="154.8" y2="394" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="154.8" y="408" text-anchor="middle">0.4</text>
+<line x1="219.7" y1="386" x2="219.7" y2="394" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="219.7" y="408" text-anchor="middle">0.8</text>
+<line x1="284.5" y1="386" x2="284.5" y2="394" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="284.5" y="408" text-anchor="middle">1.2</text>
+<line x1="349.3" y1="386" x2="349.3" y2="394" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="349.3" y="408" text-anchor="middle">1.6</text>
+<line x1="414.1" y1="386" x2="414.1" y2="394" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="414.1" y="408" text-anchor="middle">2</text>
+<line x1="479" y1="386" x2="479" y2="394" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="479" y="408" text-anchor="middle">2.4</text>
+<line x1="543.8" y1="386" x2="543.8" y2="394" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="543.8" y="408" text-anchor="middle">2.8</text>
+<line x1="86" y1="390" x2="94" y2="390" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="82" y="394" text-anchor="end">0</text>
+<line x1="86" y1="359.1" x2="94" y2="359.1" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="82" y="363.1" text-anchor="end">2</text>
+<line x1="86" y1="328.2" x2="94" y2="328.2" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="82" y="332.2" text-anchor="end">4</text>
+<line x1="86" y1="297.3" x2="94" y2="297.3" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="82" y="301.3" text-anchor="end">6</text>
+<line x1="86" y1="266.4" x2="94" y2="266.4" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="82" y="270.4" text-anchor="end">8</text>
+<line x1="86" y1="235.5" x2="94" y2="235.5" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="82" y="239.5" text-anchor="end">10</text>
+<text class="label" x="576" y="380" text-anchor="end">1/r² (10⁻¹⁴ m⁻²)</text>
+<text class="label" x="100" y="214" text-anchor="start">g* (N/kg)</text>
+<polyline points="90,390 479,243.2" fill="none" stroke="var(--d-body)" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="479" y1="243.2" x2="479" y2="390" stroke="var(--d-dim)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<line x1="479" y1="243.2" x2="90" y2="243.2" stroke="var(--d-dim)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text class="dim" x="485" y="237.2" text-anchor="start">9.5</text>
+</svg>

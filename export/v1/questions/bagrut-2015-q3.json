@@ -177,12 +177,27 @@
         },
         {
           "what": "משוואת כוחות בקטע B",
-          "why": "המאזניים מראים ארבעים ושבע וחצי, ולכן הכוח הנורמלי ארבע מאות שבעים וחמישה ניוטון. בכיוון החיובי הכוח הנורמלי, ונגדו הכובד",
-          "tex": "475 - 500 = 50\\,a_B",
+          "why": "החוק השני של ניוטון: יש תאוצה. בכיוון החיובי הכוח הנורמלי, ונגדו הכובד",
+          "tex": "N_B - mg = m\\,a_B",
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
         {
-          "what": "מחלקים את משוואת הכוחות במסה",
+          "what": "הכוח הנורמלי בקטע B",
+          "why": "המאזניים מראים ארבעים ושבע וחצי קילוגרם. כופלים בתאוצת הכובד",
+          "tex": "N_B = 47.5 \\cdot 10 = 475\\,\\text{N}"
+        },
+        {
+          "what": "מציבים",
+          "why": "המשקל של תמי חמש מאות ניוטון",
+          "tex": "475 - 500 = 50\\,a_B"
+        },
+        {
+          "what": "מחשבים את הצד השמאלי",
+          "why": "ההפרש בין הכוחות",
+          "tex": "-25 = 50\\,a_B"
+        },
+        {
+          "what": "מחלקים את שני האגפים במסה",
           "why": "התאוצה שלילית, כלומר כלפי מטה",
           "tex": "a_B = \\frac{-25}{50} = -0.5\\,\\text{m/s}^2"
         },
@@ -192,8 +207,28 @@
         },
         {
           "what": "משוואת כוחות בקטע D",
-          "why": "החוק השני של ניוטון: יש תאוצה. המאזניים מראים חמישים ושתיים וחצי",
-          "tex": "525 - 500 = 50\\,a_D \\;\\Rightarrow\\; a_D = 0.5\\,\\text{m/s}^2"
+          "why": "החוק השני של ניוטון: יש תאוצה",
+          "tex": "N_D - mg = m\\,a_D"
+        },
+        {
+          "what": "הכוח הנורמלי בקטע D",
+          "why": "המאזניים מראים חמישים ושתיים וחצי קילוגרם. כופלים בתאוצת הכובד",
+          "tex": "N_D = 52.5 \\cdot 10 = 525\\,\\text{N}"
+        },
+        {
+          "what": "מציבים",
+          "why": "המשקל של תמי חמש מאות ניוטון",
+          "tex": "525 - 500 = 50\\,a_D"
+        },
+        {
+          "what": "מחשבים את הצד השמאלי",
+          "why": "ההפרש בין הכוחות",
+          "tex": "25 = 50\\,a_D"
+        },
+        {
+          "what": "מחלקים את שני האגפים במסה",
+          "why": "התאוצה חיובית, כלומר כלפי מעלה",
+          "tex": "a_D = \\frac{25}{50} = 0.5\\,\\text{m/s}^2"
         }
       ],
       "rubric": null,
@@ -252,16 +287,34 @@
       "answer": {
         "type": "open"
       },
-      "finalAnswer": "טרפז: אפס עד $3\\,\\text{s}$, עלייה עד $5\\,\\text{s}$, קבוע עד $9\\,\\text{s}$, ירידה עד $11\\,\\text{s}$",
+      "finalAnswer": "טרפז: אפס עד $3\\,\\text{s}$, עלייה עד $5\\,\\text{s}$ (עד $1\\,\\text{m/s}$), קבוע עד $9\\,\\text{s}$, ירידה עד $11\\,\\text{s}$",
       "solution": [
         {
           "explain": "כיוון חיובי: כלפי מעלה (כמו בסעיף ג)."
         },
         {
           "what": "צורת הגרף",
-          "why": "אפס בקטע A, עלייה בקו ישר בקטע B, קו אופקי בקטע C, ירידה בקו ישר בקטע D, ואפס בקטע E",
-          "tex": "|V|_{\\max} = 0 + 0.5 \\cdot (5 - 3) = 1\\,\\text{m/s}",
+          "why": "אפס בקטע A, עלייה בקו ישר בקטע B (תאוצה קבועה), קו אופקי בקטע C, ירידה בקו ישר בקטע D, ואפס בקטע E",
+          "tex": "|V|:\\ 0 \\;\\to\\; \\nearrow \\;\\to\\; \\text{const} \\;\\to\\; \\searrow \\;\\to\\; 0"
+        },
+        {
+          "explain": "בדיקה במספרים (בבחינה לא צריך): גודל המהירות בסוף קטע B, עם התאוצה מסעיף ג."
+        },
+        {
+          "what": "משך קטע B",
+          "why": "מהגרף: משלוש שניות עד חמש",
+          "tex": "\\Delta t_B = 5 - 3 = 2\\,\\text{s}"
+        },
+        {
+          "what": "המהירות בסוף קטע B",
+          "why": "יוצאים ממנוחה בתאוצה קבועה",
+          "tex": "|V| = 0 + 0.5 \\cdot 2 = 1\\,\\text{m/s}",
           "eq": "v = v_0 + at"
+        },
+        {
+          "what": "המהירות בסוף קטע D",
+          "why": "אותה תאוצה בגודלה, אותו זמן, בכיוון ההפוך",
+          "tex": "|V| = 1 - 0.5 \\cdot 2 = 0\\,\\text{m/s}"
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התשובה: גודל המהירות של המעלית כפונקציה של הזמן. אפס עד 3 שניות, עלייה בקו ישר עד 5 שניות, קו אופקי עד 9 שניות, ירידה בקו ישר עד 11 שניות, ואפס עד 13 שניות\">\n<defs>\n<pattern id=\"bagrut-2015-q3-4-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2015-q3-4-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2015-q3-4-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2015-q3-4-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2015-q3-4-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2015-q3-4-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"160\" y1=\"220\" x2=\"160\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"220\" y1=\"220\" x2=\"220\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"340\" y1=\"220\" x2=\"340\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"400\" y1=\"220\" x2=\"400\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"460\" y1=\"220\" x2=\"460\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"220\" x2=\"508\" y2=\"220\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2015-q3-4-f-axis)\"/>\n<line x1=\"70\" y1=\"220\" x2=\"70\" y2=\"32\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2015-q3-4-f-axis)\"/>\n<line x1=\"160\" y1=\"216\" x2=\"160\" y2=\"224\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"160\" y=\"238\" text-anchor=\"middle\">3</text>\n<line x1=\"220\" y1=\"216\" x2=\"220\" y2=\"224\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"220\" y=\"238\" text-anchor=\"middle\">5</text>\n<line x1=\"340\" y1=\"216\" x2=\"340\" y2=\"224\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"340\" y=\"238\" text-anchor=\"middle\">9</text>\n<line x1=\"400\" y1=\"216\" x2=\"400\" y2=\"224\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"400\" y=\"238\" text-anchor=\"middle\">11</text>\n<line x1=\"460\" y1=\"216\" x2=\"460\" y2=\"224\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"460\" y=\"238\" text-anchor=\"middle\">13</text>\n<text class=\"label\" x=\"506\" y=\"210\" text-anchor=\"end\">t (s)</text>\n<text class=\"label\" x=\"80\" y=\"44\" text-anchor=\"start\">|v|</text>\n<polyline points=\"70,220 160,220 220,89.2 340,89.2 400,220 460,220\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n</svg>",

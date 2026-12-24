@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" direction="ltr" role="img" aria-label="ארבעה תרשימים של מסילה ABC: מישור משופע AB שעולה שמאלה עד הנקודה A בגובה h, ומישור אופקי BC. גוף קטן יוצא מהנקודה C שמאלה במהירות 4 מטר לשנייה. בתרשים א אין חיכוך. בתרשים ב הגוף נעצר בנקודה A1 על המישור המשופע, נמוך מ-A. בתרשים ג פועל על הגוף כוח F בכיוון התנועה, גם על המישור האופקי וגם לאורך המישור המשופע. בתרשים ד פועל על הגוף כוח F אופקי שמאלה, גם על המישור המשופע">
+<defs>
+<pattern id="bagrut-2026-q4-1-f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="bagrut-2026-q4-1-f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="bagrut-2026-q4-1-f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="bagrut-2026-q4-1-f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="bagrut-2026-q4-1-f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="bagrut-2026-q4-1-f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<line x1="450" y1="110" x2="600" y2="110" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="450" y1="110" x2="340" y2="50" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="340" y1="50" x2="340" y2="110" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text class="label" x="332" y="84" text-anchor="end">h</text>
+<text class="label" x="334" y="46" text-anchor="end">A</text>
+<text class="label" x="450" y="128" text-anchor="middle">B</text>
+<text class="label" x="606" y="128" text-anchor="middle">C</text>
+<rect x="582" y="96" width="14" height="14" rx="0" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="2"/>
+<line x1="590" y1="84" x2="554" y2="84" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2026-q4-1-f-arr)"/>
+<text class="label" x="560" y="76" text-anchor="middle">v₀ = 4 m/s</text>
+<text class="heb" x="470" y="150" text-anchor="middle" direction="rtl">תרשים א</text>
+<line x1="150" y1="110" x2="300" y2="110" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="150" y1="110" x2="40" y2="50" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="40" y1="50" x2="40" y2="110" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text class="label" x="32" y="84" text-anchor="end">h</text>
+<text class="label" x="34" y="46" text-anchor="end">A</text>
+<text class="label" x="150" y="128" text-anchor="middle">B</text>
+<text class="label" x="306" y="128" text-anchor="middle">C</text>
+<rect x="282" y="96" width="14" height="14" rx="0" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="2"/>
+<line x1="290" y1="84" x2="254" y2="84" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2026-q4-1-f-arr)"/>
+<text class="label" x="260" y="76" text-anchor="middle">v₀ = 4 m/s</text>
+<circle cx="62" cy="62" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="64" y="54" text-anchor="start">A₁</text>
+<text class="heb" x="170" y="150" text-anchor="middle" direction="rtl">תרשים ב</text>
+<line x1="450" y1="280" x2="600" y2="280" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="450" y1="280" x2="340" y2="220" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="340" y1="220" x2="340" y2="280" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text class="label" x="332" y="254" text-anchor="end">h</text>
+<text class="label" x="334" y="216" text-anchor="end">A</text>
+<text class="label" x="450" y="298" text-anchor="middle">B</text>
+<text class="label" x="606" y="298" text-anchor="middle">C</text>
+<rect x="582" y="266" width="14" height="14" rx="0" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="2"/>
+<line x1="590" y1="254" x2="554" y2="254" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2026-q4-1-f-arr)"/>
+<text class="label" x="560" y="246" text-anchor="middle">v₀ = 4 m/s</text>
+<circle cx="362" cy="232" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="364" y="224" text-anchor="start">A₁</text>
+<line x1="582" y1="273" x2="554" y2="273" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2026-q4-1-f-arr)"/>
+<text class="label" x="562" y="270" text-anchor="middle">F</text>
+<line x1="410" y1="250" x2="386" y2="237" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2026-q4-1-f-arr)"/>
+<text class="label" x="390" y="254" text-anchor="middle">F</text>
+<text class="heb" x="470" y="320" text-anchor="middle" direction="rtl">תרשים ג</text>
+<line x1="150" y1="280" x2="300" y2="280" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="150" y1="280" x2="40" y2="220" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="40" y1="220" x2="40" y2="280" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text class="label" x="32" y="254" text-anchor="end">h</text>
+<text class="label" x="34" y="216" text-anchor="end">A</text>
+<text class="label" x="150" y="298" text-anchor="middle">B</text>
+<text class="label" x="306" y="298" text-anchor="middle">C</text>
+<rect x="282" y="266" width="14" height="14" rx="0" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="2"/>
+<line x1="290" y1="254" x2="254" y2="254" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2026-q4-1-f-arr)"/>
+<text class="label" x="260" y="246" text-anchor="middle">v₀ = 4 m/s</text>
+<circle cx="62" cy="232" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="64" y="224" text-anchor="start">A₁</text>
+<line x1="282" y1="273" x2="254" y2="273" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2026-q4-1-f-arr)"/>
+<text class="label" x="262" y="270" text-anchor="middle">F</text>
+<line x1="110" y1="252" x2="82" y2="252" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2026-q4-1-f-arr)"/>
+<text class="label" x="92" y="264" text-anchor="middle">F</text>
+<text class="heb" x="170" y="320" text-anchor="middle" direction="rtl">תרשים ד</text>
+</svg>

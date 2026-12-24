@@ -47,7 +47,7 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "כן: פועלים רק כוחות פנימיים",
+      "finalAnswer": "כן: פועלים רק כוחות פנימיים. התנע $0$ לפני ואחרי ($0.3 \\cdot 2 = 0.1 \\cdot 6$)",
       "solution": [
         {
           "explain": "ציר x אופקי, לאורך המשטח."
@@ -56,6 +56,20 @@
           "what": "הכוחות",
           "why": "שימור תנע: כוח הקפיץ הוא פנימי למערכת. המשטח חלק, ולכן הכוח החיצוני האופקי השקול אפס",
           "tex": "\\Sigma F_x = 0 \\;\\Rightarrow\\; \\Delta p = 0"
+        },
+        {
+          "explain": "בדיקה במספרים: המהירויות מסעיף א, $U_A = 2\\,\\text{m/s}$ ו-$U_B = 6\\,\\text{m/s}$ בכיוונים הפוכים."
+        },
+        {
+          "what": "התנע לפני",
+          "why": "הכול במנוחה",
+          "tex": "p = 0"
+        },
+        {
+          "what": "התנע אחרי",
+          "why": "A לכיוון אחד ו-B לכיוון ההפוך",
+          "tex": "p = 0.3 \\cdot 2 - 0.1 \\cdot 6 = 0",
+          "eq": "\\vec p = m\\vec v"
         }
       ],
       "rubric": [
@@ -81,12 +95,37 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "כן",
+      "finalAnswer": "כן: $2.4\\,\\text{J}$ של הקפיץ הופכים ל-$0.6 + 1.8 = 2.4\\,\\text{J}$ של התיבות",
       "solution": [
         {
           "what": "אין חיכוך",
           "why": "שימור אנרגיה: אין חיכוך, ולכן כל האנרגיה האלסטית של הקפיץ הופכת לאנרגיה קינטית של התיבות",
           "tex": "U_{sp} \\to E_k"
+        },
+        {
+          "explain": "בדיקה במספרים: הקפיץ מכווץ ב-$0.1\\,\\text{m}$ (מ-$20$ ל-$10\\,\\text{cm}$), והמהירויות מסעיף א."
+        },
+        {
+          "what": "האנרגיה האלסטית בהתחלה",
+          "why": "חצי קבוע הקפיץ כפול ריבוע הכיווץ",
+          "tex": "U_{sp} = \\tfrac{1}{2} \\cdot 480 \\cdot 0.1^2 = 2.4\\,\\text{J}",
+          "eq": "U_{sp} = \\tfrac{1}{2}kx^2"
+        },
+        {
+          "what": "האנרגיה הקינטית של A",
+          "why": "המהירות מסעיף א",
+          "tex": "E_{k,A} = \\tfrac{1}{2} \\cdot 0.3 \\cdot 2^2 = 0.6\\,\\text{J}",
+          "eq": "E_k = \\tfrac{1}{2}mv^2"
+        },
+        {
+          "what": "האנרגיה הקינטית של B",
+          "why": "המהירות מסעיף א",
+          "tex": "E_{k,B} = \\tfrac{1}{2} \\cdot 0.1 \\cdot 6^2 = 1.8\\,\\text{J}"
+        },
+        {
+          "what": "משווים",
+          "why": "הסכום שווה בדיוק לאנרגיה של הקפיץ",
+          "tex": "0.6 + 1.8 = 2.4\\,\\text{J} = U_{sp}"
         }
       ],
       "rubric": [
@@ -128,27 +167,52 @@
           "explain": "כיוון חיובי: כיוון התנועה של תיבה A. משתמשים בגדלים."
         },
         {
-          "what": "האנרגיה בקפיץ",
-          "why": "הכיווץ הוא ההפרש בין האורך הרפוי לאורך המכווץ, עשרה סנטימטרים",
+          "what": "הכיווץ של הקפיץ",
+          "why": "ההפרש בין האורך הרפוי לאורך המכווץ",
+          "tex": "\\Delta\\ell = 20 - 10 = 10\\,\\text{cm} = 0.1\\,\\text{m}"
+        },
+        {
+          "what": "מציבים",
+          "why": "קבוע הקפיץ 480 ניוטון למטר",
           "tex": "U_{sp} = \\tfrac{1}{2} \\cdot 480 \\cdot 0.1^2 = 2.4\\,\\text{J}",
           "eq": "U_{sp} = \\tfrac{1}{2}K(\\Delta\\ell)^2"
         },
         {
           "what": "שימור תנע",
           "why": "שימור תנע: הכוח החיצוני השקול אפס. התיבות התחילו במנוחה, ולכן התנעים שלהן שווים בגודלם",
-          "tex": "0.3\\,U_A = 0.1\\,U_B \\;\\Rightarrow\\; U_B = 3\\,U_A",
+          "tex": "0.3\\,U_A = 0.1\\,U_B",
           "eq": "m_A\\vec v_A + m_B\\vec v_B = m_A\\vec u_A + m_B\\vec u_B"
+        },
+        {
+          "what": "מחלקים את שני האגפים ב-0.1",
+          "why": "כך נשארת המהירות של B לבד",
+          "tex": "U_B = 3\\,U_A"
         },
         {
           "what": "שימור אנרגיה",
           "why": "מציבים את הקשר בין המהירויות",
-          "tex": "\\tfrac{1}{2} \\cdot 0.3\\,U_A^2 + \\tfrac{1}{2} \\cdot 0.1 \\cdot 9\\,U_A^2 = 2.4 \\;\\Rightarrow\\; 0.6\\,U_A^2 = 2.4",
+          "tex": "\\tfrac{1}{2} \\cdot 0.3\\,U_A^2 + \\tfrac{1}{2} \\cdot 0.1\\,(3U_A)^2 = 2.4",
           "eq": "E_k = \\tfrac{1}{2}mv^2"
         },
         {
-          "what": "פותרים",
-          "why": "מוציאים שורש",
-          "tex": "U_A = \\sqrt{4} = 2\\,\\text{m/s}"
+          "what": "מעלים בריבוע ומחשבים כל איבר",
+          "why": "שלוש בריבוע הוא תשע",
+          "tex": "0.15\\,U_A^2 + 0.45\\,U_A^2 = 2.4"
+        },
+        {
+          "what": "מכנסים איברים",
+          "why": "מחברים את המקדמים",
+          "tex": "0.6\\,U_A^2 = 2.4"
+        },
+        {
+          "what": "מחלקים את שני האגפים ב-0.6",
+          "why": "כך נשאר ריבוע המהירות לבד",
+          "tex": "U_A^2 = 4"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "מבקשים את הגודל, ולכן השורש החיובי",
+          "tex": "U_A = 2\\,\\text{m/s}"
         },
         {
           "what": "המהירות של B",
@@ -189,8 +253,13 @@
         {
           "what": "מסקנה",
           "why": "חלק מהאנרגיה המכנית אבד בדרך. רק כוח חיכוך יכול לעשות את זה",
-          "tex": "W_{\\text{nc}} = 0.3 - 0.6 = -0.3\\,\\text{J} \\ne 0",
+          "tex": "W_{\\text{nc}} = E_C - E_{\\text{bottom}}",
           "eq": "W_{\\text{nc}} = \\Delta E"
+        },
+        {
+          "what": "מציבים",
+          "why": "האנרגיה בנקודה C פחות האנרגיה בתחתית",
+          "tex": "W_{\\text{nc}} = 0.3 - 0.6 = -0.3\\,\\text{J} \\ne 0"
         }
       ],
       "rubric": [
@@ -217,7 +286,7 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "איור I: החוט אנכי",
+      "finalAnswer": "איור I: החוט אנכי (זווית $0^\\circ$, כי התאוצה אפס)",
       "solution": [
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המשקולת של המטוטלת: מתיחות החוט כלפי מעלה וכוח הכובד כלפי מטה\">\n<defs>\n<pattern id=\"bagrut-2017-q3-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2017-q3-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2017-q3-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2017-q3-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2017-q3-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2017-q3-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"84\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2017-q3-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"72\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"216\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2017-q3-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"240\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>",
@@ -228,6 +297,24 @@
           "why": "החוק הראשון של ניוטון: התיבה נעה במהירות קבועה, ולכן גם המשקולת. אין לה תאוצה, ולכן הכוח השקול עליה אפס. המתיחות חייבת לאזן את הכובד, ולכן החוט אנכי",
           "tex": "T - mg = m \\cdot 0",
           "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "explain": "בדיקה במספרים: התיבה A נעה במהירות קבועה של $2\\,\\text{m/s}$ (סעיף א). המסה של המשקולת לא נתונה, ולכן בוחרים לדוגמה $0.05\\,\\text{kg}$."
+        },
+        {
+          "what": "התאוצה של המשקולת",
+          "why": "המהירות קבועה",
+          "tex": "a = \\frac{2 - 2}{\\Delta t} = 0"
+        },
+        {
+          "what": "המתיחות",
+          "why": "שווה לכובד",
+          "tex": "T = mg = 0.05 \\cdot 10 = 0.5\\,\\text{N}"
+        },
+        {
+          "what": "זווית החוט עם האנך",
+          "why": "הטנגנס שלה הוא התאוצה חלקי תאוצת הכובד",
+          "tex": "\\tan\\varphi = \\frac{a}{g} = \\frac{0}{10} = 0 \\;\\Rightarrow\\; \\varphi = 0^\\circ"
         }
       ],
       "rubric": [

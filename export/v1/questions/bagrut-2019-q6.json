@@ -45,7 +45,7 @@
         "unit": "m/s",
         "tolerancePct": 1
       },
-      "finalAnswer": "$V \\approx 7.80 \\times 10^3\\,\\text{m/s}$",
+      "finalAnswer": "$V \\approx 7797.611\\,\\text{m/s}$",
       "solution": [
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על החללית: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"bagrut-2019-q6-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2019-q6-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2019-q6-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2019-q6-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2019-q6-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2019-q6-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2019-q6-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2019-q6-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>",
@@ -59,8 +59,28 @@
         },
         {
           "what": "מחלקים את משוואת הכוחות במסה",
-          "why": "המסה של החללית מצטמצמת. מבודדים את המהירות. רדיוס המסלול הוא הרדיוס ועוד הגובה",
-          "tex": "r = R + h = 6.56 \\times 10^6\\,\\text{m},\\qquad V = \\sqrt{\\frac{GM}{r}} = \\sqrt{\\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24}}{6.56 \\times 10^6}} \\approx 7.80 \\times 10^3\\,\\text{m/s}"
+          "why": "המסה של החללית מופיעה בשני האגפים ומצטמצמת",
+          "tex": "\\frac{GM}{r^2} = \\frac{V^2}{r}"
+        },
+        {
+          "what": "כופלים ב-r",
+          "why": "כדי שהמהירות בריבוע תישאר לבד",
+          "tex": "V^2 = \\frac{GM}{r}"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "המהירות היא גודל חיובי",
+          "tex": "V = \\sqrt{\\frac{GM}{r}}"
+        },
+        {
+          "what": "רדיוס המסלול",
+          "why": "נמדד ממרכז כדור הארץ: הרדיוס של כדור הארץ ועוד הגובה. ממירים 190 קילומטר למטרים",
+          "tex": "r = R + h = 6.37 \\times 10^6 + 1.9 \\times 10^5 = 6.56 \\times 10^6\\,\\text{m}"
+        },
+        {
+          "what": "מציבים",
+          "why": "קבוע הכבידה, מסת כדור הארץ ורדיוס המסלול",
+          "tex": "V = \\sqrt{\\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24}}{6.56 \\times 10^6}} \\approx \\sqrt{6.08\\times10^{7}} \\approx 7797.611\\,\\text{m/s}"
         }
       ],
       "rubric": null,
@@ -82,7 +102,7 @@
         ],
         "correct": 1
       },
-      "finalAnswer": "לא צודקת: הכיוון של המהירות משתנה, ולכן יש כוח שקול",
+      "finalAnswer": "לא צודקת: הכיוון של המהירות משתנה, ולכן יש כוח שקול ($\\approx 9.269\\,\\text{N}$ לכל קילוגרם)",
       "solution": [
         {
           "what": "המהירות היא וקטור",
@@ -93,6 +113,21 @@
           "what": "החוק הראשון",
           "why": "מצב התמדה יש רק כשהמהירות קבועה גם בגודל וגם בכיוון. כאן הכבידה היא כוח שקול שלא אפס",
           "tex": "\\Sigma F = \\frac{GMm}{r^2} \\ne 0"
+        },
+        {
+          "explain": "בדיקה במספרים: רדיוס המסלול $r = 6.37\\times10^{6} + 1.9\\times10^{5} = 6.56\\times10^{6}\\,\\text{m}$, והמהירות מסעיף א $V \\approx 7797.611\\,\\text{m/s}$."
+        },
+        {
+          "what": "התאוצה אל המרכז",
+          "why": "ריבוע המהירות חלקי הרדיוס",
+          "tex": "a_R = \\frac{(7797.611)^2}{6.56\\times10^{6}} \\approx 9.269\\,\\text{m/s}^2 \\ne 0",
+          "eq": "a_R = \\frac{v^2}{r}"
+        },
+        {
+          "what": "הכוח השקול לכל קילוגרם",
+          "why": "הכבידה בגובה הזה. יוצא אותו מספר",
+          "tex": "\\frac{\\Sigma F}{m} = \\frac{GM}{r^2} \\approx 9.269\\,\\text{N/kg} \\ne 0",
+          "eq": "F = \\frac{GMm}{r^2}"
         }
       ],
       "rubric": [
@@ -119,12 +154,37 @@
         ],
         "correct": 2
       },
-      "finalAnswer": "לא משתנה",
+      "finalAnswer": "לא משתנה: בשתי המסות $V \\approx 7797.611\\,\\text{m/s}$",
       "solution": [
         {
           "what": "המסה מצטמצמת",
           "why": "ממשוואת הכוחות בציר הרדיאלי, אחרי חלוקה במסה, המהירות תלויה רק במסת כדור הארץ וברדיוס",
           "tex": "V = \\sqrt{\\frac{GM_E}{R_E + h}}"
+        },
+        {
+          "explain": "בדיקה במספרים: המסה של החללית לא נתונה, ולכן משווים לדוגמה בין $1000\\,\\text{kg}$ ל-$2000\\,\\text{kg}$, באותו מסלול."
+        },
+        {
+          "what": "הכוח על החללית הקלה",
+          "why": "הכבידה ברדיוס המסלול",
+          "tex": "F = \\frac{GM \\cdot 1000}{(6.56\\times10^{6})^2} \\approx 9268.711\\,\\text{N}",
+          "eq": "F = \\frac{GMm}{r^2}"
+        },
+        {
+          "what": "הכוח על החללית הכבדה",
+          "why": "פי שניים",
+          "tex": "F \\approx 1.854\\times10^{4}\\,\\text{N}"
+        },
+        {
+          "what": "התאוצה של כל אחת",
+          "why": "מחלקים את הכוח במסה: אותה תאוצה, ולכן אותה מהירות",
+          "tex": "a = \\frac{9268.711}{1000} = \\frac{1.854\\times10^{4}}{2000} \\approx 9.269\\,\\text{m/s}^2"
+        },
+        {
+          "what": "המהירות",
+          "why": "כמו בסעיף א",
+          "tex": "V = \\sqrt{a\\,r} \\approx 7797.611\\,\\text{m/s}",
+          "eq": "a_R = \\frac{v^2}{r}"
         }
       ],
       "rubric": [
@@ -152,7 +212,7 @@
         ],
         "correct": 1
       },
-      "finalAnswer": "קטנה, כלומר נעשית שלילית יותר",
+      "finalAnswer": "קטנה, כלומר נעשית שלילית יותר (בדוגמה מ-$\\approx -3.040\\times10^{10}\\,\\text{J}$ ל-$\\approx -6.080\\times10^{10}\\,\\text{J}$)",
       "solution": [
         {
           "what": "האנרגיה הכוללת במסלול",
@@ -164,6 +224,24 @@
           "what": "מסה גדולה יותר",
           "why": "הגודל של מספר שלילי גדל, ולכן המספר עצמו קטן",
           "tex": "m\\uparrow \\;\\Rightarrow\\; E\\downarrow"
+        },
+        {
+          "explain": "בדיקה במספרים: משווים לדוגמה בין $1000\\,\\text{kg}$ ל-$2000\\,\\text{kg}$, באותו מסלול."
+        },
+        {
+          "what": "החללית הקלה",
+          "why": "מציבים בביטוי",
+          "tex": "E = -\\frac{GM \\cdot 1000}{2 \\cdot 6.56\\times10^{6}} \\approx -3.040\\times10^{10}\\,\\text{J}"
+        },
+        {
+          "what": "החללית הכבדה",
+          "why": "פי שניים בגודל, ועם סימן מינוס",
+          "tex": "E \\approx -6.080\\times10^{10}\\,\\text{J}"
+        },
+        {
+          "what": "משווים",
+          "why": "המספר השני שלילי יותר, ולכן קטן יותר",
+          "tex": "-6.080\\times10^{10} < -3.040\\times10^{10}"
         }
       ],
       "rubric": [
@@ -192,13 +270,32 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "$\\Sigma F_G = \\frac{GM_E m}{r_E^2} - \\frac{GM_M m}{r_M^2}$",
+      "finalAnswer": "$\\Sigma F_G = \\frac{GM_E m}{r_E^2} - \\frac{GM_M m}{r_M^2}$ (בדוגמה $\\approx 3.737\\,\\text{N}$, לכיוון כדור הארץ)",
       "solution": [
         {
           "what": "שני כוחות בכיוונים הפוכים",
           "why": "כדור הארץ מושך את החללית אליו, בכיוון החיובי. הירח מושך אותה אליו, בכיוון ההפוך",
           "tex": "\\Sigma F_G = \\frac{GM_E m}{r_E^2} - \\frac{GM_M m}{r_M^2}",
           "eq": "F = \\frac{GMm}{r^2}"
+        },
+        {
+          "explain": "בדיקה במספרים: השאלה נותנת רק את מסת כדור הארץ. לדוגמה בוחרים ערכים קרובים לאמיתיים: חללית של $1000\\,\\text{kg}$, ירח של $7.35\\times10^{22}\\,\\text{kg}$, ונקודה D במרחק $3\\times10^{8}\\,\\text{m}$ מכדור הארץ ו-$8.4\\times10^{7}\\,\\text{m}$ מהירח."
+        },
+        {
+          "what": "המשיכה של כדור הארץ",
+          "why": "בכיוון החיובי",
+          "tex": "F_E = \\frac{6.67\\times10^{-11} \\cdot 5.98\\times10^{24} \\cdot 1000}{(3\\times10^{8})^2} \\approx 4.432\\,\\text{N}",
+          "eq": "F = \\frac{GMm}{r^2}"
+        },
+        {
+          "what": "המשיכה של הירח",
+          "why": "בכיוון ההפוך",
+          "tex": "F_M = \\frac{6.67\\times10^{-11} \\cdot 7.35\\times10^{22} \\cdot 1000}{(8.4\\times10^{7})^2} \\approx 0.695\\,\\text{N}"
+        },
+        {
+          "what": "השקול",
+          "why": "מחסירים",
+          "tex": "\\Sigma F_G \\approx 4.432 - 0.695 \\approx 3.737\\,\\text{N}"
         }
       ],
       "rubric": null,

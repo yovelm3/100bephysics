@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.5 0 611 470" direction="ltr" role="img" aria-label="מתקן: ציר אנכי OO' ומוט אופקי AO באורך a שווה 3 מטר שמחובר לראש הציר. בנקודה A קשור חוט באורך l, ובקצהו גוף קטן m. החוט נוטה בזווית אלפא מהאנך, והגוף נע במעגל אופקי מקווקו סביב הציר. חץ מעוקל סביב הציר מראה את כיוון הסיבוב. למטה ארבעה תרשימי כוחות: בתרשים 1 חץ ארוך לאורך החוט וחץ כלפי מטה; בתרשים 2 חץ לאורך החוט שהרכיב האנכי שלו שווה לחץ כלפי מטה, וחץ כלפי מטה; בתרשים 3 חץ לאורך החוט, חץ אופקי לכיוון הציר וחץ כלפי מטה; בתרשים 4 חץ ארוך לאורך החוט, חץ אופקי לכיוון הציר וחץ כלפי מטה">
+<defs>
+<pattern id="bagrut-2024-q3-1-f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="bagrut-2024-q3-1-f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="bagrut-2024-q3-1-f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="bagrut-2024-q3-1-f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="bagrut-2024-q3-1-f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="bagrut-2024-q3-1-f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<rect x="174" y="60" width="12" height="190" rx="0" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2"/>
+<rect x="174" y="54" width="226" height="12" rx="0" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2"/>
+<text class="label" x="180" y="46" text-anchor="middle">O</text>
+<text class="label" x="400" y="46" text-anchor="middle">A</text>
+<text class="label" x="180" y="270" text-anchor="middle">O'</text>
+<line x1="186" y1="34" x2="400" y2="34" stroke="var(--d-line)" stroke-width="1.2" marker-end="url(#bagrut-2024-q3-1-f-arr)" marker-start="url(#bagrut-2024-q3-1-f-arr)" stroke-linecap="round"/>
+<text class="label" x="290" y="28" text-anchor="middle">a</text>
+<line x1="400" y1="66" x2="445" y2="143.9" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="445" cy="143.9" r="9" fill="var(--d-body)" stroke="none" stroke-width="2"/>
+<text class="label" x="457" y="161.9" text-anchor="start">m</text>
+<text class="label" x="436.5" y="102" text-anchor="start">l</text>
+<line x1="400" y1="66" x2="400" y2="153.9" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<path d="M 400,36 A 30 30 0 0 1 415,40" fill="none" stroke="var(--d-line)" stroke-width="1.5" stroke-linejoin="round"/>
+<text class="label" x="410.4" y="32.4" text-anchor="middle">α</text>
+<path d="M -85.0,143.94228634059948 A 265.0 22 0 1 0 445.0,143.94228634059948" fill="none" stroke="var(--d-line)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M 445.0,143.94228634059948 A 265.0 22 0 0 0 -85.0,143.94228634059948" fill="none" stroke="var(--d-line)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M 158,220 A 24 8 0 1 0 202,220" fill="none" stroke="var(--d-line)" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<rect x="450" y="300" width="120" height="120" rx="0" fill="none" stroke="var(--d-line)" stroke-width="1.2"/>
+<circle cx="510" cy="380" r="10" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="1.2"/>
+<line x1="510" y1="380" x2="475" y2="319.4" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<line x1="510" y1="380" x2="510" y2="412" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<text class="heb" x="510" y="440" text-anchor="middle" direction="rtl">תרשים 1</text>
+<rect x="310" y="300" width="120" height="120" rx="0" fill="none" stroke="var(--d-line)" stroke-width="1.2"/>
+<circle cx="370" cy="380" r="10" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="1.2"/>
+<line x1="370" y1="380" x2="351.5" y2="348" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<line x1="370" y1="380" x2="370" y2="412" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<text class="heb" x="370" y="440" text-anchor="middle" direction="rtl">תרשים 2</text>
+<rect x="170" y="300" width="120" height="120" rx="0" fill="none" stroke="var(--d-line)" stroke-width="1.2"/>
+<circle cx="230" cy="380" r="10" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="1.2"/>
+<line x1="230" y1="380" x2="211.5" y2="348" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<line x1="230" y1="380" x2="230" y2="412" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<line x1="230" y1="380" x2="200" y2="380" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<text class="heb" x="230" y="440" text-anchor="middle" direction="rtl">תרשים 3</text>
+<rect x="30" y="300" width="120" height="120" rx="0" fill="none" stroke="var(--d-line)" stroke-width="1.2"/>
+<circle cx="90" cy="380" r="10" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="1.2"/>
+<line x1="90" y1="380" x2="55" y2="319.4" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<line x1="90" y1="380" x2="90" y2="412" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<line x1="90" y1="380" x2="60" y2="380" stroke="var(--d-label)" stroke-width="1.8" marker-end="url(#bagrut-2024-q3-1-f-arr)"/>
+<text class="heb" x="90" y="440" text-anchor="middle" direction="rtl">תרשים 4</text>
+</svg>

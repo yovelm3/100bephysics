@@ -47,7 +47,7 @@
         ],
         "correct": 2
       },
-      "finalAnswer": "בתאוצה שמשתנה: התאוצה קטנה ככל שמתקרבים ל-$O$",
+      "finalAnswer": "בתאוצה שמשתנה: התאוצה קטנה ככל שמתקרבים ל-$O$, מ-$2.5\\,\\text{m/s}^2$ ב-$A$ עד $0$ ב-$O$",
       "solution": [
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הקרונית: כוח הקפיץ אל הנקודה O, הכוח הנורמלי כלפי מעלה וכוח הכובד כלפי מטה\">\n<defs>\n<pattern id=\"bagrut-2017-q7-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2017-q7-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2017-q7-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2017-q7-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2017-q7-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2017-q7-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"144\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2017-q7-2-f-force)\"/>\n<text class=\"force\" x=\"126\" y=\"156\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">sp</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"70\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2017-q7-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"58\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"230\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2017-q7-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"254\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>",
@@ -72,6 +72,24 @@
           "why": "התאוצה משתנה יחד עם ההעתק",
           "tex": "a = -\\frac{K}{m}\\,x",
           "eq": "a = -\\omega^2 x"
+        },
+        {
+          "explain": "בדיקה במספרים: $k = 30\\,\\text{N/m}$ ו-$m = 1.2\\,\\text{kg}$."
+        },
+        {
+          "what": "ב-A, 10 סנטימטר",
+          "why": "מחלקים את כוח הקפיץ במסה",
+          "tex": "|a| = \\frac{30 \\cdot 0.1}{1.2} = 2.5\\,\\text{m/s}^2"
+        },
+        {
+          "what": "באמצע הדרך, 5 סנטימטר",
+          "why": "חצי מרחק",
+          "tex": "|a| = \\frac{30 \\cdot 0.05}{1.2} = 1.25\\,\\text{m/s}^2"
+        },
+        {
+          "what": "ב-O",
+          "why": "הקפיץ רפוי",
+          "tex": "a = 0"
         }
       ],
       "rubric": [
@@ -99,15 +117,43 @@
       "finalAnswer": "$\\approx 0.314\\,\\text{s}$",
       "solution": [
         {
-          "what": "המהירות הזוויתית",
-          "why": "של מסה על קפיץ",
-          "tex": "\\omega = \\sqrt{\\frac{30}{1.2}} = 5\\,\\text{rad/s}",
-          "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}},\\qquad \\omega = \\frac{2\\pi}{T}"
+          "explain": "מ-A, קצה התנועה, עד O, נקודת שיווי המשקל, הקרונית עוברת רבע מתנודה שלמה. לכן מוצאים קודם את זמן המחזור."
         },
         {
-          "what": "רבע מחזור",
-          "why": "מהקצה לנקודת שיווי המשקל",
-          "tex": "t = \\frac{T}{4} = \\frac{\\pi}{2 \\cdot 5} \\approx 0.314\\,\\text{s}"
+          "what": "זמן המחזור של מסה על קפיץ",
+          "why": "תלוי רק במסה ובקבוע הקפיץ",
+          "tex": "T = 2\\pi\\sqrt{\\frac{m}{K}}",
+          "eq": "T = 2\\pi\\sqrt{\\frac{m}{K}}"
+        },
+        {
+          "what": "מציבים",
+          "why": "מסת הקרונית 1.2 ק\"ג וקבוע הקפיץ 30 ניוטון למטר",
+          "tex": "T = 2\\pi\\sqrt{\\frac{1.2}{30}}"
+        },
+        {
+          "what": "מחשבים את השבר שבתוך השורש",
+          "why": "1.2 חלקי 30",
+          "tex": "T = 2\\pi\\sqrt{0.04}"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "השורש של 0.04 הוא 0.2",
+          "tex": "T = 2\\pi \\cdot 0.2 = 0.4\\pi\\,\\text{s}"
+        },
+        {
+          "what": "מ-A עד O: רבע מחזור",
+          "why": "מקצה התנועה עד נקודת שיווי המשקל",
+          "tex": "t = \\frac{T}{4}"
+        },
+        {
+          "what": "מציבים את זמן המחזור",
+          "why": "מחלקים בארבע",
+          "tex": "t = \\frac{0.4\\pi}{4} = 0.1\\pi\\,\\text{s}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "כופלים בפאי, ומעגלים רק כאן",
+          "tex": "t \\approx 0.314\\,\\text{s}"
         }
       ],
       "rubric": null,
@@ -131,7 +177,7 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "שתיהן אל $O$, והקרונית מאיצה",
+      "finalAnswer": "שתיהן אל $O$, והקרונית מאיצה (באמצע הדרך: $V \\approx 0.433\\,\\text{m/s}$ ו-$a = 1.25\\,\\text{m/s}^2$, שתיהן אל $O$)",
       "solution": [
         {
           "what": "המהירות",
@@ -142,6 +188,27 @@
           "what": "התאוצה",
           "why": "הקפיץ מכווץ, ודוחף את הקרונית תמיד אל נקודת שיווי המשקל",
           "tex": "\\vec a \\to O"
+        },
+        {
+          "explain": "בדיקה במספרים: הנקודה B במרחק $10\\,\\text{cm}$ מ-O, בצד השני (אין חיכוך). בודקים בנקודה באמצע הדרך, $5\\,\\text{cm}$ מ-O לכיוון B."
+        },
+        {
+          "what": "הכוח של הקפיץ",
+          "why": "הקפיץ מכווץ ב-5 סנטימטר, ודוחף אל O",
+          "tex": "F = 30 \\cdot 0.05 = 1.5\\,\\text{N}",
+          "eq": "F = kx"
+        },
+        {
+          "what": "התאוצה",
+          "why": "מחלקים במסה, אל O",
+          "tex": "a = \\frac{1.5}{1.2} = 1.25\\,\\text{m/s}^2",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "המהירות",
+          "why": "בתנועה הרמונית, עם המהירות הזוויתית מסעיף ב",
+          "tex": "V = \\omega\\sqrt{A^2 - x^2} = 5\\sqrt{0.1^2 - 0.05^2} \\approx 0.433\\,\\text{m/s}",
+          "eq": "v = \\omega\\sqrt{A^2 - x^2}"
         }
       ],
       "rubric": [
@@ -185,10 +252,26 @@
           "tex": "\\Sigma F = 0 \\;\\Rightarrow\\; a = 0"
         },
         {
+          "what": "המהירות הזוויתית",
+          "why": "מזמן המחזור שמצאנו בסעיף ב",
+          "tex": "\\omega = \\frac{2\\pi}{T}",
+          "eq": "\\omega = \\frac{2\\pi}{T}"
+        },
+        {
+          "what": "מציבים",
+          "why": "זמן המחזור מסעיף ב",
+          "tex": "\\omega = \\frac{2\\pi}{0.4\\pi} = 5\\,\\text{rad/s}"
+        },
+        {
           "what": "המהירות המרבית",
-          "why": "היא בנקודת שיווי המשקל",
-          "tex": "V = 0.1 \\cdot 5 = 0.5\\,\\text{m/s}",
+          "why": "היא בנקודת שיווי המשקל, ושווה למשרעת כפול המהירות הזוויתית",
+          "tex": "V = A\\omega",
           "eq": "v_{\\max} = A\\omega"
+        },
+        {
+          "what": "מציבים",
+          "why": "המשרעת 10 ס\"מ, כלומר 0.1 מטר",
+          "tex": "V = 0.1 \\cdot 5 = 0.5\\,\\text{m/s}"
         },
         {
           "what": "בדיקה באנרגיה",
@@ -217,13 +300,23 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "כן: בנקודות $A$ ו-$B$",
+      "finalAnswer": "כן: בנקודות $A$ ו-$B$ המהירות $0$, והתאוצה $2.5\\,\\text{m/s}^2$",
       "solution": [
         {
           "what": "בקצוות",
-          "why": "בקצה התנועה הקרונית עוצרת לרגע, אבל הקפיץ מתוח או מכווץ הכי הרבה, ולכן התאוצה שם הגדולה ביותר",
-          "tex": "V = 0,\\qquad |a| = \\omega^2 A = 25 \\cdot 0.1 = 2.5\\,\\text{m/s}^2",
+          "why": "בקצה התנועה הקרונית עוצרת לרגע",
+          "tex": "V = 0"
+        },
+        {
+          "what": "התאוצה בקצה",
+          "why": "שם הקפיץ מתוח או מכווץ הכי הרבה, ולכן גודל התאוצה הכי גדול",
+          "tex": "|a| = \\omega^2 A",
           "eq": "a = -\\omega^2 x"
+        },
+        {
+          "what": "מציבים",
+          "why": "המהירות הזוויתית מסעיף ד והמשרעת 0.1 מטר",
+          "tex": "|a| = 5^2 \\cdot 0.1 = 2.5\\,\\text{m/s}^2 \\neq 0"
         }
       ],
       "rubric": [
