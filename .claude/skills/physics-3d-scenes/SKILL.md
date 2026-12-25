@@ -222,6 +222,11 @@ Apply these in every batch, not only where they were first decided.
 - **A schematic distance from the question's sketch** (2019 q6 ד–ה, Earth–Moon): the true radii, the distance between
   the centers drawn shorter, documented in the scene and said in a `note` under the picture, only when the question
   gives no number for that distance.
+- **Batch 6 rules (2026-12-25).** A scene with `forestRoad` needs a `ground` item under the road, a little below
+  y = 0, or the pale background shows under the road. A part outside the model that only has the question's schematic
+  sketch (the satellite orbit in 2013 q5, the floor bounce in 2013 q4 ד) is a `still` with a note. An asked orbit radius
+  (2014 q5 א1) is an orange ring over the orbit. A true/false statement part gets the badge "היגד N: נכון או לא נכון?",
+  with no hint.
 - **A graph whose x is not the time** (a force against the distance, 2019 q4): the side graph's cursor uses
   `x.at(t)` from the verified model, never the time.
 - **Batch 3 rules (2026-12-22).** A motion in a horizontal plane that the question draws from above (2026 q5) sets

@@ -728,3 +728,19 @@ Open / next:
 - Owner review of batches 3, 4 and 5, and of the character stages 2–3.
 - 2024 q6 and the 2020–2023 exams are still missing from the bank (files from the owner).
 - Rule 27 sweep over the rest of the last ten years; B-Master player package later; merge to `main` only after the last ten years are done.
+
+## 2026-12-25: 3D batch 6 and its solutions
+
+Done:
+- **10 new 3D scenes**, registered in `scenes/index.ts` and on `/demo/3d` ("סבב 6", shown first): 2015 q4 (a pendulum in the lab, points 1–5 on the arc, two runs as see-through copies in ד–ה), 2014 q1 (a skydiver who drops, then opens a canopy at the model's time; the canopy shows only after 20 s; landing at 55 s), 2014 q2 (two sports cars on the forest road; braking distances from the model, ratio 8), 2014 q4 (a sled on a track A–F with a rough stretch D–E), 2014 q5 (Mars, seen from above, with Phobos and Deimos on their orbits; the asked orbit in orange in א1; the collision on Mars is not drawn, too small at this scale), 2013 q1 (two boats on a lake with a shore; meeting at 4 km at 230 s), 2013 q2 (a ball from a 100 m tower), 2013 q3 (two cars braking, the ratios 4 and 2/3), 2013 q4 (a tennis ball and a racket; the force graph from the question; the floor bounce in ד1–ד3 is outside the model, so those parts are stills with exact before/after velocities), 2013 q5 (a rocket launch at k = 0.01 with the exact thrust and weight, then a schematic elliptic orbit with points A–E as stills with a "not to scale" note).
+- **Shared code:** new items/looks: `canopy`, planet look `mars`, vehicle `boat`, box look `water`; canopy framing in `math.ts`.
+- **Visual fixes after screenshots:** ground under the forest road in 2014 q2 and 2013 q3 (slightly below y = 0 so it never fights the verge); bigger bodies (documented in CLAUDE.md); 2014 q5's outer orbit fitted and labels moved off the view buttons; 2013 q5's orbit view shifted so the corner "+" badge clears point C.
+- **Solutions:** all 10 rewritten per rules 23–26 (one step per line, numbers from Python `R(...)`). In `g27_2014-q5.py` Mars's radius variable was renamed `RM` so it no longer shadows `R`.
+- **Checks:** `tsc` clean; `npm test` 1485 passed; `npm run build` passes; `e2e:3d` on the 10 ids 0 console problems; answers snapshot 0 problems; consistency 532/0; KaTeX 6553/0; figures 493/0; solution overflow 2975/0; `compare_key.py` mismatches unchanged (none new). Screenshots checked in desktop light, dark and phone 375 px.
+
+Counts: priority 1 is 88 questions: 57 done, 31 left. Batch 7 (newest first): 2012 q1–q5, 2011 q2–q5, 2010 q1.
+
+Open / next:
+- Owner review of batches 3–6 and of the character stages 2–3.
+- 2024 q6 and the 2020–2023 exams are still missing from the bank (files from the owner).
+- Merge to `main` only after the last ten years are done; B-Master player later.

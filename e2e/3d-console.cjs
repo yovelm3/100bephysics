@@ -22,7 +22,8 @@ const ALL = ["bagrut-2009-q1", "bagrut-1999-q2", "bagrut-2007-q4", "bagrut-2005-
   "bagrut-2025-q5", "bagrut-2025-q6", "bagrut-2018-q5", "bagrut-2018-q6", "bagrut-2017-q1", "bagrut-2017-q2",
   "bagrut-2017-q3", "bagrut-2017-q7", "bagrut-2017-q8", "bagrut-2016-q2",
   "bagrut-2024-q1", "bagrut-2024-q2", "bagrut-2024-q3", "bagrut-2024-q4", "bagrut-2024-q5",
-  "bagrut-2016-q3", "bagrut-2016-q4", "bagrut-2016-q5", "bagrut-2015-q2", "bagrut-2015-q3"];
+  "bagrut-2016-q3", "bagrut-2016-q4", "bagrut-2016-q5", "bagrut-2015-q2", "bagrut-2015-q3",
+  "bagrut-2015-q4", "bagrut-2014-q1", "bagrut-2014-q2", "bagrut-2014-q4", "bagrut-2014-q5", "bagrut-2013-q1", "bagrut-2013-q2", "bagrut-2013-q3", "bagrut-2013-q4", "bagrut-2013-q5"];
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 const driverNote = /GL Driver Message \([^)]*, Performance,/;
 const relevant = (type, text) => type === "error" || (type === "warning" && /THREE\.|WebGL|Shader|VALIDATE_STATUS/i.test(text) && !driverNote.test(text));

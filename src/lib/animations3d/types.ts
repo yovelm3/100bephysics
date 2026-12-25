@@ -37,7 +37,7 @@ export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
   | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "football" | "station"; dir?: V3; opacity?: number }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians), or about the vertical (`rotY`, a turning arm). */
-  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; rotY?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "wood" | "road" | "asphalt" | "marking" | "shoulder" | "paper" }
+  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; rotY?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "wood" | "road" | "asphalt" | "marking" | "shoulder" | "paper" | "water" }
   /**
    * A helical spring between two points. The coil count and the wire thickness never change: only the pitch does,
    * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units),
@@ -78,7 +78,7 @@ export type Item =
    * A planet; the equator is in the xz plane. `look`: the real Earth (default) or the grey, cratered Moon; `at`: its
    * center (default the origin).
    */
-  | { kind: "planet"; id: string; r: number; spin: number; look?: "earth" | "moon"; at?: V3 }
+  | { kind: "planet"; id: string; r: number; spin: number; look?: "earth" | "moon" | "mars"; at?: V3 }
   /**
    * An amusement-park rotor (2019 q3): an upright open cylinder of radius `r` and height `h`, standing on its axle;
    * `at` is the middle of its floor level. The wall is see-through (the person inside is seen from any side), with steel
@@ -133,6 +133,11 @@ export type Item =
   | { kind: "scenery"; id: string; type: "mountains"; x0: number; x1: number; z: number; h: number }
   /** A goal's net: a flat quad of white mesh (corners in order), `cell` world units per square. Never a body, never framed. */
   | { kind: "net"; id: string; corners: [V3, V3, V3, V3]; cell: number }
+  /**
+   * A parachute (2014 q1): a dome of radius `r` (world units) whose cords meet at `at` (the jumper's shoulders), the dome's
+   * rim `2.4 r` above it. `open` from 0 (packed: a narrow bundle) to 1 (fully open). Racing yellow, never an arrow color.
+   */
+  | { kind: "canopy"; id: string; at: V3; r: number; open: number }
   | { kind: "scenery"; id: string; type: "posts"; x0: number; x1: number; z: number; step: number; h: number };
 
 /**
@@ -140,7 +145,7 @@ export type Item =
  * with big wheels, and a naked police motorcycle (exposed engine, round lamp) with its rider. Strong, plain body colors
  * that always stand out from the road and the scenery (the owner chose this over black bodies).
  */
-export type VehicleLook = "car" | "sportscar" | "motorcycle" | "policebike" | "truck" | "cart" | "rocket" | "cat";
+export type VehicleLook = "car" | "sportscar" | "motorcycle" | "policebike" | "truck" | "cart" | "rocket" | "cat" | "boat";
 
 /** The drawn size of a vehicle of length `len` (a rocket: height): [length along x, height, depth along z]. */
 export function vehicleBox(look: VehicleLook, len: number): V3 {
@@ -153,6 +158,7 @@ export function vehicleBox(look: VehicleLook, len: number): V3 {
     case "cart": return [len, 0.38 * len, 0.5 * len];
     case "cat": return [len, 0.62 * len, 0.26 * len];
     case "rocket": return [0.16 * len, len, 0.16 * len];
+    case "boat": return [len, 0.34 * len, 0.36 * len];
   }
 }
 

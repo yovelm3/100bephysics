@@ -187,6 +187,7 @@ export function followPoints(items: Item[]): V3[] {
     // a rotor's wall and a fan: their outline (they turn in place, so they are framed like structures)
     else if (it.kind === "drum") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1] - (it.floorDrop ?? 0), it.at[2]], [it.at[0] + s * it.r, it.at[1] + it.h, it.at[2]]);
     else if (it.kind === "fan") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r * 0.6, it.at[1] + s * it.r * 1.2, it.at[2]], [it.at[0], it.standY, it.at[2]]);
+    else if (it.kind === "canopy") for (const sx of [-1, 1]) out.push([it.at[0] + sx * it.r, it.at[1] + 2.9 * it.r, it.at[2]], [it.at[0], it.at[1], it.at[2]]);
     else if (it.kind === "actor") out.push([it.at[0], it.at[1] - it.height, it.at[2]], [it.at[0], it.at[1] + it.height, it.at[2]]);
     // arrows of forces and motion; the fixed "+" direction marks are not followed
     else if (it.kind === "arrow" && it.tone !== "text" && len(it.vec) > 1e-12) out.push(it.from, add(it.from, it.vec));

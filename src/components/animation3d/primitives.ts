@@ -103,6 +103,7 @@ export const VEHICLE_PLATE: Partial<Record<VehicleLook, { x: number; y: number; 
   motorcycle: { x: -0.04, y: 0.3, z: 0.105, h: 0.14 },
   cart: { x: 0, y: 0.2, z: 0.232, h: 0.17 },
   rocket: { x: 0, y: 0.4, z: 0.071, h: 0.11 },
+  boat: { x: -0.08, y: 0.1, z: 0.172, h: 0.08 },
 };
 /** The name painted on a body, as plain text: a TeX name's letters ("A", "m1") or a Hebrew word. */
 export const nameText = (L: Label3 | undefined) => (!L || !L.onBody ? "" : "tex" in L ? plainName(L.tex) : L.heb);
@@ -305,7 +306,7 @@ export class SceneGraph {
         return m;
       }
       case "box": {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "water" ? this.fixedMat("water", 0x3f86a3, 0.2, 0.1) : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
@@ -489,13 +490,16 @@ export class SceneGraph {
       }
       case "planet": {
         const g = new THREE.Group();
-        if (it.look === "moon") {
-          // the Moon: grey regolith with darker maria and craters, drawn once on a canvas (no files, no atmosphere)
+        if (it.look === "moon" || it.look === "mars") {
+          // the Moon: grey regolith with darker maria and craters, drawn once on a canvas (no files, no atmosphere);
+          // Mars (2014 q5): the same, in rusty red with dark basalt patches and white polar caps
+          const mars = it.look === "mars";
           const c = document.createElement("canvas"); c.width = 512; c.height = 256;
           const x = c.getContext("2d")!;
-          x.fillStyle = "#a3a3a0"; x.fillRect(0, 0, 512, 256);
+          x.fillStyle = mars ? "#b5633a" : "#a3a3a0"; x.fillRect(0, 0, 512, 256);
           let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-          for (let i = 0; i < 9; i++) { x.fillStyle = "rgba(70,72,76,0.35)"; x.beginPath(); x.ellipse(rnd() * 512, 60 + rnd() * 140, 30 + rnd() * 50, 18 + rnd() * 30, rnd() * 3, 0, 7); x.fill(); }
+          if (mars) { x.fillStyle = "#f1ece4"; x.fillRect(0, 0, 512, 12); x.fillRect(0, 246, 512, 10); }
+          for (let i = 0; i < 9; i++) { x.fillStyle = mars ? "rgba(92,44,28,0.45)" : "rgba(70,72,76,0.35)"; x.beginPath(); x.ellipse(rnd() * 512, 60 + rnd() * 140, 30 + rnd() * 50, 18 + rnd() * 30, rnd() * 3, 0, 7); x.fill(); }
           for (let i = 0; i < 160; i++) { const cx = rnd() * 512, cy = rnd() * 256, r = 1.5 + rnd() ** 3 * 14; x.strokeStyle = "rgba(230,230,226,0.45)"; x.lineWidth = 1; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); x.fillStyle = "rgba(60,60,64,0.25)"; x.beginPath(); x.arc(cx + r * 0.2, cy + r * 0.2, r * 0.8, 0, 7); x.fill(); }
           const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
           const moon = new THREE.Mesh(new THREE.SphereGeometry(it.r, 64, 40), new THREE.MeshStandardMaterial({ map: t, roughness: 1, metalness: 0 }));
@@ -568,6 +572,16 @@ export class SceneGraph {
       case "vehicle": return this.vehicle(it.look, it.tone, it.opacity);
       case "scenery": return scenery(it);
       case "net": return net(it);
+      case "canopy": {
+        // a dome of radius 1 with its rim 2.4 above the origin, and twelve cords from the rim to the origin (scaled by r and open)
+        const g = new THREE.Group(), dome = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 14, 0, 2 * Math.PI, 0, Math.PI / 2), this.fixedMat("canopy", 0xf2b705, 0.55, 0, { side: THREE.DoubleSide }));
+        dome.position.y = 2.4; dome.scale.y = 0.55; dome.castShadow = true;
+        const pts: number[] = [];
+        for (let i = 0; i < 12; i++) { const a = (i / 12) * 2 * Math.PI; pts.push(Math.cos(a), 2.4, Math.sin(a), 0, 0, 0); }
+        const cords = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)), new THREE.LineBasicMaterial({ color: 0x3a3f46 }));
+        g.add(dome, cords);
+        return g;
+      }
       case "actor": {
         const a = createActor(it.character);
         a.root.userData.actor = a;
@@ -688,6 +702,7 @@ export class SceneGraph {
         break;
       }
       case "actor": (o.userData.actor as CharacterActor).update(it); break;
+      case "canopy": { const w = it.r * Math.max(0.12, it.open); o.position.set(...it.at); o.scale.set(w, it.r, w); break; }
       case "vehicle": {
         const f = it.facing ?? 1, H = vehicleBox(it.look, it.len)[1];
         o.position.set(...it.at); o.scale.set(it.len * f, it.len, it.len); o.rotation.z = it.tilt ?? 0; o.userData.r = H / 2;
@@ -871,6 +886,16 @@ export class SceneGraph {
       add(new THREE.BoxGeometry(1, 0.2, 0.46), paint, [0, 0.2, 0]);
       add(new THREE.BoxGeometry(0.96, 0.02, 0.42), dark, [0, 0.31, 0]);
       add(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 10).rotateZ(Math.PI / 2), rim, [-0.54, 0.22, 0]);
+    } else if (look === "boat") {
+      // a small motorboat (2013 q1): a painted hull with a pointed bow, a white deck, a cabin with a windshield and an
+      // outboard motor at the stern; the waterline is at y = 0 (the model's point is the middle of the hull there)
+      const hull = slab([[-0.5, -0.04], [0.28, -0.04], [0.5, 0.16], [-0.5, 0.16]], 0.3, 0.02, paint);
+      hull.castShadow = true;
+      add(new THREE.BoxGeometry(0.8, 0.02, 0.3), white, [-0.08, 0.17, 0]);
+      add(new THREE.BoxGeometry(0.26, 0.1, 0.22), white, [-0.12, 0.23, 0]);
+      const shield = add(new THREE.BoxGeometry(0.02, 0.09, 0.24), glass, [0.03, 0.24, 0]); shield.rotation.z = -0.5;
+      add(new THREE.BoxGeometry(0.06, 0.12, 0.07), dark, [-0.53, 0.12, 0]);
+      add(new THREE.BoxGeometry(0.03, 0.12, 0.03), dark, [-0.53, 0.01, 0]);
     } else if (look === "rocket") {
       add(new THREE.CylinderGeometry(0.065, 0.07, 0.68, 28), white, [0, 0.43, 0]);
       add(new THREE.ConeGeometry(0.065, 0.22, 28), paint, [0, 0.88, 0]);

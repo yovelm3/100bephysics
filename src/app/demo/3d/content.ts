@@ -53,6 +53,16 @@ import e2016q4 from "../../../../content/bagrut/momentum/bagrut-2016-q4.json";
 import e2016q5 from "../../../../content/bagrut/gravitation/bagrut-2016-q5.json";
 import e2015q2 from "../../../../content/bagrut/dynamics/bagrut-2015-q2.json";
 import e2015q3 from "../../../../content/bagrut/dynamics/bagrut-2015-q3.json";
+import e2015q4 from "../../../../content/bagrut/circular/bagrut-2015-q4.json";
+import e2014q1 from "../../../../content/bagrut/kinematics/bagrut-2014-q1.json";
+import e2014q2 from "../../../../content/bagrut/dynamics/bagrut-2014-q2.json";
+import e2014q4 from "../../../../content/bagrut/energy/bagrut-2014-q4.json";
+import e2014q5 from "../../../../content/bagrut/gravitation/bagrut-2014-q5.json";
+import e2013q1 from "../../../../content/bagrut/kinematics/bagrut-2013-q1.json";
+import e2013q2 from "../../../../content/bagrut/kinematics/bagrut-2013-q2.json";
+import e2013q3 from "../../../../content/bagrut/energy/bagrut-2013-q3.json";
+import e2013q4 from "../../../../content/bagrut/momentum/bagrut-2013-q4.json";
+import e2013q5 from "../../../../content/bagrut/gravitation/bagrut-2013-q5.json";
 
 /**
  * The questions with a 3D figure: the 5 pilot questions (one per topic), then batch 1 (the first 10 kinematics
@@ -68,6 +78,7 @@ const BATCH3 = [c2026q1, c2026q2, c2026q3, c2026q4, c2026q5, c2026q6, c2025q1, c
 const BATCH4 = [d2025q5, d2025q6, d2018q5, d2018q6, d2017q1, d2017q2, d2017q3, d2017q7, d2017q8, d2016q2];
 /** Batch 5 (2026-12-24): 2024 q1–q5, 2016 q3–q5, 2015 q2–q3. */
 const BATCH5 = [e2024q1, e2024q2, e2024q3, e2024q4, e2024q5, e2016q3, e2016q4, e2016q5, e2015q2, e2015q3];
+const BATCH6 = [e2015q4, e2014q1, e2014q2, e2014q4, e2014q5, e2013q1, e2013q2, e2013q3, e2013q4, e2013q5];
 const TOPIC_NAME: Record<string, string> = { kinematics: "קינמטיקה", dynamics: "דינמיקה", circular: "תנועה מעגלית", energy: "עבודה ואנרגיה", harmonic: "תנועה הרמונית", gravitation: "כבידה", momentum: "מתקף ותנע" };
 export const TOPIC: Record<string, string> = {
   "bagrut-2009-q1": "קינמטיקה",
@@ -76,7 +87,7 @@ export const TOPIC: Record<string, string> = {
   "bagrut-2005-q5": "עבודה ואנרגיה (קפיץ, תנועה הרמונית)",
   "bagrut-2015-q5": "כבידה",
   ...Object.fromEntries(BATCH1.map((q) => [q.id, q.subtopic === "kin-graphs" ? "קינמטיקה: גרפים של תנועה" : "קינמטיקה: תנועה בקו ישר"])),
-  ...Object.fromEntries([...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5].map((q) => [q.id, TOPIC_NAME[q.topic] ?? q.topic])),
+  ...Object.fromEntries([...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6].map((q) => [q.id, TOPIC_NAME[q.topic] ?? q.topic])),
 };
 export type PilotQuestion = { id: string; label: string; stem: string; parts: { label: string; question: string; intro?: string }[] };
 type Src = { id: string; source: { label: string }; stem: string; parts: unknown[] };
@@ -92,12 +103,13 @@ export const BATCH_2: PilotQuestion[] = BATCH2.map(pick);
 export const BATCH_3: PilotQuestion[] = BATCH3.map(pick);
 export const BATCH_4: PilotQuestion[] = BATCH4.map(pick);
 export const BATCH_5: PilotQuestion[] = BATCH5.map(pick);
+export const BATCH_6: PilotQuestion[] = BATCH6.map(pick);
 /** Every question with a 3D figure (the demo pages). */
-export const QUESTIONS3D: PilotQuestion[] = [...PILOT, ...BATCH, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5];
+export const QUESTIONS3D: PilotQuestion[] = [...PILOT, ...BATCH, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6];
 
 /** The full solution of every part (local review only: the demo page passes it on only in development). */
 export type ReviewSolution = { steps: unknown[]; final: string };
-const SOURCES = [...ALL, ...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5] as unknown as { id: string; parts: { solution?: unknown[]; finalAnswer?: string }[] }[];
+const SOURCES = [...ALL, ...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6] as unknown as { id: string; parts: { solution?: unknown[]; finalAnswer?: string }[] }[];
 export function reviewSolutions(id: string): ReviewSolution[] | null {
   const q = SOURCES.find((x) => x.id === id);
   return q ? q.parts.map((p) => ({ steps: p.solution ?? [], final: p.finalAnswer ?? "" })) : null;
