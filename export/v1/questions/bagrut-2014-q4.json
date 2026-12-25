@@ -48,9 +48,29 @@
       "solution": [
         {
           "what": "שימור אנרגיה",
-          "why": "גובה אפס (מישור הייחוס): הקרקע. האנרגיה המכנית נשמרת: אין חיכוך, והכוח הנורמלי ניצב לתנועה. המזחלת יורדת משתים עשרה מטר לשבעה. המסה מצטמצמת",
-          "tex": "m \\cdot 10 \\cdot 12 = \\tfrac{1}{2}m\\,V_B^2 + m \\cdot 10 \\cdot 7 \\;\\Rightarrow\\; V_B = \\sqrt{100} = 10\\,\\text{m/s}",
+          "why": "גובה אפס (מישור הייחוס): הקרקע. האנרגיה המכנית נשמרת: אין חיכוך, והכוח הנורמלי ניצב לתנועה. המזחלת יוצאת ממנוחה בגובה שתים עשרה מטר, והנקודה B בגובה שבעה מטר",
+          "tex": "m \\cdot 10 \\cdot 12 = \\tfrac{1}{2}m\\,V_B^2 + m \\cdot 10 \\cdot 7",
           "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
+        },
+        {
+          "what": "מחלקים את שני האגפים במסה",
+          "why": "המסה מצטמצמת",
+          "tex": "120 = \\tfrac{1}{2}V_B^2 + 70"
+        },
+        {
+          "what": "מעבירים אגפים",
+          "why": "השבעים עובר לאגף השמאלי עם סימן הפוך",
+          "tex": "120 - 70 = \\tfrac{1}{2}V_B^2"
+        },
+        {
+          "what": "מחשבים וכופלים ב-2",
+          "why": "חמישים כפול שתיים",
+          "tex": "V_B^2 = 100\\,\\text{m}^2/\\text{s}^2"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "גודל המהירות",
+          "tex": "V_B = \\sqrt{100} = 10\\,\\text{m/s}"
         }
       ],
       "rubric": null,
@@ -75,9 +95,20 @@
       "finalAnswer": "לא: המהירות לא תלויה במסה",
       "solution": [
         {
-          "what": "המסה מצטמצמת",
-          "why": "גם האנרגיה הקינטית וגם אנרגיית הגובה פרופורציוניות למסה, ולכן המהירות לא תלויה בה",
-          "tex": "\\tfrac{1}{2}m V^2 = m g\\,\\Delta h \\;\\Rightarrow\\; V = \\sqrt{2g\\,\\Delta h}"
+          "what": "שימור אנרגיה עם מסה כלשהי",
+          "why": "גם האנרגיה הקינטית וגם אנרגיית הגובה פרופורציוניות למסה. נסמן ב-Δh את הירידה בגובה",
+          "tex": "\\tfrac{1}{2}m V^2 = m g\\,\\Delta h",
+          "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
+        },
+        {
+          "what": "מחלקים את שני האגפים במסה",
+          "why": "המסה מצטמצמת",
+          "tex": "\\tfrac{1}{2}V^2 = g\\,\\Delta h"
+        },
+        {
+          "what": "כופלים ב-2 ומוציאים שורש",
+          "why": "המהירות לא תלויה במסה",
+          "tex": "V = \\sqrt{2g\\,\\Delta h}"
         }
       ],
       "rubric": [
@@ -113,15 +144,45 @@
         },
         {
           "what": "משוואת כוחות בכיוון המרכז",
-          "why": "הכוח הנורמלי אפס, ולכן הכובד לבדו נותן את התאוצה אל המרכז. המסה מצטמצמת",
-          "tex": "m_G g - 0 = m_G\\,\\frac{V_C^2}{R} \\;\\Rightarrow\\; V_C^2 = 10 \\cdot 5 = 50\\,\\text{m}^2/\\text{s}^2",
+          "why": "החוק השני של ניוטון בציר הרדיאלי: הכוח הנורמלי אפס, ולכן הכובד לבדו נותן את התאוצה אל המרכז",
+          "tex": "m_G g - 0 = m_G\\,\\frac{V_C^2}{R}",
           "eq": "\\Sigma\\vec F = m\\vec a,\\qquad a_R = \\frac{v^2}{r}"
         },
         {
+          "what": "מחלקים את שני האגפים במסה",
+          "why": "המסה מצטמצמת",
+          "tex": "g = \\frac{V_C^2}{R}"
+        },
+        {
+          "what": "כופלים את שני האגפים ברדיוס",
+          "why": "ריבוע המהירות לבד",
+          "tex": "V_C^2 = gR"
+        },
+        {
+          "what": "מציבים",
+          "why": "הרדיוס חמישה מטר",
+          "tex": "V_C^2 = 10 \\cdot 5 = 50\\,\\text{m}^2/\\text{s}^2"
+        },
+        {
           "what": "שימור אנרגיה מהנקודה A",
-          "why": "המזחלת מתחילה ממנוחה בגובה שתים עשרה מטר",
-          "tex": "10 \\cdot 12 = \\tfrac{1}{2} \\cdot 50 + 10\\,h_C \\;\\Rightarrow\\; h_C = 9.5\\,\\text{m}",
+          "why": "המזחלת מתחילה ממנוחה בגובה שתים עשרה מטר. כמו בסעיף א, המסה מצטמצמת",
+          "tex": "10 \\cdot 12 = \\tfrac{1}{2} \\cdot 50 + 10\\,h_C",
           "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
+        },
+        {
+          "what": "מחשבים את האיברים הידועים",
+          "why": "מאה עשרים, וחצי כפול חמישים",
+          "tex": "120 = 25 + 10\\,h_C"
+        },
+        {
+          "what": "מעבירים אגפים",
+          "why": "העשרים וחמש עובר לאגף השמאלי עם סימן הפוך",
+          "tex": "95 = 10\\,h_C"
+        },
+        {
+          "what": "מחלקים את שני האגפים ב-10",
+          "why": "הגובה לבד",
+          "tex": "h_C = 9.5\\,\\text{m}"
         }
       ],
       "rubric": null,
@@ -142,7 +203,7 @@
         "unit": "N",
         "tolerancePct": null
       },
-      "finalAnswer": "$\\approx 391.2\\,\\text{N}$",
+      "finalAnswer": "$391.180\\,\\text{N}$",
       "solution": [
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על גיל בקטע הישר: כוח הכובד כלפי מטה, והכוח הנורמלי של המאזניים ניצב למסלול\">\n<defs>\n<pattern id=\"bagrut-2014-q4-3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2014-q4-3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2014-q4-3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2014-q4-3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2014-q4-3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2014-q4-3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"137.3\" y1=\"283\" x2=\"317.8\" y2=\"43.4\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"143.3\" y1=\"275\" x2=\"146.3\" y2=\"286.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"155.4\" y1=\"259.1\" x2=\"158.3\" y2=\"270.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"167.4\" y1=\"243.1\" x2=\"170.4\" y2=\"254.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"179.4\" y1=\"227.1\" x2=\"182.4\" y2=\"238.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"191.5\" y1=\"211.2\" x2=\"194.4\" y2=\"222.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"203.5\" y1=\"195.2\" x2=\"206.5\" y2=\"206.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"215.5\" y1=\"179.2\" x2=\"218.5\" y2=\"190.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"227.6\" y1=\"163.2\" x2=\"230.5\" y2=\"174.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"239.6\" y1=\"147.3\" x2=\"242.6\" y2=\"158.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"251.6\" y1=\"131.3\" x2=\"254.6\" y2=\"142.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"263.7\" y1=\"115.3\" x2=\"266.7\" y2=\"126.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"275.7\" y1=\"99.3\" x2=\"278.7\" y2=\"110.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"287.8\" y1=\"83.4\" x2=\"290.7\" y2=\"94.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"299.8\" y1=\"67.4\" x2=\"302.8\" y2=\"78.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"311.8\" y1=\"51.4\" x2=\"314.8\" y2=\"62.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"178,160.9 211.7,116.2 242,139.1 208.3,183.8\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2014-q4-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">m<tspan dy=\"5\" font-size=\"13\">G</tspan><tspan dy=\"-5\">g</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"157.3\" y2=\"110.3\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2014-q4-3-f-force)\"/>\n<text class=\"force\" x=\"142.9\" y=\"105.4\" text-anchor=\"middle\">N</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>",
@@ -155,9 +216,19 @@
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
         {
+          "what": "מעבירים אגפים",
+          "why": "רכיב הכובד עובר לאגף הימני עם סימן הפוך",
+          "tex": "N = m_G g\\cos 53^\\circ"
+        },
+        {
           "what": "מציבים",
           "why": "המסה של גיל לבד, כי המאזניים מראים את הכוח עליו",
-          "tex": "N = 65 \\cdot 10 \\cdot 0.602 \\approx 391.2\\,\\text{N}"
+          "tex": "N = 65 \\cdot 10 \\cdot \\cos 53^\\circ = 650 \\cdot 0.602"
+        },
+        {
+          "what": "מחשבים",
+          "why": "שש מאות חמישים כפול הקוסינוס",
+          "tex": "N = 391.180\\,\\text{N}"
         }
       ],
       "rubric": null,
@@ -177,37 +248,62 @@
         "unit": "N",
         "tolerancePct": null
       },
-      "finalAnswer": "$\\approx 456.6\\,\\text{N}$",
+      "finalAnswer": "$456.363\\,\\text{N}$",
       "solution": [
         {
           "explain": "מחשבים את המזחלת וגיל יחד, מאה קילוגרם. כוח החיכוך קבוע לאורך הקטע הישר. החיכוך הוא כוח לא משמר, ולכן כאן האנרגיה המכנית לא נשמרת: העבודה שלו שווה לשינוי באנרגיה המכנית. הנקודה D בגובה מטר אחד מעל הקרקע, והנקודה E בגובה שמונה מטר (לפי התרשים)."
         },
         {
           "what": "האנרגיה בנקודה D",
-          "why": "שימור אנרגיה עד לנקודה הזו, כי עד שם אין חיכוך. בוחרים גובה אפס בנקודה הזו. המזחלת ירדה אחד עשר מטר",
-          "tex": "E_D = 100 \\cdot 10 \\cdot (12 - 1) = 11000\\,\\text{J}",
+          "why": "שימור אנרגיה עד לנקודה הזו, כי עד שם אין חיכוך. בוחרים גובה אפס בנקודה הזו. המזחלת ירדה אחד עשר מטר, וכל אנרגיית הגובה הזו הפכה לקינטית",
+          "tex": "E_D = 100 \\cdot 10 \\cdot (12 - 1)",
           "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
         },
         {
+          "what": "מחשבים",
+          "why": "אלף כפול אחד עשר",
+          "tex": "E_D = 1.1\\times10^{4}\\,\\text{J}"
+        },
+        {
           "what": "האנרגיה בנקודה E",
-          "why": "המזחלת עומדת, ונמצאת שבעה מטרים מעל הנקודה הקודמת",
+          "why": "המזחלת עומדת, ונמצאת שבעה מטרים מעל הנקודה הקודמת. יש לה רק אנרגיית גובה",
           "tex": "E_E = 100 \\cdot 10 \\cdot 7 = 7000\\,\\text{J}"
         },
         {
           "what": "אורך הקטע",
-          "why": "הקטע ישר ומשופע. האורך הוא הגובה חלקי הסינוס של הזווית",
-          "tex": "DE = \\frac{7}{\\sin 53^\\circ} \\approx 8.77\\,\\text{m}"
+          "why": "הקטע ישר ומשופע. הגובה שלו הוא הניצב שמול הזווית, ולכן האורך הוא הגובה חלקי הסינוס של הזווית",
+          "tex": "DE = \\frac{7}{\\sin 53^\\circ} = \\frac{7}{0.799}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "אורך הקטע הישר",
+          "tex": "DE = 8.765\\,\\text{m}"
         },
         {
           "what": "העבודה של החיכוך",
-          "why": "החיכוך נגד התנועה, והעבודה שלו שווה לשינוי באנרגיה המכנית",
-          "tex": "-f_k \\cdot 8.77 = 7000 - 11000",
+          "why": "החיכוך נגד התנועה, ולכן העבודה שלו שלילית. היא שווה לשינוי באנרגיה המכנית",
+          "tex": "-f_k \\cdot DE = E_E - E_D",
           "eq": "W_{\\text{nc}} = \\Delta E"
         },
         {
-          "what": "פותרים",
-          "why": "מבודדים את כוח החיכוך",
-          "tex": "f_k = \\frac{4000}{8.77} \\approx 456.6\\,\\text{N}"
+          "what": "מציבים",
+          "why": "האנרגיות ואורך הקטע מהשורות הקודמות",
+          "tex": "-f_k \\cdot 8.765 = 7000 - 11000"
+        },
+        {
+          "what": "מחשבים את האגף הימני",
+          "why": "המזחלת איבדה ארבעת אלפים ג'אול",
+          "tex": "-f_k \\cdot 8.765 = -4000"
+        },
+        {
+          "what": "מחלקים את שני האגפים",
+          "why": "כוח החיכוך לבד",
+          "tex": "f_k = \\frac{4000}{8.765}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "גודל כוח החיכוך",
+          "tex": "f_k = 456.363\\,\\text{N}"
         }
       ],
       "rubric": null,
