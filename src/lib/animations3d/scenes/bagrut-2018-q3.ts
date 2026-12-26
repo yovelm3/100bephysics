@@ -2,7 +2,7 @@ import { spec as base } from "../../animations/q/bagrut-2018-q3";
 import { arc } from "../../animations/kits";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, at2, compact, exact, measure, tex, relevantOnly } from "./_kit";
+import { ask, asked, at2, compact, exact, tex, relevantOnly } from "./_kit";
 
 /**
  * 2018 q3 in 3D (batch 2): a ski run on ice. AC is an arc over a hill and CG an arc through a dip, both of R = 60 m;
@@ -55,6 +55,11 @@ const L_ = {
   F: { tone: "ask", tex: "\\vec F", heb: "הכוח שהמחליקה מפעילה על המסלול (באורך קבוע)" } as Legend3,
 };
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = [L_.v]): Panel3 => ({ given: gv, asked: q, legend });
+/** A height the question gives (R, h₁, h₂): a dashed line in the data ink with its symbol, not orange (orange is for what is asked). */
+const givenH = (id: string, from: V3, to: V3, text: string, offsetPx: [number, number]): Item[] => [
+  { kind: "line", id, pts: [from, to], tone: "data", dashed: true, width: 2 },
+  { kind: "label", id: `${id}L`, at: [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2], label: tex(text), offsetPx },
+];
 const pt = (n: string): V3 => { const p = PATH[IDX[n]]; return P(p[0], p[1]); };
 
 export const scene: Scene3D = {
@@ -97,8 +102,8 @@ export const scene: Scene3D = {
       items.push(ask("askD", add(pt("D"), [0, -9 * k, 0]), part === 1 ? "a_T\\;?" : "\\vec a_D\\;?", [0, 0]));
     }
     if (part === 3) {
-      items.push(...measure("hE", P(PATH[IDX.E][0] + 7, 0.3), P(PATH[IDX.E][0] + 7, hE), "h_1", [22, 0]));
-      items.push(...measure("hA", P(-6, 0.3), P(-6, hA), "R", [-20, 0]));
+      items.push(...givenH("hE", P(PATH[IDX.E][0] + 15, 0.3), P(PATH[IDX.E][0] + 15, hE), "h_1", [22, 0]));
+      items.push(...givenH("hA", P(-14, 0.3), P(-14, hA), "R", [-20, 0]));
       items.push(ask("askV", add(pt("E"), [0, -9 * k, 0]), "v_E = ?", [0, 0]));
     }
     if (part === 4 && reached("E")) {
@@ -109,7 +114,7 @@ export const scene: Scene3D = {
       items.push(ask("askF", add(pt("E"), [9 * k, -10 * k, 0]), "\\vec F = ?", [0, 0]));
     }
     if (part === 5) {
-      items.push(...measure("hL", P(LX + 6, 0.3), P(LX + 6, hL), "h_2", [22, 0]));
+      items.push(...givenH("hL", P(LX + 6, 0.3), P(LX + 6, hL), "h_2", [22, 0]));
       items.push(ask("askL", P(LX, hL + 12), "L\\;?", [0, 0]));
     }
     return items;
