@@ -72,6 +72,9 @@ export const scene: Scene3D = {
   base,
   k,
   scale: {},
+  // the tracks are drawn per part (the low release in ד2), so the fixed picture holds them as structures (QA 2026-12-26:
+  // on a phone the top of the low track was cut)
+  framed: ["track", "lowTrack", "exitTrack"],
   views: {
     flat: { target: [0.6, 0.55, 0], dir: [0, 0, 1], span: [4.4, 1.4] },
     persp: { target: [0.6, 0.55, 0], dir: [0.1, 0.05, 1], span: [4.4, 1.4] },

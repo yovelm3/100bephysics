@@ -56,7 +56,8 @@ export const scene: Scene3D = {
   ],
   frame: (m, t, part) => {
     const items: Item[] = [];
-    const BADGE: V3 = [0.6, 0.42, 0];
+    // left of the middle: the top middle is where the hold label ("A נעצר!") shows (QA 2026-12-26: it covered the badge)
+    const BADGE: V3 = [0.25, 0.42, 0];
     if (part <= 2) {
       const s = m.state(t), A = s["s:A"], B = s["s:B"], apart = t >= m.events["s:apart"] - 1e-9;
       // the spring: between A's right face and B's left face until A comes off it, then on B at that length

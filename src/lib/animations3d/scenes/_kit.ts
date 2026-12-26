@@ -75,6 +75,7 @@ export function fitPoints(sc: Scene3D, m: Model, part: number, n = 60): V3[] {
   const pts = structurePoints(sc.setting(m).filter((i) => !sc.unframed?.includes(i.id)));
   const steps = b > a ? n : 0;
   for (let i = 0; i <= steps; i++) pts.push(...followPoints(sc.frame(m, steps ? a + ((b - a) * i) / steps : a, part)));
+  if (sc.framed?.length) pts.push(...structurePoints(sc.frame(m, a, part).filter((i) => sc.framed!.includes(i.id))));
   return pts;
 }
 

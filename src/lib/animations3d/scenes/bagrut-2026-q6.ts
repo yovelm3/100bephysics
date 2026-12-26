@@ -74,7 +74,8 @@ export const scene: Scene3D = {
         items.push({ kind: "sphere", id: `mk${L}`, at: p, r: 0.16, tone: "data" }, { kind: "label", id: `n${L}`, at: p, label: tex(L, "data"), offsetPx: n === 0 ? [18, 0] : [0, -16] });
       });
       items.push({ kind: "sphere", id: "sat", at: sat(t), r: SAT, tone: "body", look: "station" });
-      items.push(ask("askP", P(c, -b - 0.8 * R), "P,\\ O,\\ Q\\;?", [0, 0]));
+      // inside the ellipse, under O: below it the badge fell under the view buttons on a wide screen (QA 2026-12-26)
+      items.push(ask("askP", P(c, -0.5 * b), "P,\\ O,\\ Q\\;?", [0, 0]));
       return items;
     }
     items.push({ kind: "planet", id: "planet", r: R * k, spin: 0, look: "moon" });

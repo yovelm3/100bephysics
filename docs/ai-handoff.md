@@ -744,3 +744,39 @@ Open / next:
 - Owner review of batches 3–6 and of the character stages 2–3.
 - 2024 q6 and the 2020–2023 exams are still missing from the bank (files from the owner).
 - Merge to `main` only after the last ten years are done; B-Master player later.
+
+## 2026-12-26: QA pass over batches 3–6 (40 questions), no new batch
+
+The owner asked for a check of every question finished in batches 3, 4, 5 and 6 before batch 7, and not to start batch 7.
+
+**Checked (40):** batch 3: 2026 q1–q6, 2025 q1–q4. Batch 4: 2025 q5, q6, 2018 q5, q6, 2017 q1, q2, q3, q7, q8, 2016 q2. Batch 5: 2024 q1–q5, 2016 q3–q5, 2015 q2, q3. Batch 6: 2015 q4, 2014 q1, q2, q4, q5, 2013 q1–q5.
+
+**How:**
+- Every part of every question was screenshotted in desktop light, dark mode and phone (375 px, 4:5), with a console check (scratchpad tools `qa/run.sh`, `qa/bottom.py`, which flags orange "asked" pixels in the bottom 64 px button strip).
+- Every solution line was scanned for rule 23 and 24 problems (`qa/scan.py`), and every numeric equality in the solutions was recomputed from the LaTeX (`qa/arith.py`).
+- Animation vs model and asks: the batch tests in `scenes.test.ts` (positions equal the model, asked arrows fixed and dashed, numbers only from the question).
+
+**Solution fixes (answers unchanged, answers snapshot 0 problems):**
+- 2015 q2 ג: a real arithmetic slip. The slope step said "between the first and last point" but printed the least-squares slope −9.4 (the end points give −9.5). Now it reads two points on the trend line (μ = 0.1 → 2.5, μ = 0.3 → 0.62) and divides. The key answer (α ≈ 19.95°) follows the trend line, so it is unchanged.
+- Rule 23, one step per line, in 19 questions. Examples:
+  - 2026 q2 א and 2016 q2 ד, ה (tension): the force equation, then moving terms, then factoring, then substituting.
+  - 2026 q3 ב (tan, then the angle) and ד1 (N_D from the force equation; the low-height check split).
+  - 2026 q1 ה (height and speed in two lines).
+  - 2025 q1 ג, 2025 q2 ד, 2017 q7 ד, 2024 q5 ד, 2024 q2 ד2 (checks split).
+  - 2017 q1 א, 2017 q2 ב, ג, 2017 q3 ה, 2017 q8 א, 2016 q4 ו, 2016 q5 ב, 2015 q4 ד, 2015 q2 ב, 2025 q5 ב2, 2025 q6 א, ב, 2024 q2 א.
+- Intermediate numbers with 4 significant digits (`I()`) are the documented convention (the code keeps exact values; only the final answer is rounded to 3 decimals), so they were not changed.
+
+**Display fixes:**
+- 2026 q3 ד2: the tracks are drawn per frame, so the fit camera did not hold them and the top of the low track was cut on the phone. New optional `Scene3D.framed` (ids of frame items held like structures, `fitPoints` in `_kit.ts`); only this scene uses it.
+- 2026 q6 א: the `P, O, Q ?` badge fell under the view buttons on a wide screen; moved inside the ellipse.
+- 2025 q4 ב: the hold label "A נעצר!" (always at the top middle) covered the `u_B = ?` badge; the badge moved left.
+- 2013 q4 ד1–ד3: the "before" velocity arrow ended inside the ball, so its downward direction was hidden; the tail moved up so the head sits above the ball.
+
+**Open for the owner (not changed):**
+- 2013 q4 ב: the answer sheet says Δp = 0.2 kg·m/s; ours is 2. The sheet's own ג answer (33.71 m/s) needs Δp = 2. Known `compare_key` mismatch.
+- 2015 q2 ה: the check 10 sin 19.95° = 3.41 against the trend line's 3.44 (scatter in the data). Fine, but worth a look.
+- 2016 q2 ה: the computed 0.4 m/s² against 0.44 read from the graph.
+- Rule 27 (one force equation per body) is applied only to 2016–2026 by the owner's decision; 2013–2015 have no multi-body force questions in this set anyway. The momentum questions (2024 q4, 2025 q4, 2017 q3) use momentum conservation for the system and the third law, with no force diagram per body.
+- Minor looks, not changed: on the phone some scenes leave a lot of empty floor under a wide, flat path (2024 q1, 2013 q1); 2015 q3's elevator top is cut at the top edge (it is `unframed` by design).
+
+**Checks:** answers snapshot 0 problems; consistency 532/0; KaTeX 6597/0; solution overflow 3019/0; figures 493/0; content check 215 valid; `compare_key` 10 known mismatches, none new; `npm test` 1485 passed; `tsc` clean; `e2e:3d` on the 40 (see the status report); `npm run build` (see the status report).

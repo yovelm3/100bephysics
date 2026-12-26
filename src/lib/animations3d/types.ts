@@ -303,6 +303,8 @@ export type Scene3D = {
   follow?: { min: number } | false;
   /** The story times the fixed picture holds (default: the part's own window), e.g. both balls up to their highest points. */
   fitWindow?: (m: Model) => [number, number];
+  /** Ids of items drawn in `frame` (not in the setting) that the fixed picture holds like structures, e.g. a track that changes between parts (2026 q3). */
+  framed?: string[];
   /** Setting items that the fixed picture does not need to hold (e.g. an experiment's stand seen only in one part). */
   unframed?: string[];
   /** The positive direction, drawn once in the side margin of the picture (never on every body). */

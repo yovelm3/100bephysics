@@ -66,7 +66,8 @@ export const scene: Scene3D = {
       return [
         { kind: "sphere", id: "before", at: before, r: BALL, tone: "body", look: "ball", opacity: 0.45 },
         { kind: "sphere", id: "after", at: after, r: BALL, tone: "body", look: "ball" },
-        exact(scene, "V1", P(4.4, 1.5), [0, -12, 0], "vel", "vel"),
+        // the tip just above the ball (top at 0.35): at 1.5 the head ended inside the ball and the downward direction was hidden (QA 2026-12-26)
+        exact(scene, "V1", P(4.4, 1.6), [0, -12, 0], "vel", "vel"),
         exact(scene, "V2", P(5.6, 0.4), [0, 12, 0], "vel", "vel"),
         { kind: "label", id: "nB", at: before, label: heb("לפני", "data"), offsetPx: [-34, 0] },
         { kind: "label", id: "nA", at: after, label: heb("אחרי", "data"), offsetPx: [34, 0] },
