@@ -780,3 +780,31 @@ The owner asked for a check of every question finished in batches 3, 4, 5 and 6 
 - Minor looks, not changed: on the phone some scenes leave a lot of empty floor under a wide, flat path (2024 q1, 2013 q1); 2015 q3's elevator top is cut at the top edge (it is `unframed` by design).
 
 **Checks:** answers snapshot 0 problems; consistency 532/0; KaTeX 6597/0; solution overflow 3019/0; figures 493/0; content check 215 valid; `compare_key` 10 known mismatches, none new; `npm test` 1485 passed; `tsc` clean; `e2e:3d` on the 40: 40/40, 0 console problems; `npm run build` passed. A commit pushed to the branch meanwhile (`54f12ba`, tests yield to the event loop) was merged in, and `npm test` passed after the merge.
+
+## 2026-12-26 (later): QA pass over batches 1–2 (20 questions), no new batch
+
+The owner asked for the same check as batches 3–6 on every question finished in batches 1 and 2, not to start batch 7, and not to touch the open items of the batches 3–6 report.
+
+**Checked (20):** batch 1: 2015 q1, 2002 q1, 2008 q1, 2011 q1, 2016 q1, 1980 winter q2, 1984 completion q2, 1981 q1, 1984 q1, 1988 q1. Batch 2: 2019 q1–q6, 2018 q1–q4.
+
+**How:** same tools as the batches 3–6 pass (scratchpad `qa/run.sh`, `qa/bottom.py`, `qa/scan12.py`, `qa/arith12.py`), every part in desktop light, dark and phone, plus the batch tests in `scenes.test.ts`.
+
+**Solution fixes (rule 23 and 24; answers unchanged, answers snapshot 0 problems):**
+- Solve chains split into one step per line: 2002 q1 ד (quadratic formula: move terms, divide, formula, root, result) and ה (4t = 30, then divide); 2008 q1 ד (equate, quadratic, formula, value) and ו (equate, open brackets, move terms, divide); 2019 q1 ה (divide, factor, positive root); 1988 q1 ב, ד; 2019 q4 ד; 2016 q1 ג, ד, ה.
+- "Isolate/solve" jumps and formula+substitution lines split: 2011 q1 ג, ד (and the check in two lines); 1980w q2 ב (and the momentum check); 1984 q1 ד, ה (three dynamometer phases: equation, move terms, factor, substitute); 1981 q1 ז (check); 2019 q2 ג, ה; 2019 q3 ג; 2019 q5 ה3, ה4; 2019 q6 א (r = R + h); 2018 q2 א (N and T from their force equations; the duplicated "a ≈ 7.4 ≈ 7.4" removed); 2018 q3 ב1, ב2, ה; 2018 q1 ג (check line).
+- Final answers shown to 3 decimals where an earlier rounding was carried (1981 q1 ו, ז: 194.868 s and 189.737 m/s from √9000 kept exact; 1984 q1 ד: 376.410 s; 2008 q1: 1.264 s, 8.333 s, 16.667 m/s; 2015 q1 א: 16.667 m/s; 2016 q1 ד: μ ≈ 0.062 from the exact acceleration). The checked answers (`num`) did not change.
+- 4-significant-digit intermediates (`I()`, e.g. 2018 q3 746.7, 2018 q4 218.5, 2019 q6 √(6.08×10⁷)) are the documented convention and were left. 2018 q4 ב (0.656 J vs 5·10·0.01312) is correct.
+
+**Display fix:** 2018 q3 ד, ה drew the given heights R, h₁ and h₂ as orange "asked" measures (against the batch 4 rule that orange is only for what is asked), and the lines sat behind the track posts. Now they are dashed data-ink lines (`givenH` in the scene) moved clear of the posts.
+
+**Checked and fine:** multi-body questions 2019 q2 and 2018 q2 have a force diagram and an equation per body; 2018 q1 has an equation per ball. Every part has an orange ask (in 1981 q1 and 1984 q1 the badge appears at the moment asked about and is always in the side panel). Zero console errors in all three modes; nothing orange in the bottom 64 px.
+
+**Open for the owner (not changed):**
+- 2018 q4 (bullet into a pendulum block) uses momentum conservation for the system with no force diagram per body, like the batch 3–6 momentum item.
+- Phone looks in approved batch 1 scenes: a lot of empty floor under the long flat road (2015 q1, 2002 q1, 2008 q1), and the vehicles are small with crowded labels on the phone (2008 q1 א). Comes from the "whole path in one fixed picture" rule.
+- 2018 q3 ד on a wide screen: the R line sits at the left edge of the picture (its label and the panel value are clear).
+- Batch 1 still has labels that ride on moving bodies (approved before the "text never moves" rule; change only on the owner's word).
+
+**Checks:** answers snapshot 0 problems; consistency 532/0; KaTeX 6651/0; solution overflow 3073/0; figures 493/0; content check 215 valid; `compare_key` the same 10 known mismatches; `npm test` 1485 passed (the 3D suite, 153, again after the 2018 q3 change); `tsc` clean; `e2e:3d` on the 20: 20/20, 0 console problems; `npm run build` passed. Pushed to `claude/3d-animations-pilot` (not merged to `main`).
+
+Next: the owner's decisions on the open items of both QA reports, then batch 7 (2012 q1–q5, 2011 q2–q5, 2010 q1).
