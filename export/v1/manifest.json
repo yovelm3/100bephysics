@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "subject": "physics",
-  "exportedAt": "2026-12-25T09:25:15.695Z",
-  "sourceCommit": "cb87233e740c9acb522fb89e11725f9c989180e7",
+  "exportedAt": "2026-12-26T10:54:53.350Z",
+  "sourceCommit": "ef7106d07d01dcfe7c71aef960ce6cd39a219d8c",
   "questionCount": 215,
   "files": [
     {
@@ -1487,7 +1487,7 @@
     },
     {
       "path": "questions/bagrut-2015-q2.json",
-      "sha256": "00c99da83005cc97da9efe9f74d5440341144ca16dc61b555cae16e5988acbfa"
+      "sha256": "69872dbd98ba500ec8ab1757e21ae649337cdae6bd5849d0115bba1b3fa43e72"
     },
     {
       "path": "questions/bagrut-2015-q3.json",
@@ -1495,7 +1495,7 @@
     },
     {
       "path": "questions/bagrut-2015-q4.json",
-      "sha256": "5c7dd1f60c26b389ac14c4b08d1bffd17fcf3dc4023e50d8060774fae5e85d16"
+      "sha256": "51f0fd72422a11f700485dac0b2ffc8dcc3d9036a99d9d7087ac10e322e970e5"
     },
     {
       "path": "questions/bagrut-2015-q5.json",
@@ -1507,7 +1507,7 @@
     },
     {
       "path": "questions/bagrut-2016-q2.json",
-      "sha256": "89070e7ac51a14b9dcfbb60f34321972136767affad9ecbdec6360906a05ae2d"
+      "sha256": "bf6252279a2a7cd962f1348ac6e9ee279245c0f4ae7eb5e6d269d65aa9bf34b8"
     },
     {
       "path": "questions/bagrut-2016-q3.json",
@@ -1515,31 +1515,31 @@
     },
     {
       "path": "questions/bagrut-2016-q4.json",
-      "sha256": "18286d0ddd74b9f4682dc6f127e7e147835c68bd03b8a4d23934f0de53d4fbc8"
+      "sha256": "914b00b9116d15666799713fd5f3d9da97cb126edd4d67038121900ed0a1fd32"
     },
     {
       "path": "questions/bagrut-2016-q5.json",
-      "sha256": "e21ec9a2d60db568f9e6fabc12cabec4a06bf32be4d035babae6bb1cbbf3962a"
+      "sha256": "43d66fb9ea3bdd3a5d95c26da099dc56473bd27728b9bfb0c46be7a0e46ac483"
     },
     {
       "path": "questions/bagrut-2017-q1.json",
-      "sha256": "6ffcf91a9659b12b46e4503441aa7991577d734090c47746f516b8c57e2c53d9"
+      "sha256": "2c5f0cc4f92f03ccc6350d6941cc0b8e19ba71ceb1bb20b2191efd6defa981b4"
     },
     {
       "path": "questions/bagrut-2017-q2.json",
-      "sha256": "f2e7216deda4279d653185bcd8b10704d791f9629105f74e12882cffd62abaa9"
+      "sha256": "00ce82366fbc6626bb0fd21cd12ddd941d095598b9dde951ac69e4e82c486d76"
     },
     {
       "path": "questions/bagrut-2017-q3.json",
-      "sha256": "8f8f7fee45d07752f2e50d287d924ecaa9ca040483f5820cef6291a48a45bc4e"
+      "sha256": "42d5e397f2d512bee2e709dcf0c8383bfc16ee9038e94b157442544ef7b89001"
     },
     {
       "path": "questions/bagrut-2017-q7.json",
-      "sha256": "1808531c2e49da1df90f6f1d7f308ba4da5c804cb44ab691cd1d140b554b573e"
+      "sha256": "6fdd80a5efc857b73b34bf40984729a3e329a7d230cb65dcddc03fb3b782f73b"
     },
     {
       "path": "questions/bagrut-2017-q8.json",
-      "sha256": "d8ecf5321833422d3a5c46f2ee75bb4c60b3280fb134df02b8d4bc35e7b6cb20"
+      "sha256": "e83b4ac8f7f2fc8a65dc78613565669f8becc304ecb6f2d3bd3fa939e0d83351"
     },
     {
       "path": "questions/bagrut-2018-q1.json",
@@ -1595,7 +1595,7 @@
     },
     {
       "path": "questions/bagrut-2024-q2.json",
-      "sha256": "96933746dc2be77f657d43f1c093dd4970fca6e201a98dcbd7b217e4477d6e12"
+      "sha256": "65874f688ab97944ebe334ae139b6767bfed02f0b3dea9d0c47643f8b797bcd8"
     },
     {
       "path": "questions/bagrut-2024-q3.json",
@@ -1607,15 +1607,15 @@
     },
     {
       "path": "questions/bagrut-2024-q5.json",
-      "sha256": "01f494d3f682b57f40d0d4deb7826b9f618de7cd57ced8f7e766c7f52278b632"
+      "sha256": "beb1c8e6bd44962ae2f19ed7a4b394daa5df3ff88f17235d0a864b1a9034b944"
     },
     {
       "path": "questions/bagrut-2025-q1.json",
-      "sha256": "ded3fb4dbfc9573bfdea77eb51b9f2609af1d183e91506cfad08c84e46e064c3"
+      "sha256": "fa3d9dba2a6bf9180c9a3ff13610892d1741ba28698f755d7540ccd1569adf8c"
     },
     {
       "path": "questions/bagrut-2025-q2.json",
-      "sha256": "5b66ee26373b22c8b3ce594b0d4b5c594cda8984436b460e64909e40150aced1"
+      "sha256": "6d69d7d515b83c4a80443db1beba0f254f89a928302263930a185bac4fc25bc9"
     },
     {
       "path": "questions/bagrut-2025-q3.json",
@@ -1627,23 +1627,23 @@
     },
     {
       "path": "questions/bagrut-2025-q5.json",
-      "sha256": "45bc8fc1d615ecb1a28f6a0652511bf9f60fd04f59e49612ff85bd9cf02f59be"
+      "sha256": "c8f06ee30e87b626c5f0439cca6f0f1dbe0a6f7478b49abd901e6bbb65e6cb3c"
     },
     {
       "path": "questions/bagrut-2025-q6.json",
-      "sha256": "13d6f7e8b7ff6be32c0fb065de8a7a7a3b504bfc60d3e32d54421e45c4cc0335"
+      "sha256": "c95c0b827b4d9984799bc0324f36056f0781d789c558915885bb736ba1cc4aa5"
     },
     {
       "path": "questions/bagrut-2026-q1.json",
-      "sha256": "afa64023787aac639044b95c4805bf2734b0aeb8190e400f99c9ab857ef3fd21"
+      "sha256": "3cda2f92f88675f4f4d3fd4f0613306163a8d599db0e489409438d888c13f8c7"
     },
     {
       "path": "questions/bagrut-2026-q2.json",
-      "sha256": "ec415de26648003f2019354ef198e8fc58e763f36f2b6d27cbf716a13ef616cb"
+      "sha256": "523aeab9e20bc9f35520b3389db9ab49394e5d36e0919576615511537583f64d"
     },
     {
       "path": "questions/bagrut-2026-q3.json",
-      "sha256": "0312c9703b4c6afe8e9658f1d372045e9feaacb42c0df385a281faf39ed05159"
+      "sha256": "25b9272f812700091d5d2c50f8e370b541a53a40d545c03a9db3fe50d73cfa4d"
     },
     {
       "path": "questions/bagrut-2026-q4.json",
