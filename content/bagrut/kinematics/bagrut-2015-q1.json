@@ -73,10 +73,10 @@
         {
           "what": "ממירים למטר לשנייה",
           "why": "בקילומטר יש אלף מטר ובשעה יש שלושת אלפים ושש מאות שניות, ולכן מחלקים בשלוש נקודה שש",
-          "tex": "60\\,\\text{km/h} = \\frac{60 \\cdot 1000}{3600} = \\frac{60}{3.6} \\approx 16.67\\,\\text{m/s}"
+          "tex": "60\\,\\text{km/h} = \\frac{60 \\cdot 1000}{3600} = \\frac{60}{3.6} \\approx 16.667\\,\\text{m/s}"
         }
       ],
-      "finalAnswer": "$60\\,\\text{km/h} \\approx 16.67\\,\\text{m/s}$",
+      "finalAnswer": "$60\\,\\text{km/h} \\approx 16.667\\,\\text{m/s}$",
       "keyAnswer": "vB=60 km/h=16.67 m/s"
     },
     {

@@ -95,7 +95,7 @@
         {
           "what": "מחפשים בגרף את הרגע שבו המהירות אפס",
           "why": "לפני הרגע הזה המהירות חיובית והרקטה עולה, ואחריו המהירות שלילית והיא יורדת",
-          "tex": "V(t) = 0 \\;\\Rightarrow\\; t = 30\\,\\text{s}"
+          "tex": "V(30\\,\\text{s}) = 0"
         }
       ],
       "finalAnswer": "$30\\,\\text{s}$",
@@ -170,22 +170,22 @@
           "tex": "0.025\\,t_2^2 = 3000"
         },
         {
-          "what": "מבודדים את ריבוע הזמן",
-          "why": "מחלקים בחצי התאוצה",
+          "what": "מחלקים את שני האגפים ב-0.025",
+          "why": "כך ריבוע הזמן נשאר לבד",
           "tex": "t_2^2 = \\frac{3000}{0.025} = 120000"
         },
         {
           "what": "מוציאים שורש",
           "why": "זמן הוא חיובי",
-          "tex": "t_2 = \\sqrt{120000} \\approx 346.4\\,\\text{s}"
+          "tex": "t_2 = \\sqrt{120000}\\,\\text{s}"
         },
         {
           "what": "מוסיפים את זמן העלייה",
           "why": "השאלה שואלת כמה זמן מהשיגור, ולא מהשיא",
-          "tex": "t = 30 + 346.4 = 376.4\\,\\text{s}"
+          "tex": "t = 30 + \\sqrt{120000} \\approx 376.410\\,\\text{s}"
         }
       ],
-      "finalAnswer": "$\\approx 376.4\\,\\text{s}$",
+      "finalAnswer": "$\\approx 376.410\\,\\text{s}$",
       "keyAnswer": "376.4 s"
     },
     {
@@ -238,9 +238,19 @@
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
         {
-          "what": "מבודדים את הכוח",
-          "why": "מעבירים את הכובד לאגף השני ומוציאים את המסה כגורם משותף",
-          "tex": "T_1 = mg + ma_1 = m(g + a_1) = 0.5 \\cdot (10 + 20) = 15\\,\\text{N}"
+          "what": "מעבירים אגפים",
+          "why": "הכובד עובר לצד הימני עם סימן הפוך",
+          "tex": "T_1 = mg + ma_1"
+        },
+        {
+          "what": "מוציאים גורם משותף",
+          "why": "המסה מופיעה בשני האיברים",
+          "tex": "T_1 = m(g + a_1)"
+        },
+        {
+          "what": "מציבים",
+          "why": "המסה, תאוצת הכובד והתאוצה בשלב הראשון",
+          "tex": "T_1 = 0.5 \\cdot (10 + 20) = 15\\,\\text{N}"
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף בנפילה חופשית: רק כוח הכובד כלפי מטה. הכיוון החיובי כלפי מעלה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">הדינמומטר לא מושך</text>\n</svg>\n",
@@ -254,8 +264,18 @@
         {
           "what": "משוואת כוחות, כלפי מעלה חיובי",
           "why": "החוק השני של ניוטון, אותה משוואה כמו בשלב הראשון. התאוצה שלילית כי היא נגד הכיוון החיובי",
-          "tex": "T_2 - mg = m a_2 \\;\\Rightarrow\\; T_2 = m(g + a_2) = 0.5 \\cdot (10 - 10) = 0",
+          "tex": "T_2 - mg = m a_2",
           "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מעבירים אגפים ומוציאים גורם משותף",
+          "why": "כמו בשלב הראשון",
+          "tex": "T_2 = m(g + a_2)"
+        },
+        {
+          "what": "מציבים",
+          "why": "התאוצה בשלב השני היא מינוס g",
+          "tex": "T_2 = 0.5 \\cdot (10 - 10) = 0"
         },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף התלוי: כוח הדינמומטר T כלפי מעלה וכוח הכובד mg כלפי מטה. תאוצה קטנה כלפי מטה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">תאוצה קטנה כלפי מטה</text>\n</svg>\n",
@@ -273,9 +293,14 @@
           "eq": "\\Sigma\\vec F = m\\vec a"
         },
         {
-          "what": "מבודדים ומציבים",
-          "why": "מעבירים את הכובד לאגף השני, מוציאים את המסה כגורם משותף ומציבים את התאוצה עם הסימן שלה",
-          "tex": "T_3 = m(g + a_3) = 0.5 \\cdot (10 - 0.05) = 4.975\\,\\text{N}"
+          "what": "מעבירים אגפים ומוציאים גורם משותף",
+          "why": "כמו בשלבים הקודמים",
+          "tex": "T_3 = m(g + a_3)"
+        },
+        {
+          "what": "מציבים",
+          "why": "התאוצה עם הסימן שלה",
+          "tex": "T_3 = 0.5 \\cdot (10 - 0.05) = 4.975\\,\\text{N}"
         }
       ],
       "finalAnswer": "$15\\,\\text{N}$, אחר כך $0$ (חוסר משקל), ובירידה $4.975\\,\\text{N}$",
