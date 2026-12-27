@@ -830,7 +830,7 @@ The owner uploaded the 2020–2024 exams and answer sheets as PDFs (10 files; no
 | 2023 q6 (Trappist-1) | gravitation / grav-orbits | א, ב, ג1, ג2, ד, ה | `orbitSpec` on planet b, c and d from Kepler |
 
 - All answers match the answer sheets (2024 q6: g = 8.52 m/s², a = 0.3433 m/s², T_M = 33.96 h, ratio 1.767; 2023: see each script). 2023 q4 ג–ה (values read from a hand-drawn trend line) have 3–4 % tolerance; the review note asks the owner to check them.
-- Part ב of 2023 q5 / ה of 2023 q3 and ו of 2023 q2 give example values where the question has none (H, α, a₁), as rule 28 asks; each is said in the solution.
+- Part ה of 2023 q5 (H), ה of 2023 q3 (α) and ו of 2023 q2 (a₁) give example values where the question has none, as rule 28 asks; each is said in the solution.
 - Figures checked by eye (light theme); two fixed (the H arrow in 2023 q5 2ב, the star label in 2023 q6).
 - Bank: 222 questions. Priority 1 (bagrut 2006–2026) is now 95: 57 done in 3D, 38 left.
 - Export `export/v1/` regenerated and committed. The soft warning "digits outside $…$" also lists the new questions (numbers in the "why" column, where `STRICT` forbids `$`), like 83 older ones; not blocking.
