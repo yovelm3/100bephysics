@@ -808,3 +808,8 @@ The owner asked for the same check as batches 3–6 on every question finished i
 **Checks:** answers snapshot 0 problems; consistency 532/0; KaTeX 6651/0; solution overflow 3073/0; figures 493/0; content check 215 valid; `compare_key` the same 10 known mismatches; `npm test` 1485 passed (the 3D suite, 153, again after the 2018 q3 change); `tsc` clean; `e2e:3d` on the 20: 20/20, 0 console problems; `npm run build` passed. Pushed to `claude/3d-animations-pilot` (not merged to `main`).
 
 Next: the owner's decisions on the open items of both QA reports, then batch 7 (2012 q1–q5, 2011 q2–q5, 2010 q1).
+
+## 2026-12-27: owner rule on approvals, status of the last ten years
+
+- New standing rule (CLAUDE.md): every question or approval request to the owner comes with a screenshot of the thing in question and one sentence on what it shows and what exactly is asked. Focus on the work first; collect small approval items instead of appending them to every report. The four open items of the batches 1–2 report and the five of the batches 3–6 report are parked until they can be shown with screenshots.
+- Last ten years (2017–2026): every question of those years that is in the bank has its 3D scene and rewritten solution (2017 q1, q2, q3, q7, q8; 2018 q1–q6; 2019 q1–q6; 2024 q1–q5; 2025 q1–q6; 2026 q1–q6; 34 questions). Missing from the bank: the 2020, 2021, 2022 and 2023 exams and 2024 q6 (the owner has to upload the files). Per CLAUDE.md the merge to `main` (going live) waits until these are done.
