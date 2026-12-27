@@ -4,15 +4,17 @@ import { askLabel, storySpec } from "../kits";
 /**
  * 2021 q5: cart 1 (2 kg) at v₁ = 1.875 m/s hits cart 2 (4 kg, from the impulse 5 N·s and u₂ = 1.25 m/s) at rest,
  * head-on and elastic: u₁ = −0.625 m/s, u₂ = 1.25 m/s. Cart 2 then climbs BC (the rise is not given; the model uses
- * 5 cm on a 30° slope) and goes on along CD at 0.75 m/s. The 1 ms collision is drawn as an instant.
+ * 5 cm on a 10° slope, long enough for the carts drawn in 3D) and goes on along CD at 0.75 m/s. The 1 ms collision is drawn as an instant.
  */
 const g = 10, m1 = 2, m2 = 4, v1 = 1.875, u1 = ((m1 - m2) / (m1 + m2)) * v1, u2 = ((2 * m1) / (m1 + m2)) * v1;
-const xB = 1.2, hC = 0.05, th = Math.PI / 6, c = Math.cos(th), sn = Math.sin(th), Ls = hC / sn;
+const xB = 1.2, hC = 0.05, th = (10 * Math.PI) / 180, c = Math.cos(th), sn = Math.sin(th), Ls = hC / sn;
 const dn = [-g * sn * c, -g * sn * sn] as [number, number];
 const vC = Math.sqrt(u2 * u2 - 2 * g * hC);
 const slope = (s: State) => { s.c2.vx = u2 * c; s.c2.vy = u2 * sn; };
 const top = (s: State) => { const v = Math.hypot(s.c2.vx, s.c2.vy); s.c2.vx = v; s.c2.vy = 0; s.c2.y = hC; };
 const tHit = (0.5 - 0.1) / v1, tB = (xB - 0.5) / u2, tS = (u2 - vC) / (g * sn);
+/** The track for the 3D scene: the foot of BC, its rise and its angle. */
+export const TRACK = { xB, hC, th };
 const keep = (a: [number, number]) => ({ c1: [0, 0] as [number, number], c2: a });
 export const spec = storySpec({
   id: "bagrut-2021-q5",

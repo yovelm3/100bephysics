@@ -234,6 +234,11 @@ Apply these in every batch, not only where they were first decided.
   table (2022 q3) uses a fixed level view from a little above the table top (`follow: false` + `views`, d.y ≤ 0.1), since
   at the top's height the circle hides behind the near edge; its 2D button looks straight down. A force that is the
   answer of an earlier part (the friction of 2022 q3 ג) is drawn in proportion only in the parts after it.
+- **Batch 8 rules (2026-12-27).** A long drop that starts at the top of the picture (2020 q1, a lander from 105 m) gets
+  a fixed level view with room above the body (`views` + `follow: false` on every part); the fit leaves no margin
+  there. A pick's dots (`Pick3.dots[].tex`) are plain letters or digits, never KaTeX commands (they render as text). A
+  ball that is thrown and caught or bounces (2022 q5) has its bottom as the model point, like a ball on a floor. A
+  collision part whose answer is the speeds after it ends at the hit (`to`), and the next part is a still at the hit.
 - **A graph whose x is not the time** (a force against the distance, 2019 q4): the side graph's cursor uses
   `x.at(t)` from the verified model, never the time.
 - **Batch 3 rules (2026-12-22).** A motion in a horizontal plane that the question draws from above (2026 q5) sets

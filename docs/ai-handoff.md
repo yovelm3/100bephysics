@@ -876,3 +876,46 @@ The owner uploaded the 2020–2024 exams and answer sheets as PDFs (10 files; no
 1. Owner review of batch 7 (screenshots).
 2. Batch 8: 2022 q4–q6, 2021 q1–q6, 2020 q1. Then 2020 q2–q6 and the remaining 2006–2012 questions.
 3. B-Master packaging (`docs/exchange-format-v1.md`), with the player bundle in stage 2.
+
+## 2026-12-27 (night): 3D batch 8
+
+**What was done.** 3D scenes for 2022 q4, q5, q6, 2021 q1–q6 and 2020 q1, each on its verified 2D model (`src/lib/animations3d/scenes/<id>.ts`, registered in `scenes/index.ts` and `src/app/demo/3d/content.ts` as `BATCH_8`).
+- 2022 q4: lab track with a 40° slope (the model's), the rough BC, a steel wall at D, and the table of h_n. ו is a still at the wall hit.
+- 2022 q5: a Rocketbox gymnast (`filmer`). The balls' model point is their bottom; ball 2 is drawn one ball above its model point, so the balls touch at the hit. ה ends at the hit (`to`), and ו is a still with 4 picks.
+- 2022 q6: Moon from above, with lander 1 on r₁ = r₂·(10/9)^{2/3}. א is a schematic still of the Earth and the Moon (shortened distance, with a note); ה is a still with 4 gas-jet picks.
+- 2021 q1: two sportscars on a forest road.
+- 2021 q2: Atwood machine from the ceiling, with flashing strands.
+- 2021 q3: horizontal throws from a building, one throw or the table's five.
+- 2021 q4: incline and rough floor, with the Ek(x) graph using `x.at`.
+- 2021 q5: lab carts on a track, placed by arc length. **The 2D model's BC slope changed from 30° to 10°.** The answers don't depend on it. The model now exports `TRACK`.
+- 2021 q6: Earth from above, with a radial tower turning once a day (not turning in א and ב).
+- 2020 q1: lunar lander with a flame while burning. Every part has a fixed view with room above H.
+
+**Tests.** A new describe block, "3D batch 8", in `scenes.test.ts` checks:
+- positions against the model;
+- event values;
+- force-diagram parts showing no force;
+- fixed and exact arrows;
+- stills;
+- camera mode;
+- asks and sketch notes.
+
+The batch is added to `STILL_TEXT`.
+
+**Results.**
+- `npm test`: 1690 passed.
+- `npm run build` is OK.
+- `npm run e2e:3d` on all 10 questions: 0 console problems.
+- Screenshots were checked in light, dark and phone.
+
+**New rules** (in CLAUDE.md and SKILL.md):
+- A tall drop needs a fixed view with headroom.
+- Pick dots are plain text, not KaTeX.
+- A thrown ball's model point is its bottom.
+- A collision part that asks the speeds after the hit ends at the hit.
+
+**Counts.** Priority 1 has 113 questions: 77 done, 36 left.
+
+**Next.**
+- Batch 9: 2020 q2–q6, then the remaining 2006–2012 questions.
+- Parked owner items: the thin road on the phone (now also 2021 q1), 2018 q4 force diagrams per body, and the others listed in earlier entries.
