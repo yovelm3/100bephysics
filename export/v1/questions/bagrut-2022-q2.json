@@ -1,0 +1,360 @@
+{
+  "id": "bagrut-2022-q2",
+  "topic": "dynamics",
+  "subtopic": "dyn-systems",
+  "position": 44,
+  "source": {
+    "year": 2022,
+    "label": "2022 שאלה 2",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": null,
+  "summary": "תיבה ומשקולת על שולחן ועל מסילה משופעת: תרשימי כוחות, יחס המסות, מתיחות במנוחה ובתנועה, זווית השיפוע, התאוצה ברגע העצירה, ומתיחות כשהגופים מחליקים יחד.",
+  "concepts": [
+    "חוקי ניוטון",
+    "תרשים כוחות",
+    "מערכת גופים",
+    "מישור משופע",
+    "מתיחות"
+  ],
+  "authorNote": null,
+  "stem": "תלמיד ערך שלושה ניסויים באמצעות תיבה שמסתה $M$ ומסילה חלקה. בניסוי הראשון הציב התלמיד את המסילה בכיוון אופקי והניח עליה את התיבה (ראו תרשים 1). הוא החזיק את התיבה במקום וקשר אליה משקולת שמסתה $m_1$ באמצעות חוט העובר על פני גלגלת. התלמיד שחרר את המערכת ממנוחה. הניחו כי מסת החוט ומסת הגלגלת זניחים, וכי במהלך התנועה המשקולת לא מגיעה לקרקע והתיבה לא מגיעה אל הגלגלת. נתון כי גודל תאוצת המערכת הוא $\\frac{g}{4}$.",
+  "figure": {
+    "file": "bagrut-2022-q2.svg",
+    "alt": "למעלה, תרשים 1: תיבה M על מסילה אופקית חלקה על שולחן, קשורה בחוט שעובר על גלגלת בקצה השולחן למשקולת m1 שתלויה. למטה משמאל, תרשים 2: מסילה משופעת בזווית אלפא, והתיבה M בתחתית שלה. למטה מימין, תרשים 3: אותה מסילה, ובמעלה שלה התיבה ובתוכה גוף קטן שקשור בחוט לדופן התיבה"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "סרטטו את תרשים הכוחות שפעלו על התיבה $M$, ואת תרשים הכוחות שפעלו על המשקולת $m_1$. ליד כל כוח רשמו את שמו.",
+      "skills": [
+        "fbd"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "על התיבה: נורמלי, כובד ומתיחות. על המשקולת: מתיחות וכובד (בדוגמה $T = 2.25\\,\\text{N}$)",
+      "solution": [
+        {
+          "explain": "על כל גוף פועלים הכובד ומתיחות החוט. על התיבה פועל גם הכוח הנורמלי של המסילה. המסילה חלקה, ולכן אין חיכוך."
+        },
+        {
+          "what": "הכוחות על התיבה",
+          "why": "נורמלי כלפי מעלה, כובד כלפי מטה, ומתיחות לכיוון הגלגלת",
+          "tex": "\\vec N,\\ M\\vec g,\\ \\vec T"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על התיבה M: הכוח הנורמלי של המסילה כלפי מעלה, כוח הכובד כלפי מטה, ומתיחות החוט ימינה, לכיוון הגלגלת\">\n<defs>\n<pattern id=\"bagrut-2022-q2-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2022-q2-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2022-q2-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2022-q2-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2022-q2-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2022-q2-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"63\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2022-q2-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"51\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"237\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2022-q2-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"261\" text-anchor=\"middle\">Mg</text>\n<line x1=\"210\" y1=\"150\" x2=\"283\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2022-q2-2-f-force)\"/>\n<text class=\"force\" x=\"301\" y=\"156\" text-anchor=\"middle\">T</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2022-q2-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>",
+          "caption": "תרשים הכוחות על התיבה"
+        },
+        {
+          "what": "הכוחות על המשקולת",
+          "why": "מתיחות כלפי מעלה וכובד כלפי מטה",
+          "tex": "\\vec T,\\ m_1\\vec g"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המשקולת m1: מתיחות החוט כלפי מעלה וכוח הכובד כלפי מטה\">\n<defs>\n<pattern id=\"bagrut-2022-q2-3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2022-q2-3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2022-q2-3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2022-q2-3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2022-q2-3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2022-q2-3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"73.5\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2022-q2-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"61.5\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2022-q2-3-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">m<tspan dy=\"5\" font-size=\"13\">1g</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2022-q2-3-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>",
+          "caption": "תרשים הכוחות על המשקולת"
+        },
+        {
+          "explain": "בדיקה במספרים: השאלה לא נותנת את המסה, ולכן בוחרים לדוגמה $M = 0.9\\,\\text{kg}$, ואז מסעיף ב $m_1 = 0.3\\,\\text{kg}$."
+        },
+        {
+          "what": "הכוחות על התיבה",
+          "why": "הנורמלי שווה לכובד, והמתיחות מסעיף ג",
+          "tex": "N = Mg = 9\\,\\text{N},\\quad T = 2.25\\,\\text{N}"
+        },
+        {
+          "what": "הכוחות על המשקולת",
+          "why": "הכובד גדול מהמתיחות, ולכן היא מואצת כלפי מטה",
+          "tex": "m_1g = 3\\,\\text{N} > T = 2.25\\,\\text{N}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "בטאו את מסת המשקולת $m_1$ באמצעות מסת התיבה $M$.",
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$m_1 = \\frac{M}{3}$",
+          "$m_1 = \\frac{M}{4}$",
+          "$m_1 = \\frac{M}{2}$",
+          "$m_1 = 3M$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "$m_1 = \\frac{M}{3}$ (בדוגמה $0.3\\,\\text{kg}$)",
+      "solution": [
+        {
+          "explain": "משוואת כוחות לכל גוף. החוט מתוח, ולכן לשני הגופים אותה תאוצה. כיוון חיובי: התיבה לכיוון הגלגלת, והמשקולת כלפי מטה."
+        },
+        {
+          "what": "משוואת הכוחות על התיבה",
+          "why": "בציר האופקי רק המתיחות",
+          "tex": "T = Ma",
+          "eq": "\\Sigma F = ma"
+        },
+        {
+          "what": "משוואת הכוחות על המשקולת",
+          "why": "הכובד כלפי מטה והמתיחות כלפי מעלה",
+          "tex": "m_1g - T = m_1a"
+        },
+        {
+          "what": "מחברים את שתי המשוואות",
+          "why": "המתיחות מצטמצמת",
+          "tex": "m_1g = (m_1 + M)a"
+        },
+        {
+          "what": "מציבים את התאוצה",
+          "why": "רבע מתאוצת הכובד",
+          "tex": "m_1g = (m_1 + M)\\frac{g}{4}"
+        },
+        {
+          "what": "מחלקים את המשוואה בתאוצת הכובד וכופלים בארבע",
+          "why": "תאוצת הכובד מצטמצמת",
+          "tex": "4m_1 = m_1 + M"
+        },
+        {
+          "what": "מעבירים אגף",
+          "why": "מחלקים בשלוש",
+          "tex": "m_1 = \\frac{M}{3}"
+        },
+        {
+          "explain": "בדיקה במספרים: עם $M = 0.9\\,\\text{kg}$ ו-$m_1 = 0.3\\,\\text{kg}$."
+        },
+        {
+          "what": "התאוצה",
+          "why": "מהמשוואה של שני הגופים יחד",
+          "tex": "a = \\frac{0.3 \\cdot 10}{0.3 + 0.9} = 2.5\\,\\text{m/s}^2 = \\frac{g}{4}\\ \\checkmark"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "חשבו את היחס בין גודל המתיחות בחוט כל עוד המערכת הוחזקה במנוחה ובין גודל המתיחות בחוט לאחר שחרור המערכת.",
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 1.3333333333333333,
+        "unit": "",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\frac{T_1}{T_2} = \\frac{4}{3} \\approx 1.333$",
+      "solution": [
+        {
+          "explain": "במנוחה הכוח השקול על המשקולת אפס. אחרי השחרור המתיחות היא הכוח השקול על התיבה."
+        },
+        {
+          "what": "במנוחה: משוואת הכוחות על המשקולת",
+          "why": "החוק הראשון של ניוטון",
+          "tex": "T_1 - m_1g = 0\\ \\Rightarrow\\ T_1 = m_1g",
+          "eq": "\\Sigma F = 0"
+        },
+        {
+          "what": "אחרי השחרור: משוואת הכוחות על התיבה",
+          "why": "המתיחות היא הכוח השקול",
+          "tex": "T_2 = Ma = M\\frac{g}{4}",
+          "eq": "\\Sigma F = ma"
+        },
+        {
+          "what": "מציבים את המסה מסעיף ב",
+          "why": "המסה של התיבה פי שלוש ממסת המשקולת",
+          "tex": "T_2 = 3m_1 \\cdot \\frac{g}{4} = \\frac{3}{4}m_1g"
+        },
+        {
+          "what": "היחס",
+          "why": "מחלקים את שתי המתיחויות",
+          "tex": "\\frac{T_1}{T_2} = \\frac{m_1g}{\\frac{3}{4}m_1g} = \\frac{4}{3} \\approx 1.333"
+        },
+        {
+          "explain": "בדיקה במספרים: עם המסות לדוגמה מסעיף א."
+        },
+        {
+          "what": "שתי המתיחויות",
+          "why": "במנוחה ואחרי השחרור",
+          "tex": "T_1 = 0.3 \\cdot 10 = 3\\,\\text{N},\\quad T_2 = 0.9 \\cdot 2.5 = 2.25\\,\\text{N}"
+        },
+        {
+          "what": "היחס",
+          "why": "אותו יחס",
+          "tex": "\\frac{3}{2.25} \\approx 1.333"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": "בניסוי השני העלה התלמיד קצה אחד של המסילה כך שהמסילה הייתה משופעת בזווית $\\alpha$ ביחס לאופק. הוא הוציא את המשקולת $m_1$ מן המערכת, הניח את התיבה $M$ בקצה התחתון של המסילה והדף אותה בכיוון מעלה המסילה המשופעת (ראו תרשים 2). גם בניסוי זה גודל תאוצת התיבה הוא $\\frac{g}{4}$.",
+      "prompt": "חשבו את $\\alpha$, זווית השיפוע.",
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 14.477512185929925,
+        "unit": "°",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\alpha \\approx 14.478^\\circ$",
+      "solution": [
+        {
+          "explain": "המסילה חלקה, ולכן לאורך המסילה פועל רק רכיב הכובד. הוא מאט את התיבה בעלייה. כיוון חיובי: במעלה המסילה."
+        },
+        {
+          "what": "משוואת הכוחות לאורך המסילה",
+          "why": "רכיב הכובד במורד המסילה",
+          "tex": "-Mg\\sin\\alpha = Ma",
+          "eq": "\\Sigma F = ma"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה",
+          "why": "המסה מצטמצמת, וגודל התאוצה רבע מתאוצת הכובד",
+          "tex": "g\\sin\\alpha = \\frac{g}{4}"
+        },
+        {
+          "what": "מחלקים בתאוצת הכובד",
+          "why": "הסינוס של הזווית",
+          "tex": "\\sin\\alpha = \\frac{1}{4} = 0.25"
+        },
+        {
+          "what": "הזווית",
+          "why": "הפונקציה ההפוכה לסינוס",
+          "tex": "\\alpha = \\arcsin(0.25) \\approx 14.478^\\circ"
+        },
+        {
+          "what": "בדיקה",
+          "why": "רכיב הכובד חלקי המסה",
+          "tex": "10 \\cdot \\sin 14.478^\\circ = 2.5\\,\\text{m/s}^2 = \\frac{g}{4}\\ \\checkmark",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": "לאחר שהתיבה עלתה במעלה המסילה היא נעצרה רגעית, והתחילה לנוע בחזרה במורד המסילה.",
+      "prompt": "קבעו אם גודל תאוצת התיבה ברגע שבו היא נעצרה רגעית שווה לאפס. נמקו את קביעתכם.",
+      "skills": [
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן, התאוצה אפס",
+          "לא, התאוצה לא אפס"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "לא: גם ברגע העצירה $a = \\frac{g}{4} = 2.5\\,\\text{m/s}^2$ במורד המסילה",
+      "solution": [
+        {
+          "explain": "התאוצה נקבעת מהכוח השקול, ולא מהמהירות. בודקים אילו כוחות פועלים ברגע העצירה."
+        },
+        {
+          "what": "הכוחות ברגע העצירה",
+          "why": "אותו כובד ואותו כוח נורמלי כמו בכל התנועה, ואין חיכוך",
+          "tex": "\\Sigma F = Mg\\sin\\alpha \\neq 0"
+        },
+        {
+          "what": "התאוצה",
+          "why": "לפי החוק השני של ניוטון, התאוצה קבועה גם כשהמהירות אפס",
+          "tex": "a = g\\sin\\alpha = \\frac{10}{4} = 2.5\\,\\text{m/s}^2"
+        }
+      ],
+      "rubric": [
+        "גם ברגע שבו התיבה נעצרת פועל עליה רכיב הכובד במורד המסילה",
+        "לכן הכוח השקול אינו אפס",
+        "לפי החוק השני של ניוטון התאוצה אינה אפס, ושווה לרבע מתאוצת הכובד"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ו",
+      "intro": "בניסוי השלישי הניח התלמיד גוף בתוך התיבה, וקשר אותו לדופן התיבה באמצעות חוט המקביל למסילה. הוא הניח את התיבה והגוף בתוכה במעלה המסילה ושחרר אותם ממנוחה (ראו תרשים 3).",
+      "prompt": "מה היה גודל המתיחות בחוט במהלך ירידתה של התיבה? נמקו את תשובתכם.",
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "אפס",
+          "$mg\\sin\\alpha$",
+          "$mg$",
+          "$mg\\cos\\alpha$"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "אפס: לגוף ולתיבה אותה תאוצה, $2.5\\,\\text{m/s}^2$, גם בלי החוט",
+      "solution": [
+        {
+          "explain": "משווים את התאוצה של הגוף לבד לתאוצה של התיבה. אם החוט רפוי, כל אחד מהם מחליק בעצמו על משטח חלק."
+        },
+        {
+          "what": "משוואת הכוחות על הגוף לאורך המסילה",
+          "why": "בהנחה שיש מתיחות T במעלה המסילה",
+          "tex": "mg\\sin\\alpha - T = ma",
+          "eq": "\\Sigma F = ma"
+        },
+        {
+          "what": "משוואת הכוחות על התיבה לאורך המסילה",
+          "why": "המתיחות מושכת את הדופן במורד",
+          "tex": "Mg\\sin\\alpha + T = Ma"
+        },
+        {
+          "what": "מחלקים כל משוואה במסה שלה",
+          "why": "שתי התאוצות שוות כי הם נעים יחד",
+          "tex": "g\\sin\\alpha - \\frac{T}{m} = g\\sin\\alpha + \\frac{T}{M}"
+        },
+        {
+          "what": "המסקנה",
+          "why": "השוויון מתקיים רק כשאין מתיחות",
+          "tex": "T\\left(\\frac{1}{m} + \\frac{1}{M}\\right) = 0\\ \\Rightarrow\\ T = 0"
+        },
+        {
+          "explain": "בדיקה במספרים: עם הזווית מסעיף ד, לכל אחד מהם לבד התאוצה היא $10 \\cdot \\sin 14.478^\\circ = 2.5\\,\\text{m/s}^2$, ולכן הם נעים יחד בלי שהחוט מושך."
+        }
+      ],
+      "rubric": [
+        "על משטח חלק כל גוף מחליק בתאוצה שווה לתאוצת הכובד כפול סינוס הזווית, בלי קשר למסה",
+        "לכן הגוף והתיבה נעים יחד בלי שהחוט צריך למשוך",
+        "המתיחות אפס"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

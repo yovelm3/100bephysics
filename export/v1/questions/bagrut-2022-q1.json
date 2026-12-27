@@ -1,0 +1,329 @@
+{
+  "id": "bagrut-2022-q1",
+  "topic": "kinematics",
+  "subtopic": "kin-graphs",
+  "position": 43,
+  "source": {
+    "year": 2022,
+    "label": "2022 שאלה 1",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 2,
+  "verification": null,
+  "summary": "מכונית מאיצה לפי גרף, ואחר כך בולמת מול כדור: סוג התנועה בכל שלב, השוואת תאוצות, מהירות ממוצעת מהשטח, זמן ומרחק עצירה, ומרחק הבלימה לפי המהירות.",
+  "concepts": [
+    "גרף מהירות-זמן",
+    "תאוצה",
+    "שטח מתחת לגרף",
+    "מהירות ממוצעת",
+    "זמן תגובה",
+    "מרחק בלימה"
+  ],
+  "authorNote": null,
+  "stem": "נהג מכונית התחיל את נסיעתו ממנוחה ונסע לאורך כביש ישר. הגרף שבתרשים מתאר את גודל מהירות הנסיעה של המכונית כפונקציה של הזמן.",
+  "figure": {
+    "file": "bagrut-2022-q1.svg",
+    "alt": "גרף גודל מהירות הנסיעה של המכונית v במטר לשנייה כפונקציה של הזמן t בשניות, מ-0 עד 13 שניות. מ-0 עד 6 שניות קו ישר מ-0 עד 12. אחר כך הקו מתעקם ועולה לאט: 13 ב-7 שניות, 13.5 ב-8, 13.8 ב-9, ו-14 ב-10 שניות. מ-10 עד 13 שניות קו אופקי ב-14"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "קבעו מהו סוג התנועה של המכונית (שוות מהירות, שוות תאוצה, תאוצה משתנה) בכל אחד משלושת השלבים העיקריים של התנועה המוצגים בגרף: $0 < t < 6\\,\\text{s}$, $6\\,\\text{s} < t < 10\\,\\text{s}$, $10\\,\\text{s} < t < 13\\,\\text{s}$. נמקו את קביעותיכם.",
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "שוות תאוצה, תאוצה משתנה, שוות מהירות",
+          "שוות מהירות, תאוצה משתנה, שוות תאוצה",
+          "שוות תאוצה, שוות תאוצה, שוות מהירות",
+          "תאוצה משתנה, שוות תאוצה, שוות מהירות"
+        ],
+        "correct": 0
+      },
+      "finalAnswer": "שוות תאוצה ($2\\,\\text{m/s}^2$), תאוצה משתנה, שוות מהירות ($14\\,\\text{m/s}$)",
+      "solution": [
+        {
+          "explain": "בגרף מהירות-זמן השיפוע הוא התאוצה. בודקים את השיפוע בכל שלב."
+        },
+        {
+          "what": "מאפס עד 6 שניות",
+          "why": "קו ישר: השיפוע קבוע, ולכן התאוצה קבועה",
+          "tex": "a = \\frac{12 - 0}{6 - 0} = 2\\,\\text{m/s}^2",
+          "eq": "a = \\frac{\\Delta v}{\\Delta t}"
+        },
+        {
+          "what": "מ-6 עד 10 שניות",
+          "why": "קו עקום: השיפוע קטן בהדרגה, ולכן התאוצה משתנה וקטנה",
+          "tex": "\\frac{13 - 12}{1} = 1 > \\frac{14 - 13.8}{1} = 0.2\\,\\text{m/s}^2"
+        },
+        {
+          "what": "מ-10 עד 13 שניות",
+          "why": "קו אופקי: השיפוע אפס, והמהירות קבועה",
+          "tex": "a = 0,\\quad v = 14\\,\\text{m/s}"
+        }
+      ],
+      "rubric": [
+        "מאפס עד 6 שניות הגרף קו ישר, ולכן התאוצה קבועה",
+        "מ-6 עד 10 שניות השיפוע משתנה, ולכן התאוצה משתנה",
+        "מ-10 עד 13 שניות הגרף אופקי, ולכן המהירות קבועה"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": "יצרני המכונית מצהירים כי אפשר להאיץ את המכונית מ-$0$ קמ\"ש עד $100$ קמ\"ש ב-$2.6$ שניות.",
+      "prompt": "הניחו כי התאוצה שעליה הצהירו היצרנים קבועה, וחשבו פי כמה גדולה תאוצה זו מן התאוצה המקסימלית שבה נסע הנהג.",
+      "skills": [
+        "graph",
+        "units",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 5.3418803418803416,
+        "unit": "",
+        "tolerancePct": null
+      },
+      "finalAnswer": "פי $5.342$",
+      "solution": [
+        {
+          "explain": "התאוצה המקסימלית של הנהג היא השיפוע הגדול ביותר בגרף, בשלב הראשון. את התאוצה של היצרנים מחשבים מהשינוי במהירות חלקי הזמן, אחרי המרה למטר לשנייה."
+        },
+        {
+          "what": "התאוצה המקסימלית של הנהג",
+          "why": "השיפוע בשלב הראשון, הגדול ביותר בגרף",
+          "tex": "a_1 = \\frac{12}{6} = 2\\,\\text{m/s}^2",
+          "eq": "a = \\frac{\\Delta v}{\\Delta t}"
+        },
+        {
+          "what": "ממירים את המהירות",
+          "why": "מקמ\"ש למטר לשנייה מחלקים בשלוש נקודה שש",
+          "tex": "v = \\frac{100}{3.6} \\approx 27.78\\,\\text{m/s}"
+        },
+        {
+          "what": "התאוצה של היצרנים",
+          "why": "מאפס עד המהירות הזו בשתיים נקודה שש שניות",
+          "tex": "a_2 = \\frac{27.78}{2.6} \\approx 10.68\\,\\text{m/s}^2"
+        },
+        {
+          "what": "היחס",
+          "why": "מחלקים את התאוצה של היצרנים בתאוצה של הנהג",
+          "tex": "\\frac{a_2}{a_1} = \\frac{10.68}{2} \\approx 5.342"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "חשבו בקירוב את המהירות הממוצעת של המכונית ב-$13$ השניות הראשונות של נסיעתה.",
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 10.100000000000001,
+        "unit": "m/s",
+        "tolerancePct": 3
+      },
+      "finalAnswer": "$\\bar v \\approx 10.1\\,\\text{m/s}$",
+      "solution": [
+        {
+          "explain": "המהירות הממוצעת היא ההעתק חלקי הזמן. את ההעתק מוצאים מהשטח שמתחת לגרף מהירות-זמן. מחלקים את השטח לחלקים פשוטים."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 360\" direction=\"ltr\" role=\"img\" aria-label=\"אותו גרף מהירות-זמן. השטח שמתחת לגרף מחולק לשלושה חלקים: משולש מ-0 עד 6 שניות, טרפזים צרים מ-6 עד 10 שניות, ומלבן מ-10 עד 13 שניות\">\n<defs>\n<pattern id=\"bagrut-2022-q1-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2022-q1-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2022-q1-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2022-q1-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2022-q1-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2022-q1-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"320\" x2=\"60\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"120.9\" y1=\"320\" x2=\"120.9\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"181.7\" y1=\"320\" x2=\"181.7\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"242.6\" y1=\"320\" x2=\"242.6\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"303.5\" y1=\"320\" x2=\"303.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"364.3\" y1=\"320\" x2=\"364.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"425.2\" y1=\"320\" x2=\"425.2\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"320\" x2=\"480\" y2=\"320\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"286.1\" x2=\"480\" y2=\"286.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"252.1\" x2=\"480\" y2=\"252.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"218.2\" x2=\"480\" y2=\"218.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"184.2\" x2=\"480\" y2=\"184.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"150.3\" x2=\"480\" y2=\"150.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"116.4\" x2=\"480\" y2=\"116.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"82.4\" x2=\"480\" y2=\"82.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"48.5\" x2=\"480\" y2=\"48.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"320\" x2=\"498\" y2=\"320\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2022-q1-2-f-axis)\"/>\n<line x1=\"60\" y1=\"320\" x2=\"60\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2022-q1-2-f-axis)\"/>\n<line x1=\"60\" y1=\"316\" x2=\"60\" y2=\"324\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"60\" y=\"338\" text-anchor=\"middle\">0</text>\n<line x1=\"120.9\" y1=\"316\" x2=\"120.9\" y2=\"324\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"120.9\" y=\"338\" text-anchor=\"middle\">2</text>\n<line x1=\"181.7\" y1=\"316\" x2=\"181.7\" y2=\"324\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"181.7\" y=\"338\" text-anchor=\"middle\">4</text>\n<line x1=\"242.6\" y1=\"316\" x2=\"242.6\" y2=\"324\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"242.6\" y=\"338\" text-anchor=\"middle\">6</text>\n<line x1=\"303.5\" y1=\"316\" x2=\"303.5\" y2=\"324\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"303.5\" y=\"338\" text-anchor=\"middle\">8</text>\n<line x1=\"364.3\" y1=\"316\" x2=\"364.3\" y2=\"324\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"364.3\" y=\"338\" text-anchor=\"middle\">10</text>\n<line x1=\"425.2\" y1=\"316\" x2=\"425.2\" y2=\"324\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"425.2\" y=\"338\" text-anchor=\"middle\">12</text>\n<line x1=\"56\" y1=\"320\" x2=\"64\" y2=\"320\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"324\" text-anchor=\"end\">0</text>\n<line x1=\"56\" y1=\"286.1\" x2=\"64\" y2=\"286.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"290.1\" text-anchor=\"end\">2</text>\n<line x1=\"56\" y1=\"252.1\" x2=\"64\" y2=\"252.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"256.1\" text-anchor=\"end\">4</text>\n<line x1=\"56\" y1=\"218.2\" x2=\"64\" y2=\"218.2\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"222.2\" text-anchor=\"end\">6</text>\n<line x1=\"56\" y1=\"184.2\" x2=\"64\" y2=\"184.2\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"188.2\" text-anchor=\"end\">8</text>\n<line x1=\"56\" y1=\"150.3\" x2=\"64\" y2=\"150.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"154.3\" text-anchor=\"end\">10</text>\n<line x1=\"56\" y1=\"116.4\" x2=\"64\" y2=\"116.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"120.4\" text-anchor=\"end\">12</text>\n<line x1=\"56\" y1=\"82.4\" x2=\"64\" y2=\"82.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"86.4\" text-anchor=\"end\">14</text>\n<line x1=\"56\" y1=\"48.5\" x2=\"64\" y2=\"48.5\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"52.5\" text-anchor=\"end\">16</text>\n<text class=\"label\" x=\"496\" y=\"310\" text-anchor=\"end\">t (s)</text>\n<text class=\"label\" x=\"70\" y=\"34\" text-anchor=\"start\">v (m/s)</text>\n<polygon points=\"60,320 242.6,116.4 273,99.4 303.5,90.9 333.9,85.8 364.3,82.4 455.7,82.4 455.7,320 60,320\" fill=\"var(--d-fill)\" stroke=\"var(--d-line)\" stroke-width=\"0\" stroke-linejoin=\"round\"/>\n<polyline points=\"60,320 242.6,116.4 273,99.4 303.5,90.9 333.9,85.8 364.3,82.4 455.7,82.4\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<line x1=\"242.6\" y1=\"320\" x2=\"242.6\" y2=\"116.4\" stroke=\"var(--d-line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n<line x1=\"364.3\" y1=\"320\" x2=\"364.3\" y2=\"82.4\" stroke=\"var(--d-line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" stroke-linecap=\"round\"/>\n</svg>",
+          "caption": "השטח מתחת לגרף"
+        },
+        {
+          "what": "משולש מאפס עד 6 שניות",
+          "why": "חצי בסיס כפול גובה",
+          "tex": "A_1 = \\tfrac{1}{2} \\cdot 6 \\cdot 12 = 36\\,\\text{m}"
+        },
+        {
+          "what": "טרפזים מ-6 עד 10 שניות",
+          "why": "בכל שנייה ממוצע המהירויות בקצוות, לפי הנקודות שבגרף",
+          "tex": "A_2 = 12.5 + 13.25 + 13.65 + 13.9 = 53.3\\,\\text{m}"
+        },
+        {
+          "what": "מלבן מ-10 עד 13 שניות",
+          "why": "מהירות קבועה כפול הזמן",
+          "tex": "A_3 = 14 \\cdot 3 = 42\\,\\text{m}"
+        },
+        {
+          "what": "ההעתק",
+          "why": "סכום השטחים",
+          "tex": "\\Delta x = 36 + 53.3 + 42 = 131.3\\,\\text{m}"
+        },
+        {
+          "what": "המהירות הממוצעת",
+          "why": "ההעתק חלקי הזמן",
+          "tex": "\\bar v = \\frac{131.3}{13} = 10.1\\,\\text{m/s}",
+          "eq": "\\bar v = \\frac{\\Delta x}{\\Delta t}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": "המכונית המשיכה לנסוע לאורך כביש ישר במהירות שגודלה $14\\,\\text{m/s}$. ברגע מסוים הבחין הנהג בכדור המתגלגל לרוחב הכביש ולא רצה לפגוע בו. הזמן שעבר מן הרגע שהוא הבחין בכדור ועד שלחץ על דוושת הבלם (זמן התגובה) הוא $0.75\\,\\text{s}$. גודל תאוצת הבלימה של המכונית הוא $3.5\\,\\text{m/s}^2$.",
+      "prompt": "חשבו את משך הזמן שעבר מן הרגע שהנהג לחץ על דוושת הבלם ועד שהמכונית נעצרה.",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$t = 4\\,\\text{s}$",
+      "solution": [
+        {
+          "explain": "מהרגע שהנהג לוחץ על הבלם המכונית מאטה בתאוצה קבועה עד שהיא נעצרת. כיוון חיובי: כיוון הנסיעה, ולכן התאוצה שלילית."
+        },
+        {
+          "what": "נוסחת המהירות",
+          "why": "המהירות הסופית אפס",
+          "tex": "0 = 14 - 3.5\\,t",
+          "eq": "v = v_0 + at"
+        },
+        {
+          "what": "מעבירים אגף",
+          "why": "מחלקים בגודל התאוצה",
+          "tex": "t = \\frac{14}{3.5} = 4\\,\\text{s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "חשבו את המרחק הכולל שעברה המכונית מן הרגע שהנהג הבחין בכדור ועד שהמכונית נעצרה.",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 38.5,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$\\Delta x = 38.5\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "שני שלבים: בזמן התגובה המכונית עוד נוסעת במהירות קבועה, ואחר כך היא בולמת בתאוצה קבועה עד העצירה."
+        },
+        {
+          "what": "בזמן התגובה",
+          "why": "מהירות קבועה כפול זמן התגובה",
+          "tex": "\\Delta x_1 = 14 \\cdot 0.75 = 10.5\\,\\text{m}",
+          "eq": "x = x_0 + vt"
+        },
+        {
+          "what": "בזמן הבלימה",
+          "why": "תנועה בתאוצה קבועה, משך הזמן מסעיף ד",
+          "tex": "\\Delta x_2 = 14 \\cdot 4 - \\tfrac{1}{2} \\cdot 3.5 \\cdot 4^2",
+          "eq": "x = x_0 + v_0 t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "מחשבים",
+          "why": "ההעתק בבלימה",
+          "tex": "\\Delta x_2 = 56 - 28 = 28\\,\\text{m}"
+        },
+        {
+          "what": "המרחק הכולל",
+          "why": "סכום שני השלבים",
+          "tex": "\\Delta x = 10.5 + 28 = 38.5\\,\\text{m}"
+        },
+        {
+          "what": "בדיקה בנוסחה בלי זמן",
+          "why": "מרחק הבלימה",
+          "tex": "\\Delta x_2 = \\frac{14^2}{2 \\cdot 3.5} = 28\\,\\text{m}\\ \\checkmark",
+          "eq": "v^2 = v_0^2 + 2a\\Delta x",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ו",
+      "intro": "בכרזה של הרשות הלאומית לבטיחות בדרכים נכתב: \"$10$ קמ\"ש פחות – פי שניים סיכוי לחיות\". הנהג הבין שכוונת הדברים היא שאם יקטינו את גודל המהירות של המכונית ב-$10$ קמ\"ש, מרחק הבלימה שלה יקטן פי שניים. מרחק הבלימה הוא המרחק הקטן ביותר שעוברת המכונית מן הרגע שבו הנהג לוחץ על הבלמים ועד לעצירתה.",
+      "prompt": "האם הקטנת גודל המהירות של המכונית ב-$10$ קמ\"ש תקטין את מרחק הבלימה שלה פי שניים, ללא תלות בגודל מהירות הנסיעה? נמקו את תשובתכם.",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "כן",
+          "לא"
+        ],
+        "correct": 1
+      },
+      "finalAnswer": "לא: המרחק יחסי לריבוע המהירות (מ-$100$ ל-$90$ קמ\"ש הוא קטן רק פי $1.235$)",
+      "solution": [
+        {
+          "explain": "מוצאים את מרחק הבלימה כפונקציה של המהירות, ובודקים מה עושה לו הקטנה קבועה של המהירות."
+        },
+        {
+          "what": "מרחק הבלימה",
+          "why": "המהירות הסופית אפס, ולכן המרחק יחסי לריבוע המהירות",
+          "tex": "d = \\frac{v^2}{2a}",
+          "eq": "v^2 = v_0^2 + 2a\\Delta x"
+        },
+        {
+          "what": "המסקנה",
+          "why": "הקטנה של עשרה קמ\"ש היא חלק שונה מכל מהירות, ולכן היחס בין המרחקים תלוי במהירות ואינו תמיד שתיים",
+          "tex": "\\frac{d_1}{d_2} = \\left(\\frac{v}{v - \\Delta v}\\right)^2"
+        },
+        {
+          "explain": "בדיקה במספרים: עם תאוצת הבלימה של השאלה, $3.5\\,\\text{m/s}^2$, ממהירות $100$ קמ\"ש ומ-$90$ קמ\"ש."
+        },
+        {
+          "what": "ממאה קמ\"ש",
+          "why": "המהירות במטר לשנייה בריבוע, חלקי פעמיים התאוצה",
+          "tex": "d_1 = \\frac{27.78^2}{2 \\cdot 3.5} \\approx 110.229\\,\\text{m}"
+        },
+        {
+          "what": "מתשעים קמ\"ש",
+          "why": "באותה דרך",
+          "tex": "d_2 = \\frac{25^2}{2 \\cdot 3.5} \\approx 89.286\\,\\text{m}"
+        },
+        {
+          "what": "היחס",
+          "why": "רחוק משתיים",
+          "tex": "\\frac{d_1}{d_2} \\approx 1.235"
+        }
+      ],
+      "rubric": [
+        "מרחק הבלימה שווה לריבוע המהירות חלקי פעמיים תאוצת הבלימה",
+        "הקטנה של עשרה קמ\"ש משנה את ריבוע המהירות ביחס שתלוי במהירות",
+        "לכן המרחק לא קטן תמיד פי שניים"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}
