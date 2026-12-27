@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.5 0 611 470" direction="ltr" role="img" aria-label="מסילה חלקה: מנקודה P בגובה h מעל הקרקע המסילה יורדת עד הנקודה A על הקרקע, וממשיכה למעגל אנכי שהמרכז שלו O והרדיוס שלו R. על המעגל הנקודות A למטה, B מימין, C למעלה, שם חיישן, ו-D משמאל, שם המסילה נגמרת. כדור קטן בנקודה P. מתחת: טבלת המדידות, h במטרים: 0.6, 0.8, 1.0, 1.2, 1.4; הכוח בנקודה C בניוטון: 0.20, 0.55, 0.75, 0.95, 1.20">
+<defs>
+<pattern id="bagrut-2023-q4-1-f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="bagrut-2023-q4-1-f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="bagrut-2023-q4-1-f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="bagrut-2023-q4-1-f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="bagrut-2023-q4-1-f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="bagrut-2023-q4-1-f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<rect x="60" y="300" width="500" height="12" rx="0" fill="url(#bagrut-2023-q4-1-f-hatch)" stroke="none" stroke-width="0"/>
+<line x1="60" y1="300" x2="560" y2="300" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<path d="M 110 50 C 110 200, 180 300, 360 300" fill="none" stroke="var(--d-line)" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="360.0,300.0 368.3,299.6 376.5,298.6 384.6,296.8 392.5,294.3 400.1,291.1 407.5,287.3 414.5,282.8 421.1,277.8 427.2,272.2 432.8,266.1 437.8,259.5 442.3,252.5 446.1,245.1 449.3,237.5 451.8,229.6 453.6,221.5 454.6,213.3 455.0,205.0 454.6,196.7 453.6,188.5 451.8,180.4 449.3,172.5 446.1,164.9 442.3,157.5 437.8,150.5 432.8,143.9 427.2,137.8 421.1,132.2 414.5,127.2 407.5,122.7 400.1,118.9 392.5,115.7 384.6,113.2 376.5,111.4 368.3,110.4 360.0,110.0 351.7,110.4 343.5,111.4 335.4,113.2 327.5,115.7 319.9,118.9 312.5,122.7 305.5,127.2 298.9,132.2 292.8,137.8 287.2,143.9 282.2,150.5 277.7,157.5 273.9,164.9 270.7,172.5 268.2,180.4 266.4,188.5 265.4,196.7 265.0,205.0" fill="none" stroke="var(--d-line)" stroke-width="2.4"/>
+<circle cx="110" cy="44" r="8" fill="var(--d-body)" stroke="none" stroke-width="2"/>
+<text class="label" x="96" y="40" text-anchor="end">P</text>
+<line x1="80" y1="50" x2="80" y2="300" stroke="var(--d-line)" stroke-width="1.2" marker-end="url(#bagrut-2023-q4-1-f-arr)" marker-start="url(#bagrut-2023-q4-1-f-arr)" stroke-linecap="round"/>
+<text class="label" x="70" y="180" text-anchor="end">h</text>
+<circle cx="360" cy="300" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="360" y="318" text-anchor="middle">A</text>
+<circle cx="455" cy="205" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="467" y="209" text-anchor="start">B</text>
+<circle cx="360" cy="110" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="360" y="100" text-anchor="middle">C</text>
+<text class="heb" x="320" y="88" text-anchor="start" direction="rtl">חיישן</text>
+<circle cx="265" cy="205" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="253" y="209" text-anchor="end">D</text>
+<circle cx="360" cy="205" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="360" y="223" text-anchor="middle">O</text>
+<line x1="360" y1="205" x2="293.5" y2="138.5" stroke="var(--d-line)" stroke-width="1.2" marker-end="url(#bagrut-2023-q4-1-f-arr)" stroke-linecap="round"/>
+<text class="label" x="314" y="175" text-anchor="middle">R</text>
+<rect x="70" y="360" width="495" height="64" rx="0" fill="none" stroke="var(--d-line)" stroke-width="1.4"/>
+<line x1="70" y1="392" x2="565" y2="392" stroke="var(--d-line)" stroke-width="1" stroke-linecap="round"/>
+<line x1="140" y1="360" x2="140" y2="424" stroke="var(--d-line)" stroke-width="1" stroke-linecap="round"/>
+<line x1="225" y1="360" x2="225" y2="424" stroke="var(--d-line)" stroke-width="1" stroke-linecap="round"/>
+<line x1="310" y1="360" x2="310" y2="424" stroke="var(--d-line)" stroke-width="1" stroke-linecap="round"/>
+<line x1="395" y1="360" x2="395" y2="424" stroke="var(--d-line)" stroke-width="1" stroke-linecap="round"/>
+<line x1="480" y1="360" x2="480" y2="424" stroke="var(--d-line)" stroke-width="1" stroke-linecap="round"/>
+<line x1="565" y1="360" x2="565" y2="424" stroke="var(--d-line)" stroke-width="1" stroke-linecap="round"/>
+<text class="label" x="105" y="381" text-anchor="middle">h (m)</text>
+<text class="label" x="105" y="413" text-anchor="middle">N_C (N)</text>
+<text class="dim" x="182.5" y="381" text-anchor="middle">0.6</text>
+<text class="dim" x="182.5" y="413" text-anchor="middle">0.20</text>
+<text class="dim" x="267.5" y="381" text-anchor="middle">0.8</text>
+<text class="dim" x="267.5" y="413" text-anchor="middle">0.55</text>
+<text class="dim" x="352.5" y="381" text-anchor="middle">1.0</text>
+<text class="dim" x="352.5" y="413" text-anchor="middle">0.75</text>
+<text class="dim" x="437.5" y="381" text-anchor="middle">1.2</text>
+<text class="dim" x="437.5" y="413" text-anchor="middle">0.95</text>
+<text class="dim" x="522.5" y="381" text-anchor="middle">1.4</text>
+<text class="dim" x="522.5" y="413" text-anchor="middle">1.20</text>
+</svg>

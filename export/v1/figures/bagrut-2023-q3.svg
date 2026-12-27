@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" direction="ltr" role="img" aria-label="למעלה: ארבעה איורים, 1 עד 4, של רחפן שנע ימינה במהירות v, ושלושה כדורים מתחתיו אחרי שחרור הכדור השלישי. באיור 1 הכדורים ישר מתחת לרחפן, במרווחים שווים. באיור 2 הכדורים מאחורי הרחפן, באלכסון. באיור 3 הכדורים מאחורי הרחפן, במרווחים לא שווים. באיור 4 הכדורים ישר מתחת לרחפן, והמרווח בין הכדורים גדל כלפי מטה. למטה: במקרה השני הרחפן נע במהירות v בזווית אלפא מתחת לאופק">
+<defs>
+<pattern id="bagrut-2023-q3-1-f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="bagrut-2023-q3-1-f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="bagrut-2023-q3-1-f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="bagrut-2023-q3-1-f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="bagrut-2023-q3-1-f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="bagrut-2023-q3-1-f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<rect x="548.8" y="45.2" width="22.4" height="9.6" rx="4" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.2"/>
+<line x1="534.4" y1="43.6" x2="585.6" y2="43.6" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="527.2" y1="41.2" x2="541.6" y2="41.2" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="550.4" y1="54.8" x2="545.6" y2="62.8" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="578.4" y1="41.2" x2="592.8" y2="41.2" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="569.6" y1="54.8" x2="574.4" y2="62.8" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="592" y1="28" x2="620" y2="28" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2023-q3-1-f-arr)"/>
+<text class="label" x="626" y="24" text-anchor="middle">v</text>
+<line x1="510" y1="28" x2="588" y2="28" stroke="var(--d-line)" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+<circle cx="560" cy="78" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<circle cx="560" cy="96" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<circle cx="560" cy="114" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<text class="heb" x="560" y="150" text-anchor="middle" direction="rtl">איור 1</text>
+<rect x="398.8" y="45.2" width="22.4" height="9.6" rx="4" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.2"/>
+<line x1="384.4" y1="43.6" x2="435.6" y2="43.6" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="377.2" y1="41.2" x2="391.6" y2="41.2" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="400.4" y1="54.8" x2="395.6" y2="62.8" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="428.4" y1="41.2" x2="442.8" y2="41.2" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="419.6" y1="54.8" x2="424.4" y2="62.8" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="442" y1="28" x2="470" y2="28" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2023-q3-1-f-arr)"/>
+<text class="label" x="476" y="24" text-anchor="middle">v</text>
+<line x1="360" y1="28" x2="438" y2="28" stroke="var(--d-line)" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+<circle cx="402" cy="78" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<circle cx="394" cy="94" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<circle cx="384" cy="114" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<text class="heb" x="410" y="150" text-anchor="middle" direction="rtl">איור 2</text>
+<rect x="248.8" y="45.2" width="22.4" height="9.6" rx="4" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.2"/>
+<line x1="234.4" y1="43.6" x2="285.6" y2="43.6" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="227.2" y1="41.2" x2="241.6" y2="41.2" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="250.4" y1="54.8" x2="245.6" y2="62.8" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="278.4" y1="41.2" x2="292.8" y2="41.2" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="269.6" y1="54.8" x2="274.4" y2="62.8" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="292" y1="28" x2="320" y2="28" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2023-q3-1-f-arr)"/>
+<text class="label" x="326" y="24" text-anchor="middle">v</text>
+<line x1="210" y1="28" x2="288" y2="28" stroke="var(--d-line)" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+<circle cx="254" cy="74" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<circle cx="246" cy="86" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<circle cx="236" cy="116" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<text class="heb" x="260" y="150" text-anchor="middle" direction="rtl">איור 3</text>
+<rect x="98.8" y="45.2" width="22.4" height="9.6" rx="4" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.2"/>
+<line x1="84.4" y1="43.6" x2="135.6" y2="43.6" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="77.2" y1="41.2" x2="91.6" y2="41.2" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="100.4" y1="54.8" x2="95.6" y2="62.8" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="128.4" y1="41.2" x2="142.8" y2="41.2" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="119.6" y1="54.8" x2="124.4" y2="62.8" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="142" y1="28" x2="170" y2="28" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2023-q3-1-f-arr)"/>
+<text class="label" x="176" y="24" text-anchor="middle">v</text>
+<line x1="60" y1="28" x2="138" y2="28" stroke="var(--d-line)" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+<circle cx="110" cy="72" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<circle cx="110" cy="84" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<circle cx="110" cy="120" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<text class="heb" x="110" y="150" text-anchor="middle" direction="rtl">איור 4</text>
+<rect x="307.4" y="244.6" width="25.2" height="10.8" rx="4" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.2"/>
+<line x1="291.2" y1="242.8" x2="348.8" y2="242.8" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="283.1" y1="240.1" x2="299.3" y2="240.1" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="309.2" y1="255.4" x2="303.8" y2="264.4" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="340.7" y1="240.1" x2="356.9" y2="240.1" stroke="var(--d-line)" stroke-width="2" stroke-linecap="round"/>
+<line x1="330.8" y1="255.4" x2="336.2" y2="264.4" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="230" y1="200.8" x2="440" y2="269" stroke="var(--d-line)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="380" y1="249.5" x2="440" y2="269" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#bagrut-2023-q3-1-f-arr)"/>
+<text class="label" x="450" y="281" text-anchor="middle">v</text>
+<line x1="360" y1="243" x2="450" y2="243" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<path d="M 398,255.4 A 40 40 0 0 0 400,243" fill="none" stroke="var(--d-line)" stroke-width="1.5" stroke-linejoin="round"/>
+<text class="label" x="411.4" y="256.1" text-anchor="middle">α</text>
+<circle cx="320" cy="274" r="3.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+</svg>
