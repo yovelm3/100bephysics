@@ -1,6 +1,6 @@
 # Handoff for Gemini: 3D animations pilot, "100 בפיזיקה"
 
-Written by Claude Code on 2026-12-13, last updated 2026-12-21. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
+Written by Claude Code on 2026-12-13, last updated 2026-12-27. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
 ## Project in one paragraph
 
@@ -838,3 +838,20 @@ The owner uploaded the 2020–2024 exams and answer sheets as PDFs (10 files; no
 **Checks:** content check 222 valid; `compare_key` the same 10 known mismatches; consistency 557/0; KaTeX 7043/0; figures 507/0; solution overflow 3269/0; answers snapshot re-saved with the new questions; `npm test` 1532 passed; `npm run build` passed. Pushed to `claude/3d-animations-pilot` (not merged to `main`).
 
 **Next:** import 2022, 2021 and 2020 (18 questions; the PDFs are in the session scratchpad and must be uploaded again in a new session). Then 3D batch 7 newest first: 2024 q6, 2023 q1–q6, 2022 q1–q3. Then the B-Master package (export v1 plus the phase 2 player package).
+
+---
+
+## Import of bagrut 2020 to 2022 (2026-12-27)
+
+**What was done:**
+- 18 new questions: all six of 2022, 2021 and 2020. Scripts: `scripts/authoring/<topic>/` (k43–k45, d44–d47, c30–c31, e21–e22, m32–m34, g37–g39, h22).
+- Each has a solution written from scratch per `docs/solution-rules.md` rules 23–28, a figure, and a verified 2D model `src/lib/animations/q/bagrut-20{20,21,22}-q*.ts` (both builds agree in `specs.test.ts`).
+- 2020 q4 (a box against a force sensor): the force ramps are cut into short constant-force steps, each the ramp's mean, so each step's change in speed is exact.
+- The bank is now 240 questions. Priority 1 (2006–2026) is 113 questions: 57 have 3D, 56 remain.
+
+**What works:** content check, answer-key compare (two tiny rounding differences in 2020 q6, documented in its review note; part א has a 1% tolerance), consistency, KaTeX, figures, overflow, `npm test`, `npm run build`, and the B-Master export.
+
+**Open / next:**
+1. 3D batch 7: 2024 q6, 2023 q1–q6, 2022 q1–q3.
+2. Then 2022 q4–q6, 2021, 2020.
+3. B-Master packaging (`docs/exchange-format-v1.md`), including the player bundle in stage 2.

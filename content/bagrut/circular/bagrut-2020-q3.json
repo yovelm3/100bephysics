@@ -1,0 +1,288 @@
+{
+  "id": "bagrut-2020-q3",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2020,
+    "label": "2020 שאלה 3"
+  },
+  "topic": "circular",
+  "subtopic": "circ-horizontal",
+  "group": null,
+  "difficulty": 3,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2020. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. בסעיפים א וב הבדיקה במספרים משתמשת במכונית לדוגמה של 1000 קילוגרם. כל התשובות זהות לדף התשובות.\nמה לבדוק: רק לאשר.",
+  "stem": "בעיר גדולה תכננו מעגל תנועה אופקי שיש לו חמישה נתיבים מעגליים (ראו תרשים). הרדיוס $R$ של כל נתיב הוא המרחק ממרכז מעגל התנועה לאמצע הנתיב. הרדיוסים נתונים בטבלה שבהמשך השאלה. מכונית נוסעת בנתיב $1$ בתנועה מעגלית.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2020-q3.svg",
+    "alt": "מעגל תנועה מלמעלה: אי עגול במרכז, וסביבו כביש עם חמישה נתיבים מעגליים, ממוספרים 1 עד 5 מבפנים החוצה. R1 הוא הרדיוס של נתיב 1, מהמרכז לאמצע הנתיב. משמאל, על נתיב 1, הנקודה A. למטה טבלה: הרדיוס R במטרים 16, 20, 24, 28, 32; המהירות המרבית במטר לשנייה 11.31, 12.65, 13.86, 14.97, 16; וריבוע המהירות המרבית 128, 160, 192, 224, 256",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "תנועה מעגלית",
+    "חיכוך סטטי",
+    "מהירות מרבית בסיבוב",
+    "דיאגרמת פיזור",
+    "זמן מחזור"
+  ],
+  "summary": "מעגל תנועה עם חמישה נתיבים: תרשים כוחות ומשוואות, המהירות המרבית לפי הרדיוס, גרף וקו מגמה, מקדם החיכוך מהשיפוע, ואיזו מכונית מקיפה הכי מהר.",
+  "position": 31,
+  "parts": [
+    {
+      "label": "א",
+      "question": "סרטטו את תרשים הכוחות הפועלים על המכונית ברגע שבו היא עוברת בנקודה $A$ (ראו תרשים). ליד כל כוח רשמו את שמו.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd"
+      ],
+      "solution": [
+        {
+          "explain": "הכביש אופקי. בכיוון האנכי הכובד והנורמלי, ובכיוון האופקי רק החיכוך הסטטי בין הצמיגים לכביש, והוא מחזיק את המכונית במעגל, ולכן מכוון למרכז."
+        },
+        {
+          "what": "הכוחות",
+          "why": "כובד, נורמלי, וחיכוך סטטי אל המרכז",
+          "tex": "m\\vec g,\\ \\vec N,\\ \\vec f_s"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על המכונית בנקודה A, במבט מהצד: כוח נורמלי כלפי מעלה, כוח הכובד כלפי מטה, וחיכוך סטטי אופקי לכיוון מרכז המעגל, ימינה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"70\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"58\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"230\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"254\" text-anchor=\"middle\">mg</text>\n<line x1=\"210\" y1=\"150\" x2=\"283\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"301\" y=\"156\" text-anchor=\"middle\">f<tspan dy=\"5\" font-size=\"13\">s</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על המכונית בנקודה A"
+        },
+        {
+          "explain": "בדיקה במספרים: למכונית לדוגמה של $1000\\,\\text{kg}$, $N = mg = 1\\times10^{4}\\,\\text{N}$."
+        }
+      ],
+      "finalAnswer": "כובד, נורמלי וחיכוך סטטי אל מרכז המעגל",
+      "keyAnswer": "N, mg, fs to center"
+    },
+    {
+      "label": "ב",
+      "question": "כתבו את משוואות הכוחות הפועלים על המכונית.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "שני צירים: אנכי, שבו אין תאוצה, ורדיאלי, שבו התאוצה אל המרכז."
+        },
+        {
+          "what": "הציר האנכי",
+          "why": "אין תנועה אנכית",
+          "tex": "N - mg = 0",
+          "eq": "\\Sigma F_y = 0"
+        },
+        {
+          "what": "הציר הרדיאלי",
+          "why": "כיוון חיובי אל המרכז",
+          "tex": "f_s = m\\frac{v^2}{R}",
+          "eq": "\\Sigma F_R = m a_R"
+        },
+        {
+          "explain": "בדיקה במספרים: במכונית לדוגמה של $1000\\,\\text{kg}$ בנתיב 1 במהירות המרבית, $f_s = 1000 \\cdot \\frac{128}{16} = 8000\\,\\text{N}$."
+        }
+      ],
+      "finalAnswer": "$N = mg$ ו-$f_s = m\\frac{v^2}{R}$",
+      "keyAnswer": "N = mg ; fs = mv²/R"
+    },
+    {
+      "label": "ג",
+      "question": "בטאו את ריבוע המהירות המרבית, $v_{\\max}^2$, כפונקציה של רדיוסי הנתיבים, $R$.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$v_{\\max}^2 = \\mu_s gR$",
+          "$v_{\\max}^2 = \\frac{\\mu_s g}{R}$",
+          "$v_{\\max}^2 = \\frac{gR}{\\mu_s}$",
+          "$v_{\\max}^2 = 2\\mu_s gR$"
+        ],
+        "correct": 0
+      },
+      "skills": [
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "במהירות המרבית החיכוך הסטטי הגיע לערך המרבי שלו."
+        },
+        {
+          "what": "החיכוך המרבי",
+          "why": "מקדם כפול נורמלי",
+          "tex": "f_{s,\\max} = \\mu_sN = \\mu_smg",
+          "eq": "f_s \\le \\mu_s N"
+        },
+        {
+          "what": "משוואת הכוחות בציר הרדיאלי",
+          "why": "במהירות המרבית",
+          "tex": "\\mu_smg = m\\frac{v_{\\max}^2}{R}"
+        },
+        {
+          "what": "מחלקים במסה וכופלים ברדיוס",
+          "why": "המסה מצטמצמת",
+          "tex": "v_{\\max}^2 = \\mu_sgR"
+        },
+        {
+          "explain": "בדיקה במספרים: עם המקדם מסעיף ה, $0.8 \\cdot 10 \\cdot 16 = 128$, כמו בטבלה לנתיב 1."
+        }
+      ],
+      "finalAnswer": "$v_{\\max}^2 = \\mu_sgR$",
+      "keyAnswer": "μs g R",
+      "intro": "בשלב תכנונו של מעגל התנועה בדקו את $v_{\\max}$, המהירות המרבית האפשרית בכל נתיב ללא חריגה מן המסלול המעגלי. המהירויות המרביות שהתקבלו נתונות בטבלה שבתרשים."
+    },
+    {
+      "label": "ד",
+      "question": "סרטטו גרף (דיאגרמת פיזור) של ריבוע המהירות המרבית, $v_{\\max}^2$, כפונקציה של רדיוס המסלול $R$, והוסיפו בו את קו המגמה.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph"
+      ],
+      "solution": [
+        {
+          "explain": "ציר אופקי: הרדיוס. ציר אנכי: ריבוע המהירות המרבית. נקודה לכל נתיב, ואז קו ישר אחד שעובר הכי קרוב לנקודות."
+        },
+        {
+          "what": "הנקודות",
+          "why": "מהטבלה",
+          "tex": "(16,\\,128),\\ (20,\\,160),\\ (24,\\,192),\\ (28,\\,224),\\ (32,\\,256)"
+        },
+        {
+          "what": "קו המגמה",
+          "why": "הנקודות בדיוק על קו ישר דרך הראשית",
+          "tex": "v_{\\max}^2 = 8R"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 340\" direction=\"ltr\" role=\"img\" aria-label=\"דיאגרמת פיזור: ריבוע המהירות המרבית כפונקציה של רדיוס הנתיב, חמש נקודות על קו ישר, עם קו המגמה שעובר דרך הראשית ששיפועו 8\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"70\" y1=\"300\" x2=\"70\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"160\" y1=\"300\" x2=\"160\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"300\" x2=\"250\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"340\" y1=\"300\" x2=\"340\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"430\" y1=\"300\" x2=\"430\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"300\" x2=\"430\" y2=\"300\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"258.1\" x2=\"430\" y2=\"258.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"216.1\" x2=\"430\" y2=\"216.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"174.2\" x2=\"430\" y2=\"174.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"132.3\" x2=\"430\" y2=\"132.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"90.3\" x2=\"430\" y2=\"90.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"48.4\" x2=\"430\" y2=\"48.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"300\" x2=\"448\" y2=\"300\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"300\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"296\" x2=\"70\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"70\" y=\"318\" text-anchor=\"middle\">0</text>\n<line x1=\"160\" y1=\"296\" x2=\"160\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"160\" y=\"318\" text-anchor=\"middle\">10</text>\n<line x1=\"250\" y1=\"296\" x2=\"250\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"250\" y=\"318\" text-anchor=\"middle\">20</text>\n<line x1=\"340\" y1=\"296\" x2=\"340\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"340\" y=\"318\" text-anchor=\"middle\">30</text>\n<line x1=\"430\" y1=\"296\" x2=\"430\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"430\" y=\"318\" text-anchor=\"middle\">40</text>\n<line x1=\"66\" y1=\"300\" x2=\"74\" y2=\"300\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"304\" text-anchor=\"end\">0</text>\n<line x1=\"66\" y1=\"258.1\" x2=\"74\" y2=\"258.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"262.1\" text-anchor=\"end\">50</text>\n<line x1=\"66\" y1=\"216.1\" x2=\"74\" y2=\"216.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"220.1\" text-anchor=\"end\">100</text>\n<line x1=\"66\" y1=\"174.2\" x2=\"74\" y2=\"174.2\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"178.2\" text-anchor=\"end\">150</text>\n<line x1=\"66\" y1=\"132.3\" x2=\"74\" y2=\"132.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"136.3\" text-anchor=\"end\">200</text>\n<line x1=\"66\" y1=\"90.3\" x2=\"74\" y2=\"90.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"94.3\" text-anchor=\"end\">250</text>\n<line x1=\"66\" y1=\"48.4\" x2=\"74\" y2=\"48.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"52.4\" text-anchor=\"end\">300</text>\n<text class=\"label\" x=\"446\" y=\"290\" text-anchor=\"end\">R (m)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">vmax² (m²/s²)</text>\n<polyline points=\"70,300 412,45\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-dasharray=\"6 4\"/>\n<circle cx=\"214\" cy=\"192.6\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"250\" cy=\"165.8\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"286\" cy=\"139\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"322\" cy=\"112.1\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"358\" cy=\"85.3\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
+          "caption": "דיאגרמת הפיזור עם קו המגמה"
+        }
+      ],
+      "finalAnswer": "קו ישר דרך הראשית: $v_{\\max}^2 = 8R$",
+      "keyAnswer": "y = 8x"
+    },
+    {
+      "label": "ה1",
+      "question": "חשבו את השיפוע של קו המגמה על פי שתי נקודות: $R = 36\\,\\text{m}$, $R = 18\\,\\text{m}$.",
+      "answer": {
+        "type": "number",
+        "value": 8.0,
+        "unit": "m/s^2"
+      },
+      "skills": [
+        "graph",
+        "units"
+      ],
+      "solution": [
+        {
+          "explain": "קוראים מהקו את ריבוע המהירות בשני הרדיוסים, ומחלקים את ההפרשים."
+        },
+        {
+          "what": "הנקודות על הקו",
+          "why": "מהקו",
+          "tex": "(18,\\,144),\\quad (36,\\,288)"
+        },
+        {
+          "what": "השיפוע",
+          "why": "הפרש בריבוע המהירות חלקי הפרש ברדיוס",
+          "tex": "\\text{slope} = \\frac{288 - 144}{36 - 18} = 8\\,\\text{m/s}^2"
+        },
+        {
+          "explain": "היחידה: מטר רבוע לשנייה בריבוע, חלקי מטר, היא מטר לשנייה בריבוע, כמו תאוצה."
+        }
+      ],
+      "finalAnswer": "$8\\,\\text{m/s}^2$",
+      "keyAnswer": "8"
+    },
+    {
+      "label": "ה2",
+      "question": "חשבו את מקדם החיכוך הסטטי של המכונית עם הכביש, באמצעות השיפוע שחישבת.",
+      "answer": {
+        "type": "number",
+        "value": 0.8,
+        "unit": ""
+      },
+      "skills": [
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "לפי סעיף ג, השיפוע הוא המקדם כפול תאוצת הכובד."
+        },
+        {
+          "what": "משווים",
+          "why": "השיפוע מסעיף ה1",
+          "tex": "\\mu_sg = 8"
+        },
+        {
+          "what": "המקדם",
+          "why": "מחלקים בתאוצת הכובד",
+          "tex": "\\mu_s = \\frac{8}{10} = 0.8"
+        }
+      ],
+      "finalAnswer": "$\\mu_s = 0.8$",
+      "keyAnswer": "0.8"
+    },
+    {
+      "label": "ו",
+      "question": "קבעו איזה מן ההיגדים $1$–$4$ נכון, ונמקו את קביעתכם. (1) כל חמש המכוניות השלימו את ההקפה באותו פרק זמן. (2) המכונית בנתיב $1$ (הפנימי ביותר) השלימה את ההקפה בפרק הזמן הקצר ביותר. (3) המכונית בנתיב $5$ (החיצוני ביותר) השלימה את ההקפה בפרק הזמן הקצר ביותר. (4) על פי נתוני השאלה אי אפשר לדעת איזו מכונית השלימה את ההקפה בפרק הזמן הקצר ביותר.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "היגד $1$",
+          "היגד $2$",
+          "היגד $3$",
+          "היגד $4$"
+        ],
+        "correct": 1
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "זמן ההקפה הוא היקף המעגל חלקי המהירות. המהירות המרבית תלויה ברדיוס."
+        },
+        {
+          "what": "זמן ההקפה",
+          "why": "היקף חלקי מהירות",
+          "tex": "T = \\frac{2\\pi R}{v_{\\max}}",
+          "eq": "v = \\frac{2\\pi R}{T}"
+        },
+        {
+          "what": "מציבים את המהירות המרבית",
+          "why": "מסעיף ג",
+          "tex": "T = \\frac{2\\pi R}{\\sqrt{\\mu_sgR}} = 2\\pi\\sqrt{\\frac{R}{\\mu_sg}}"
+        },
+        {
+          "what": "המסקנה",
+          "why": "ככל שהרדיוס קטן, זמן ההקפה קצר יותר",
+          "tex": "R_1 < R_5\\ \\Rightarrow\\ T_1 < T_5"
+        },
+        {
+          "explain": "בדיקה במספרים: $T_1 = \\frac{2\\pi \\cdot 16}{11.31} \\approx 8.889\\,\\text{s}$ ו-$T_5 = \\frac{2\\pi \\cdot 32}{16} \\approx 12.566\\,\\text{s}$."
+        }
+      ],
+      "finalAnswer": "היגד $2$ (בנתיב 1 בערך $8.889\\,\\text{s}$, בנתיב 5 בערך $12.566\\,\\text{s}$)",
+      "keyAnswer": "2",
+      "intro": "חמש מכוניות נעו בחמשת הנתיבים, כל אחת מהן נעה במהירות המרבית המתאימה למסלולה, כפי שמוצג בטבלה. כל אחת מן המכוניות ביצעה הקפה שלמה.",
+      "rubric": [
+        "זמן ההקפה הוא ההיקף חלקי המהירות",
+        "עם המהירות המרבית זמן ההקפה פרופורציונלי לשורש הרדיוס",
+        "לכן המכונית בנתיב הפנימי מהירה בהקפה: היגד 2"
+      ]
+    }
+  ]
+}

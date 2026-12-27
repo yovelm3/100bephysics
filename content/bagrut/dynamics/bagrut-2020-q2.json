@@ -1,0 +1,221 @@
+{
+  "id": "bagrut-2020-q2",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2020,
+    "label": "2020 שאלה 2"
+  },
+  "topic": "dynamics",
+  "subtopic": "dyn-systems",
+  "group": null,
+  "difficulty": 4,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2020. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. הזווית 36.9 מעלות לקחתי עם סינוס 0.6 וקוסינוס 0.8, כמו בדף התשובות. כל התשובות זהות לדף התשובות.\nמה לבדוק: רק לאשר.",
+  "stem": "בתרשים מוצגת מערכת ובה שני גופים שמסותיהם $m_1$ ו-$m_2$ המחוברים זה לזה בחוט העובר דרך גלגלת. הגופים מונחים על שני מישורים משופעים לא חלקים. זוויות השיפוע $\\alpha$ של שני המישורים המשופעים שוות זו לזו. מקדמי החיכוך בין המישורים המשופעים לבין שני הגופים שווים. מסת החוט זניחה והגלגלת אידאלית. נתון: $m_1 = 1\\,\\text{kg}$, $m_2 = 4\\,\\text{kg}$, $\\alpha = 36.9^\\circ$. משחררים את מערכת שני הגופים ממנוחה, והיא מתחילה לנוע בתאוצה קבועה שגודלה $2\\,\\frac{\\text{m}}{\\text{s}^2}$.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2020-q2.svg",
+    "alt": "שני מישורים משופעים, באותה זווית אלפא לאופק, נפגשים למעלה, ושם גלגלת. משמאל גוף m2 על המישור השמאלי, ומימין גוף m1 על המישור הימני, מחוברים בחוט שעובר על הגלגלת",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "תרשים כוחות",
+    "מישור משופע",
+    "חיכוך קינטי",
+    "מערכת גופים עם גלגלת"
+  ],
+  "summary": "שני גופים על שני מדרונות עם גלגלת וחיכוך: תרשימי כוחות, משוואות לכל גוף, מקדם החיכוך מהתאוצה, והתאוצה כשהתנועה הפוכה.",
+  "position": 47,
+  "parts": [
+    {
+      "label": "א",
+      "question": "סרטטו את תרשים הכוחות הפועלים על הגוף $m_1$ ואת תרשים הכוחות הפועלים על הגוף $m_2$. ליד כל כוח רשמו את שמו.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd"
+      ],
+      "solution": [
+        {
+          "explain": "הגוף הכבד, m2, יורד, ו-m1 עולה. על כל גוף ארבעה כוחות: כובד, נורמלי, מתיחות לכיוון הגלגלת, וחיכוך קינטי נגד כיוון התנועה של אותו גוף."
+        },
+        {
+          "what": "על m1",
+          "why": "עולה במישור הימני, ולכן החיכוך במורד המישור",
+          "tex": "m_1\\vec g,\\ \\vec N_1,\\ \\vec T,\\ \\vec f_{k1}"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על m1 במישור הימני, כשהוא עולה: כוח נורמלי ניצב למישור, כוח הכובד כלפי מטה, מתיחות החוט במעלה המישור לכיוון הגלגלת, וחיכוך קינטי במורד המישור\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"77\" y1=\"77.3\" x2=\"316.6\" y2=\"257.8\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"85\" y1=\"83.3\" x2=\"73.9\" y2=\"86.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"100.9\" y1=\"95.4\" x2=\"89.9\" y2=\"98.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"116.9\" y1=\"107.4\" x2=\"105.9\" y2=\"110.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"132.9\" y1=\"119.4\" x2=\"121.9\" y2=\"122.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"148.8\" y1=\"131.5\" x2=\"137.8\" y2=\"134.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"164.8\" y1=\"143.5\" x2=\"153.8\" y2=\"146.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"180.8\" y1=\"155.5\" x2=\"169.8\" y2=\"158.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"196.8\" y1=\"167.6\" x2=\"185.8\" y2=\"170.5\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"212.7\" y1=\"179.6\" x2=\"201.7\" y2=\"182.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"228.7\" y1=\"191.6\" x2=\"217.7\" y2=\"194.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"244.7\" y1=\"203.7\" x2=\"233.7\" y2=\"206.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"260.7\" y1=\"215.7\" x2=\"249.6\" y2=\"218.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"276.6\" y1=\"227.8\" x2=\"265.6\" y2=\"230.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"292.6\" y1=\"239.8\" x2=\"281.6\" y2=\"242.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"308.6\" y1=\"251.8\" x2=\"297.6\" y2=\"254.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"199.1,118 243.8,151.7 220.9,182 176.2,148.3\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"258.1\" y2=\"86.1\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"269\" y=\"77.7\" text-anchor=\"middle\">N<tspan dy=\"5\" font-size=\"13\">1</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"216\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"240\" text-anchor=\"middle\">m<tspan dy=\"5\" font-size=\"13\">1g</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"140.5\" y2=\"97.6\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"126.1\" y=\"92.8\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"251.5\" y2=\"181.3\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"265.9\" y=\"198.1\" text-anchor=\"middle\">f<tspan dy=\"5\" font-size=\"13\">{k1}</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
+          "caption": "תרשים הכוחות על m1"
+        },
+        {
+          "what": "על m2",
+          "why": "יורד במישור השמאלי, ולכן החיכוך במעלה המישור",
+          "tex": "m_2\\vec g,\\ \\vec N_2,\\ \\vec T,\\ \\vec f_{k2}"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על m2 במישור השמאלי, כשהוא יורד: כוח נורמלי ניצב למישור, כוח הכובד כלפי מטה, מתיחות החוט במעלה המישור לכיוון הגלגלת, וחיכוך קינטי במעלה המישור, נגד התנועה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"103.4\" y1=\"257.8\" x2=\"343\" y2=\"77.3\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"111.4\" y1=\"251.8\" x2=\"111.3\" y2=\"263.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"127.4\" y1=\"239.8\" x2=\"127.2\" y2=\"251.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"143.4\" y1=\"227.8\" x2=\"143.2\" y2=\"239.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"159.3\" y1=\"215.7\" x2=\"159.2\" y2=\"227.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"175.3\" y1=\"203.7\" x2=\"175.1\" y2=\"215.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"191.3\" y1=\"191.6\" x2=\"191.1\" y2=\"203\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"207.3\" y1=\"179.6\" x2=\"207.1\" y2=\"191\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"223.2\" y1=\"167.6\" x2=\"223.1\" y2=\"179\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"239.2\" y1=\"155.5\" x2=\"239\" y2=\"166.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"255.2\" y1=\"143.5\" x2=\"255\" y2=\"154.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"271.2\" y1=\"131.5\" x2=\"271\" y2=\"142.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"287.1\" y1=\"119.4\" x2=\"287\" y2=\"130.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"303.1\" y1=\"107.4\" x2=\"302.9\" y2=\"118.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"319.1\" y1=\"95.4\" x2=\"318.9\" y2=\"106.8\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"335\" y1=\"83.3\" x2=\"334.9\" y2=\"94.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"176.2,151.7 220.9,118 243.8,148.3 199.1,182\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"153.4\" y2=\"74.9\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"142.6\" y=\"66.6\" text-anchor=\"middle\">N<tspan dy=\"5\" font-size=\"13\">2</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"258\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"282\" text-anchor=\"middle\">m<tspan dy=\"5\" font-size=\"13\">2g</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"279.5\" y2=\"97.6\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"293.9\" y=\"92.8\" text-anchor=\"middle\">T</text>\n<line x1=\"224.4\" y1=\"169.2\" x2=\"271.6\" y2=\"133.7\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"285.9\" y=\"128.8\" text-anchor=\"middle\">f<tspan dy=\"5\" font-size=\"13\">{k2}</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
+          "caption": "תרשים הכוחות על m2"
+        },
+        {
+          "explain": "בדיקה במספרים: $m_1g = 10\\,\\text{N}$ ו-$m_2g = 40\\,\\text{N}$; לפי סעיף ג, $f_{k1} = 1.6\\,\\text{N}$ ו-$f_{k2} = 6.4\\,\\text{N}$."
+        }
+      ],
+      "finalAnswer": "ארבעה כוחות על כל גוף; החיכוך נגד כיוון התנועה של כל גוף",
+      "keyAnswer": "N, mg, T, fk"
+    },
+    {
+      "label": "ב",
+      "question": "רשמו משוואות של הכוחות הפועלים על כל אחד מן הגופים $m_1$ ו-$m_2$.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd",
+        "signs",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "לכל גוף שני צירים: לאורך המישור, בכיוון התנועה של אותו גוף, וניצב למישור."
+        },
+        {
+          "what": "m1 לאורך המישור",
+          "why": "כיוון חיובי במעלה המישור",
+          "tex": "T - m_1g\\sin\\alpha - f_{k1} = m_1a",
+          "eq": "\\Sigma F_x = ma"
+        },
+        {
+          "what": "m1 ניצב למישור",
+          "why": "אין תנועה בציר הזה",
+          "tex": "N_1 - m_1g\\cos\\alpha = 0",
+          "eq": "\\Sigma F_y = 0"
+        },
+        {
+          "what": "m2 לאורך המישור",
+          "why": "כיוון חיובי במורד המישור",
+          "tex": "m_2g\\sin\\alpha - T - f_{k2} = m_2a",
+          "eq": "\\Sigma F_x = ma"
+        },
+        {
+          "what": "m2 ניצב למישור",
+          "why": "אין תנועה בציר הזה",
+          "tex": "N_2 - m_2g\\cos\\alpha = 0",
+          "eq": "\\Sigma F_y = 0"
+        },
+        {
+          "explain": "בדיקה במספרים: $N_1 = 1 \\cdot 10 \\cdot 0.8 = 8\\,\\text{N}$ ו-$N_2 = 4 \\cdot 10 \\cdot 0.8 = 32\\,\\text{N}$."
+        }
+      ],
+      "finalAnswer": "ארבע המשוואות שלמעלה (למשל $N_2 = 32\\,\\text{N}$)",
+      "keyAnswer": "equations"
+    },
+    {
+      "label": "ג",
+      "question": "חשבו את מקדם החיכוך הקינטי.",
+      "answer": {
+        "type": "number",
+        "value": 0.2,
+        "unit": ""
+      },
+      "skills": [
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "מציבים את החיכוך, מקדם כפול כוח נורמלי, ומחברים את משוואות התנועה של שני הגופים, כדי שהמתיחות תצטמצם."
+        },
+        {
+          "what": "משוואת m1",
+          "why": "עם החיכוך",
+          "tex": "T - m_1g\\sin\\alpha - \\mu m_1g\\cos\\alpha = m_1a"
+        },
+        {
+          "what": "משוואת m2",
+          "why": "עם החיכוך",
+          "tex": "m_2g\\sin\\alpha - T - \\mu m_2g\\cos\\alpha = m_2a"
+        },
+        {
+          "what": "מחברים",
+          "why": "המתיחות מצטמצמת",
+          "tex": "(m_2 - m_1)g\\sin\\alpha - \\mu(m_1 + m_2)g\\cos\\alpha = (m_1 + m_2)a"
+        },
+        {
+          "what": "מציבים",
+          "why": "המסות, הזווית והתאוצה",
+          "tex": "3 \\cdot 10 \\cdot 0.6 - \\mu \\cdot 5 \\cdot 10 \\cdot 0.8 = 5 \\cdot 2"
+        },
+        {
+          "what": "המקדם",
+          "why": "מבודדים",
+          "tex": "\\mu = \\frac{18 - 10}{40} = 0.2"
+        },
+        {
+          "what": "בדיקה במתיחות",
+          "why": "משוואת m1 נותנת מתיחות, ומשוואת m2 צריכה לתת אותה",
+          "tex": "T = 9.6\\,\\text{N},\\quad 4 \\cdot 10 \\cdot 0.6 - 6.4 - 4 \\cdot 2 = 9.6\\ \\checkmark",
+          "check": true
+        }
+      ],
+      "finalAnswer": "$\\mu_k = 0.2$",
+      "keyAnswer": "0.2"
+    },
+    {
+      "label": "ד",
+      "question": "חשבו את התאוצה (גודל וכיוון) של גוף $m_1$ במהלך תנועתו במורד המישור המשופע.",
+      "answer": {
+        "type": "number",
+        "value": 5.2,
+        "unit": "m/s^2"
+      },
+      "skills": [
+        "fbd",
+        "signs",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "עכשיו m1 יורד ו-m2 עולה, ולכן החיכוך על כל גוף מתהפך. כיוון חיובי כמו קודם: m2 במורד המישור, כלומר m1 במעלה המישור."
+        },
+        {
+          "what": "משוואת m1",
+          "why": "m1 יורד, ולכן החיכוך עליו במעלה המישור, בכיוון החיובי",
+          "tex": "T - m_1g\\sin\\alpha + \\mu m_1g\\cos\\alpha = m_1a",
+          "eq": "\\Sigma F_x = ma"
+        },
+        {
+          "what": "משוואת m2",
+          "why": "m2 עולה, ולכן החיכוך עליו במורד המישור, בכיוון החיובי",
+          "tex": "m_2g\\sin\\alpha - T + \\mu m_2g\\cos\\alpha = m_2a",
+          "eq": "\\Sigma F_x = ma"
+        },
+        {
+          "what": "מחברים",
+          "why": "המתיחות מצטמצמת",
+          "tex": "(m_2 - m_1)g\\sin\\alpha + \\mu(m_1 + m_2)g\\cos\\alpha = (m_1 + m_2)a"
+        },
+        {
+          "what": "מציבים",
+          "why": "המקדם מסעיף ג",
+          "tex": "a = \\frac{18 + 8}{5} = 5.2\\,\\text{m/s}^2"
+        },
+        {
+          "what": "הכיוון",
+          "why": "התאוצה חיובית, כלומר במעלה המישור עבור m1, נגד התנועה שלו: הוא מאט",
+          "tex": "a > 0"
+        }
+      ],
+      "finalAnswer": "$5.2\\,\\text{m/s}^2$, במעלה המישור (נגד כיוון התנועה של $m_1$)",
+      "keyAnswer": "5.2 m/s²",
+      "intro": "במקרה אחר מעניקים למערכת מהירות התחלתית שגודלה $2.6\\,\\frac{\\text{m}}{\\text{s}}$, וברגע זה הגוף $m_1$ נע במורד המישור המשופע. לאורך כל התנועה שני הגופים אינם מגיעים לא לתחתית המישור המשופע ולא אל הגלגלת."
+    }
+  ]
+}

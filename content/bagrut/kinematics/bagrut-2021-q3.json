@@ -1,0 +1,308 @@
+{
+  "id": "bagrut-2021-q3",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2021,
+    "label": "2021 שאלה 3"
+  },
+  "topic": "kinematics",
+  "subtopic": "kin-projectile",
+  "group": null,
+  "difficulty": 3,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2021. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. קו המגמה חושב מהנקודות בטבלה, כמו בדף התשובות (שיפוע 44.972 וחיתוך 60.32). בסעיפים ד וה יש טווח של שלושה אחוזים, כי התלמיד מצייר את הקו ביד.\nמה לבדוק: את הטווח בסעיפים ד וה.",
+  "stem": "במהלך ניסוי תלמיד זרק כדור קטן בכיוון אופקי במהירות $v_0$ כמה פעמים, בכל פעם מגובה אחר. בכל פעם מדד התלמיד את הגובה $h$ שממנו הוא זרק את הכדור, ואת המרחק האופקי $d$ בין מקום הזריקה למקום הפגיעה של הכדור בקרקע. נוסף לכך חישב התלמיד את ריבוע המרחק האופקי, $d^2$. בשאלה זו יש להזניח את התנגדות האוויר. בטבלה שבתרשים מרוכזות תוצאות הניסוי שערך התלמיד.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2021-q3.svg",
+    "alt": "למעלה טבלה: הגובה h במטרים 10, 20, 30, 40, 50; המרחק האופקי d במטרים 21.2, 31.6, 38.1, 43.6, 47.4; ריבוע המרחק d בריבוע במטרים רבועים 449.4, 998.6, 1451.6, 1901.0, 2246.8. למטה ארבעה גרפים של מהירות כפונקציה של הזמן: גרף א קו ישר יורד עד אפס, גרף ב קו ישר עולה מאפס, גרף ג קו אופקי, גרף ד עקומה שעולה מאפס ומתיישרת",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "זריקה אופקית",
+    "פירוק לרכיבים",
+    "דיאגרמת פיזור",
+    "קו מגמה"
+  ],
+  "summary": "זריקה אופקית מגבהים שונים: גרפי המהירות בכל ציר, ריבוע המרחק לפי הגובה, דיאגרמת פיזור וקו מגמה, המהירות ההתחלתית מהשיפוע, והמהירות בפגיעה.",
+  "position": 45,
+  "parts": [
+    {
+      "label": "א1",
+      "question": "לפניכם גרפים א–ד. קבעו איזה מן הגרפים מתאר את גודל המהירות האופקית. נמקו את קביעתכם.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גרף א",
+          "גרף ב",
+          "גרף ג",
+          "גרף ד"
+        ],
+        "correct": 2
+      },
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "בזריקה אופקית בלי התנגדות אוויר, הכוח היחיד הוא הכובד, והוא אנכי."
+        },
+        {
+          "what": "הציר האופקי",
+          "why": "אין כוח אופקי, ולכן אין תאוצה אופקית",
+          "tex": "a_x = 0\\ \\Rightarrow\\ v_x = v_0 = \\text{const}"
+        },
+        {
+          "explain": "בדיקה במספרים: לפי סעיף ד, $v_x$ נשאר $14.995\\,\\text{m/s}$ בכל רגע של התנועה: קו אופקי, גרף ג."
+        }
+      ],
+      "finalAnswer": "גרף ג: קו אופקי",
+      "keyAnswer": "ג",
+      "rubric": [
+        "אין כוח אופקי, כי מזניחים את התנגדות האוויר",
+        "לכן התאוצה האופקית אפס והמהירות האופקית קבועה",
+        "קו אופקי: גרף ג"
+      ]
+    },
+    {
+      "label": "א2",
+      "question": "קבעו איזה מן הגרפים מתאר את גודל המהירות האנכית. נמקו את קביעתכם.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "גרף א",
+          "גרף ב",
+          "גרף ג",
+          "גרף ד"
+        ],
+        "correct": 1
+      },
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "בציר האנכי הכדור מתחיל ממהירות אפס, כי הזריקה אופקית, ונופל בתאוצה קבועה."
+        },
+        {
+          "what": "הציר האנכי",
+          "why": "תאוצה קבועה מאפס",
+          "tex": "v_y = gt"
+        },
+        {
+          "explain": "בדיקה במספרים: אחרי שנייה אחת $v_y = 10\\,\\text{m/s}$, ואחרי שתיים $20\\,\\text{m/s}$: קו ישר מהראשית, גרף ב."
+        }
+      ],
+      "finalAnswer": "גרף ב: קו ישר עולה מאפס",
+      "keyAnswer": "ב",
+      "rubric": [
+        "המהירות האנכית ההתחלתית אפס, כי הזריקה אופקית",
+        "הכובד נותן תאוצה קבועה כלפי מטה",
+        "לכן המהירות האנכית גדלה באופן קווי מאפס: גרף ב"
+      ]
+    },
+    {
+      "label": "ב",
+      "question": "בטאו את ריבוע המרחק האופקי, $d^2$, כפונקציה של הגובה $h$ והפרמטרים $v_0$ ו-$g$.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$d^2 = \\frac{2v_0^2}{g}h$",
+          "$d^2 = \\frac{v_0^2}{2g}h$",
+          "$d^2 = \\frac{2g}{v_0^2}h$",
+          "$d^2 = \\frac{v_0^2}{g}h$"
+        ],
+        "correct": 0
+      },
+      "skills": [
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "זמן הנפילה נקבע מהציר האנכי, והמרחק מהציר האופקי."
+        },
+        {
+          "what": "הציר האנכי",
+          "why": "ממהירות אנכית אפס",
+          "tex": "h = \\tfrac{1}{2}gt^2",
+          "eq": "\\Delta y = v_{0y}t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "זמן הנפילה בריבוע",
+          "why": "מבודדים",
+          "tex": "t^2 = \\frac{2h}{g}"
+        },
+        {
+          "what": "הציר האופקי",
+          "why": "מהירות קבועה",
+          "tex": "d = v_0t",
+          "eq": "\\Delta x = vt"
+        },
+        {
+          "what": "מעלים בריבוע ומציבים",
+          "why": "ריבוע המרחק",
+          "tex": "d^2 = v_0^2t^2 = \\frac{2v_0^2}{g}h"
+        },
+        {
+          "explain": "בדיקה במספרים: עם $v_0 \\approx 14.995\\,\\text{m/s}$ ו-$h = 20\\,\\text{m}$, $d^2 = \\frac{2 \\cdot 14.995^2}{10} \\cdot 20 \\approx 899.44\\,\\text{m}^2$, קרוב לטבלה ($998.6$)."
+        }
+      ],
+      "finalAnswer": "$d^2 = \\frac{2v_0^2}{g}h$",
+      "keyAnswer": "2v0²h/g"
+    },
+    {
+      "label": "ג1",
+      "question": "סרטטו דיאגרמת פיזור (נקודות במערכת צירים) של ריבוע המרחק האופקי, $d^2$, כפונקציה של הגובה $h$.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph"
+      ],
+      "solution": [
+        {
+          "explain": "ציר אופקי: הגובה. ציר אנכי: ריבוע המרחק. נקודה לכל עמודה בטבלה."
+        },
+        {
+          "what": "הנקודות",
+          "why": "הגובה וריבוע המרחק מהטבלה",
+          "tex": "(10,\\,449.4),\\ (20,\\,998.6),\\ (30,\\,1451.6),\\ (40,\\,1901.0),\\ (50,\\,2246.8)"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 340\" direction=\"ltr\" role=\"img\" aria-label=\"דיאגרמת פיזור: ריבוע המרחק האופקי d בריבוע כפונקציה של הגובה h, חמש נקודות שעולות כמעט בקו ישר\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"70\" y1=\"300\" x2=\"70\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"300\" x2=\"130\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"300\" x2=\"190\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"300\" x2=\"250\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"300\" x2=\"310\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"370\" y1=\"300\" x2=\"370\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"430\" y1=\"300\" x2=\"430\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"300\" x2=\"430\" y2=\"300\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"250\" x2=\"430\" y2=\"250\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"200\" x2=\"430\" y2=\"200\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"150\" x2=\"430\" y2=\"150\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"100\" x2=\"430\" y2=\"100\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"50\" x2=\"430\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"300\" x2=\"448\" y2=\"300\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"300\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"296\" x2=\"70\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"70\" y=\"318\" text-anchor=\"middle\">0</text>\n<line x1=\"130\" y1=\"296\" x2=\"130\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"130\" y=\"318\" text-anchor=\"middle\">10</text>\n<line x1=\"190\" y1=\"296\" x2=\"190\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"190\" y=\"318\" text-anchor=\"middle\">20</text>\n<line x1=\"250\" y1=\"296\" x2=\"250\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"250\" y=\"318\" text-anchor=\"middle\">30</text>\n<line x1=\"310\" y1=\"296\" x2=\"310\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"310\" y=\"318\" text-anchor=\"middle\">40</text>\n<line x1=\"370\" y1=\"296\" x2=\"370\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"370\" y=\"318\" text-anchor=\"middle\">50</text>\n<line x1=\"430\" y1=\"296\" x2=\"430\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"430\" y=\"318\" text-anchor=\"middle\">60</text>\n<line x1=\"66\" y1=\"300\" x2=\"74\" y2=\"300\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"304\" text-anchor=\"end\">0</text>\n<line x1=\"66\" y1=\"250\" x2=\"74\" y2=\"250\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"254\" text-anchor=\"end\">500</text>\n<line x1=\"66\" y1=\"200\" x2=\"74\" y2=\"200\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"204\" text-anchor=\"end\">1000</text>\n<line x1=\"66\" y1=\"150\" x2=\"74\" y2=\"150\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"154\" text-anchor=\"end\">1500</text>\n<line x1=\"66\" y1=\"100\" x2=\"74\" y2=\"100\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"104\" text-anchor=\"end\">2000</text>\n<line x1=\"66\" y1=\"50\" x2=\"74\" y2=\"50\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"54\" text-anchor=\"end\">2500</text>\n<text class=\"label\" x=\"446\" y=\"290\" text-anchor=\"end\">h (m)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">d² (m²)</text>\n<circle cx=\"130\" cy=\"255.1\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"190\" cy=\"200.1\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"250\" cy=\"154.8\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"310\" cy=\"109.9\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"370\" cy=\"75.3\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
+          "caption": "דיאגרמת הפיזור"
+        }
+      ],
+      "finalAnswer": "חמש נקודות לפי הטבלה",
+      "keyAnswer": "פיזור"
+    },
+    {
+      "label": "ג2",
+      "question": "הוסיפו לדיאגרמת הפיזור את הישר המתאים לה ביותר (קו מגמה).",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph"
+      ],
+      "solution": [
+        {
+          "explain": "לפי סעיף ב, ריבוע המרחק הוא פונקציה קווית של הגובה. מעבירים קו ישר אחד שהנקודות מתפזרות סביבו."
+        },
+        {
+          "what": "קו המגמה",
+          "why": "שיפוע וחיתוך",
+          "tex": "d^2 \\approx 44.97\\,h + 60.32"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 340\" direction=\"ltr\" role=\"img\" aria-label=\"דיאגרמת פיזור: ריבוע המרחק האופקי d בריבוע כפונקציה של הגובה h, חמש נקודות שעולות כמעט בקו ישר, עם קו המגמה, ששיפועו בערך 45 מטר\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"70\" y1=\"300\" x2=\"70\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"300\" x2=\"130\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"300\" x2=\"190\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"300\" x2=\"250\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"300\" x2=\"310\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"370\" y1=\"300\" x2=\"370\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"430\" y1=\"300\" x2=\"430\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"300\" x2=\"430\" y2=\"300\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"250\" x2=\"430\" y2=\"250\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"200\" x2=\"430\" y2=\"200\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"150\" x2=\"430\" y2=\"150\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"100\" x2=\"430\" y2=\"100\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"50\" x2=\"430\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"300\" x2=\"448\" y2=\"300\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"300\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"70\" y1=\"296\" x2=\"70\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"70\" y=\"318\" text-anchor=\"middle\">0</text>\n<line x1=\"130\" y1=\"296\" x2=\"130\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"130\" y=\"318\" text-anchor=\"middle\">10</text>\n<line x1=\"190\" y1=\"296\" x2=\"190\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"190\" y=\"318\" text-anchor=\"middle\">20</text>\n<line x1=\"250\" y1=\"296\" x2=\"250\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"250\" y=\"318\" text-anchor=\"middle\">30</text>\n<line x1=\"310\" y1=\"296\" x2=\"310\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"310\" y=\"318\" text-anchor=\"middle\">40</text>\n<line x1=\"370\" y1=\"296\" x2=\"370\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"370\" y=\"318\" text-anchor=\"middle\">50</text>\n<line x1=\"430\" y1=\"296\" x2=\"430\" y2=\"304\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"430\" y=\"318\" text-anchor=\"middle\">60</text>\n<line x1=\"66\" y1=\"300\" x2=\"74\" y2=\"300\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"304\" text-anchor=\"end\">0</text>\n<line x1=\"66\" y1=\"250\" x2=\"74\" y2=\"250\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"254\" text-anchor=\"end\">500</text>\n<line x1=\"66\" y1=\"200\" x2=\"74\" y2=\"200\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"204\" text-anchor=\"end\">1000</text>\n<line x1=\"66\" y1=\"150\" x2=\"74\" y2=\"150\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"154\" text-anchor=\"end\">1500</text>\n<line x1=\"66\" y1=\"100\" x2=\"74\" y2=\"100\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"104\" text-anchor=\"end\">2000</text>\n<line x1=\"66\" y1=\"50\" x2=\"74\" y2=\"50\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"54\" text-anchor=\"end\">2500</text>\n<text class=\"label\" x=\"446\" y=\"290\" text-anchor=\"end\">h (m)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">d² (m²)</text>\n<polyline points=\"100,271.5 400,46.6\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-dasharray=\"6 4\"/>\n<circle cx=\"130\" cy=\"255.1\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"190\" cy=\"200.1\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"250\" cy=\"154.8\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"310\" cy=\"109.9\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"370\" cy=\"75.3\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
+          "caption": "דיאגרמת הפיזור עם קו המגמה"
+        }
+      ],
+      "finalAnswer": "קו ישר ששיפועו בערך $44.972\\,\\text{m}$",
+      "keyAnswer": "y = 44.972x + 60.32"
+    },
+    {
+      "label": "ד",
+      "question": "היעזרו בשיפוע של הישר שסרטטתם וחשבו את $v_0$, המהירות ההתחלתית שבה נזרק הכדור.",
+      "answer": {
+        "type": "number",
+        "value": 14.995332607181476,
+        "unit": "m/s",
+        "tolerancePct": 3
+      },
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "לפי סעיף ב, השיפוע של הקו הוא פעמיים ריבוע המהירות חלקי תאוצת הכובד."
+        },
+        {
+          "what": "השיפוע מהגרף",
+          "why": "שתי נקודות רחוקות על הקו",
+          "tex": "\\text{slope} = \\frac{2309 - 510}{50 - 10} \\approx 44.97\\,\\text{m}"
+        },
+        {
+          "what": "משווים לביטוי",
+          "why": "השיפוע",
+          "tex": "\\frac{2v_0^2}{g} = 44.97"
+        },
+        {
+          "what": "ריבוע המהירות",
+          "why": "כופלים בתאוצת הכובד ומחלקים בשתיים",
+          "tex": "v_0^2 = \\frac{44.97 \\cdot 10}{2} \\approx 224.9"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "המהירות",
+          "tex": "v_0 \\approx 14.995\\,\\text{m/s}"
+        }
+      ],
+      "finalAnswer": "$v_0 \\approx 14.995\\,\\text{m/s}$",
+      "keyAnswer": "15 m/s"
+    },
+    {
+      "label": "ה",
+      "question": "הניחו שהכדור נזרק מגובה $h = 25\\,\\text{m}$. חשבו את המהירות (גודל וכיוון) של הכדור ברגע פגיעתו בקרקע.",
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "גודל המהירות",
+            "value": 26.92322417542149,
+            "unit": "m/s",
+            "tolerancePct": 3
+          },
+          {
+            "label": "הזווית מתחת לאופק, במעלות",
+            "value": 56.1537338951707,
+            "unit": "°",
+            "tolerancePct": 3
+          }
+        ]
+      },
+      "skills": [
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "שני רכיבים: האופקי לא משתנה, והאנכי נקבע מהגובה. משתמשים במהירות מסעיף ד."
+        },
+        {
+          "what": "הרכיב האנכי",
+          "why": "ממהירות אנכית אפס, נפילה של עשרים וחמישה מטרים",
+          "tex": "v_y^2 = 2 \\cdot 10 \\cdot 25 = 500",
+          "eq": "v^2 = v_0^2 + 2a\\Delta y"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "הרכיב האנכי",
+          "tex": "v_y \\approx 22.36\\,\\text{m/s}"
+        },
+        {
+          "what": "גודל המהירות",
+          "why": "פיתגורס",
+          "tex": "v = \\sqrt{15^2 + 22.36^2} \\approx 26.923\\,\\text{m/s}"
+        },
+        {
+          "what": "הזווית מתחת לאופק",
+          "why": "הטנגנס הוא היחס בין הרכיבים",
+          "tex": "\\tan\\theta = \\frac{22.36}{15}\\ \\Rightarrow\\ \\theta \\approx 56.154^\\circ"
+        }
+      ],
+      "finalAnswer": "$v \\approx 26.923\\,\\text{m/s}$, בזווית $56.154^\\circ$ מתחת לאופק",
+      "keyAnswer": "26.9 m/s, 56.1°"
+    }
+  ]
+}

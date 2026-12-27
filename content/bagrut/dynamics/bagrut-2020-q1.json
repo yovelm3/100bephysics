@@ -1,0 +1,248 @@
+{
+  "id": "bagrut-2020-q1",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2020,
+    "label": "2020 שאלה 1"
+  },
+  "topic": "dynamics",
+  "subtopic": "dyn-newton",
+  "group": null,
+  "difficulty": 3,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2020. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. השאלה עוסקת בירח, אבל לא בכבידה, ולכן היא בדינמיקה. כל התשובות זהות לדף התשובות.\nמה לבדוק: את הנושא (דינמיקה) ואת ארבעת הגרפים של סעיף ו, שצוירו לפי הבחינה.",
+  "stem": "שאלה זו אינה עוסקת בנושא כבידה. \"בראשית\" היא הגשושית (חללית) הראשונה מתוצרת ישראל שהייתה אמורה לנחות על הירח בנחיתה רכה. נחיתה רכה היא הגעה לקרקע במהירות נמוכה מספיק כדי שלא ייגרם נזק. לשם כך, מנועי הגשושית אמורים לפעול במהלך הנחיתה באופן שיאט את מהירותה, וכך כשהיא תהיה בגובה של מטרים אחדים מעל פני הירח מהירותה תהיה אפס. מרגע זה הגשושית אמורה לנוע בנפילה חופשית אל פני הירח. השאלה שלפניכם מבוססת על נתוני הדמיה (סימולציה) של גשושית דמיונית, שנחתה נחיתה רכה אנכית על פני הירח. על הגשושית הותקן חיישן מהירות. בגרף שבתרשים מוצגת מהירות הגשושית כפונקציה של הזמן. בזמן $t = 0$ הגשושית הייתה בגובה $H$ מעל פני הירח, ובזמן $t = 12.45\\,\\text{s}$ היא נחתה על פני הירח. בשלב האחרון של תנועת הגשושית היא נעה בנפילה חופשית. הניחו כי מסת הגשושית קבועה, $m = 164\\,\\text{kg}$, וכי גודל תאוצת הנפילה החופשית בקרבת הירח $g_M = 1.67\\,\\frac{\\text{m}}{\\text{s}^2}$. בשאלה זו יש להתייחס רק לכוחות המופעלים על ידי הירח ולא על ידי גרמי שמיים אחרים.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2020-q1.svg",
+    "alt": "למעלה: גרף מהירות הגשושית v במטר לשנייה כפונקציה של הזמן t בשניות. מאפס עד 10 שניות קו ישר שעולה ממינוס 20 עד אפס. מ-10 עד 12.45 שניות קו ישר שיורד מאפס לערך שלילי קטן. למטה ארבעה גרפים, 1 עד 4, של הגובה y כפונקציה של הזמן, מ-H באפס עד אפס ב-12.45 שניות, עם קו מקווקו ב-10 שניות. גרף 1: יורד לאט ואחר כך מהר, עם שיפוע תלול ליד 10 שניות, ובסוף מתיישר עד אפס. גרף 2: יורד מהר בהתחלה ומתיישר עד כמעט אפס ב-10 שניות, ואז יורד מעט עד אפס. גרף 3: יורד לאט בהתחלה, ונעשה תלול יותר ויותר עד אפס. גרף 4: יורד בקו כמעט ישר שמתעקם מעט",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "גרף מהירות-זמן",
+    "החוק השני של ניוטון",
+    "נפילה חופשית",
+    "שטח מתחת לגרף"
+  ],
+  "summary": "נחיתה רכה של גשושית על הירח: הגדרת נפילה חופשית, תרשים כוחות, כוח המנועים מהשיפוע, הגובה של העצירה, הגובה ההתחלתי, וגרף הגובה לפי הזמן.",
+  "position": 46,
+  "parts": [
+    {
+      "label": "א",
+      "question": "הגדירו את המושג \"נפילה חופשית\".",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "נפילה חופשית היא תנועה שבה הכוח היחיד שפועל על הגוף הוא כוח הכובד."
+        },
+        {
+          "what": "ההגדרה",
+          "why": "רק כוח הכובד פועל, ולכן התאוצה היא תאוצת הנפילה החופשית",
+          "tex": "\\Sigma \\vec F = m\\vec g_M\\ \\Rightarrow\\ \\vec a = \\vec g_M"
+        },
+        {
+          "explain": "בדיקה במספרים: מ-10 עד 12.45 שניות השיפוע בגרף הוא $-1.67\\,\\text{m/s}^2$, בדיוק תאוצת הנפילה החופשית ליד הירח."
+        }
+      ],
+      "finalAnswer": "תנועה שבה הכוח היחיד על הגוף הוא כוח הכובד (כאן התאוצה $1.67\\,\\text{m/s}^2$)",
+      "keyAnswer": "רק כובד",
+      "rubric": [
+        "תנועה שבה פועל על הגוף רק כוח הכובד",
+        "לכן התאוצה שווה לתאוצת הנפילה החופשית"
+      ]
+    },
+    {
+      "label": "ב",
+      "question": "סרטטו את תרשים הכוחות הפועלים על הגשושית הדמיונית מרגע $t = 0$ עד $t = 10\\,\\text{s}$. ליד כל כוח רשמו את שמו.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd"
+      ],
+      "solution": [
+        {
+          "explain": "הגשושית יורדת ומאטה, ולכן הכוח השקול כלפי מעלה. המנועים דוחפים כלפי מעלה, והירח מושך כלפי מטה."
+        },
+        {
+          "what": "הכוחות",
+          "why": "כוח המנועים כלפי מעלה, כוח הכובד של הירח כלפי מטה",
+          "tex": "\\vec F,\\ m\\vec g_M"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגשושית מאפס עד 10 שניות: כוח המנועים כלפי מעלה, גדול מכוח הכובד של הירח כלפי מטה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"49\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"37\" text-anchor=\"middle\">F</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"216\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"240\" text-anchor=\"middle\">mg<tspan dy=\"5\" font-size=\"13\">M</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על הגשושית"
+        },
+        {
+          "explain": "בדיקה במספרים: לפי סעיף ג, $F \\approx 601.88\\,\\text{N}$ ו-$mg_M = 273.88\\,\\text{N}$. כוח המנועים גדול יותר."
+        }
+      ],
+      "finalAnswer": "כוח המנועים כלפי מעלה וכוח הכובד כלפי מטה, המנועים חזקים יותר",
+      "keyAnswer": "F up, W down"
+    },
+    {
+      "label": "ג",
+      "question": "חשבו את גודל הכוח שמנועי הגשושית מפעילים.",
+      "answer": {
+        "type": "number",
+        "value": 601.88,
+        "unit": "N"
+      },
+      "skills": [
+        "graph",
+        "fbd",
+        "signs",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "התאוצה היא השיפוע בגרף מהירות-זמן. כיוון חיובי: כלפי מעלה, כמו בגרף, שבו המהירות כלפי מטה שלילית."
+        },
+        {
+          "what": "התאוצה מהגרף",
+          "why": "השיפוע מאפס עד 10 שניות",
+          "tex": "a = \\frac{0 - (-20)}{10 - 0} = 2\\,\\text{m/s}^2",
+          "eq": "a = \\frac{\\Delta v}{\\Delta t}"
+        },
+        {
+          "what": "משוואת הכוחות",
+          "why": "כלפי מעלה חיובי",
+          "tex": "F - mg_M = ma",
+          "eq": "\\Sigma F = ma"
+        },
+        {
+          "what": "מבודדים",
+          "why": "כוח המנועים",
+          "tex": "F = m(g_M + a)"
+        },
+        {
+          "what": "מציבים",
+          "why": "המסה והתאוצות",
+          "tex": "F = 164 \\cdot (1.67 + 2) = 601.88\\,\\text{N}"
+        }
+      ],
+      "finalAnswer": "$F = 601.88\\,\\text{N}$",
+      "keyAnswer": "601.88 N"
+    },
+    {
+      "label": "ד",
+      "question": "חשבו את הגובה מעל פני הירח שבו התאפסה מהירות הגשושית.",
+      "answer": {
+        "type": "number",
+        "value": 5.012087499999997,
+        "unit": "m"
+      },
+      "skills": [
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "מהירות הגשושית מתאפסת ב-10 שניות, ומשם היא נופלת חופשית, ממנוחה, עד 12.45 שניות."
+        },
+        {
+          "what": "זמן הנפילה החופשית",
+          "why": "מהגרף",
+          "tex": "\\Delta t = 12.45 - 10 = 2.45\\,\\text{s}"
+        },
+        {
+          "what": "הגובה",
+          "why": "נפילה ממנוחה",
+          "tex": "\\Delta y = \\tfrac{1}{2} \\cdot 1.67 \\cdot 2.45^2 \\approx 5.012\\,\\text{m}",
+          "eq": "\\Delta y = v_0t + \\tfrac{1}{2}at^2"
+        }
+      ],
+      "finalAnswer": "$5.012\\,\\text{m}$",
+      "keyAnswer": "5.01 m"
+    },
+    {
+      "label": "ה",
+      "question": "חשבו את $H$, הגובה מעל פני הירח ברגע $t = 0$.",
+      "answer": {
+        "type": "number",
+        "value": 105.01208749999999,
+        "unit": "m"
+      },
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "הגובה ההתחלתי הוא הדרך מאפס עד 10 שניות, ועוד הגובה מסעיף ד."
+        },
+        {
+          "what": "הדרך עד 10 שניות",
+          "why": "השטח בין הגרף לציר הזמן, משולש",
+          "tex": "\\Delta x = \\frac{10 \\cdot 20}{2} = 100\\,\\text{m}"
+        },
+        {
+          "what": "הגובה ההתחלתי",
+          "why": "מחברים",
+          "tex": "H = 100 + 5.012 \\approx 105.012\\,\\text{m}"
+        }
+      ],
+      "finalAnswer": "$H \\approx 105.012\\,\\text{m}$",
+      "keyAnswer": "105.01 m"
+    },
+    {
+      "label": "ו",
+      "question": "קבעו איזה מן התרשימים $1$–$4$ מתאר נכון את גובה הגשושית מעל פני הירח כפונקציה של הזמן. נמקו את קביעתכם.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "תרשים $1$",
+          "תרשים $2$",
+          "תרשים $3$",
+          "תרשים $4$"
+        ],
+        "correct": 1
+      },
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "בגרף מקום-זמן השיפוע הוא המהירות. בודקים את גודל המהירות בכל שלב."
+        },
+        {
+          "what": "מאפס עד 10 שניות",
+          "why": "הגשושית מאטה, ולכן הגרף יורד בשיפוע שהולך וקטן, עד שיפוע אפס ב-10 שניות",
+          "tex": "|v| \\downarrow"
+        },
+        {
+          "what": "מ-10 עד 12.45 שניות",
+          "why": "נפילה חופשית מאפס: השיפוע הולך וגדל, אבל הגשושית עוברת רק חמישה מטרים",
+          "tex": "|v| \\uparrow"
+        },
+        {
+          "what": "התרשים",
+          "why": "ירידה מהירה שמתיישרת קרוב לקרקע, ואז ירידה קטנה",
+          "tex": "(2)"
+        },
+        {
+          "explain": "בדיקה במספרים: ב-10 שניות הגובה הוא $5.012\\,\\text{m}$ מתוך $105.012\\,\\text{m}$, כמעט אפס, כמו בתרשים 2."
+        }
+      ],
+      "finalAnswer": "תרשים $2$",
+      "keyAnswer": "2",
+      "rubric": [
+        "השיפוע של גרף מקום-זמן הוא המהירות",
+        "מאפס עד 10 שניות המהירות קטנה, ולכן הגרף מתיישר, וב-10 שניות השיפוע אפס",
+        "אחר כך נפילה חופשית קצרה שהשיפוע בה גדל: תרשים 2"
+      ]
+    }
+  ]
+}
