@@ -814,3 +814,27 @@ Next: the owner's decisions on the open items of both QA reports, then batch 7 (
 - New standing rule (CLAUDE.md): every question or approval request to the owner comes with a screenshot of the thing in question and one sentence on what it shows and what exactly is asked. Focus on the work first; collect small approval items instead of appending them to every report. The four open items of the batches 1–2 report and the five of the batches 3–6 report are parked until they can be shown with screenshots.
 - Last ten years (2017–2026): every question of those years that is in the bank has its 3D scene and rewritten solution (2017 q1, q2, q3, q7, q8; 2018 q1–q6; 2019 q1–q6; 2024 q1–q5; 2025 q1–q6; 2026 q1–q6; 34 questions). Missing from the bank: the 2020, 2021, 2022 and 2023 exams and 2024 q6 (the owner has to upload the files). Per CLAUDE.md the merge to `main` (going live) waits until these are done.
 - Correction from the owner (same day): the goal is not the live site. Everything (questions, solutions, figures and, in phase 2, the animation player package) is packaged per the B-Master contract (`docs/exchange-format-v1.md`) and delivered to the partner. Recorded in CLAUDE.md. The owner wants to give access to a folder on his computer with all the source questions; no computer folder is shared with this session yet.
+
+## 2026-12-27 (later): import of 2024 q6 and 2023 q1–q6
+
+The owner uploaded the 2020–2024 exams and answer sheets as PDFs (10 files; not kept in the repo). Batch A of the import is done: 2024 q6 and all six questions of 2023. Each has an original Hebrew solution per `docs/solution-rules.md` rules 23–28 (one step per line, numbers from Python `R()`/`I()`, 3 decimals only in the final answer, an equation per body, a numbers check in every part), a figure drawn in the repo style, and a 2D model verified by two independent builds.
+
+| Question | Topic / subtopic | Parts | 2D model |
+|---|---|---|---|
+| 2024 q6 (Uranus, Miranda and Ariel) | gravitation / grav-orbits | א–ה | `orbitSpec` on Miranda, Ariel from Kepler |
+| 2023 q1 (two trials on a smooth incline, v–t graph) | kinematics / kin-straight-line | א–ה | `storySpec`, two scenarios |
+| 2023 q2 (A and B on a string with a force sensor) | dynamics / dyn-systems | א–ו | `storySpec`; build 2 takes a from the sensor graph |
+| 2023 q3 (drone drops three balls) | kinematics / kin-projectile | א–ה | `storySpec`; part ה tilted at 20° (an illustrative angle, documented) |
+| 2023 q4 (vertical loop with a sensor at C, trend line) | circular / circ-vertical | א1, א2, ב1, ב2, ג, ד, ה | two `trackMotion`s joined (h = 1.0 m and h₁ = 2.5R) |
+| 2023 q5 (smooth incline, rough floor, elastic hit, impulse) | energy / en-friction | א1, א2, ב, ג, ד, ה | `storySpec`, three scenarios |
+| 2023 q6 (Trappist-1) | gravitation / grav-orbits | א, ב, ג1, ג2, ד, ה | `orbitSpec` on planet b, c and d from Kepler |
+
+- All answers match the answer sheets (2024 q6: g = 8.52 m/s², a = 0.3433 m/s², T_M = 33.96 h, ratio 1.767; 2023: see each script). 2023 q4 ג–ה (values read from a hand-drawn trend line) have 3–4 % tolerance; the review note asks the owner to check them.
+- Part ב of 2023 q5 / ה of 2023 q3 and ו of 2023 q2 give example values where the question has none (H, α, a₁), as rule 28 asks; each is said in the solution.
+- Figures checked by eye (light theme); two fixed (the H arrow in 2023 q5 2ב, the star label in 2023 q6).
+- Bank: 222 questions. Priority 1 (bagrut 2006–2026) is now 95: 57 done in 3D, 38 left.
+- Export `export/v1/` regenerated and committed. The soft warning "digits outside $…$" also lists the new questions (numbers in the "why" column, where `STRICT` forbids `$`), like 83 older ones; not blocking.
+
+**Checks:** content check 222 valid; `compare_key` the same 10 known mismatches; consistency 557/0; KaTeX 7043/0; figures 507/0; solution overflow 3269/0; answers snapshot re-saved with the new questions; `npm test` 1532 passed; `npm run build` passed. Pushed to `claude/3d-animations-pilot` (not merged to `main`).
+
+**Next:** import 2022, 2021 and 2020 (18 questions; the PDFs are in the session scratchpad and must be uploaded again in a new session). Then 3D batch 7 newest first: 2024 q6, 2023 q1–q6, 2022 q1–q3. Then the B-Master package (export v1 plus the phase 2 player package).
