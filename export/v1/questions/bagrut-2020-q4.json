@@ -1,0 +1,234 @@
+{
+  "id": "bagrut-2020-q4",
+  "topic": "momentum",
+  "subtopic": "mom-impulse",
+  "position": 34,
+  "source": {
+    "year": 2020,
+    "label": "2020 שאלה 4",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": null,
+  "summary": "תיבה פוגעת בקיר עם חיישן כוח: המתקף מהשטח, וקטורי התנע והמתקף, המהירות אחרי, גרף התאוצה, והכוח הקבוע עם אותו מתקף.",
+  "concepts": [
+    "מתקף",
+    "גרף כוח-זמן",
+    "שינוי תנע",
+    "החוק השלישי של ניוטון",
+    "כוח ממוצע"
+  ],
+  "authorNote": null,
+  "stem": "תיבה שמסתה $m = 2\\,\\text{kg}$ נעה ימינה על משטח חסר חיכוך במהירות שגודלה $v = 0.8\\,\\frac{\\text{m}}{\\text{s}}$. התיבה התנגשה בקיר שמותקן עליו חיישן כוח המחובר למחשב (ראו תרשים 1). נתון כי לאחר ההתנגשות התיבה נעה שמאלה וכי הציר החיובי נקבע בכיוון ימין. בתרשים 2 מוצג גרף מקורב המתאר את הכוח שנמדד באמצעות החיישן במהלך ההתנגשות כפונקציה של הזמן. שימו לב: יחידות הזמן נתונות במילי שניות.",
+  "figure": {
+    "file": "bagrut-2020-q4.svg",
+    "alt": "למעלה, תרשים 1: משטח אופקי, תיבה m שנעה ימינה במהירות v, ומימין קיר שמותקן עליו חיישן כוח. למטה, תרשים 2: גרף מקורב של הכוח F בניוטון שנמדד בחיישן כפונקציה של הזמן t באלפיות שנייה: אפס עד 10, עולה בקו ישר עד 40 ניוטון ב-20, נשאר 40 עד 40, ויורד בקו ישר עד אפס ב-100"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "קבעו מהו הגודל הפיזיקלי שמבטא השטח הכלוא בין הגרף לבין ציר הזמן, חשבו את גודלו ורשמו את כיוונו (ימינה או שמאלה).",
+      "skills": [
+        "graph",
+        "units",
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 2.2,
+        "unit": "N·s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "המתקף על החיישן: $2.2\\,\\text{N}\\cdot\\text{s}$ ימינה",
+      "solution": [
+        {
+          "explain": "השטח מתחת לגרף כוח-זמן הוא המתקף. החיישן מודד את הכוח שהתיבה מפעילה עליו, ימינה, ולכן זה המתקף על החיישן. מחלקים את השטח לשלושה חלקים, ומעבירים את הזמן לשניות."
+        },
+        {
+          "what": "משולש עולה",
+          "why": "מ-10 עד 20 אלפיות שנייה",
+          "tex": "\\tfrac{1}{2} \\cdot 0.01 \\cdot 40 = 0.2\\,\\text{N}\\cdot\\text{s}"
+        },
+        {
+          "what": "מלבן",
+          "why": "מ-20 עד 40",
+          "tex": "0.02 \\cdot 40 = 0.8\\,\\text{N}\\cdot\\text{s}"
+        },
+        {
+          "what": "משולש יורד",
+          "why": "מ-40 עד 100",
+          "tex": "\\tfrac{1}{2} \\cdot 0.06 \\cdot 40 = 1.2\\,\\text{N}\\cdot\\text{s}"
+        },
+        {
+          "what": "המתקף",
+          "why": "מחברים",
+          "tex": "J = 2.2\\,\\text{N}\\cdot\\text{s}",
+          "eq": "J = \\sum F\\Delta t"
+        },
+        {
+          "what": "הכיוון",
+          "why": "התיבה דוחפת את החיישן ימינה",
+          "tex": "\\text{right}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": null,
+      "prompt": "סרטטו במחברתכם את התיבה וסמנו את וקטור התנע של התיבה לפני ההתנגשות, ואת וקטור המתקף שפועל עליה בכל מהלך ההתנגשות. עליכם להקפיד על היחס בין אורכי הווקטורים שסרטטתם.",
+      "skills": [
+        "principle",
+        "signs"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "תנע $1.6$ ימינה, מתקף $2.2$ שמאלה (ארוך פי $1.375$)",
+      "solution": [
+        {
+          "explain": "לפי החוק השלישי של ניוטון, הקיר דוחף את התיבה שמאלה בכוח שווה, ולכן המתקף על התיבה שמאלה, באותו גודל."
+        },
+        {
+          "what": "התנע לפני",
+          "why": "ימינה",
+          "tex": "p = 2 \\cdot 0.8 = 1.6\\,\\text{kg}\\cdot\\text{m/s}",
+          "eq": "p = mv"
+        },
+        {
+          "what": "המתקף על התיבה",
+          "why": "שמאלה, באותו גודל כמו בסעיף א",
+          "tex": "J = -2.2\\,\\text{N}\\cdot\\text{s}"
+        },
+        {
+          "what": "היחס בין האורכים",
+          "why": "המתקף ארוך יותר, כי התנע מתהפך",
+          "tex": "\\frac{2.2}{1.6} \\approx 1.375"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 160\" direction=\"ltr\" role=\"img\" aria-label=\"וקטור התנע של התיבה לפני ההתנגשות, חץ ימינה, ווקטור המתקף על התיבה, חץ שמאלה ארוך יותר, בערך פי 1.4\">\n<defs>\n<pattern id=\"bagrut-2020-q4-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2020-q4-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2020-q4-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2020-q4-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2020-q4-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2020-q4-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<rect x=\"185\" y=\"60\" width=\"50\" height=\"40\" rx=\"2\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/>\n<line x1=\"210\" y1=\"80\" x2=\"320\" y2=\"80\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#bagrut-2020-q4-2-f-arr)\"/>\n<text class=\"label\" x=\"330\" y=\"72\" text-anchor=\"middle\">p⃗</text>\n<line x1=\"210\" y1=\"92\" x2=\"59\" y2=\"92\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#bagrut-2020-q4-2-f-arr)\"/>\n<text class=\"label\" x=\"50\" y=\"112\" text-anchor=\"middle\">J⃗</text>\n</svg>",
+          "caption": "וקטור התנע לפני ההתנגשות ווקטור המתקף על התיבה"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "חשבו את גודל המהירות של התיבה לאחר ההתנגשות.",
+      "skills": [
+        "signs",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 0.30000000000000004,
+        "unit": "m/s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$0.3\\,\\text{m/s}$ שמאלה",
+      "solution": [
+        {
+          "explain": "המתקף על התיבה שווה לשינוי בתנע שלה. כיוון חיובי ימינה."
+        },
+        {
+          "what": "משפט המתקף והתנע",
+          "why": "המתקף שמאלה, ולכן שלילי",
+          "tex": "-2.2 = 2V - 2 \\cdot 0.8",
+          "eq": "J = \\Delta p"
+        },
+        {
+          "what": "מבודדים",
+          "why": "המהירות אחרי",
+          "tex": "V = \\frac{1.6 - 2.2}{2} = -0.3\\,\\text{m/s}"
+        },
+        {
+          "what": "הגודל",
+          "why": "הסימן מראה שהתיבה נעה שמאלה",
+          "tex": "|V| = 0.3\\,\\text{m/s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": null,
+      "prompt": "סרטטו גרף של תאוצת התיבה כפונקציה של הזמן בפרק הזמן שבין $t = 0$ ובין $t = 100\\,\\text{ms}$.",
+      "skills": [
+        "graph",
+        "signs"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "אותה צורה כמו גרף הכוח, הפוכה, עד $-20\\,\\text{m/s}^2$",
+      "solution": [
+        {
+          "explain": "לפי החוק השני, התאוצה היא הכוח על התיבה חלקי המסה. הכוח על התיבה שמאלה, ולכן התאוצה שלילית, באותה צורה כמו גרף הכוח."
+        },
+        {
+          "what": "התאוצה המרבית",
+          "why": "כשהכוח 40 ניוטון",
+          "tex": "a = -\\frac{40}{2} = -20\\,\\text{m/s}^2",
+          "eq": "\\Sigma F = ma"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"גרף התאוצה של התיבה במטר לשנייה בריבוע כפונקציה של הזמן באלפיות שנייה: אפס עד 10, יורדת בקו ישר עד מינוס 20 ב-20, נשארת מינוס 20 עד 40, ועולה בקו ישר עד אפס ב-100\">\n<defs>\n<pattern id=\"bagrut-2020-q4-3-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2020-q4-3-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2020-q4-3-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2020-q4-3-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2020-q4-3-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2020-q4-3-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"92.1\" y1=\"250\" x2=\"92.1\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"124.3\" y1=\"250\" x2=\"124.3\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"188.6\" y1=\"250\" x2=\"188.6\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"381.4\" y1=\"250\" x2=\"381.4\" y2=\"50\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"219.2\" x2=\"420\" y2=\"219.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"142.3\" x2=\"420\" y2=\"142.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"65.4\" x2=\"438\" y2=\"65.4\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2020-q4-3-f-axis)\"/>\n<line x1=\"60\" y1=\"256\" x2=\"60\" y2=\"32\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2020-q4-3-f-axis)\"/>\n<line x1=\"92.1\" y1=\"61.4\" x2=\"92.1\" y2=\"69.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"92.1\" y=\"83.4\" text-anchor=\"middle\">10</text>\n<line x1=\"124.3\" y1=\"61.4\" x2=\"124.3\" y2=\"69.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"124.3\" y=\"83.4\" text-anchor=\"middle\">20</text>\n<line x1=\"188.6\" y1=\"61.4\" x2=\"188.6\" y2=\"69.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"188.6\" y=\"83.4\" text-anchor=\"middle\">40</text>\n<line x1=\"381.4\" y1=\"61.4\" x2=\"381.4\" y2=\"69.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"381.4\" y=\"83.4\" text-anchor=\"middle\">100</text>\n<line x1=\"56\" y1=\"219.2\" x2=\"64\" y2=\"219.2\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"223.2\" text-anchor=\"end\">−20</text>\n<line x1=\"56\" y1=\"142.3\" x2=\"64\" y2=\"142.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"146.3\" text-anchor=\"end\">−10</text>\n<text class=\"label\" x=\"436\" y=\"55.4\" text-anchor=\"end\">t (ms)</text>\n<text class=\"label\" x=\"70\" y=\"44\" text-anchor=\"start\">a (m/s²)</text>\n<polyline points=\"60,65.4 92.1,65.4 124.3,219.2 188.6,219.2 381.4,65.4\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n</svg>",
+          "caption": "גרף התאוצה של התיבה"
+        },
+        {
+          "explain": "בדיקה במספרים: השטח מתחת לגרף התאוצה הוא $-1.1\\,\\text{m/s}$, וזה בדיוק השינוי במהירות, מ-$0.8$ ל-$-0.3\\,\\text{m/s}$."
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "חשבו את גודלו של כוח קבוע, שיגרום לאותו שינוי במהירות התיבה אם הוא יפעל במהלך התנגשות זו.",
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 24.444444444444446,
+        "unit": "N",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$F \\approx 24.444\\,\\text{N}$",
+      "solution": [
+        {
+          "explain": "אותו שינוי במהירות פירושו אותו מתקף. ההתנגשות נמשכת מ-10 עד 100 אלפיות שנייה."
+        },
+        {
+          "what": "משך ההתנגשות",
+          "why": "מהגרף",
+          "tex": "\\Delta t = 100 - 10 = 90\\,\\text{ms} = 0.09\\,\\text{s}"
+        },
+        {
+          "what": "כוח קבוע עם אותו מתקף",
+          "why": "מתקף הוא כוח כפול זמן",
+          "tex": "F = \\frac{2.2}{0.09} \\approx 24.444\\,\\text{N}",
+          "eq": "J = F\\Delta t"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}

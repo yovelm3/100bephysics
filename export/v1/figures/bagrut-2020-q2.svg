@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" direction="ltr" role="img" aria-label="שני מישורים משופעים, באותה זווית אלפא לאופק, נפגשים למעלה, ושם גלגלת. משמאל גוף m2 על המישור השמאלי, ומימין גוף m1 על המישור הימני, מחוברים בחוט שעובר על הגלגלת">
+<defs>
+<pattern id="bagrut-2020-q2-1-f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="bagrut-2020-q2-1-f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="bagrut-2020-q2-1-f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="bagrut-2020-q2-1-f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="bagrut-2020-q2-1-f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="bagrut-2020-q2-1-f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<polygon points="60,200 280,35 500,200" fill="none" stroke="var(--d-line)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="280" cy="30" r="9" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="2"/>
+<circle cx="280" cy="30" r="2.5" fill="var(--d-line)" stroke="none" stroke-width="2"/>
+<rect x="130" y="87" width="40" height="26" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5" transform="rotate(-36.9 150 100)"/>
+<text class="label" x="150" y="105" text-anchor="middle" style="fill:var(--d-on-body)">m₂</text>
+<rect x="404" y="87" width="32" height="26" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5" transform="rotate(36.9 420 100)"/>
+<text class="label" x="420" y="105" text-anchor="middle" style="fill:var(--d-on-body)">m₁</text>
+<line x1="165" y1="92" x2="272" y2="24" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="288" y1="24" x2="406" y2="98" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 94,200 A 34 34 0 0 0 87.2,179.5" fill="none" stroke="var(--d-line)" stroke-width="1.5" stroke-linejoin="round"/>
+<text class="label" x="105.5" y="189.8" text-anchor="middle">α</text>
+<path d="M 472.8,179.5 A 34 34 0 0 0 466,200" fill="none" stroke="var(--d-line)" stroke-width="1.5" stroke-linejoin="round"/>
+<text class="label" x="454.5" y="189.8" text-anchor="middle">α</text>
+</svg>

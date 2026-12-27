@@ -1,0 +1,276 @@
+{
+  "id": "bagrut-2021-q1",
+  "topic": "kinematics",
+  "subtopic": "kin-straight-line",
+  "position": 44,
+  "source": {
+    "year": 2021,
+    "label": "2021 שאלה 1",
+    "origin": "ministry-bagrut",
+    "reworded": false
+  },
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "difficulty": 3,
+  "verification": null,
+  "summary": "שתי מכוניות נוסעות זו לקראת זו ועוצרות יחד: סימן התאוצה, זמן ומרחק עצירה, תאוצת הבלימה, המרחק ההתחלתי וגרף המהירויות.",
+  "concepts": [
+    "תאוצה קבועה",
+    "סימן התאוצה",
+    "גרף מהירות-זמן",
+    "מפגש של שני גופים"
+  ],
+  "authorNote": null,
+  "stem": "שתי מכוניות, א ו-ב, נמצאות על כביש ישר ואופקי (ראו תרשים). מכונית א נסעה במהירות שגודלה $30\\,\\frac{\\text{m}}{\\text{s}}$. ברגע $t = 0$ היא חלפה בנקודה $A$, ומאותו רגע היא הקטינה את גודל מהירותה בקצב קבוע, עד לעצירתה. ברגע שבו מכונית א חלפה בנקודה $A$, מכונית ב התחילה לנסוע ממנוחה מן הנקודה $B$ לכיוון מכונית א, והגדילה את גודל מהירותה בקצב קבוע. שתי המכוניות נעו זו לקראת זו. הכיוון החיובי של ציר ה-$x$ נקבע ימינה וראשיתו בנקודה $A$.",
+  "figure": {
+    "file": "bagrut-2021-q1.svg",
+    "alt": "כביש ישר ואופקי. משמאל מכונית א בנקודה A, שבה x שווה אפס. מימין, רחוק יותר, מכונית ב בנקודה B. ציר x מכוון ימינה"
+  },
+  "media3dUrl": null,
+  "parts": [
+    {
+      "label": "א",
+      "intro": null,
+      "prompt": "לפניכם ארבעה היגדים, 1–4, רק אחד מהם נכון. התייחסו לרגע שבו מכונית ב התחילה לנסוע ולציר ה-$x$, וקבעו איזה מן ההיגדים הוא הנכון. נמקו את קביעתכם. (1) מכונית א נעה בתאוצה חיובית, ומכונית ב נעה בתאוצה שלילית. (2) מכונית א נעה בתאוצה שלילית, ומכונית ב נעה בתאוצה חיובית. (3) שתי המכוניות נעו בתאוצה חיובית. (4) שתי המכוניות נעו בתאוצה שלילית.",
+      "skills": [
+        "signs",
+        "principle"
+      ],
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "היגד $1$",
+          "היגד $2$",
+          "היגד $3$",
+          "היגד $4$"
+        ],
+        "correct": 3
+      },
+      "finalAnswer": "היגד $4$: שתי התאוצות שמאלה, ולכן שתיהן שליליות (בדוגמה $-2$ ו-$-3\\,\\text{m/s}^2$)",
+      "solution": [
+        {
+          "explain": "הסימן של התאוצה נקבע לפי כיוון השינוי במהירות ביחס לציר, ולא לפי האטה או האצה."
+        },
+        {
+          "what": "מכונית א",
+          "why": "נעה ימינה, בכיוון החיובי, ומאטה. השינוי במהירות שמאלה",
+          "tex": "v_A > 0,\\ |v_A| \\downarrow \\ \\Rightarrow\\ a_A < 0"
+        },
+        {
+          "what": "מכונית ב",
+          "why": "נעה שמאלה, בכיוון השלילי, ומאיצה. גם כאן השינוי במהירות שמאלה",
+          "tex": "v_B < 0,\\ |v_B| \\uparrow \\ \\Rightarrow\\ a_B < 0"
+        },
+        {
+          "explain": "בדיקה במספרים: לפי הנתונים בהמשך, $a_A = -2\\,\\text{m/s}^2$ ו-$a_B = -3\\,\\text{m/s}^2$ בעשר השניות הראשונות. שתיהן שליליות."
+        }
+      ],
+      "rubric": [
+        "התאוצה של מכונית א נגד כיוון התנועה שלה (ימינה), ולכן שמאלה",
+        "מכונית ב נעה שמאלה ומאיצה, ולכן התאוצה שלה שמאלה",
+        "לפי הציר שני הכיוונים שליליים: היגד 4"
+      ],
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ב",
+      "intro": "מכונית א הקטינה את גודל מהירותה בקצב של $2\\,\\frac{\\text{m}}{\\text{s}}$ בכל שנייה.",
+      "prompt": "חשבו את הזמן מרגע $t = 0$ ועד לרגע שבו נעצרה מכונית א.",
+      "skills": [
+        "algebra",
+        "signs"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 15,
+        "unit": "s",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$t_s = 15\\,\\text{s}$",
+      "solution": [
+        {
+          "explain": "תאוצה קבועה. המהירות יורדת מ-30 לאפס, ובכל שנייה היא קטנה בשניים."
+        },
+        {
+          "what": "משוואת המהירות של מכונית א",
+          "why": "הכיוון החיובי ימינה, התאוצה שלילית",
+          "tex": "v_A = 30 - 2t",
+          "eq": "v = v_0 + at"
+        },
+        {
+          "what": "ברגע העצירה",
+          "why": "המהירות אפס",
+          "tex": "0 = 30 - 2t_s"
+        },
+        {
+          "what": "מבודדים את הזמן",
+          "why": "מחלקים בשתיים",
+          "tex": "t_s = \\frac{30}{2} = 15\\,\\text{s}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ג",
+      "intro": null,
+      "prompt": "חשבו את המרחק בין נקודת העצירה של מכונית א לבין הנקודה $A$.",
+      "skills": [
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 225,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$225\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "ההעתק של מכונית א מהנקודה A עד העצירה, בתאוצה קבועה."
+        },
+        {
+          "what": "משוואת המקום",
+          "why": "מתחילים בראשית",
+          "tex": "x_A = 30t - \\tfrac{1}{2} \\cdot 2t^2",
+          "eq": "x = x_0 + v_0t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "ברגע העצירה",
+          "why": "מציבים את הזמן מסעיף ב",
+          "tex": "x_A = 30 \\cdot 15 - 15^2 = 225\\,\\text{m}"
+        },
+        {
+          "what": "בדיקה בדרך אחרת",
+          "why": "השטח מתחת לגרף מהירות-זמן, משולש",
+          "tex": "\\tfrac{1}{2} \\cdot 15 \\cdot 30 = 225\\ \\checkmark",
+          "check": true
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ד",
+      "intro": "מכונית ב הגדילה את גודל מהירותה בקצב של $3\\,\\frac{\\text{m}}{\\text{s}}$ בכל שנייה במשך $10$ השניות הראשונות של תנועתה. לאחר מכן היא הקטינה את גודל מהירותה בקצב קבוע, ועצרה באותו הזמן ובאותו המקום שבו נעצרה מכונית א.",
+      "prompt": "חשבו את גודל התאוצה של מכונית ב במהלך הבלימה.",
+      "skills": [
+        "algebra"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 6,
+        "unit": "m/s^2",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$6\\,\\text{m/s}^2$",
+      "solution": [
+        {
+          "explain": "מכונית ב מאיצה עשר שניות, ואחר כך בולמת עד שהיא נעצרת באותו רגע שמכונית א נעצרת, כלומר ב-15 שניות."
+        },
+        {
+          "what": "המהירות בסוף ההאצה",
+          "why": "ממנוחה, שלוש מטרים לשנייה בכל שנייה",
+          "tex": "|v_B| = 3 \\cdot 10 = 30\\,\\text{m/s}",
+          "eq": "v = v_0 + at"
+        },
+        {
+          "what": "זמן הבלימה",
+          "why": "עד העצירה של מכונית א",
+          "tex": "\\Delta t = 15 - 10 = 5\\,\\text{s}"
+        },
+        {
+          "what": "גודל התאוצה בבלימה",
+          "why": "המהירות יורדת לאפס",
+          "tex": "|a| = \\frac{30}{5} = 6\\,\\text{m/s}^2",
+          "eq": "a = \\frac{\\Delta v}{\\Delta t}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ה",
+      "intro": null,
+      "prompt": "חשבו את $AB$, המרחק שהיה בין שתי המכוניות ברגע $t = 0$.",
+      "skills": [
+        "algebra",
+        "principle"
+      ],
+      "answer": {
+        "type": "number",
+        "value": 450,
+        "unit": "m",
+        "tolerancePct": null
+      },
+      "finalAnswer": "$AB = 450\\,\\text{m}$",
+      "solution": [
+        {
+          "explain": "שתי המכוניות נעצרות באותה נקודה. לכן המרחק AB הוא הדרך של מכונית א ועוד הדרך של מכונית ב."
+        },
+        {
+          "what": "הדרך של ב בהאצה",
+          "why": "ממנוחה",
+          "tex": "d_1 = \\tfrac{1}{2} \\cdot 3 \\cdot 10^2 = 150\\,\\text{m}",
+          "eq": "x = v_0t + \\tfrac{1}{2}at^2"
+        },
+        {
+          "what": "הדרך של ב בבלימה",
+          "why": "מהירות ממוצעת כפול הזמן",
+          "tex": "d_2 = \\frac{30 + 0}{2} \\cdot 5 = 75\\,\\text{m}",
+          "eq": "\\Delta x = \\frac{v_0 + v}{2}t"
+        },
+        {
+          "what": "המרחק AB",
+          "why": "הדרך של א מסעיף ג ועוד הדרך של ב",
+          "tex": "AB = 225 + 150 + 75 = 450\\,\\text{m}"
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    },
+    {
+      "label": "ו",
+      "intro": null,
+      "prompt": "התייחסו לכיוון ציר ה-$x$ שהוגדר בשאלה, וסרטטו לכל אחת משתי המכוניות גרף המתאר את המהירות שלה כפונקציה של הזמן מרגע $t = 0$ ועד לעצירתה. סרטטו את שני הגרפים באותה מערכת צירים.",
+      "skills": [
+        "graph",
+        "signs"
+      ],
+      "answer": {
+        "type": "open"
+      },
+      "finalAnswer": "שני קווים לפי הנקודות שלמעלה (שטח כולל $450\\,\\text{m}$)",
+      "solution": [
+        {
+          "explain": "שני קווים ישרים לכל קטע, כי התאוצה קבועה בכל קטע. המהירות של ב שלילית, כי היא נעה שמאלה."
+        },
+        {
+          "what": "מכונית א",
+          "why": "מ-30 לאפס",
+          "tex": "(0,\\,30) \\to (15,\\,0)"
+        },
+        {
+          "what": "מכונית ב",
+          "why": "מאפס למינוס 30, ואז לאפס",
+          "tex": "(0,\\,0) \\to (10,\\,-30) \\to (15,\\,0)"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 380\" direction=\"ltr\" role=\"img\" aria-label=\"גרף מהירות-זמן של שתי המכוניות, ביחס לציר x שמכוון ימינה, מאפס עד 15 שניות. מכונית א: קו ישר יורד מ-30 מטר לשנייה ברגע אפס עד אפס ב-15 שניות. מכונית ב: קו ישר יורד מאפס עד מינוס 30 מטר לשנייה ב-10 שניות, ואחר כך קו ישר עולה עד אפס ב-15 שניות\">\n<defs>\n<pattern id=\"bagrut-2021-q1-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2021-q1-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2021-q1-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2021-q1-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2021-q1-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2021-q1-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"187.3\" y1=\"340\" x2=\"187.3\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"314.5\" y1=\"340\" x2=\"314.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"441.8\" y1=\"340\" x2=\"441.8\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"318.6\" x2=\"480\" y2=\"318.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"275.7\" x2=\"480\" y2=\"275.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"232.9\" x2=\"480\" y2=\"232.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"147.1\" x2=\"480\" y2=\"147.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"104.3\" x2=\"480\" y2=\"104.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"61.4\" x2=\"480\" y2=\"61.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"190\" x2=\"498\" y2=\"190\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2021-q1-2-f-axis)\"/>\n<line x1=\"60\" y1=\"346\" x2=\"60\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2021-q1-2-f-axis)\"/>\n<line x1=\"187.3\" y1=\"186\" x2=\"187.3\" y2=\"194\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"187.3\" y=\"208\" text-anchor=\"middle\">5</text>\n<line x1=\"314.5\" y1=\"186\" x2=\"314.5\" y2=\"194\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"314.5\" y=\"208\" text-anchor=\"middle\">10</text>\n<line x1=\"441.8\" y1=\"186\" x2=\"441.8\" y2=\"194\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"441.8\" y=\"208\" text-anchor=\"middle\">15</text>\n<line x1=\"56\" y1=\"318.6\" x2=\"64\" y2=\"318.6\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"322.6\" text-anchor=\"end\">-30</text>\n<line x1=\"56\" y1=\"275.7\" x2=\"64\" y2=\"275.7\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"279.7\" text-anchor=\"end\">-20</text>\n<line x1=\"56\" y1=\"232.9\" x2=\"64\" y2=\"232.9\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"236.9\" text-anchor=\"end\">-10</text>\n<line x1=\"56\" y1=\"147.1\" x2=\"64\" y2=\"147.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"151.1\" text-anchor=\"end\">10</text>\n<line x1=\"56\" y1=\"104.3\" x2=\"64\" y2=\"104.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"108.3\" text-anchor=\"end\">20</text>\n<line x1=\"56\" y1=\"61.4\" x2=\"64\" y2=\"61.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"65.4\" text-anchor=\"end\">30</text>\n<text class=\"label\" x=\"496\" y=\"180\" text-anchor=\"end\">t (s)</text>\n<text class=\"label\" x=\"70\" y=\"34\" text-anchor=\"start\">v (m/s)</text>\n<polyline points=\"60,61.4 441.8,190\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<polyline points=\"60,190 314.5,318.6 441.8,190\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-dasharray=\"7 4\"/>\n<text class=\"heb\" x=\"197.3\" y=\"98.3\" text-anchor=\"end\" direction=\"rtl\">מכונית א</text>\n<text class=\"heb\" x=\"201.3\" y=\"280.9\" text-anchor=\"end\" direction=\"rtl\">מכונית ב</text>\n</svg>",
+          "caption": "גרף המהירות של שתי המכוניות"
+        },
+        {
+          "explain": "בדיקה במספרים: השטח מתחת לגרף של א הוא $225\\,\\text{m}$, והשטח מעל הגרף של ב הוא $225\\,\\text{m}$. יחד $450\\,\\text{m}$, כמו בסעיף ה."
+        }
+      ],
+      "rubric": null,
+      "interaction": null,
+      "hasAnimation": true
+    }
+  ]
+}
