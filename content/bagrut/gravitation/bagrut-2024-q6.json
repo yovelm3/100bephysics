@@ -1,0 +1,286 @@
+{
+  "id": "bagrut-2024-q6",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2024,
+    "label": "2024 שאלה 6"
+  },
+  "topic": "gravitation",
+  "subtopic": "grav-orbits",
+  "group": null,
+  "difficulty": 3,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2024. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים.\nאצלי: המסה והרדיוס של אורנוס לקחתי כמו בדף התשובות, 86.98 כפול עשר בחזקת 24 קילוגרם ו-26.1 מיליון מטר. כל התשובות זהות לדף התשובות.\nמה לבדוק: שהמספרים של אורנוס זהים למה שכתוב בדפי הנוסחאות שהתלמידים מקבלים.",
+  "stem": "בשנת $1781$ גילה האסטרונום ויליאם הרשל את כוכב הלכת אורנוס. נתונים על כוכב הלכת אורנוס מופיעים בדפי הנוסחאות והנתונים. סביב אורנוס נעים שניים מהירחים שלו, אריאל ומירנדה (ראו תרשים; הניחו שהמסלולים שלהם מעגליים). התרשים אינו בקנה מידה. מירנדה מקיף את אורנוס במסלול שהרדיוס שלו $r_M = 13 \\times 10^{7}\\,\\text{m}$, וזמן המחזור שלו $T_M$. אריאל מקיף את אורנוס במסלול שהרדיוס שלו $r_A = 19 \\times 10^{7}\\,\\text{m}$, וזמן המחזור שלו $T_A$.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2024-q6.svg",
+    "alt": "כוכב הלכת אורנוס במרכז, ושני מסלולים מעגליים סביבו, לא בקנה מידה. במסלול הפנימי הירח מירנדה, במרחק r M מהמרכז. במסלול החיצוני הירח אריאל, במרחק r A מהמרכז. שני הרדיוסים מסומנים בקווים מקווקווים",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "חוק הכבידה",
+    "תאוצת נפילה חופשית",
+    "תאוצה רדיאלית",
+    "זמן מחזור",
+    "החוק השלישי של קפלר"
+  ],
+  "summary": "אורנוס ושני ירחים: תאוצת הנפילה על פני אורנוס, התאוצה וזמן המחזור של מירנדה, יחס זמני המחזור לפי קפלר, ומה קורה ליחס סביב כדור הארץ.",
+  "position": 35,
+  "parts": [
+    {
+      "label": "א",
+      "question": "חשבו את גודל תאוצת הנפילה החופשית על פני כוכב הלכת אורנוס.",
+      "answer": {
+        "type": "number",
+        "value": 8.516560238399318,
+        "unit": "m/s^2"
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "על גוף שנמצא על פני אורנוס פועל כוח הכבידה של אורנוס. לפי החוק השני של ניוטון, תאוצת הנפילה החופשית היא הכוח הזה חלקי המסה של הגוף. מדפי הנתונים: המסה של אורנוס $M = 86.98 \\times 10^{24}\\,\\text{kg}$, והרדיוס שלו $R = 26.1 \\times 10^{6}\\,\\text{m}$."
+        },
+        {
+          "what": "משוואת הכוחות על גוף על פני אורנוס",
+          "why": "כוח הכבידה הוא הכוח היחיד, ולכן הוא הכוח השקול",
+          "tex": "\\frac{GMm}{R^2} = m g_U",
+          "eq": "F = \\frac{GMm}{r^2}"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה של הגוף",
+          "why": "המסה של הגוף מצטמצמת",
+          "tex": "g_U = \\frac{GM}{R^2}"
+        },
+        {
+          "what": "מציבים",
+          "why": "קבוע הכבידה והנתונים של אורנוס",
+          "tex": "g_U = \\frac{6.67 \\times 10^{-11} \\cdot 86.98 \\times 10^{24}}{(26.1 \\times 10^{6})^2}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "התאוצה על פני אורנוס",
+          "tex": "g_U \\approx 8.517\\,\\text{m/s}^2"
+        }
+      ],
+      "finalAnswer": "$g_U \\approx 8.517\\,\\text{m/s}^2$",
+      "keyAnswer": "8.52 m/s²"
+    },
+    {
+      "label": "ב",
+      "question": "חשבו את גודל התאוצה הרדיאלית של מירנדה בתנועתו סביב אורנוס.",
+      "answer": {
+        "type": "number",
+        "value": 0.34328792899408284,
+        "unit": "m/s^2"
+      },
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "על מירנדה פועל רק כוח הכבידה של אורנוס, והוא מכוון אל מרכז המסלול. הציר הרדיאלי: תמיד לכיוון מרכז המעגל."
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על מירנדה: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על מירנדה"
+        },
+        {
+          "what": "משוואת הכוחות בציר הרדיאלי",
+          "why": "הכבידה היא הכוח השקול, והתאוצה היא התאוצה הרדיאלית",
+          "tex": "\\frac{GMm}{r_M^2} = m a_R",
+          "eq": "\\Sigma F_R = m a_R"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה של מירנדה",
+          "why": "המסה של הירח מצטמצמת",
+          "tex": "a_R = \\frac{GM}{r_M^2}"
+        },
+        {
+          "what": "מציבים",
+          "why": "רדיוס המסלול של מירנדה",
+          "tex": "a_R = \\frac{6.67 \\times 10^{-11} \\cdot 86.98 \\times 10^{24}}{(13 \\times 10^{7})^2}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "התאוצה הרדיאלית",
+          "tex": "a_R \\approx 0.343\\,\\text{m/s}^2"
+        }
+      ],
+      "finalAnswer": "$a_R \\approx 0.343\\,\\text{m/s}^2$",
+      "keyAnswer": "0.3433 m/s²"
+    },
+    {
+      "label": "ג",
+      "question": "חשבו את זמן המחזור $T_M$ של מירנדה בתנועתו סביב אורנוס.",
+      "answer": {
+        "type": "number",
+        "value": 122270.66611545745,
+        "unit": "s"
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "בתנועה מעגלית קצובה התאוצה הרדיאלית קשורה לזמן המחזור. משתמשים בתאוצה מסעיף ב."
+        },
+        {
+          "what": "התאוצה הרדיאלית",
+          "why": "בתנועה מעגלית קצובה",
+          "tex": "a_R = \\frac{4\\pi^2 r_M}{T_M^2}",
+          "eq": "a_R = \\frac{4\\pi^2 R}{T^2}"
+        },
+        {
+          "what": "מכפילים את שני האגפים בריבוע זמן המחזור",
+          "why": "כך זמן המחזור יוצא מהמכנה",
+          "tex": "a_R T_M^2 = 4\\pi^2 r_M"
+        },
+        {
+          "what": "מחלקים את שני האגפים בתאוצה",
+          "why": "ריבוע זמן המחזור לבדו",
+          "tex": "T_M^2 = \\frac{4\\pi^2 r_M}{a_R}"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "זמן המחזור חיובי",
+          "tex": "T_M = 2\\pi\\sqrt{\\frac{r_M}{a_R}} = 2\\pi\\sqrt{\\frac{13 \\times 10^{7}}{0.3433}}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "בשניות",
+          "tex": "T_M \\approx 1.223\\times10^{5}\\,\\text{s}"
+        },
+        {
+          "what": "בשעות",
+          "why": "מחלקים בשלושת אלפים שש מאות",
+          "tex": "T_M = \\frac{1.223\\times10^{5}}{3600} \\approx 33.964\\,\\text{h}"
+        }
+      ],
+      "finalAnswer": "$T_M \\approx 1.223\\times10^{5}\\,\\text{s} \\approx 33.964\\,\\text{h}$",
+      "keyAnswer": "33.96 hr"
+    },
+    {
+      "label": "ד",
+      "question": "חשבו את היחס בין זמן המחזור של אריאל לבין זמן המחזור של מירנדה, $\\frac{T_A}{T_M}$.",
+      "answer": {
+        "type": "number",
+        "value": 1.7669138418019674,
+        "unit": ""
+      },
+      "skills": [
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "שני הירחים מקיפים את אותו גוף, אורנוס. לכן אפשר להשתמש בחוק השלישי של קפלר, בלי לחשב את זמני המחזור עצמם."
+        },
+        {
+          "what": "החוק השלישי של קפלר",
+          "why": "היחס בין ריבוע זמן המחזור לבין חזקה שלישית של הרדיוס זהה לכל הגופים שמקיפים את אורנוס",
+          "tex": "\\frac{T_A^2}{r_A^3} = \\frac{T_M^2}{r_M^3}",
+          "eq": "\\frac{T^2}{R^3} = \\frac{4\\pi^2}{GM}"
+        },
+        {
+          "what": "מסדרים כיחס",
+          "why": "כופלים את שני האגפים בחזקה שלישית של רדיוס אריאל, ומחלקים בריבוע זמן המחזור של מירנדה",
+          "tex": "\\left(\\frac{T_A}{T_M}\\right)^2 = \\left(\\frac{r_A}{r_M}\\right)^3"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "היחס חיובי",
+          "tex": "\\frac{T_A}{T_M} = \\left(\\frac{19 \\times 10^{7}}{13 \\times 10^{7}}\\right)^{3/2} = \\left(\\frac{19}{13}\\right)^{3/2}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "היחס",
+          "tex": "\\frac{T_A}{T_M} \\approx 1.767"
+        },
+        {
+          "what": "בדיקה במספרים",
+          "why": "זמן המחזור של אריאל לפי אותו יחס, וזמן המחזור של מירנדה מסעיף ג",
+          "tex": "T_A \\approx 1.767 \\cdot 1.223\\times10^{5} \\approx 2.160\\times10^{5}\\,\\text{s} \\approx 60.012\\,\\text{h}",
+          "check": true
+        }
+      ],
+      "finalAnswer": "$\\frac{T_A}{T_M} \\approx 1.767$",
+      "keyAnswer": "1.77"
+    },
+    {
+      "label": "ה",
+      "question": "קבעו אם היחס בין זמן המחזור של לוויין ב לבין זמן המחזור של לוויין א, $\\frac{T_B}{T_A}$, בתנועתם סביב כדור הארץ, יהיה שווה ליחס בין זמני המחזור של הירחים אריאל ומירנדה, $\\frac{T_A}{T_M}$, שחישבתם בסעיף ד, או שונה ממנו. נמקו את קביעתכם.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "שווה ליחס שחישבתם בסעיף ד",
+          "שונה מהיחס שחישבתם בסעיף ד"
+        ],
+        "correct": 0
+      },
+      "skills": [
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "לפי החוק השלישי של קפלר, היחס בין זמני המחזור של שני גופים שמקיפים את אותו גוף מרכזי תלוי רק ביחס בין הרדיוסים, ולא במסה של הגוף המרכזי."
+        },
+        {
+          "what": "החוק השלישי סביב כדור הארץ",
+          "why": "שני הלוויינים מקיפים את אותו גוף, כדור הארץ",
+          "tex": "\\left(\\frac{T_B}{T_A}\\right)^2 = \\left(\\frac{r_B}{r_A}\\right)^3"
+        },
+        {
+          "what": "יחס הרדיוסים",
+          "why": "הרדיוסים של הלוויינים שווים לרדיוסים של הירחים",
+          "tex": "\\frac{r_B}{r_A} = \\frac{19 \\times 10^{7}}{13 \\times 10^{7}} = \\frac{19}{13}"
+        },
+        {
+          "what": "המסקנה",
+          "why": "אותו יחס רדיוסים נותן אותו יחס זמני מחזור, אף שהמסה של כדור הארץ שונה מזו של אורנוס",
+          "tex": "\\frac{T_B}{T_A} = \\left(\\frac{19}{13}\\right)^{3/2} \\approx 1.767"
+        },
+        {
+          "explain": "בדיקה במספרים: זמני המחזור עצמם שונים מאוד. סביב כדור הארץ, שהמסה שלו $5.97 \\times 10^{24}\\,\\text{kg}$ (מדפי הנתונים), הם ארוכים יותר."
+        },
+        {
+          "what": "זמן המחזור של לוויין א",
+          "why": "החוק השלישי סביב כדור הארץ",
+          "tex": "T = 2\\pi\\sqrt{\\frac{(13 \\times 10^{7})^3}{6.67 \\times 10^{-11} \\cdot 5.97 \\times 10^{24}}} \\approx 4.667\\times10^{5}\\,\\text{s}",
+          "eq": "\\frac{T^2}{R^3} = \\frac{4\\pi^2}{GM}"
+        },
+        {
+          "what": "זמן המחזור של לוויין ב",
+          "why": "אותו חישוב עם הרדיוס הגדול",
+          "tex": "T = 2\\pi\\sqrt{\\frac{(19 \\times 10^{7})^3}{6.67 \\times 10^{-11} \\cdot 5.97 \\times 10^{24}}} \\approx 8.246\\times10^{5}\\,\\text{s}"
+        },
+        {
+          "what": "היחס",
+          "why": "מחלקים, ויוצא אותו יחס כמו בסעיף ד",
+          "tex": "\\frac{T_B}{T_A} = \\frac{8.246\\times10^{5}}{4.667\\times10^{5}} \\approx 1.767\\ \\checkmark"
+        }
+      ],
+      "finalAnswer": "שווה: $\\frac{T_B}{T_A} = \\frac{T_A}{T_M} \\approx 1.767$",
+      "keyAnswer": "שווים",
+      "intro": "רוצים לשגר שני לוויינים מלאכותיים שינועו סביב כדור הארץ: לוויין א ינוע במסלול מעגלי שהרדיוס שלו שווה לזה של מירנדה סביב אורנוס, ולוויין ב ינוע במסלול מעגלי שהרדיוס שלו שווה לזה של אריאל סביב אורנוס.",
+      "rubric": [
+        "לפי החוק השלישי של קפלר, לגופים שמקיפים את אותו גוף מרכזי, ריבוע זמן המחזור יחסי לחזקה שלישית של הרדיוס",
+        "לכן היחס בין זמני המחזור תלוי רק ביחס בין הרדיוסים, ולא במסה של הגוף המרכזי",
+        "יחס הרדיוסים של הלוויינים שווה לזה של הירחים, ולכן היחס בין זמני המחזור שווה"
+      ]
+    }
+  ]
+}

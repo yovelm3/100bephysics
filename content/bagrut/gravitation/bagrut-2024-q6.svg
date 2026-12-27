@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" direction="ltr" role="img" aria-label="כוכב הלכת אורנוס במרכז, ושני מסלולים מעגליים סביבו, לא בקנה מידה. במסלול הפנימי הירח מירנדה, במרחק r M מהמרכז. במסלול החיצוני הירח אריאל, במרחק r A מהמרכז. שני הרדיוסים מסומנים בקווים מקווקווים">
+<defs>
+<pattern id="f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<circle cx="280" cy="210" r="26" fill="var(--d-fill)" stroke="var(--d-line)" stroke-width="1.5"/>
+<text class="heb" x="280" y="176" text-anchor="middle" direction="rtl">אורנוס</text>
+<circle cx="280" cy="210" r="90" fill="none" stroke="var(--d-line)" stroke-width="1.6"/>
+<circle cx="280" cy="210" r="185" fill="none" stroke="var(--d-line)" stroke-width="1.6"/>
+<line x1="280" y1="210" x2="228.4" y2="283.7" stroke="var(--d-line)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="228.4" cy="283.7" r="8" fill="var(--d-body)" stroke="none" stroke-width="2"/>
+<text class="label" x="238.4" y="299.7" text-anchor="start">r_M</text>
+<text class="heb" x="214.4" y="267.7" text-anchor="start" direction="rtl">מירנדה</text>
+<line x1="280" y1="210" x2="96.8" y2="184.3" stroke="var(--d-line)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="96.8" cy="184.3" r="8" fill="var(--d-body)" stroke="none" stroke-width="2"/>
+<text class="label" x="188.4" y="187.1" text-anchor="middle">r_A</text>
+<text class="heb" x="104.8" y="168.3" text-anchor="end" direction="rtl">אריאל</text>
+</svg>

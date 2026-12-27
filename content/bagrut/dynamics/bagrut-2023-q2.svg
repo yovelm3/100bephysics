@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38 0 676 520" direction="ltr" role="img" aria-label="למעלה, תרשים 1: גוף A למעלה וגוף B מתחתיו, קשורים בחוט אנכי. על החוט חיישן כוח. כוח F1 מושך את A כלפי מעלה. באמצע: גרף המתיחות בניוטון שמודד החיישן כפונקציה של הזמן בשניות: 10 ניוטון מ-0 עד 0.3 שניות, 12 ניוטון מ-0.3 עד 0.8, ושוב 10 ניוטון מ-0.8 עד 1.2. למטה: תרשים 2א, אותה מערכת, ותרשים 2ב, בלי גוף B ובלי החיישן, וכוח F2 מושך את התחתית של A כלפי מטה">
+<defs>
+<pattern id="f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<line x1="100" y1="74" x2="100" y2="40" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="116" y="46" text-anchor="middle">F₁</text>
+<rect x="83" y="75" width="34" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
+<text class="label" x="100" y="95" text-anchor="middle" style="fill:var(--d-on-body)">A</text>
+<line x1="100" y1="105" x2="100" y2="185" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="97" y="140" width="6" height="18" rx="0" fill="var(--d-line)" stroke="none" stroke-width="0"/>
+<rect x="83" y="185" width="34" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
+<text class="label" x="100" y="205" text-anchor="middle" style="fill:var(--d-on-body)">B</text>
+<text class="heb" x="150" y="152" text-anchor="end" direction="rtl">חיישן כוח</text>
+<line x1="106" y1="148" x2="146" y2="148" stroke="var(--d-line)" stroke-width="1" stroke-linecap="round"/>
+<text class="heb" x="100" y="250" text-anchor="middle" direction="rtl">תרשים 1</text>
+<line x1="250" y1="230" x2="250" y2="50" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="301.2" y1="230" x2="301.2" y2="50" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="352.4" y1="230" x2="352.4" y2="50" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="403.6" y1="230" x2="403.6" y2="50" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="454.8" y1="230" x2="454.8" y2="50" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="506" y1="230" x2="506" y2="50" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="557.2" y1="230" x2="557.2" y2="50" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="250" y1="230" x2="570" y2="230" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="250" y1="203.3" x2="570" y2="203.3" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="250" y1="176.7" x2="570" y2="176.7" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="250" y1="150" x2="570" y2="150" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="250" y1="123.3" x2="570" y2="123.3" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="250" y1="96.7" x2="570" y2="96.7" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="250" y1="70" x2="570" y2="70" stroke="var(--d-hatch)" stroke-width="1" stroke-linecap="round"/>
+<line x1="250" y1="230" x2="588" y2="230" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#f-axis)"/>
+<line x1="250" y1="230" x2="250" y2="32" stroke="var(--d-line)" stroke-width="1.8" marker-end="url(#f-axis)"/>
+<line x1="250" y1="226" x2="250" y2="234" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="250" y="248" text-anchor="middle">0</text>
+<line x1="301.2" y1="226" x2="301.2" y2="234" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="301.2" y="248" text-anchor="middle">0.2</text>
+<line x1="352.4" y1="226" x2="352.4" y2="234" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="352.4" y="248" text-anchor="middle">0.4</text>
+<line x1="403.6" y1="226" x2="403.6" y2="234" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="403.6" y="248" text-anchor="middle">0.6</text>
+<line x1="454.8" y1="226" x2="454.8" y2="234" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="454.8" y="248" text-anchor="middle">0.8</text>
+<line x1="506" y1="226" x2="506" y2="234" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="506" y="248" text-anchor="middle">1</text>
+<line x1="557.2" y1="226" x2="557.2" y2="234" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="557.2" y="248" text-anchor="middle">1.2</text>
+<line x1="246" y1="230" x2="254" y2="230" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="242" y="234" text-anchor="end">0</text>
+<line x1="246" y1="203.3" x2="254" y2="203.3" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="242" y="207.3" text-anchor="end">2</text>
+<line x1="246" y1="176.7" x2="254" y2="176.7" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="242" y="180.7" text-anchor="end">4</text>
+<line x1="246" y1="150" x2="254" y2="150" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="242" y="154" text-anchor="end">6</text>
+<line x1="246" y1="123.3" x2="254" y2="123.3" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="242" y="127.3" text-anchor="end">8</text>
+<line x1="246" y1="96.7" x2="254" y2="96.7" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="242" y="100.7" text-anchor="end">10</text>
+<line x1="246" y1="70" x2="254" y2="70" stroke="var(--d-line)" stroke-width="1.5" stroke-linecap="round"/>
+<text class="dim" x="242" y="74" text-anchor="end">12</text>
+<text class="label" x="586" y="220" text-anchor="end">t (s)</text>
+<text class="label" x="260" y="44" text-anchor="start">T (N)</text>
+<polyline points="250,96.7 326.8,96.7" fill="none" stroke="var(--d-body)" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="326.8,70 454.8,70" fill="none" stroke="var(--d-body)" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="454.8,96.7 557.2,96.7" fill="none" stroke="var(--d-body)" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="326.8" y1="96.7" x2="326.8" y2="70" stroke="var(--d-line)" stroke-width="1.4" stroke-dasharray="3 3" stroke-linecap="round"/>
+<line x1="454.8" y1="96.7" x2="454.8" y2="70" stroke="var(--d-line)" stroke-width="1.4" stroke-dasharray="3 3" stroke-linecap="round"/>
+<line x1="380" y1="324" x2="380" y2="290" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="396" y="296" text-anchor="middle">F₁</text>
+<rect x="363" y="325" width="34" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
+<text class="label" x="380" y="345" text-anchor="middle" style="fill:var(--d-on-body)">A</text>
+<line x1="380" y1="355" x2="380" y2="435" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="377" y="390" width="6" height="18" rx="0" fill="var(--d-line)" stroke="none" stroke-width="0"/>
+<rect x="363" y="435" width="34" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
+<text class="label" x="380" y="455" text-anchor="middle" style="fill:var(--d-on-body)">B</text>
+<text class="heb" x="380" y="505" text-anchor="middle" direction="rtl">תרשים 2א</text>
+<line x1="220" y1="324" x2="220" y2="290" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="236" y="296" text-anchor="middle">F₁</text>
+<rect x="203" y="325" width="34" height="30" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
+<text class="label" x="220" y="345" text-anchor="middle" style="fill:var(--d-on-body)">A</text>
+<line x1="220" y1="355" x2="220" y2="410" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="220" y1="410" x2="220" y2="440" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="236" y="440" text-anchor="middle">F₂</text>
+<text class="heb" x="220" y="505" text-anchor="middle" direction="rtl">תרשים 2ב</text>
+</svg>

@@ -1,0 +1,347 @@
+{
+  "id": "bagrut-2023-q4",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2023,
+    "label": "2023 שאלה 4"
+  },
+  "topic": "circular",
+  "subtopic": "circ-vertical",
+  "group": null,
+  "difficulty": 4,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2023. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. קו המגמה חושב מהנקודות בטבלה (שיפוע 1.2 וחיתוך מינוס 0.47, כמו בדף התשובות). בסעיפים ג, ד ו-ה יש טווח של שלושה עד ארבעה אחוזים, כי התלמיד מצייר את הקו ביד.\nמה לבדוק: את הטווחים בסעיפים ג, ד ו-ה.",
+  "stem": "בתרשים מוצגת מערכת שמורכבת ממסילה חלקה $PABCD$. קטע המסילה $ABCD$ הוא חלק ממעגל אנכי שהרדיוס שלו $R$. בנקודה $C$, הנקודה הגבוהה ביותר במסילה, יש חיישן, וברגע שמופעל עליו כוח שהגודל שלו לפחות $N_{C,\\min}$ נסגר מעגל חשמלי שמדליק נורה. בשאלה זו יש להזניח את התנגדות האוויר. מחזיקים כדור קטן שהמסה שלו $m$ על המסילה בגובה $h$ מעל פני הקרקע, ומשחררים אותו ממנוחה. הכדור נע על המסילה, וברגע שהוא מגיע לנקודה $C$ החיישן מציג את ערך הכוח שהכדור מפעיל עליו, $N_C$.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2023-q4.svg",
+    "alt": "מסילה חלקה: מנקודה P בגובה h מעל הקרקע המסילה יורדת עד הנקודה A על הקרקע, וממשיכה למעגל אנכי שהמרכז שלו O והרדיוס שלו R. על המעגל הנקודות A למטה, B מימין, C למעלה, שם חיישן, ו-D משמאל, שם המסילה נגמרת. כדור קטן בנקודה P. מתחת: טבלת המדידות, h במטרים: 0.6, 0.8, 1.0, 1.2, 1.4; הכוח בנקודה C בניוטון: 0.20, 0.55, 0.75, 0.95, 1.20",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "מעגל אנכי",
+    "שימור אנרגיה",
+    "כוח נורמלי",
+    "דיאגרמת פיזור",
+    "קו מגמה"
+  ],
+  "summary": "כדור במסילה עם לולאה אנכית וחיישן בראש הלולאה: ביטוי לכוח לפי גובה השחרור, דיאגרמת פיזור וקו מגמה, רדיוס ומסה מהקו, הגובה שמדליק את הנורה, והמהירות כשהכוח אפס.",
+  "position": 29,
+  "parts": [
+    {
+      "label": "א1",
+      "question": "סרטטו תרשים של הכוחות שפועלים על הכדור בחולפו בנקודה $C$. ליד כל כוח ציינו את שמו ומה מפעיל אותו.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd"
+      ],
+      "solution": [
+        {
+          "explain": "בנקודה C הכדור בתוך המעגל, בראש שלו. המסילה דוחפת אותו אל מרכז המעגל, כלומר כלפי מטה. אין חיכוך."
+        },
+        {
+          "what": "הכוחות",
+          "why": "כדור הארץ מפעיל את הכובד כלפי מטה, והמסילה (החיישן) מפעילה כוח נורמלי, גם הוא כלפי מטה",
+          "tex": "m\\vec g,\\ \\vec N_C"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הכדור בנקודה C, בראש המעגל: כוח הכובד כלפי מטה, והכוח שהמסילה (החיישן) מפעילה, גם הוא כלפי מטה, אל מרכז המעגל. הכיוון החיובי בציר הרדיאלי לכיוון המרכז\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<line x1=\"186\" y1=\"150\" x2=\"186\" y2=\"209\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"186\" y=\"233\" text-anchor=\"middle\">N<tspan dy=\"5\" font-size=\"13\">C</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על הכדור בנקודה C"
+        },
+        {
+          "explain": "בדיקה במספרים: המסה מסעיף ג, $m \\approx 0.009\\,\\text{kg}$, ולכן הכובד $mg \\approx 0.094\\,\\text{N}$. בשורה של הטבלה שבה $h = 1.0\\,\\text{m}$ החיישן הראה $N_C = 0.75\\,\\text{N}$, יותר מהכובד."
+        }
+      ],
+      "finalAnswer": "כובד (כדור הארץ, $\\approx 0.094\\,\\text{N}$) וכוח נורמלי (המסילה), שניהם כלפי מטה",
+      "keyAnswer": "mg, N_C"
+    },
+    {
+      "label": "א2",
+      "question": "בטאו את גודל הכוח $N_C$ שמופעל על החיישן כפונקציה של הגובה $h$. השתמשו בפרמטרים $R$, $m$ ו-$g$.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$N_C = \\frac{2mgh}{R} - 5mg$",
+          "$N_C = \\frac{2mgh}{R} - mg$",
+          "$N_C = \\frac{mgh}{R} - 5mg$",
+          "$N_C = \\frac{2mgh}{R} + 5mg$"
+        ],
+        "correct": 0
+      },
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "שני שלבים: שימור אנרגיה מ-P עד C נותן את ריבוע המהירות ב-C, ומשוואת הכוחות בציר הרדיאלי ב-C נותנת את הכוח הנורמלי. לפי החוק השלישי של ניוטון, הכוח על החיישן שווה בגודלו לכוח הנורמלי על הכדור."
+        },
+        {
+          "what": "שימור אנרגיה מ-P עד C",
+          "why": "המסילה חלקה, והכוח הנורמלי ניצב לתנועה. בנקודה C הגובה הוא פעמיים הרדיוס",
+          "tex": "mgh = mg \\cdot 2R + \\tfrac{1}{2}mv_C^2",
+          "eq": "E_k + U_G = \\text{const}"
+        },
+        {
+          "what": "מבודדים את האנרגיה הקינטית",
+          "why": "מחסרים מכל אגף את האנרגיה הפוטנציאלית ב-C",
+          "tex": "\\tfrac{1}{2}mv_C^2 = mgh - 2mgR"
+        },
+        {
+          "what": "מכפילים בשתיים ומחלקים ברדיוס",
+          "why": "כך מתקבל הביטוי שמופיע במשוואת הכוחות",
+          "tex": "\\frac{mv_C^2}{R} = \\frac{2mgh}{R} - 4mg"
+        },
+        {
+          "what": "משוואת הכוחות בציר הרדיאלי ב-C",
+          "why": "שני הכוחות אל המרכז",
+          "tex": "mg + N_C = \\frac{mv_C^2}{R}",
+          "eq": "\\Sigma F_R = m\\frac{v^2}{R}"
+        },
+        {
+          "what": "מעבירים אגף",
+          "why": "הכוח הנורמלי לבד",
+          "tex": "N_C = \\frac{mv_C^2}{R} - mg"
+        },
+        {
+          "what": "מציבים",
+          "why": "את הביטוי מהשורה השלישית",
+          "tex": "N_C = \\frac{2mgh}{R} - 4mg - mg = \\frac{2mgh}{R} - 5mg"
+        },
+        {
+          "explain": "בדיקה במספרים: $m \\approx 0.009\\,\\text{kg}$ ו-$R \\approx 0.157\\,\\text{m}$ מסעיף ג, בשורה של הטבלה שבה $h = 1.0\\,\\text{m}$."
+        },
+        {
+          "what": "ריבוע המהירות ב-C",
+          "why": "משימור האנרגיה",
+          "tex": "v_C^2 = 2 \\cdot 10 \\cdot (1.0 - 2 \\cdot 0.157) \\approx 13.733\\,\\text{m}^2/\\text{s}^2"
+        },
+        {
+          "what": "הכוח",
+          "why": "מציבים במשוואת הכוחות",
+          "tex": "N_C = \\frac{0.009 \\cdot 13.733}{0.157} - 0.094 \\approx 0.73\\,\\text{N}"
+        }
+      ],
+      "finalAnswer": "$N_C = \\frac{2mgh}{R} - 5mg$ (ב-$h = 1.0\\,\\text{m}$: $\\approx 0.73\\,\\text{N}$, כמו בטבלה)",
+      "keyAnswer": "N_C = 2mg·h/R − 5mg"
+    },
+    {
+      "label": "ב1",
+      "question": "סרטטו דיאגרמת פיזור של הכוח $N_C$ כפונקציה של הגובה $h$.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph"
+      ],
+      "solution": [
+        {
+          "explain": "ציר אופקי: הגובה במטרים. ציר אנכי: הכוח בניוטון. נקודה לכל עמודה בטבלה."
+        },
+        {
+          "what": "הנקודות",
+          "why": "כל זוג מהטבלה הוא נקודה",
+          "tex": "(0.6,\\,0.20),\\ (0.8,\\,0.55),\\ (1.0,\\,0.75),\\ (1.2,\\,0.95),\\ (1.4,\\,1.20)"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-10 0 480 320\" direction=\"ltr\" role=\"img\" aria-label=\"דיאגרמת פיזור: הכוח בנקודה C בניוטון כפונקציה של גובה השחרור h במטרים, חמש נקודות מ-0.6 עד 1.4 מטר\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"280\" x2=\"60\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"102.5\" y1=\"280\" x2=\"102.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"145\" y1=\"280\" x2=\"145\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"187.5\" y1=\"280\" x2=\"187.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"280\" x2=\"230\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"272.5\" y1=\"280\" x2=\"272.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"315\" y1=\"280\" x2=\"315\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"357.5\" y1=\"280\" x2=\"357.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"400\" y1=\"280\" x2=\"400\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"280\" x2=\"400\" y2=\"280\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"245.7\" x2=\"400\" y2=\"245.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"211.4\" x2=\"400\" y2=\"211.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"177.1\" x2=\"400\" y2=\"177.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"142.9\" x2=\"400\" y2=\"142.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"108.6\" x2=\"400\" y2=\"108.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"74.3\" x2=\"400\" y2=\"74.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"40\" x2=\"400\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"280\" x2=\"418\" y2=\"280\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"60\" y1=\"280\" x2=\"60\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"60\" y1=\"276\" x2=\"60\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"60\" y=\"298\" text-anchor=\"middle\">0</text>\n<line x1=\"102.5\" y1=\"276\" x2=\"102.5\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"102.5\" y=\"298\" text-anchor=\"middle\">0.2</text>\n<line x1=\"145\" y1=\"276\" x2=\"145\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"145\" y=\"298\" text-anchor=\"middle\">0.4</text>\n<line x1=\"187.5\" y1=\"276\" x2=\"187.5\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"187.5\" y=\"298\" text-anchor=\"middle\">0.6</text>\n<line x1=\"230\" y1=\"276\" x2=\"230\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"230\" y=\"298\" text-anchor=\"middle\">0.8</text>\n<line x1=\"272.5\" y1=\"276\" x2=\"272.5\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"272.5\" y=\"298\" text-anchor=\"middle\">1</text>\n<line x1=\"315\" y1=\"276\" x2=\"315\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"315\" y=\"298\" text-anchor=\"middle\">1.2</text>\n<line x1=\"357.5\" y1=\"276\" x2=\"357.5\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"357.5\" y=\"298\" text-anchor=\"middle\">1.4</text>\n<line x1=\"400\" y1=\"276\" x2=\"400\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"400\" y=\"298\" text-anchor=\"middle\">1.6</text>\n<line x1=\"56\" y1=\"280\" x2=\"64\" y2=\"280\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"284\" text-anchor=\"end\">0</text>\n<line x1=\"56\" y1=\"245.7\" x2=\"64\" y2=\"245.7\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"249.7\" text-anchor=\"end\">0.2</text>\n<line x1=\"56\" y1=\"211.4\" x2=\"64\" y2=\"211.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"215.4\" text-anchor=\"end\">0.4</text>\n<line x1=\"56\" y1=\"177.1\" x2=\"64\" y2=\"177.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"181.1\" text-anchor=\"end\">0.6</text>\n<line x1=\"56\" y1=\"142.9\" x2=\"64\" y2=\"142.9\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"146.9\" text-anchor=\"end\">0.8</text>\n<line x1=\"56\" y1=\"108.6\" x2=\"64\" y2=\"108.6\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"112.6\" text-anchor=\"end\">1</text>\n<line x1=\"56\" y1=\"74.3\" x2=\"64\" y2=\"74.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"78.3\" text-anchor=\"end\">1.2</text>\n<line x1=\"56\" y1=\"40\" x2=\"64\" y2=\"40\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"44\" text-anchor=\"end\">1.4</text>\n<text class=\"label\" x=\"416\" y=\"270\" text-anchor=\"end\">h (m)</text>\n<text class=\"label\" x=\"70\" y=\"34\" text-anchor=\"start\">N_C (N)</text>\n<circle cx=\"187.5\" cy=\"245.7\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"230\" cy=\"185.7\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"272.5\" cy=\"151.4\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"315\" cy=\"117.1\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"357.5\" cy=\"74.3\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
+          "caption": "דיאגרמת הפיזור"
+        }
+      ],
+      "finalAnswer": "חמש נקודות לפי הטבלה, מ-$(0.6,\\ 0.20)$ עד $(1.4,\\ 1.20)$",
+      "keyAnswer": "דיאגרמת פיזור",
+      "intro": "חוזרים ומשחררים את הכדור ממנוחה כמה פעמים, בכל פעם מגובה $h$ אחר, ורושמים את ערכי הכוח שמציג החיישן, $N_C$. תוצאות המדידות מוצגות בטבלה שבתרשים."
+    },
+    {
+      "label": "ב2",
+      "question": "הוסיפו קו מגמה לדיאגרמת הפיזור שסרטטתם.",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "graph"
+      ],
+      "solution": [
+        {
+          "explain": "לפי הביטוי מסעיף א2 הכוח הוא פונקציה קווית של הגובה. מעבירים קו ישר אחד שהנקודות מתפזרות סביבו משני צדיו, ומאריכים אותו עד ציר הגובה."
+        },
+        {
+          "what": "קו המגמה",
+          "why": "שיפוע וחיתוך עם הציר האנכי",
+          "tex": "N_C \\approx 1.2\\,h - 0.47"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-10 0 480 320\" direction=\"ltr\" role=\"img\" aria-label=\"דיאגרמת פיזור: הכוח בנקודה C בניוטון כפונקציה של גובה השחרור h במטרים, חמש נקודות מ-0.6 עד 1.4 מטר, עם קו המגמה הישר שחותך את ציר h בערך ב-0.39 מטר\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"280\" x2=\"60\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"102.5\" y1=\"280\" x2=\"102.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"145\" y1=\"280\" x2=\"145\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"187.5\" y1=\"280\" x2=\"187.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"280\" x2=\"230\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"272.5\" y1=\"280\" x2=\"272.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"315\" y1=\"280\" x2=\"315\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"357.5\" y1=\"280\" x2=\"357.5\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"400\" y1=\"280\" x2=\"400\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"280\" x2=\"400\" y2=\"280\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"245.7\" x2=\"400\" y2=\"245.7\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"211.4\" x2=\"400\" y2=\"211.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"177.1\" x2=\"400\" y2=\"177.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"142.9\" x2=\"400\" y2=\"142.9\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"108.6\" x2=\"400\" y2=\"108.6\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"74.3\" x2=\"400\" y2=\"74.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"40\" x2=\"400\" y2=\"40\" stroke=\"var(--d-hatch)\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<line x1=\"60\" y1=\"280\" x2=\"418\" y2=\"280\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"60\" y1=\"280\" x2=\"60\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#f-axis)\"/>\n<line x1=\"60\" y1=\"276\" x2=\"60\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"60\" y=\"298\" text-anchor=\"middle\">0</text>\n<line x1=\"102.5\" y1=\"276\" x2=\"102.5\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"102.5\" y=\"298\" text-anchor=\"middle\">0.2</text>\n<line x1=\"145\" y1=\"276\" x2=\"145\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"145\" y=\"298\" text-anchor=\"middle\">0.4</text>\n<line x1=\"187.5\" y1=\"276\" x2=\"187.5\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"187.5\" y=\"298\" text-anchor=\"middle\">0.6</text>\n<line x1=\"230\" y1=\"276\" x2=\"230\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"230\" y=\"298\" text-anchor=\"middle\">0.8</text>\n<line x1=\"272.5\" y1=\"276\" x2=\"272.5\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"272.5\" y=\"298\" text-anchor=\"middle\">1</text>\n<line x1=\"315\" y1=\"276\" x2=\"315\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"315\" y=\"298\" text-anchor=\"middle\">1.2</text>\n<line x1=\"357.5\" y1=\"276\" x2=\"357.5\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"357.5\" y=\"298\" text-anchor=\"middle\">1.4</text>\n<line x1=\"400\" y1=\"276\" x2=\"400\" y2=\"284\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"400\" y=\"298\" text-anchor=\"middle\">1.6</text>\n<line x1=\"56\" y1=\"280\" x2=\"64\" y2=\"280\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"284\" text-anchor=\"end\">0</text>\n<line x1=\"56\" y1=\"245.7\" x2=\"64\" y2=\"245.7\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"249.7\" text-anchor=\"end\">0.2</text>\n<line x1=\"56\" y1=\"211.4\" x2=\"64\" y2=\"211.4\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"215.4\" text-anchor=\"end\">0.4</text>\n<line x1=\"56\" y1=\"177.1\" x2=\"64\" y2=\"177.1\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"181.1\" text-anchor=\"end\">0.6</text>\n<line x1=\"56\" y1=\"142.9\" x2=\"64\" y2=\"142.9\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"146.9\" text-anchor=\"end\">0.8</text>\n<line x1=\"56\" y1=\"108.6\" x2=\"64\" y2=\"108.6\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"112.6\" text-anchor=\"end\">1</text>\n<line x1=\"56\" y1=\"74.3\" x2=\"64\" y2=\"74.3\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"78.3\" text-anchor=\"end\">1.2</text>\n<line x1=\"56\" y1=\"40\" x2=\"64\" y2=\"40\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"52\" y=\"44\" text-anchor=\"end\">1.4</text>\n<text class=\"label\" x=\"416\" y=\"270\" text-anchor=\"end\">h (m)</text>\n<text class=\"label\" x=\"70\" y=\"34\" text-anchor=\"start\">N_C (N)</text>\n<polyline points=\"143.2,280 389.4,41.7\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-dasharray=\"6 4\"/>\n<circle cx=\"187.5\" cy=\"245.7\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"230\" cy=\"185.7\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"272.5\" cy=\"151.4\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"315\" cy=\"117.1\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<circle cx=\"357.5\" cy=\"74.3\" r=\"4.5\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
+          "caption": "דיאגרמת הפיזור עם קו המגמה"
+        }
+      ],
+      "finalAnswer": "קו ישר: $N_C \\approx 1.2\\,h - 0.47$",
+      "keyAnswer": "y = 1.2x − 0.47"
+    },
+    {
+      "label": "ג",
+      "question": "היעזרו בגרף וחשבו את רדיוס המעגל $R$ ואת מסת הכדור $m$.",
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "רדיוס המעגל",
+            "value": 0.1566666666666667,
+            "unit": "m",
+            "tolerancePct": 4
+          },
+          {
+            "label": "מסת הכדור",
+            "value": 0.009400000000000004,
+            "unit": "kg",
+            "tolerancePct": 4
+          }
+        ]
+      },
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "משווים את הביטוי מסעיף א2 למשוואה של קו ישר: החיתוך עם הציר האנכי הוא מינוס חמש פעמים הכובד, והשיפוע הוא פעמיים הכובד חלקי הרדיוס."
+        },
+        {
+          "what": "החיתוך עם הציר האנכי",
+          "why": "מהקו המגמה",
+          "tex": "-5mg = -0.47\\,\\text{N}"
+        },
+        {
+          "what": "מחלקים במינוס חמש",
+          "why": "הכובד של הכדור",
+          "tex": "mg = 0.094\\,\\text{N}"
+        },
+        {
+          "what": "המסה",
+          "why": "מחלקים בתאוצת הכובד",
+          "tex": "m = 0.009\\,\\text{kg} = 9.4\\,\\text{g}"
+        },
+        {
+          "what": "השיפוע מהגרף",
+          "why": "שתי נקודות רחוקות על קו המגמה",
+          "tex": "\\text{slope} = \\frac{1.21 - 0.25}{1.4 - 0.6} = 1.2\\,\\text{N/m}"
+        },
+        {
+          "what": "משווים לביטוי",
+          "why": "השיפוע הוא פעמיים הכובד חלקי הרדיוס",
+          "tex": "\\frac{2mg}{R} = 1.2"
+        },
+        {
+          "what": "הרדיוס",
+          "why": "מכפילים ברדיוס ומחלקים בשיפוע",
+          "tex": "R = \\frac{2 \\cdot 0.094}{1.2} \\approx 0.157\\,\\text{m}"
+        }
+      ],
+      "finalAnswer": "$R \\approx 0.157\\,\\text{m}$, $m \\approx 0.009\\,\\text{kg}$",
+      "keyAnswer": "R = 0.157 m ; m = 9.4×10^-3 kg"
+    },
+    {
+      "label": "ד",
+      "question": "קבעו או חשבו את הגובה המינימלי $h_{\\min}$ שממנו יש לשחרר את הכדור כדי שהנורה תידלק.",
+      "answer": {
+        "type": "number",
+        "value": 0.8916666666666667,
+        "unit": "m",
+        "tolerancePct": 3
+      },
+      "skills": [
+        "graph",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "הנורה נדלקת כשהכוח על החיישן לפחות $0.6\\,\\text{N}$. קוראים בקו המגמה את הגובה שבו הכוח הוא בדיוק $0.6\\,\\text{N}$."
+        },
+        {
+          "what": "משוואת קו המגמה",
+          "why": "מציבים את הכוח המינימלי",
+          "tex": "0.6 = 1.2\\,h - 0.47"
+        },
+        {
+          "what": "מעבירים אגף",
+          "why": "מוסיפים לשני האגפים את החיתוך",
+          "tex": "1.07 = 1.2\\,h"
+        },
+        {
+          "what": "מחלקים בשיפוע",
+          "why": "הגובה המינימלי",
+          "tex": "h_{\\min} = \\frac{1.07}{1.2} \\approx 0.892\\,\\text{m}"
+        },
+        {
+          "what": "בדיקה בביטוי",
+          "why": "עם המסה והרדיוס מסעיף ג",
+          "tex": "N_C = \\frac{2 \\cdot 0.094 \\cdot 0.892}{0.157} - 5 \\cdot 0.094 \\approx 0.6\\,\\text{N}\\ \\checkmark",
+          "check": true
+        }
+      ],
+      "finalAnswer": "$h_{\\min} \\approx 0.892\\,\\text{m}$",
+      "keyAnswer": "0.90 m",
+      "intro": "נתון: הכוח המינימלי שצריך להפעיל על החיישן כדי שהנורה תידלק הוא $N_{C,\\min} = 0.6\\,\\text{N}$."
+    },
+    {
+      "label": "ה",
+      "question": "אילו היו משחררים את הכדור מגובה $h_1$, האם גודל מהירות הכדור בנקודה $C$ היה שווה לאפס? אם כן – נמקו את תשובתכם, אם לא – חשבו את גודל המהירות של הכדור בנקודה זו.",
+      "answer": {
+        "type": "number",
+        "value": 1.2516655570345727,
+        "unit": "m/s",
+        "tolerancePct": 3
+      },
+      "skills": [
+        "graph",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "בגובה $h_1$ הקו חותך את הציר האופקי, כלומר הכוח הנורמלי ב-C הוא אפס. אבל המהירות לא אפס: הכדור עדיין נע במעגל, והכובד לבדו הוא הכוח השקול אל המרכז."
+        },
+        {
+          "what": "משוואת הכוחות בציר הרדיאלי ב-C",
+          "why": "הכוח הנורמלי אפס, ונשאר רק הכובד",
+          "tex": "mg + 0 = \\frac{mv_C^2}{R}",
+          "eq": "\\Sigma F_R = m\\frac{v^2}{R}"
+        },
+        {
+          "what": "מחלקים את משוואת הכוחות במסה וכופלים ברדיוס",
+          "why": "המסה מצטמצמת",
+          "tex": "v_C^2 = gR"
+        },
+        {
+          "what": "מציבים",
+          "why": "הרדיוס מסעיף ג",
+          "tex": "v_C = \\sqrt{10 \\cdot 0.157}"
+        },
+        {
+          "what": "מחשבים",
+          "why": "המהירות לא אפס",
+          "tex": "v_C \\approx 1.252\\,\\text{m/s}"
+        },
+        {
+          "what": "בדיקה בגובה",
+          "why": "נקודת החיתוך מהגרף, ולפי הביטוי היא פעמיים וחצי הרדיוס",
+          "tex": "h_1 = \\frac{0.47}{1.2} \\approx 0.392\\,\\text{m} = 2.5 \\cdot 0.157\\ \\checkmark",
+          "check": true
+        }
+      ],
+      "finalAnswer": "לא: $v_C \\approx 1.252\\,\\text{m/s}$",
+      "keyAnswer": "לא ; 1.25 m/s",
+      "intro": "מסמנים ב-$h_1$ את השיעור של נקודת החיתוך בין קו המגמה לבין הציר האופקי."
+    }
+  ]
+}

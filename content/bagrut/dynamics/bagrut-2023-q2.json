@@ -1,0 +1,401 @@
+{
+  "id": "bagrut-2023-q2",
+  "pool": "bagrut",
+  "openToHighschool": false,
+  "level": "high-school",
+  "highSchoolChallenge": false,
+  "media3dUrl": null,
+  "verification": null,
+  "source": {
+    "year": 2023,
+    "label": "2023 שאלה 2"
+  },
+  "topic": "dynamics",
+  "subtopic": "dyn-systems",
+  "group": null,
+  "difficulty": 3,
+  "status": "published",
+  "needsReview": false,
+  "reviewNotes": "פורסם לבקשת הבעלים לפני בדיקה אישית. הנחה שלי.\nשאלה חדשה מבגרות 2023. הנוסח נכתב מחדש, עם אותם נתונים ואותם סעיפים. בסעיף ה התלמיד בוחר את הצירוף הנכון של שני סוגי התנועה. כל התשובות זהות לדף התשובות.\nמה לבדוק: רק לאשר.",
+  "stem": "שני גופים, $A$ ו-$B$, שהמסות שלהם $m_A$ ו-$m_B$ בהתאמה, קשורים זה לזה בחוט, כמתואר בתרשים 1. גוף $A$ נמשך אנכית כלפי מעלה על ידי כוח חיצוני $F_1$, שהגודל שלו יכול להשתנות. על החוט שמחבר את שני הגופים מותקן חיישן כוח שמודד את המתיחות בחוט. בכל השאלה יש להניח כי המסה של החוט, המסה של החיישן וכוחות החיכוך שפועלים על הגופים זניחים. הכיוון החיובי של הציר האנכי מוגדר כלפי מעלה.",
+  "figure": {
+    "type": "svg",
+    "file": "bagrut-2023-q2.svg",
+    "alt": "למעלה, תרשים 1: גוף A למעלה וגוף B מתחתיו, קשורים בחוט אנכי. על החוט חיישן כוח. כוח F1 מושך את A כלפי מעלה. באמצע: גרף המתיחות בניוטון שמודד החיישן כפונקציה של הזמן בשניות: 10 ניוטון מ-0 עד 0.3 שניות, 12 ניוטון מ-0.3 עד 0.8, ושוב 10 ניוטון מ-0.8 עד 1.2. למטה: תרשים 2א, אותה מערכת, ותרשים 2ב, בלי גוף B ובלי החיישן, וכוח F2 מושך את התחתית של A כלפי מטה",
+    "provisional": false
+  },
+  "authorNote": null,
+  "concepts": [
+    "חוקי ניוטון",
+    "תרשים כוחות",
+    "מערכת גופים",
+    "מתיחות",
+    "גרף כוח-זמן"
+  ],
+  "summary": "שני גופים תלויים בחוט עם חיישן כוח: תרשימי כוחות, ביטוי לתאוצה, מסה מהמתיחות במנוחה, הכוח החיצוני בשלושה פרקי זמן, סוג התנועה, והשוואה לכוח שמחליף את החוט.",
+  "position": 43,
+  "parts": [
+    {
+      "label": "א",
+      "question": "שרטטו את תרשים הכוחות שפועלים על הגוף $A$ ואת תרשים הכוחות שפועלים על הגוף $B$. ליד כל כוח ציינו את שמו ומה מפעיל אותו (עבור הכוח $F_1$ רשמו \"כוח חיצוני\").",
+      "answer": {
+        "type": "open"
+      },
+      "skills": [
+        "fbd"
+      ],
+      "solution": [
+        {
+          "explain": "על כל גוף פועל כוח הכובד, שכדור הארץ מפעיל. החוט מושך כל גוף לכיוון החוט: את A כלפי מטה ואת B כלפי מעלה. על A פועל גם הכוח החיצוני."
+        },
+        {
+          "what": "הכוחות על A",
+          "why": "כוח חיצוני כלפי מעלה, כובד מכדור הארץ ומתיחות מהחוט כלפי מטה",
+          "tex": "\\vec F_1,\\ m_A\\vec g,\\ \\vec T"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על גוף A: הכוח החיצוני F1 כלפי מעלה, ושני כוחות כלפי מטה: כוח הכובד והמתיחות של החוט\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"35\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"23\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">1</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"240.5\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"264.5\" text-anchor=\"middle\">m<tspan dy=\"5\" font-size=\"13\">Ag</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"216\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"240\" text-anchor=\"middle\">T</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על A"
+        },
+        {
+          "what": "הכוחות על B",
+          "why": "מתיחות מהחוט כלפי מעלה, וכובד מכדור הארץ כלפי מטה",
+          "tex": "\\vec T,\\ m_B\\vec g"
+        },
+        {
+          "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על גוף B: המתיחות של החוט כלפי מעלה וכוח הכובד כלפי מטה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"70\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"58\" text-anchor=\"middle\">T</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"223\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"247\" text-anchor=\"middle\">m<tspan dy=\"5\" font-size=\"13\">Bg</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"262\" x2=\"66\" y2=\"222\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"228\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>\n",
+          "caption": "תרשים הכוחות על B"
+        },
+        {
+          "explain": "בדיקה במספרים: כשהמערכת במנוחה, החיישן מודד $T = 10\\,\\text{N}$ (לפי הגרף), ו-$m_B = 1\\,\\text{kg}$ מסעיף ג."
+        },
+        {
+          "what": "הכוחות על B במנוחה",
+          "why": "הכובד שווה למתיחות",
+          "tex": "m_Bg = 1 \\cdot 10 = 10\\,\\text{N} = T"
+        },
+        {
+          "what": "הכוחות על A במנוחה",
+          "why": "הכוח החיצוני שווה לכובד ולמתיחות יחד",
+          "tex": "F_1 = m_Ag + T = 30 + 10 = 40\\,\\text{N}"
+        }
+      ],
+      "finalAnswer": "על A: כוח חיצוני, כובד (כדור הארץ, $30\\,\\text{N}$) ומתיחות (החוט). על B: מתיחות (החוט) וכובד (כדור הארץ, $10\\,\\text{N}$)",
+      "keyAnswer": "F1, mAg, T ; T, mBg"
+    },
+    {
+      "label": "ב",
+      "question": "רשמו את משוואת הכוחות עבור כל אחד משני הגופים, ופתחו באמצעותן ביטוי לתאוצת המערכת כתלות בפרמטרים $m_B$, $m_A$, $F_1$ וקבועים פיזיקליים ידועים.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$a = \\frac{F_1}{m_A + m_B} - g$",
+          "$a = \\frac{F_1}{m_A} - g$",
+          "$a = \\frac{F_1 - m_Ag}{m_A + m_B}$",
+          "$a = \\frac{F_1}{m_A + m_B} + g$"
+        ],
+        "correct": 0
+      },
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "החוט מתוח, ולכן לשני הגופים אותה תאוצה $a$. כיוון חיובי כלפי מעלה, כמו בשאלה. משוואה לכל גוף, לפי תרשימי הכוחות מסעיף א."
+        },
+        {
+          "what": "משוואת הכוחות על A",
+          "why": "החוק השני של ניוטון, כיוון חיובי כלפי מעלה",
+          "tex": "F_1 - T - m_Ag = m_Aa",
+          "eq": "\\Sigma F = ma"
+        },
+        {
+          "what": "משוואת הכוחות על B",
+          "why": "אותה תאוצה",
+          "tex": "T - m_Bg = m_Ba"
+        },
+        {
+          "what": "מחברים את שתי המשוואות",
+          "why": "המתיחות מצטמצמת",
+          "tex": "F_1 - m_Ag - m_Bg = (m_A + m_B)a"
+        },
+        {
+          "what": "מחלקים את שני האגפים בסכום המסות",
+          "why": "התאוצה לבדה",
+          "tex": "a = \\frac{F_1 - (m_A + m_B)g}{m_A + m_B}"
+        },
+        {
+          "what": "מפרקים את השבר",
+          "why": "הכובד חלקי סכום המסות הוא תאוצת הכובד",
+          "tex": "a = \\frac{F_1}{m_A + m_B} - g"
+        },
+        {
+          "explain": "בדיקה במספרים: $m_A = 3\\,\\text{kg}$, $m_B = 1\\,\\text{kg}$, ו-$F_1 = 48\\,\\text{N}$ מסעיף ד, בזמן שהמתיחות 12 ניוטון."
+        },
+        {
+          "what": "מציבים בביטוי",
+          "why": "התאוצה",
+          "tex": "a = \\frac{48}{3 + 1} - 10 = 2\\,\\text{m/s}^2"
+        },
+        {
+          "what": "בדיקה במשוואה של B",
+          "why": "עם המתיחות מהגרף",
+          "tex": "a = \\frac{12 - 10}{1} = 2\\,\\text{m/s}^2\\ \\checkmark",
+          "check": true
+        }
+      ],
+      "finalAnswer": "$a = \\frac{F_1}{m_A + m_B} - g$ (בדוגמה: $2\\,\\text{m/s}^2$)",
+      "keyAnswer": "a = F1/(mA+mB) − g"
+    },
+    {
+      "label": "ג",
+      "question": "היעזרו בגרף וחשבו את $m_B$, המסה של גוף $B$.",
+      "answer": {
+        "type": "number",
+        "value": 1.0,
+        "unit": "kg"
+      },
+      "skills": [
+        "graph",
+        "fbd",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "עד $t = 0.3\\,\\text{s}$ המערכת במנוחה. אז הכוח השקול על B אפס, והמתיחות שהחיישן מודד שווה לכובד של B."
+        },
+        {
+          "what": "המתיחות במנוחה",
+          "why": "לפי הגרף, מאפס עד שלוש עשיריות שנייה",
+          "tex": "T = 10\\,\\text{N}"
+        },
+        {
+          "what": "משוואת הכוחות על B",
+          "why": "החוק הראשון של ניוטון: הגוף במנוחה",
+          "tex": "T - m_Bg = 0",
+          "eq": "\\Sigma F = 0"
+        },
+        {
+          "what": "מעבירים אגף",
+          "why": "הכובד שווה למתיחות",
+          "tex": "m_Bg = T"
+        },
+        {
+          "what": "מחלקים את שני האגפים בתאוצת הכובד",
+          "why": "המסה",
+          "tex": "m_B = \\frac{10}{10} = 1\\,\\text{kg}"
+        }
+      ],
+      "finalAnswer": "$m_B = 1\\,\\text{kg}$",
+      "keyAnswer": "1 kg",
+      "intro": "נתון כי עד לרגע $t = 0.3\\,\\text{s}$ המערכת הייתה במנוחה. המסה של הגוף $A$ היא $m_A = 3\\,\\text{kg}$."
+    },
+    {
+      "label": "ד",
+      "question": "היעזרו בגרף וחשבו את הגודל של הכוח החיצוני $F_1$ בכל אחד משלושת פרקי הזמן המתוארים בגרף: $0 < t < 0.3\\,\\text{s}$, $0.3\\,\\text{s} < t < 0.8\\,\\text{s}$, $0.8\\,\\text{s} < t < 1.2\\,\\text{s}$.",
+      "answer": {
+        "type": "multi",
+        "items": [
+          {
+            "label": "0 < t < 0.3 s",
+            "value": 40.0,
+            "unit": "N"
+          },
+          {
+            "label": "0.3 s < t < 0.8 s",
+            "value": 48.0,
+            "unit": "N"
+          },
+          {
+            "label": "0.8 s < t < 1.2 s",
+            "value": 40.0,
+            "unit": "N"
+          }
+        ]
+      },
+      "skills": [
+        "graph",
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "בכל פרק זמן מוצאים את התאוצה מהמשוואה של B (המתיחות מהגרף), ואז את הכוח מהמשוואה של שני הגופים יחד: $F_1 - (m_A + m_B)g = (m_A + m_B)a$."
+        },
+        {
+          "what": "מאפס עד 0.3 שניות: התאוצה",
+          "why": "המערכת במנוחה",
+          "tex": "a = 0"
+        },
+        {
+          "what": "הכוח",
+          "why": "הכוח החיצוני שווה לכובד של שני הגופים",
+          "tex": "F_1 = (3 + 1) \\cdot 10 = 40\\,\\text{N}"
+        },
+        {
+          "what": "מ-0.3 עד 0.8 שניות: משוואת הכוחות על B",
+          "why": "המתיחות שתים עשרה ניוטון",
+          "tex": "12 - 1 \\cdot 10 = 1\\,a",
+          "eq": "\\Sigma F = ma"
+        },
+        {
+          "what": "התאוצה",
+          "why": "מחלקים במסה של B",
+          "tex": "a = 2\\,\\text{m/s}^2"
+        },
+        {
+          "what": "משוואת הכוחות על שני הגופים יחד",
+          "why": "מציבים את התאוצה",
+          "tex": "F_1 - 4 \\cdot 10 = 4 \\cdot 2"
+        },
+        {
+          "what": "הכוח",
+          "why": "מעבירים אגף",
+          "tex": "F_1 = 40 + 8 = 48\\,\\text{N}"
+        },
+        {
+          "what": "מ-0.8 עד 1.2 שניות: התאוצה",
+          "why": "המתיחות שוב עשרה ניוטון, כמו במנוחה, ולכן הכוח השקול על B אפס",
+          "tex": "10 - 10 = 1\\,a\\ \\Rightarrow\\ a = 0"
+        },
+        {
+          "what": "הכוח",
+          "why": "שוב הכוח החיצוני שווה לכובד של שני הגופים",
+          "tex": "F_1 = 40\\,\\text{N}"
+        }
+      ],
+      "finalAnswer": "$40\\,\\text{N}$, $48\\,\\text{N}$, $40\\,\\text{N}$",
+      "keyAnswer": "40 N ; 48 N ; 40 N"
+    },
+    {
+      "label": "ה",
+      "question": "קבעו עבור כל אחד משני פרקי הזמן $0.3\\,\\text{s} < t < 0.8\\,\\text{s}$ ו-$0.8\\,\\text{s} < t < 1.2\\,\\text{s}$ מהו סוג התנועה (מנוחה / תנועה קצובה / תנועה בתאוצה). הסבירו את קביעותיכם.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "מ-0.3 עד 0.8: תנועה בתאוצה. מ-0.8 עד 1.2: תנועה קצובה",
+          "מ-0.3 עד 0.8: תנועה בתאוצה. מ-0.8 עד 1.2: מנוחה",
+          "מ-0.3 עד 0.8: תנועה קצובה. מ-0.8 עד 1.2: מנוחה",
+          "מ-0.3 עד 0.8: תנועה קצובה. מ-0.8 עד 1.2: תנועה בתאוצה"
+        ],
+        "correct": 0
+      },
+      "skills": [
+        "graph",
+        "principle"
+      ],
+      "solution": [
+        {
+          "explain": "המתיחות קובעת את הכוח השקול על B, והכוח השקול קובע את התאוצה. אבל כשהכוח השקול אפס, צריך לדעת גם את המהירות כדי להבדיל בין מנוחה לתנועה קצובה."
+        },
+        {
+          "what": "מ-0.3 עד 0.8 שניות",
+          "why": "המתיחות קבועה וגדולה מהכובד של B, ולכן כוח שקול קבוע כלפי מעלה ותאוצה קבועה",
+          "tex": "\\Sigma F_B = 12 - 10 = 2\\,\\text{N}\\ \\Rightarrow\\ a = 2\\,\\text{m/s}^2"
+        },
+        {
+          "what": "המהירות ב-0.8 שניות",
+          "why": "במשך חצי שנייה המערכת צברה מהירות כלפי מעלה",
+          "tex": "v = 0 + 2 \\cdot 0.5 = 1\\,\\text{m/s}",
+          "eq": "v = v_0 + at"
+        },
+        {
+          "what": "מ-0.8 עד 1.2 שניות",
+          "why": "המתיחות שווה לכובד של B, ולכן הכוח השקול אפס. לפי החוק הראשון של ניוטון הגופים ממשיכים במהירות שצברו",
+          "tex": "\\Sigma F_B = 0\\ \\Rightarrow\\ v = 1\\,\\text{m/s} = \\text{const}"
+        }
+      ],
+      "finalAnswer": "מ-0.3 עד 0.8 שניות: תנועה בתאוצה ($2\\,\\text{m/s}^2$). מ-0.8 עד 1.2 שניות: תנועה קצובה ($1\\,\\text{m/s}$ כלפי מעלה)",
+      "keyAnswer": "תאוצה קבועה ; מהירות קבועה",
+      "rubric": [
+        "מ-0.3 עד 0.8 שניות המתיחות קבועה וגדולה מהכובד של B, ולכן הכוח השקול קבוע והתנועה בתאוצה קבועה",
+        "ב-0.8 שניות לגופים כבר יש מהירות כלפי מעלה",
+        "אחר כך המתיחות שווה לכובד של B, הכוח השקול אפס, ולכן לפי החוק הראשון התנועה קצובה"
+      ]
+    },
+    {
+      "label": "ו",
+      "question": "קבעו מהו ההיגד הנכון מבין ההיגדים $1$–$4$, ונמקו את קביעתכם.",
+      "answer": {
+        "type": "choice",
+        "choices": [
+          "$F_2 < m_Bg$",
+          "$F_2 = m_Bg$",
+          "$F_2 > m_Bg$",
+          "אי אפשר לקבוע את הקשר בין $F_2$ ל-$m_Bg$ מהנתונים"
+        ],
+        "correct": 2
+      },
+      "skills": [
+        "fbd",
+        "principle",
+        "algebra"
+      ],
+      "solution": [
+        {
+          "explain": "משווים את גוף A בשני הניסויים. בשניהם אותו כוח $F_1$ ואותה תאוצה $a_1$. משוואה לכל גוף בניסוי הראשון, ומשוואה לגוף A בניסוי השני."
+        },
+        {
+          "what": "הניסוי הראשון: משוואת הכוחות על A",
+          "why": "החוק השני של ניוטון, כיוון חיובי כלפי מעלה",
+          "tex": "F_1 - T - m_Ag = m_Aa_1",
+          "eq": "\\Sigma F = ma"
+        },
+        {
+          "what": "הניסוי הראשון: משוואת הכוחות על B",
+          "why": "אותה תאוצה",
+          "tex": "T - m_Bg = m_Ba_1"
+        },
+        {
+          "what": "הניסוי השני: משוואת הכוחות על A",
+          "why": "הכוח F2 מחליף את המתיחות",
+          "tex": "F_1 - F_2 - m_Ag = m_Aa_1"
+        },
+        {
+          "what": "משווים את שתי המשוואות של A",
+          "why": "אגפי ימין שווים, ולכן הכוח F2 שווה למתיחות בניסוי הראשון",
+          "tex": "F_2 = T"
+        },
+        {
+          "what": "מהמשוואה של B",
+          "why": "התאוצה כלפי מעלה ולא אפס, ולכן המתיחות גדולה מהכובד של B",
+          "tex": "T = m_Bg + m_Ba_1 > m_Bg"
+        },
+        {
+          "what": "המסקנה",
+          "why": "היגד שלוש",
+          "tex": "F_2 > m_Bg"
+        },
+        {
+          "explain": "בדיקה במספרים: השאלה לא נותנת את $a_1$, ולכן בוחרים לדוגמה $a_1 = 2\\,\\text{m/s}^2$, כמו בגרף."
+        },
+        {
+          "what": "הכוח החיצוני בניסוי הראשון",
+          "why": "משתי המשוואות של הניסוי הראשון יחד",
+          "tex": "F_1 = 4 \\cdot (10 + 2) = 48\\,\\text{N}"
+        },
+        {
+          "what": "הכוח F2 בניסוי השני",
+          "why": "מהמשוואה של A בניסוי השני",
+          "tex": "F_2 = 48 - 30 - 3 \\cdot 2 = 12\\,\\text{N}"
+        },
+        {
+          "what": "משווים",
+          "why": "הכובד של B עשרה ניוטון",
+          "tex": "12\\,\\text{N} > 10\\,\\text{N}"
+        }
+      ],
+      "finalAnswer": "היגד $3$: $F_2 > m_Bg$ (בדוגמה $12\\,\\text{N} > 10\\,\\text{N}$)",
+      "keyAnswer": "3",
+      "intro": "לאחר ביצוע המדידות האלה, ערכו באמצעות המערכת שני ניסויים: בניסוי הראשון הפעילו על המערכת כוח $F_1$ מסוים ומצאו כי תאוצת המערכת היא $a_1 \\ne 0$ כלפי מעלה (ראו תרשים 2א). בניסוי השני ניתקו את גוף $B$ ואת חיישן הכוח מן החוט, והפעילו על קצהו התחתון של גוף $A$ כוח $F_2$ אנכית כלפי מטה, נוסף על הכוח $F_1$ הזהה לזה שבניסוי הראשון (ראו תרשים 2ב). מדדו ומצאו כי גם בניסוי השני הייתה התאוצה $a_1$ (כלפי מעלה).",
+      "rubric": [
+        "על A פועלים בשני הניסויים אותו כוח F1, אותו כובד ואותה תאוצה, ולכן F2 שווה למתיחות בניסוי הראשון",
+        "בניסוי הראשון B מואץ כלפי מעלה, ולכן המתיחות גדולה מהכובד של B",
+        "לכן F2 גדול מ-mBg: היגד 3"
+      ]
+    }
+  ]
+}
