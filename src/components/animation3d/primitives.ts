@@ -507,6 +507,34 @@ export class SceneGraph {
           g.add(moon);
           return g;
         }
+        if (it.look === "uranus") {
+          // Uranus (2024 q6): a pale cyan ice giant with faint, soft bands, drawn once on a canvas
+          const c = document.createElement("canvas"); c.width = 256; c.height = 128;
+          const x = c.getContext("2d")!;
+          const gr = x.createLinearGradient(0, 0, 0, 128);
+          [[0, "#a9dbe0"], [0.25, "#bfe7ea"], [0.45, "#9fd4da"], [0.55, "#b5e2e6"], [0.75, "#a3d7dc"], [1, "#94cbd2"]].forEach(([o, col]) => gr.addColorStop(o as number, col as string));
+          x.fillStyle = gr; x.fillRect(0, 0, 256, 128);
+          const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+          g.add(new THREE.Mesh(new THREE.SphereGeometry(it.r, 64, 40), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, metalness: 0 })));
+          return g;
+        }
+        if (it.look === "star") {
+          // a red dwarf star (2023 q6, Trappist-1): a glowing orange-red ball that lights itself, with a soft corona
+          const c = document.createElement("canvas"); c.width = 256; c.height = 128;
+          const x = c.getContext("2d")!;
+          x.fillStyle = "#ff7a2e"; x.fillRect(0, 0, 256, 128);
+          let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+          for (let i = 0; i < 220; i++) { x.fillStyle = rnd() < 0.5 ? "rgba(255,190,90,0.35)" : "rgba(190,50,20,0.3)"; x.beginPath(); x.arc(rnd() * 256, rnd() * 128, 1 + rnd() * 5, 0, 7); x.fill(); }
+          const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+          g.add(new THREE.Mesh(new THREE.SphereGeometry(it.r, 64, 40), new THREE.MeshBasicMaterial({ map: t })));
+          const glow = new THREE.Mesh(new THREE.SphereGeometry(it.r * 1.25, 48, 32), new THREE.ShaderMaterial({
+            transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+            vertexShader: "#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec3 vN; varying vec3 vV; void main(){ vec4 p = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p;\n#include <logdepthbuf_vertex>\n}",
+            fragmentShader: "#include <logdepthbuf_pars_fragment>\nvarying vec3 vN; varying vec3 vV; void main(){\n#include <logdepthbuf_fragment>\nfloat f = pow(clamp(1.0 + dot(vN, vV), 0.0, 1.0), 2.0); gl_FragColor = vec4(1.0, 0.45, 0.15, 1.0) * f * 1.2; }",
+          }));
+          g.add(glow);
+          return g;
+        }
         // the real Earth (NASA Blue Marble, public domain) with a thin glow of atmosphere
         const earth = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0 });
         new THREE.TextureLoader().load("/textures/earth-blue-marble.jpg", (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; earth.map = t; earth.needsUpdate = true; });
@@ -708,6 +736,7 @@ export class SceneGraph {
         o.position.set(...it.at); o.scale.set(it.len * f, it.len, it.len); o.rotation.z = it.tilt ?? 0; o.userData.r = H / 2;
         // the wheels roll with the distance driven (no slipping), the flame shows only while the engines work
         o.traverse((c) => { if (c.name === "wheel") c.rotation.z = -(it.at[0] / it.len) / (c.userData.r as number) * f; });
+        o.traverse((c) => { if (c.name === "rotor") c.rotation.y = it.at[0] * 60 / it.len; });
         const flame = o.getObjectByName("flame");
         if (flame) flame.visible = !!it.flame;
         // the name on the side that faces the viewer; mirrored back when the vehicle faces left, so it always reads right
@@ -896,6 +925,21 @@ export class SceneGraph {
       const shield = add(new THREE.BoxGeometry(0.02, 0.09, 0.24), glass, [0.03, 0.24, 0]); shield.rotation.z = -0.5;
       add(new THREE.BoxGeometry(0.06, 0.12, 0.07), dark, [-0.53, 0.12, 0]);
       add(new THREE.BoxGeometry(0.03, 0.12, 0.03), dark, [-0.53, 0.01, 0]);
+    } else if (look === "drone") {
+      // a toy quadcopter (2023 q3): a painted body with a dark camera pod and a ball hatch under it, four arms in an X,
+      // four rotors (they turn with the distance flown) and two landing skids; it stands on y = 0, centered in x and z
+      add(new THREE.BoxGeometry(0.34, 0.1, 0.26), paint, [0, 0.14, 0]);
+      add(new THREE.BoxGeometry(0.2, 0.04, 0.16), dark, [0, 0.21, 0]);
+      add(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 18), dark, [0, 0.075, 0]);
+      for (const z of [-0.1, 0.1]) { add(new THREE.BoxGeometry(0.42, 0.015, 0.02), dark, [0, 0.008, z]); for (const x of [-0.12, 0.12]) add(new THREE.BoxGeometry(0.015, 0.08, 0.015), dark, [x, 0.05, z]); }
+      for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        const arm = add(new THREE.BoxGeometry(0.5, 0.025, 0.035), dark, [x * 0.17, 0.17, z * 0.17]); arm.rotation.y = -Math.atan2(z, x);
+        add(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 14), dark, [x * 0.34, 0.19, z * 0.34]);
+        const rotor = new THREE.Group(); rotor.name = "rotor"; rotor.position.set(x * 0.34, 0.225, z * 0.34);
+        for (const a of [0, Math.PI / 2]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.006, 0.035), white); b.rotation.y = a; rotor.add(b); }
+        rotor.add(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.003, 32), fixed("disc", 0xdfe6ea, 0.4, 0, { transparent: true, opacity: 0.25, depthWrite: false })));
+        g.add(rotor);
+      }
     } else if (look === "rocket") {
       add(new THREE.CylinderGeometry(0.065, 0.07, 0.68, 28), white, [0, 0.43, 0]);
       add(new THREE.ConeGeometry(0.065, 0.22, 28), paint, [0, 0.88, 0]);

@@ -63,6 +63,16 @@ import e2013q2 from "../../../../content/bagrut/kinematics/bagrut-2013-q2.json";
 import e2013q3 from "../../../../content/bagrut/energy/bagrut-2013-q3.json";
 import e2013q4 from "../../../../content/bagrut/momentum/bagrut-2013-q4.json";
 import e2013q5 from "../../../../content/bagrut/gravitation/bagrut-2013-q5.json";
+import e2024q6 from "../../../../content/bagrut/gravitation/bagrut-2024-q6.json";
+import e2023q1 from "../../../../content/bagrut/kinematics/bagrut-2023-q1.json";
+import e2023q2 from "../../../../content/bagrut/dynamics/bagrut-2023-q2.json";
+import e2023q3 from "../../../../content/bagrut/kinematics/bagrut-2023-q3.json";
+import e2023q4 from "../../../../content/bagrut/circular/bagrut-2023-q4.json";
+import e2023q5 from "../../../../content/bagrut/energy/bagrut-2023-q5.json";
+import e2023q6 from "../../../../content/bagrut/gravitation/bagrut-2023-q6.json";
+import e2022q1 from "../../../../content/bagrut/kinematics/bagrut-2022-q1.json";
+import e2022q2 from "../../../../content/bagrut/dynamics/bagrut-2022-q2.json";
+import e2022q3 from "../../../../content/bagrut/circular/bagrut-2022-q3.json";
 
 /**
  * The questions with a 3D figure: the 5 pilot questions (one per topic), then batch 1 (the first 10 kinematics
@@ -79,6 +89,7 @@ const BATCH4 = [d2025q5, d2025q6, d2018q5, d2018q6, d2017q1, d2017q2, d2017q3, d
 /** Batch 5 (2026-12-24): 2024 q1–q5, 2016 q3–q5, 2015 q2–q3. */
 const BATCH5 = [e2024q1, e2024q2, e2024q3, e2024q4, e2024q5, e2016q3, e2016q4, e2016q5, e2015q2, e2015q3];
 const BATCH6 = [e2015q4, e2014q1, e2014q2, e2014q4, e2014q5, e2013q1, e2013q2, e2013q3, e2013q4, e2013q5];
+const BATCH7 = [e2024q6, e2023q1, e2023q2, e2023q3, e2023q4, e2023q5, e2023q6, e2022q1, e2022q2, e2022q3];
 const TOPIC_NAME: Record<string, string> = { kinematics: "קינמטיקה", dynamics: "דינמיקה", circular: "תנועה מעגלית", energy: "עבודה ואנרגיה", harmonic: "תנועה הרמונית", gravitation: "כבידה", momentum: "מתקף ותנע" };
 export const TOPIC: Record<string, string> = {
   "bagrut-2009-q1": "קינמטיקה",
@@ -87,7 +98,7 @@ export const TOPIC: Record<string, string> = {
   "bagrut-2005-q5": "עבודה ואנרגיה (קפיץ, תנועה הרמונית)",
   "bagrut-2015-q5": "כבידה",
   ...Object.fromEntries(BATCH1.map((q) => [q.id, q.subtopic === "kin-graphs" ? "קינמטיקה: גרפים של תנועה" : "קינמטיקה: תנועה בקו ישר"])),
-  ...Object.fromEntries([...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6].map((q) => [q.id, TOPIC_NAME[q.topic] ?? q.topic])),
+  ...Object.fromEntries([...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7].map((q) => [q.id, TOPIC_NAME[q.topic] ?? q.topic])),
 };
 export type PilotQuestion = { id: string; label: string; stem: string; parts: { label: string; question: string; intro?: string }[] };
 type Src = { id: string; source: { label: string }; stem: string; parts: unknown[] };
@@ -104,12 +115,13 @@ export const BATCH_3: PilotQuestion[] = BATCH3.map(pick);
 export const BATCH_4: PilotQuestion[] = BATCH4.map(pick);
 export const BATCH_5: PilotQuestion[] = BATCH5.map(pick);
 export const BATCH_6: PilotQuestion[] = BATCH6.map(pick);
+export const BATCH_7: PilotQuestion[] = BATCH7.map(pick);
 /** Every question with a 3D figure (the demo pages). */
-export const QUESTIONS3D: PilotQuestion[] = [...PILOT, ...BATCH, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6];
+export const QUESTIONS3D: PilotQuestion[] = [...PILOT, ...BATCH, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7];
 
 /** The full solution of every part (local review only: the demo page passes it on only in development). */
 export type ReviewSolution = { steps: unknown[]; final: string };
-const SOURCES = [...ALL, ...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6] as unknown as { id: string; parts: { solution?: unknown[]; finalAnswer?: string }[] }[];
+const SOURCES = [...ALL, ...BATCH1, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7] as unknown as { id: string; parts: { solution?: unknown[]; finalAnswer?: string }[] }[];
 export function reviewSolutions(id: string): ReviewSolution[] | null {
   const q = SOURCES.find((x) => x.id === id);
   return q ? q.parts.map((p) => ({ steps: p.solution ?? [], final: p.finalAnswer ?? "" })) : null;

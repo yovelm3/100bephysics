@@ -227,6 +227,13 @@ Apply these in every batch, not only where they were first decided.
   sketch (the satellite orbit in 2013 q5, the floor bounce in 2013 q4 ד) is a `still` with a note. An asked orbit radius
   (2014 q5 א1) is an orange ring over the orbit. A true/false statement part gets the badge "היגד N: נכון או לא נכון?",
   with no hint.
+- **Batch 7 rules (2026-12-27).** A `still` part frames the same picture as the running parts (a fixed level view
+  of the whole path: `views` + `follow: false`), never a close-up of its one moment (2023 q2 ה, ו; 2023 q3 ד; 2023 q5 ג). A bench, gantry or stage that only carries the
+  apparatus is listed in `unframed`, so the bodies fill the fixed picture (2023 q1, 2023 q2). Furniture never stands
+  between the camera and a body: a track on legs rather than a bench in front of it (2022 q2). A circle on a horizontal
+  table (2022 q3) uses a fixed level view from a little above the table top (`follow: false` + `views`, d.y ≤ 0.1), since
+  at the top's height the circle hides behind the near edge; its 2D button looks straight down. A force that is the
+  answer of an earlier part (the friction of 2022 q3 ג) is drawn in proportion only in the parts after it.
 - **A graph whose x is not the time** (a force against the distance, 2019 q4): the side graph's cursor uses
   `x.at(t)` from the verified model, never the time.
 - **Batch 3 rules (2026-12-22).** A motion in a horizontal plane that the question draws from above (2026 q5) sets

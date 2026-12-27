@@ -855,3 +855,24 @@ The owner uploaded the 2020–2024 exams and answer sheets as PDFs (10 files; no
 1. 3D batch 7: 2024 q6, 2023 q1–q6, 2022 q1–q3.
 2. Then 2022 q4–q6, 2021, 2020.
 3. B-Master packaging (`docs/exchange-format-v1.md`), including the player bundle in stage 2.
+
+---
+
+## 2026-12-27 (evening): 3D batch 7
+
+**What was done:**
+- 3D scenes for 2024 q6, 2023 q1–q6 and 2022 q1–q3 (`src/lib/animations3d/scenes/bagrut-*.ts`), each built on its verified 2D model and registered in `scenes/index.ts` and on `/demo/3d` ("סבב 7").
+- New items: a drone (`vehicle` look `drone`, rotors spin with the distance), Uranus (`planet` look `uranus`), a red dwarf (`planet` look `star`, with a glow shader that includes the log-depth chunks).
+- 2D model of 2023 q4: only new exports for the 3D scene (no change in behaviour).
+- New tests in `scenes.test.ts` ("3D batch 7"): every body at the model's place in every part, the question's stops and hits, no forces in force-diagram parts, fixed-length asked arrows, still parts, the positive direction only after it is asked (2023 q1), the lamp at C (2023 q4), the drone and its released balls, the friction arrow only in 2022 q3 ד. All 10 in `STILL_TEXT`.
+- Fixes after the visual check: bigger bodies where they were too small (2023 q1, q3, q4, 2022 q1, q2, q3); benches and gantries out of the fixed picture (`unframed`); 2022 q2 lost the bench that hid the track (the track now stands on legs); still parts (2023 q2 ה/ו, 2023 q3 ד, 2023 q5 ג) use a fixed view of the whole path instead of a close-up; 2022 q3 uses a fixed level view from a little above the table top (B's circle is hidden behind the edge at the top's height); 2023 q6 orbit names moved to the right of each orbit, and a formula badge fixed.
+- New rules written in `CLAUDE.md` (batch 7 bullet) and in the 3D skill ("Batch 7 rules").
+
+**Checks:** `npm test` (1674 before the last fixes; scenes test 170/170 after them), `npm run build`, `npm run e2e:3d` on all 10 (0 console errors), Playwright screenshots in light, dark and phone 375 px.
+
+**Counts:** priority 1 (bagrut 2006–2026) is 113 questions: 67 have 3D, 46 remain.
+
+**Open / next:**
+1. Owner review of batch 7 (screenshots).
+2. Batch 8: 2022 q4–q6, 2021 q1–q6, 2020 q1. Then 2020 q2–q6 and the remaining 2006–2012 questions.
+3. B-Master packaging (`docs/exchange-format-v1.md`), with the player bundle in stage 2.

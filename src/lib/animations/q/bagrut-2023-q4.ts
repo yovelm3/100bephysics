@@ -24,7 +24,10 @@ const draw = (P: Painter, m: Model, t: number, h: number) => {
   P.mono(-Math.sqrt(Rd * Rd - (Rd - h) ** 2), h, "P", { tone: "data", size: 11, dxPx: -10 });
   void m; void t;
 };
-const iC = 300 + 300, iB = 300 + 150;
+export const iC = 300 + 300, iB = 300 + 150;
+/** The two tracks of the model (release from 1.0 m, and from h₁), the loop radius and h₁, for the 3D scene. */
+export const MAIN = path(1.0), LOW = path(H1);
+export { R as RLOOP, H1, HS, NS, SL, B0 };
 const one = trackMotion({
   id: "bagrut-2023-q4", path: path(1.0), points: { B: iB, C: iC },
   answers: { "v@C": [Math.sqrt(2 * 10 * (1.0 - 2 * R)), 2e-3] },

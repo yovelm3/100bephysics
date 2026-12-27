@@ -78,7 +78,7 @@ export type Item =
    * A planet; the equator is in the xz plane. `look`: the real Earth (default) or the grey, cratered Moon; `at`: its
    * center (default the origin).
    */
-  | { kind: "planet"; id: string; r: number; spin: number; look?: "earth" | "moon" | "mars"; at?: V3 }
+  | { kind: "planet"; id: string; r: number; spin: number; look?: "earth" | "moon" | "mars" | "uranus" | "star"; at?: V3 }
   /**
    * An amusement-park rotor (2019 q3): an upright open cylinder of radius `r` and height `h`, standing on its axle;
    * `at` is the middle of its floor level. The wall is see-through (the person inside is seen from any side), with steel
@@ -145,7 +145,7 @@ export type Item =
  * with big wheels, and a naked police motorcycle (exposed engine, round lamp) with its rider. Strong, plain body colors
  * that always stand out from the road and the scenery (the owner chose this over black bodies).
  */
-export type VehicleLook = "car" | "sportscar" | "motorcycle" | "policebike" | "truck" | "cart" | "rocket" | "cat" | "boat";
+export type VehicleLook = "car" | "sportscar" | "motorcycle" | "policebike" | "truck" | "cart" | "rocket" | "cat" | "boat" | "drone";
 
 /** The drawn size of a vehicle of length `len` (a rocket: height): [length along x, height, depth along z]. */
 export function vehicleBox(look: VehicleLook, len: number): V3 {
@@ -159,6 +159,7 @@ export function vehicleBox(look: VehicleLook, len: number): V3 {
     case "cat": return [len, 0.62 * len, 0.26 * len];
     case "rocket": return [0.16 * len, len, 0.16 * len];
     case "boat": return [len, 0.34 * len, 0.36 * len];
+    case "drone": return [len, 0.24 * len, len];
   }
 }
 
