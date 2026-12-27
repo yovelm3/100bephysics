@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" direction="ltr" role="img" aria-label="ארבעה תרשימים, 1 עד 4, על רקע של משבצות. בכל אחד שני כדורים צמודים ברגע שאחרי ההתנגשות, כדור 1 למטה וכדור 2 מעליו, וחצים של המהירויות שלהם. תרשים 1: הכדורים זה מעל זה, u2 כלפי מעלה ו-u1 כלפי מטה. תרשים 2: כדור 2 למעלה ומעט שמאלה, u2 למעלה ושמאלה, ו-u1 שווה אפס. תרשים 3: כדור 2 למעלה ושמאלה, u2 למעלה ושמאלה, ו-u1 למעלה וימינה, ניצב ל-u2. תרשים 4: אותו מיקום, u2 למעלה ושמאלה, ו-u1 למטה וימינה">
+<defs>
+<pattern id="f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<line x1="500" y1="50" x2="500" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="60" x2="620" y2="60" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="512" y1="50" x2="512" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="72" x2="620" y2="72" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="524" y1="50" x2="524" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="84" x2="620" y2="84" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="536" y1="50" x2="536" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="96" x2="620" y2="96" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="548" y1="50" x2="548" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="108" x2="620" y2="108" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="560" y1="50" x2="560" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="120" x2="620" y2="120" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="572" y1="50" x2="572" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="132" x2="620" y2="132" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="584" y1="50" x2="584" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="144" x2="620" y2="144" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="596" y1="50" x2="596" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="156" x2="620" y2="156" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="608" y1="50" x2="608" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="168" x2="620" y2="168" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="620" y1="50" x2="620" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="500" y1="180" x2="620" y2="180" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<circle cx="560" cy="132" r="12" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="1.6"/>
+<circle cx="560" cy="108" r="12" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="1.6"/>
+<line x1="560" y1="108" x2="560" y2="48" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="570" y="52" text-anchor="middle">u₂</text>
+<line x1="560" y1="132" x2="560" y2="162" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="570" y="166" text-anchor="middle">u₁</text>
+<text class="label" x="560" y="216" text-anchor="middle">1</text>
+<line x1="345" y1="50" x2="345" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="60" x2="465" y2="60" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="357" y1="50" x2="357" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="72" x2="465" y2="72" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="369" y1="50" x2="369" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="84" x2="465" y2="84" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="381" y1="50" x2="381" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="96" x2="465" y2="96" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="393" y1="50" x2="393" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="108" x2="465" y2="108" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="405" y1="50" x2="405" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="120" x2="465" y2="120" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="417" y1="50" x2="417" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="132" x2="465" y2="132" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="429" y1="50" x2="429" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="144" x2="465" y2="144" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="441" y1="50" x2="441" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="156" x2="465" y2="156" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="453" y1="50" x2="453" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="168" x2="465" y2="168" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="465" y1="50" x2="465" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="345" y1="180" x2="465" y2="180" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<circle cx="414" cy="129" r="12" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="1.6"/>
+<circle cx="396" cy="111" r="12" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="1.6"/>
+<line x1="396" y1="111" x2="360" y2="75" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="352" y="73" text-anchor="middle">u₂</text>
+<text class="label" x="432" y="135" text-anchor="start">u₁ = 0</text>
+<text class="label" x="405" y="216" text-anchor="middle">2</text>
+<line x1="190" y1="50" x2="190" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="60" x2="310" y2="60" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="202" y1="50" x2="202" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="72" x2="310" y2="72" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="214" y1="50" x2="214" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="84" x2="310" y2="84" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="226" y1="50" x2="226" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="96" x2="310" y2="96" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="238" y1="50" x2="238" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="108" x2="310" y2="108" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="250" y1="50" x2="250" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="120" x2="310" y2="120" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="262" y1="50" x2="262" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="132" x2="310" y2="132" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="274" y1="50" x2="274" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="144" x2="310" y2="144" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="286" y1="50" x2="286" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="156" x2="310" y2="156" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="298" y1="50" x2="298" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="168" x2="310" y2="168" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="310" y1="50" x2="310" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="190" y1="180" x2="310" y2="180" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<circle cx="259" cy="129" r="12" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="1.6"/>
+<circle cx="241" cy="111" r="12" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="1.6"/>
+<line x1="241" y1="111" x2="205" y2="75" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="197" y="73" text-anchor="middle">u₂</text>
+<line x1="259" y1="129" x2="289" y2="99" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="295" y="99" text-anchor="middle">u₁</text>
+<text class="label" x="250" y="216" text-anchor="middle">3</text>
+<line x1="35" y1="50" x2="35" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="60" x2="155" y2="60" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="47" y1="50" x2="47" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="72" x2="155" y2="72" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="59" y1="50" x2="59" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="84" x2="155" y2="84" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="71" y1="50" x2="71" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="96" x2="155" y2="96" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="83" y1="50" x2="83" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="108" x2="155" y2="108" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="95" y1="50" x2="95" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="120" x2="155" y2="120" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="107" y1="50" x2="107" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="132" x2="155" y2="132" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="119" y1="50" x2="119" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="144" x2="155" y2="144" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="131" y1="50" x2="131" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="156" x2="155" y2="156" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="143" y1="50" x2="143" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="168" x2="155" y2="168" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="155" y1="50" x2="155" y2="190" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<line x1="35" y1="180" x2="155" y2="180" stroke="var(--d-line)" stroke-width="0.4" stroke-dasharray="1 2" stroke-linecap="round"/>
+<circle cx="104" cy="129" r="12" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="1.6"/>
+<circle cx="86" cy="111" r="12" fill="var(--d-paper)" stroke="var(--d-line)" stroke-width="1.6"/>
+<line x1="86" y1="111" x2="50" y2="75" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="42" y="73" text-anchor="middle">u₂</text>
+<line x1="104" y1="129" x2="134" y2="159" stroke="var(--d-label)" stroke-width="2.4" marker-end="url(#f-arr)"/>
+<text class="label" x="140" y="165" text-anchor="middle">u₁</text>
+<text class="label" x="95" y="216" text-anchor="middle">4</text>
+</svg>

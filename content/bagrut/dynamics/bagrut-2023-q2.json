@@ -199,17 +199,17 @@
         "type": "multi",
         "items": [
           {
-            "label": "0 < t < 0.3 s",
+            "label": "מ-$0$ עד $0.3\\,\\text{s}$",
             "value": 40.0,
             "unit": "N"
           },
           {
-            "label": "0.3 s < t < 0.8 s",
+            "label": "מ-$0.3\\,\\text{s}$ עד $0.8\\,\\text{s}$",
             "value": 48.0,
             "unit": "N"
           },
           {
-            "label": "0.8 s < t < 1.2 s",
+            "label": "מ-$0.8\\,\\text{s}$ עד $1.2\\,\\text{s}$",
             "value": 40.0,
             "unit": "N"
           }

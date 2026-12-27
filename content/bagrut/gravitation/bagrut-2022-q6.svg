@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" direction="ltr" role="img" aria-label="למעלה: כדור הארץ משמאל, הירח מימין, וחללית על הקו ביניהם, קרובה יותר לירח. למטה: מקרא וארבעה תרשימים, א עד ד, של נחתת מעל נקודה O על פני הירח. בתרשים א סילון הגז יוצא מהמנוע כלפי מעלה. בתרשים ב סילון הגז יוצא כלפי מטה. בתרשים ג סילון הגז יוצא הצידה. בתרשים ד המנוע לא פועל ואין סילון">
+<defs>
+<pattern id="f-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--d-hatch)" stroke-width="2"/></pattern>
+<marker id="f-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-dim)" stroke-width="1.5"/></marker>
+<marker id="f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--d-label)"/></marker>
+<marker id="f-ask" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-ask)"/></marker>
+<marker id="f-force" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 L3,6 z" fill="var(--d-force, var(--d-label))"/></marker>
+<marker id="f-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--d-line)" stroke-width="1.5"/></marker>
+</defs>
+<circle cx="60" cy="60" r="34" fill="var(--d-fill)" stroke="none" stroke-width="1.4"/>
+<text class="heb" x="60" y="112" text-anchor="middle" direction="rtl">כדור הארץ</text>
+<circle cx="560" cy="60" r="12" fill="var(--d-fill)" stroke="none" stroke-width="1.4"/>
+<text class="heb" x="560" y="92" text-anchor="middle" direction="rtl">הירח</text>
+<line x1="94" y1="60" x2="548" y2="60" stroke="var(--d-line)" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<rect x="461" y="54" width="18" height="12" rx="2" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.5"/>
+<polygon points="506,180 511,160 529,160 534,180" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="514" y1="156" x2="511.6" y2="136" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="520" y1="156" x2="520" y2="136" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="526" y1="156" x2="528.4" y2="136" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="480" y1="222" x2="560" y2="222" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="520" cy="214" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="530" y="212" text-anchor="start">O</text>
+<text class="heb" x="520" y="246" text-anchor="middle" direction="rtl">תרשים א</text>
+<polygon points="376,180 381,160 399,160 404,180" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="384" y1="184" x2="381.6" y2="204" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="390" y1="184" x2="390" y2="204" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="396" y1="184" x2="398.4" y2="204" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="350" y1="222" x2="430" y2="222" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="390" cy="214" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="400" y="212" text-anchor="start">O</text>
+<text class="heb" x="390" y="246" text-anchor="middle" direction="rtl">תרשים ב</text>
+<polygon points="246,180 251,160 269,160 274,180" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="242" y1="164" x2="222" y2="161.6" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="242" y1="170" x2="222" y2="170" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="242" y1="176" x2="222" y2="178.4" stroke="var(--d-line)" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="220" y1="222" x2="300" y2="222" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="260" cy="214" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="270" y="212" text-anchor="start">O</text>
+<text class="heb" x="260" y="246" text-anchor="middle" direction="rtl">תרשים ג</text>
+<polygon points="116,180 121,160 139,160 144,180" fill="var(--d-body)" stroke="var(--d-line)" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="90" y1="222" x2="170" y2="222" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="130" cy="214" r="3.5" fill="var(--d-label)" stroke="none" stroke-width="2"/>
+<text class="label" x="140" y="212" text-anchor="start">O</text>
+<text class="heb" x="130" y="246" text-anchor="middle" direction="rtl">תרשים ד</text>
+</svg>
