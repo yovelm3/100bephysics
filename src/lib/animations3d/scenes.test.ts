@@ -752,6 +752,7 @@ describe("3D batch 1: the first ten kinematics questions (2026-12-14)", () => {
         const lens = new Set<string>();
         for (const t of samples(a, b, 21)) for (const aid of ids) {
           const ar = byId(sc.frame(m, t, p), aid) as Arrow | undefined;
+          if (ar?.grows) continue; // grows with the model's speed (owner, 2026-12-28; its own tests)
           if (ar) { expect(ar.fixed, `${id} ${aid}`).toBe(true); lens.add(len(ar.vec).toFixed(9)); }
         }
         expect(lens.size, `${id} part ${p}: one fixed length`).toBeLessThanOrEqual(ids.length);
@@ -1975,7 +1976,8 @@ describe("3D batch 8: priority 1, 2022, 2021 and 2020 (2026-12-27)", () => {
       for (const p of ps) {
         const [a, b] = window(sc, m, p);
         for (const t of samples(a, b, 20)) {
-          const bad = arrows(sc.frame(m, t, p)).filter((x) => x.tone === "force" || x.tone === "weight" || x.tone === "contact" || x.per === "acc" || x.tone === "acc");
+          // the friction in the parts about friction is drawn on purpose, at a fixed length (owner, 2026-12-28)
+          const bad = arrows(sc.frame(m, t, p)).filter((x) => !(x.id === "f" && x.fixed && sc.parts?.[p]?.stress)).filter((x) => x.tone === "force" || x.tone === "weight" || x.tone === "contact" || x.per === "acc" || x.tone === "acc");
           expect(bad.map((x) => x.id), `${id} ${p}`).toEqual([]);
         }
       }

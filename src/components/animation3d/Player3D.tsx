@@ -3,7 +3,7 @@
 import katex from "katex";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { extentOf, startPlayback, stepPlayback, windowHolds, type Playback } from "@/lib/animations3d/math";
-import { fitPoints, isVector, partCamera, partHolds, partPace, partViews, partWindow } from "@/lib/animations3d/scenes/_kit";
+import { fitPoints, isVector, liveCursor, partCamera, partHolds, partViews, partWindow, playPace, shownLegend } from "@/lib/animations3d/scenes/_kit";
 import type { Graph3, Item, Legend3, Pick3, Row3, Scene3D } from "@/lib/animations3d/types";
 import { TONE_VARS } from "./primitives";
 import { Viewport3D, type ViewMode } from "./Viewport3D";
@@ -48,7 +48,7 @@ function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: bo
           : <polyline key={i} pathLength={1000} points={ln.pts.map(([x, y]) => `${X(x)},${Yv(y)}`).join(" ")} fill="none" stroke={col(ln.tone)} strokeWidth="2.4" strokeLinejoin="round" />)}
         {cursor && <line x1={X(tc)} y1={top - 4} x2={X(tc)} y2={H - b + 4} stroke="var(--d-runner)" strokeWidth="1.2" strokeDasharray="3 3" />}
         <foreignObject x={l + 4} y={0} width={W - l} height={18}><div style={{ fontSize: 10, color: "var(--d-label)" }} dangerouslySetInnerHTML={{ __html: tex(g.y.label) }} /></foreignObject>
-        <foreignObject x={W - 62} y={H - 16} width={62} height={16}><div style={{ fontSize: 10, color: "var(--d-label)", textAlign: "right" }} dangerouslySetInnerHTML={{ __html: tex(g.x.label) }} /></foreignObject>
+        <foreignObject x={W - 110} y={H - 15} width={110} height={16}><div style={{ fontSize: 10, color: "var(--d-label)", textAlign: "right" }} dangerouslySetInnerHTML={{ __html: tex(g.x.label) }} /></foreignObject>
       </svg>
       {(g.title || g.lines.some((ln) => ln.name)) && (
         <figcaption className="flex flex-wrap gap-x-3 text-xs">
@@ -155,6 +155,12 @@ function LegendRow({ row }: { row: Legend3 }) {
   );
 }
 
+/** The caption, with the word it is about bold and in the crimson of its arrow (`Part3.stress`), prefix letters included. */
+function Caption({ text, stress }: { text: string; stress?: string }) {
+  if (!stress) return text;
+  return text.split(new RegExp(`([א-ת]*${stress})`)).map((w, i) => (i % 2 ? <strong key={i} className="a3-stress">{w}</strong> : w));
+}
+
 /**
  * Plays one part (סעיף) of a 3D scene. The window, pace, hidden clock and key moments are the 2D spec's (a scene may
  * play longer, play without stopping, or show a fixed picture when the bodies are at rest), and the clock follows the
@@ -173,7 +179,7 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
     const uniq = all.filter((h, i) => all.findIndex((x) => Math.abs(x.at - h.at) < 1e-9) === i);
     return windowHolds(uniq, start, end);
   }, [scene, p, model, start, end]);
-  const pace = partPace(scene, p), views = partViews(scene, p), cam = partCamera(scene, p);
+  const pace = playPace(scene, model, p), views = partViews(scene, p), cam = partCamera(scene, p);
   const follow = cam.mode === "follow" ? cam.min : null;
   // the fixed picture of the whole case (default): every point of the trajectory and of the structures, start to end
   const fit = useMemo(() => (cam.mode === "fit" ? fitPoints(scene, model, p) : null), [scene, model, p, cam.mode]);
@@ -236,12 +242,32 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
   );
   const caption = P3?.caption ?? P.caption;
   const panel = P3?.panel;
+  const legend = shownLegend(panel?.legend);
   // tables go under the picture, at full width; the other rows stay in the side panel
   const tables = panel?.given.filter((r) => r.table) ?? [];
   const given = panel?.given.filter((r) => !r.table) ?? [];
 
+  // above the picture, starting at its right (owner, 2026-12-28): press and watch without scrolling
+  const controls = still ? (
+    <div className="flex flex-wrap items-center gap-2">{vecButton}{solutionButton}</div>
+  ) : (
+    <div className="flex flex-wrap items-center gap-2">
+      <button type="button" onClick={() => (pb.playing ? setPb((q) => ({ ...q, playing: false })) : play())} className="min-h-11 rounded-lg bg-cta px-4 text-sm font-bold text-on-cta">
+        {pb.playing ? "⏸ עצירה" : t >= end - 1e-9 ? "↺ שוב" : t > start ? "▶ המשך" : "▶ הפעלת ההנפשה"}
+      </button>
+      <button type="button" aria-pressed={slow} onClick={() => setSlow((s) => !s)}
+        className={`min-h-11 rounded-lg border px-4 text-sm font-bold ${slow ? "border-accent bg-accent-soft text-accent" : "border-line"}`}>
+        הילוך איטי
+      </button>
+      {vecButton}
+      {solutionButton}
+      {!P.hideClock && <span className="ltr ms-auto rounded-md bg-accent-soft px-2.5 py-1 font-mono text-sm">t = {t.toFixed(2)} s</span>}
+    </div>
+  );
+
   return (
     <div className="anim3d flex flex-col gap-2">
+      {controls}
       <div className="flex flex-col gap-2 lg:flex-row">
         <div className={`relative w-full overflow-hidden rounded-xl border border-line bg-surface lg:flex-1 lg:self-start ${tables.length ? "aspect-[1/1] sm:aspect-[16/10]" : "aspect-[4/5] sm:aspect-[4/3]"}`}>
           <Viewport3D scene={scene} views={views} items={items} view={view} label={caption} follow={follow} fit={fit} axis={scene.axis?.dir ?? null} />
@@ -272,7 +298,7 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
               </section>
             )}
             {after && <AfterGraph g={after} />}
-            {panel.graph && <GraphPanel g={panel.graph} t={t} />}
+            {panel.graph && <GraphPanel g={panel.graph} t={t} cursor={liveCursor(panel.graph)} />}
             {panel.drawOn && !after && (
               <section aria-label="מערכת צירים לשרטוט">
                 <h3 className="mb-1 font-bold">משרטטים כאן</h3>
@@ -291,10 +317,10 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
                 <div className={panel.picks.every((p) => p.wide) ? "grid grid-cols-1 gap-1" : "grid grid-cols-2 gap-2"}>{panel.picks.map((p, i) => <PickPanel key={i} p={p} />)}</div>
               </section>
             )}
-            {panel.legend && panel.legend.length > 0 && (
+            {legend.length > 0 && (
               <section>
                 <h3 className="mb-1 font-bold">החצים</h3>
-                <ul className="flex flex-col gap-1">{panel.legend.map((r, i) => <LegendRow key={i} row={r} />)}</ul>
+                <ul className="flex flex-col gap-1">{legend.map((r, i) => <LegendRow key={i} row={r} />)}</ul>
               </section>
             )}
             <section className="a3-panel-ask rounded-lg p-2">
@@ -305,33 +331,13 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
         )}
       </div>
       {tables.map((r, i) => <DataTable key={i} row={r} />)}
-      <p className="leading-relaxed">{caption}</p>
+      <p className="leading-relaxed"><Caption text={caption} stress={P3?.stress} /></p>
       {P3?.note && <p className="a3-note rounded-lg px-3 py-2 text-sm font-bold">{P3.note}</p>}
       {P3?.fine && <p className="a3-fine text-xs">{P3.fine}</p>}
-      {still ? (
-        <>
-          <p className="text-xs text-muted">הגופים במנוחה, לכן זה ציור קבוע. גוררים כדי לסובב, צובטים או גוללים כדי להתקרב.</p>
-          <div className="flex flex-wrap items-center gap-2">{vecButton}{solutionButton}</div>
-        </>
-      ) : (
-        <>
-          <p className="text-xs text-muted">
-            {follow === null ? "גוררים כדי לסובב, צובטים או גוללים כדי להתקרב." : "המצלמה עוקבת אחרי הגופים. גוררים כדי לסובב. התקרבות ביד עוצרת את המעקב, וכפתורי המבט מחזירים אותו."}
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => (pb.playing ? setPb((q) => ({ ...q, playing: false })) : play())} className="min-h-11 rounded-lg bg-cta px-4 text-sm font-bold text-on-cta">
-              {pb.playing ? "⏸ עצירה" : t >= end - 1e-9 ? "↺ שוב" : t > start ? "▶ המשך" : "▶ הפעלת ההנפשה"}
-            </button>
-            <button type="button" aria-pressed={slow} onClick={() => setSlow((s) => !s)}
-              className={`min-h-11 rounded-lg border px-4 text-sm font-bold ${slow ? "border-accent bg-accent-soft text-accent" : "border-line"}`}>
-              הילוך איטי
-            </button>
-            {vecButton}
-            {solutionButton}
-            {!P.hideClock && <span className="ltr ms-auto rounded-md bg-accent-soft px-2.5 py-1 font-mono text-sm">t = {t.toFixed(2)} s</span>}
-          </div>
-        </>
-      )}
+      <p className="text-xs text-muted">
+        {still ? "הגופים במנוחה, לכן זה ציור קבוע. " : follow === null ? "" : "המצלמה עוקבת אחרי הגופים, והתקרבות ביד עוצרת את המעקב עד שלוחצים על כפתור מבט. "}
+        גוררים כדי לסובב, צובטים או גוללים כדי להתקרב.
+      </p>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2022-q4";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { SKETCH_NOTE, ask, compact, exact, tex } from "./_kit";
+import { SKETCH_NOTE, ask, compact, exact, tex, asked } from "./_kit";
 
 /**
  * 2022 q4 in 3D (batch 8), in a lab: a track ABCD on the floor, a wall at D. The verified story (`base.formula()`): the
@@ -39,6 +39,8 @@ const givenC: Row3[] = [...given, { heb: "הגוף ממשיך הלוך ושוב.
 const givenE: Row3[] = [...givenC, { tex: "\\ell = 0.25\\,\\text{m}" }];
 const givenF: Row3[] = [...given, { heb: "בניסוי נוסף ציפו את הקיר בחומר מסוים. הגובה", tex: "h_1'", then: "קטן מ-" }, { tex: "h_1", then: "." }];
 const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (מעליו)" }];
+const FRICTION = [1, 2, 6];
+const LEG_F: Partial<Panel3> = { legend: [...LEG, { tone: "force", tex: "\\vec f_k", heb: "כוח החיכוך, נגד התנועה (האורך לא מראה את הגודל)" }] };
 const panel = (gv: Row3[], q: Row3[], extra: Partial<Panel3> = {}): Panel3 => ({ given: gv, asked: q, legend: LEG, ...extra });
 
 const VIEWS: Scene3D["views"] = {
@@ -76,6 +78,8 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "box", id: "body", at, size: [S, S, S], rotZ: rot, tone: "body", look: "crate", label: { tex: "m", tone: "text", onBody: true } },
       part !== 7 && sp > 1e-6 && exact(scene, "v", [at[0], at[1] + S / 2 + 0.1, 0], [b.vx, b.vy, 0], "vel", "vel"),
+      // the parts about the friction (owner, 2026-12-28): it stands out in crimson along BC, against the motion
+      FRICTION.includes(part) && b.x > 1e-6 && b.x < l - 1e-6 && sp > 1e-6 && asked("f", [at[0] - (Math.sign(b.vx) * S) / 2, 0.02, S / 2 + 0.02], [-Math.sign(b.vx), 0, 0], 0.2, undefined, "force"),
       // the height it comes back to (a symbol of the question, no number), once it gets there
       part >= 1 && part <= 6 && t >= top - 1e-9 && { kind: "line", id: "h1", pts: [[XA - 0.2, h1, 0], [0.3, h1, 0]], tone: "line", dashed: true },
       part >= 1 && part <= 6 && t >= top - 1e-9 && { kind: "label", id: "nh1", at: [0.3, h1, 0], label: tex("h_1", "data"), offsetPx: [16, 0] },
@@ -97,12 +101,14 @@ export const scene: Scene3D = {
       panel: panel(given, [{ heb: "תרשים הכוחות על הגוף בקטע BC, בדרך מ-B ל-C, עם השם של כל כוח." }]),
     },
     {
+      stress: "חיכוך",
       caption: "שימו לב כמה פעמים הגוף עובר את הקטע המחוספס עד שהוא מגיע ל-h₁. בכל מעבר החיכוך עושה עבודה.",
-      panel: panel(given, [{ heb: "ביטוי לעבודת החיכוך מגובה", tex: "h_0", then: "ועד" }, { tex: "h_1", then: ", לפי" }, { tex: "m,\\ \\ell,\\ \\mu" }]),
+      panel: panel(given, [{ heb: "ביטוי לעבודת החיכוך מגובה", tex: "h_0", then: "ועד" }, { tex: "h_1", then: ", לפי" }, { tex: "m,\\ \\ell,\\ \\mu" }], LEG_F),
     },
     {
-      caption: "בכל הלוך ושוב הגוף מאבד אותה כמות אנרגיה. אם הגובה יורד באותה כמות בכל פעם, איך נראה הגובה אחרי n פעמים?",
-      panel: panel(givenC, [{ heb: "ביטוי לגובה", tex: "h_n", then: "לפי" }, { tex: "n", then: ", עם הפרמטרים" }, { tex: "h_0,\\ \\ell,\\ \\mu" }]),
+      stress: "חיכוך",
+      caption: "בכל הלוך ושוב הגוף מאבד אותה כמות אנרגיה, בגלל החיכוך. אם הגובה יורד באותה כמות בכל פעם, איך נראה הגובה אחרי n פעמים?",
+      panel: panel(givenC, [{ heb: "ביטוי לגובה", tex: "h_n", then: "לפי" }, { tex: "n", then: ", עם הפרמטרים" }, { tex: "h_0,\\ \\ell,\\ \\mu" }], LEG_F),
     },
     {
       continuous: true,
@@ -121,9 +127,10 @@ export const scene: Scene3D = {
       panel: panel(givenE, [{ heb: "בעזרת הגרף, הגובה ההתחלתי:", tex: "h_0 = ?" }]),
     },
     {
+      stress: "חיכוך",
       continuous: true,
-      caption: "השוו את הביטוי מסעיף ג למשוואת ישר. איזה חלק בביטוי הוא השיפוע? ממנו אפשר לחלץ את μ.",
-      panel: panel(givenE, [{ heb: "בעזרת הגרף, מקדם החיכוך:", tex: "\\mu = ?" }]),
+      caption: "השוו את הביטוי מסעיף ג למשוואת ישר. איזה חלק בביטוי הוא השיפוע? ממנו אפשר לחלץ את מקדם החיכוך μ.",
+      panel: panel(givenE, [{ heb: "בעזרת הגרף, מקדם החיכוך:", tex: "\\mu = ?" }], LEG_F),
     },
     {
       still: TD, follow: false,

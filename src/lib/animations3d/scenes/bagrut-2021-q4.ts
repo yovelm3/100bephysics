@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2021-q4";
 import type { Model } from "../../animations/engine";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, tex } from "./_kit";
+import { ask, asked, compact, exact, tex, moving } from "./_kit";
 
 /**
  * 2021 q4 in 3D (batch 8), in a workshop: a smooth incline AB (a glossy track at 30°, A 2 m up) and the rough concrete
@@ -41,7 +41,8 @@ const given: Row3[] = [
 const givenD: Row3[] = [...given, { heb: "ב-A הכוח מפסיק לפעול. הגוף חוזר, חולף ב-B ונעצר לפני C. מקדם החיכוך בקטע BC:", tex: "\\mu_k" }];
 const givenE: Row3[] = [...givenD, { tex: "x", then: ": המרחק של הגוף מ-B על BC. האנרגיה הקינטית לפי x: בגרף." }];
 const LEG = {
-  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (האורך לא מראה את הגודל)" } as Legend3,
+  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" } as Legend3,
+  f: { tone: "force", tex: "\\vec f_k", heb: "כוח החיכוך, נגד התנועה (האורך לא מראה את הגודל)" } as Legend3,
   F: { tone: "force", tex: "\\vec F", heb: "הכוח החיצוני (האורך לא מראה את הגודל)" } as Legend3,
   N: { tone: "contact", tex: "\\vec N", heb: "הכוח הנורמלי" } as Legend3,
   w: { tone: "weight", tex: "m\\vec g", heb: "כוח הכובד" } as Legend3,
@@ -75,7 +76,9 @@ export const scene: Scene3D = {
     const onSlope = b.x < -1e-9;
     const items: Item[] = compact([
       { kind: "box", id: "body", at, size: [S, S, S], rotZ: rot, tone: "body", look: "crate", label: { tex: "m", tone: "text", onBody: true } },
-      part !== 0 && sp > 1e-6 && asked("v", [at[0] + nrm[0] * 0.25 * (onSlope ? 1 : 0), at[1] + (onSlope ? nrm[1] * 0.25 : S / 2 + 0.12), 0], [b.vx / sp, b.vy / sp, 0], 0.4, undefined, "vel"),
+      part !== 0 && sp > 1e-6 && moving(scene, m, part, ["b"], "v", [at[0] + nrm[0] * 0.25 * (onSlope ? 1 : 0), at[1] + (onSlope ? nrm[1] * 0.25 : S / 2 + 0.12), 0], [b.vx, b.vy, 0], 0.4),
+      // ה, ו: the friction in crimson along BC, against the motion, from the body's rear lower edge
+      (part === 4 || part === 5) && !onSlope && b.x < XC - 1e-6 && sp > 1e-6 && asked("f", [at[0] - S / 2, 0.04, S / 2 + 0.02], [-1, 0, 0], 0.4, undefined, "force"),
       (part === 0 || part === 2) && pulling && asked("F", [at[0] + up[0] * S / 2, at[1] + up[1] * S / 2, 0], up, 0.5, undefined, "force"),
       part === 0 && pulling && exact(scene, "N", [at[0] + nrm[0] * S / 2, at[1] + nrm[1] * S / 2, 0.02], [nrm[0] * m0 * g * Math.cos(th), nrm[1] * m0 * g * Math.cos(th), 0], "force", "contact"),
       part === 0 && pulling && exact(scene, "w", [at[0], at[1], -0.02], [0, -m0 * g, 0], "force", "weight"),
@@ -104,12 +107,14 @@ export const scene: Scene3D = {
       panel: panel(givenD, [{ heb: "גודל המהירות של הגוף כשהוא חולף ב-B:", tex: "v_B = ?" }], [LEG.v]),
     },
     {
+      stress: "חיכוך",
       caption: "על BC החיכוך לוקח מהגוף אותה כמות אנרגיה בכל מטר. התחילו מהאנרגיה ב-B והורידו את העבודה של החיכוך עד x.",
-      panel: panel(givenE, [{ heb: "ביטוי לאנרגיה הקינטית על BC לפי", tex: "x,\\ h,\\ g,\\ m,\\ \\mu_k", then: "." }], [LEG.v], true),
+      panel: panel(givenE, [{ heb: "ביטוי לאנרגיה הקינטית על BC לפי", tex: "x,\\ h,\\ g,\\ m,\\ \\mu_k", then: "." }], [LEG.v, LEG.f], true),
     },
     {
-      caption: "בגרף האנרגיה יורדת בקו ישר. השוו את השיפוע שלו לביטוי מהסעיף הקודם: איזה חלק בביטוי הוא השיפוע?",
-      panel: panel(givenE, [{ heb: "מקדם החיכוך הקינטי:", tex: "\\mu_k = ?" }], [LEG.v], true),
+      stress: "חיכוך",
+      caption: "בגרף האנרגיה יורדת בקו ישר. השוו את השיפוע שלו לביטוי מהסעיף הקודם: איזה חלק בביטוי הוא השיפוע? שם נמצא החיכוך.",
+      panel: panel(givenE, [{ heb: "מקדם החיכוך הקינטי:", tex: "\\mu_k = ?" }], [LEG.v, LEG.f], true),
     },
   ],
 };

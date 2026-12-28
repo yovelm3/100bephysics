@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2026-q1";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, measure, SKETCH_NOTE, tex } from "./_kit";
+import { ask, compact, measure, SKETCH_NOTE, tex, moving } from "./_kit";
 
 /**
  * 2026 q1 in 3D (batch 3): a ball bounces up from a lab table and is photographed every 0.04 s in front of a vertical
@@ -40,7 +40,7 @@ const given: Row3[] = [
   { heb: "בלי התנגדות אוויר (חוץ מסעיף ה). טבלה א:" },
   tableA,
 ];
-const LEG = { v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הכדור (האורך לא מראה את הגודל)" } as Legend3 };
+const LEG = { v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הכדור (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" } as Legend3 };
 const panel = (asked: Row3[], legend: Legend3[] = [LEG.v]): Panel3 => ({ given, asked, legend });
 
 /** After a correct answer to ד2 only (owner, 2026-12-21): the velocities of table B and the trend line through them. */
@@ -113,7 +113,7 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "sphere", id: "ball", at: c, r: R_BALL, tone: "body", look: "ball" },
       // the ball's velocity: the exact direction, a fixed length (the speed is asked)
-      Math.abs(b.vy) > 0.05 && asked("v", [-0.07, c[1], 0], [0, Math.sign(b.vy), 0], 0.11, undefined, "vel"),
+      Math.abs(b.vy) > 0.05 && moving(scene, m, part, ["b"], "v", [-0.07, c[1], 0], [0, b.vy, 0], 0.11),
     ]);
     // the strobe photograph: a faint ball at every measured height, from its own moment on (ה: the moment it leaves)
     if (part !== 5) TA.forEach((tt, i) => { if (i > 0 && t >= tt - 1e-9) items.push({ kind: "sphere", id: `shot${i}`, at: ballAt(YA[i]), r: R_BALL, tone: "data", opacity: 0.28 }); });

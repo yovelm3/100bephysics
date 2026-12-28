@@ -1,5 +1,5 @@
 import { spec as base } from "../../animations/q/bagrut-2016-q2";
-import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, Table3, V3 } from "../types";
+import type { Graph3, Item, Panel3, Row3, Scene3D, Table3, V3 } from "../types";
 import { ask, compact, exact, tex } from "./_kit";
 
 /**
@@ -28,11 +28,14 @@ const TABLE: Table3 = {
     { head: "a\\,(\\text{m/s}^2)", cells: ["0.98", "1.02", "1.01"] },
   ],
 };
+/** The end of experiment 2's window (its slowest machine lands), from the verified model. */
+const D_END = (() => { const m = base.formula(); return base.parts[4].to(m); })();
 const total = 1.017441860465116;
 const GRAPH: Graph3 = {
   title: "גרף ניסוי 2: התאוצה לפי הפרש המסות, וקו המגמה",
-  x: { label: "mA−mB (kg)", max: 0.07, ticks: [0.02, 0.04, 0.06] },
-  y: { label: "a (m/s²)", min: 0, max: 0.75, ticks: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7] },
+  // the marker stands at one machine's mass difference at a time, a third of the part each (owner, 2026-12-28)
+  x: { label: "m_A-m_B\\,(\\text{kg})", max: 0.07, ticks: [0.02, 0.04, 0.06], at: (t) => [0.02, 0.04, 0.06][Math.min(2, Math.max(0, Math.floor((3 * t) / D_END)))] },
+  y: { label: "a\\,(\\text{m/s}^2)", min: 0, max: 0.75, ticks: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7] },
   lines: [{ pts: [[0, 0], [0.066, (0.066 / total) * 10]], tone: "data" }],
 };
 const given: Row3[] = [
@@ -42,8 +45,7 @@ const given: Row3[] = [
 ];
 const given1: Row3[] = [...given, { heb: "ניסוי 1: משחררים מגבהים שונים, בלי לשנות את המסות. התוצאות:" }, { table: TABLE }];
 const given2: Row3[] = [...given, { heb: "ניסוי 2: המסה הכוללת קבועה. מעבירים משקולות מ-B ל-A, ומודדים את התאוצה. הגרף:" }];
-const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v_A,\\ \\vec v_B", heb: "המהירויות של הסלים" }];
-const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = LEG, graph?: Graph3): Panel3 => ({ given: gv, asked: q, legend, ...(graph ? { graph } : {}) });
+const panel = (gv: Row3[], q: Row3[], graph?: Graph3): Panel3 => ({ given: gv, asked: q, ...(graph ? { graph } : {}) });
 
 export const scene: Scene3D = {
   id: base.id,
@@ -80,6 +82,8 @@ export const scene: Scene3D = {
         part >= 1 && part <= 2 && { kind: "label", id: `h${i}`, at: [OX[i], 0, 0.2], label: tex(`h = ${["0.5", "1", "1.5"][i]}\\,\\text{m}`, "data"), offsetPx: [0, 16] },
       ]));
     });
+    // experiment 2: each machine's mass difference, the same numbers as on the graph's axis
+    if (part >= 3) keys.forEach((_, i) => items.push({ kind: "label", id: `d${i}`, at: [OX[i], 0, 0.2], label: tex(`${["0.02", "0.04", "0.06"][i]}\\,\\text{kg}`, "data"), offsetPx: [0, 16] }));
     items.push(ask("ask", [-1.75, 1.95, 0], ["a = \\text{const}\\;?", "a = f(h,\\ t)\\;?", "a = \\text{const}\\;?", "\\Sigma \\vec F\\;?", "a(m_A - m_B)\\;?", "m_A + m_B = ?"][part], [0, 0]));
     return items;
   },
@@ -91,7 +95,7 @@ export const scene: Scene3D = {
     },
     {
       continuous: true,
-      caption: "הסל יוצא ממנוחה ותאוצתו קבועה. איזו נוסחה של תנועה קושרת בין הדרך, הזמן והתאוצה, בלי המהירות?",
+      caption: "השאלה היא איך מודדים תאוצה בלי מד-תאוצה. התלמידים מדדו רק את שתי השורות הראשונות בטבלה: את הגובה h בסרגל, ואת הזמן t בשעון עצר. את השורה השלישית, a, הם חישבו. הסל התחיל ממנוחה ועבר את הדרך h בזמן t: איזו נוסחה קושרת בין שלושת הגדלים האלה?",
       panel: panel(given1, [{ heb: "איך חישבו התלמידים את התאוצה מ-h ומ-t?" }]),
     },
     {
@@ -102,17 +106,17 @@ export const scene: Scene3D = {
     {
       continuous: true,
       caption: "כל סל לחוד: מה נוגע בו, ומה מושך אותו מרחוק? אותו חוט, ולכן אותה מתיחות בשני הצדדים.",
-      panel: panel(given2, [{ heb: "תרשים הכוחות על כל אחד מהסלים, ושם ליד כל כוח" }], [], GRAPH),
+      panel: panel(given2, [{ heb: "תרשים הכוחות על כל אחד מהסלים, ושם ליד כל כוח" }], GRAPH),
     },
     {
       continuous: true,
       caption: "כתבו את החוק השני לכל סל, כל אחד בכיוון שבו הוא נע. חברו את שתי המשוואות: המתיחות מצטמצמת ונשאר הפרש המסות.",
-      panel: panel(given2, [{ heb: "משוואה שמקשרת בין התאוצה להפרש המסות" }], LEG, GRAPH),
+      panel: panel(given2, [{ heb: "משוואה שמקשרת בין התאוצה להפרש המסות" }], GRAPH),
     },
     {
       continuous: true,
       caption: "במשוואה מסעיף ה, התאוצה כפונקציה של הפרש המסות היא קו ישר. מה מסתתר בשיפוע שלו? חשבו את השיפוע מנקודה על קו המגמה.",
-      panel: panel(given2, [{ heb: "המסה הכוללת של הסלים:", tex: "m_A + m_B = ?" }], LEG, GRAPH),
+      panel: panel(given2, [{ heb: "המסה הכוללת של הסלים:", tex: "m_A + m_B = ?" }], GRAPH),
     },
   ],
 };

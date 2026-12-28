@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2021-q3";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { SKETCH_NOTE, ask, asked, compact, tex, trail } from "./_kit";
+import { SKETCH_NOTE, ask, compact, tex, trail, moving } from "./_kit";
 
 /**
  * 2021 q3 in 3D (batch 8), outdoors: a student throws a small ball horizontally from a building, from several heights.
@@ -41,7 +41,7 @@ const given: Row3[] = [
 ];
 const givenT: Row3[] = [...given, TABLE];
 const givenE: Row3[] = [...given, { heb: "הכדור נזרק מגובה", tex: "h = 25\\,\\text{m}", then: "." }];
-const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v", heb: "המהירות של הכדור (האורך לא מראה את הגודל)" }];
+const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v", heb: "המהירות של הכדור (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" }];
 const panel = (gv: Row3[], q: Row3[], extra: Partial<Panel3> = {}, legend: Legend3[] = []): Panel3 => ({ given: gv, asked: q, legend, ...extra });
 const MANY = [false, false, true, true, true, true, false];
 
@@ -72,7 +72,7 @@ export const scene: Scene3D = {
       items.push(...compact([
         { kind: "sphere", id: "ball", at: ballAt(b.x, b.y), r: R * k, tone: "body", look: "ball" },
         trail("path", m, "a.b", 0, t, (x, y) => ballAt(x, y)),
-        part === 6 && asked("v", ballAt(b.x, b.y), (() => { const l = Math.hypot(b.vx, b.vy); return [b.vx / l, b.vy / l, 0] as V3; })(), 1.4, undefined, "vel"),
+        part === 6 && moving(scene, m, part, ["a.b"], "v", ballAt(b.x, b.y), [b.vx, b.vy, 0], 1.4, { floor: 0 }),
       ]));
     }
     const BADGE = P(30, 46);

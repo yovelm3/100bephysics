@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2025-q1";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add } from "../math";
-import { ask, asked, compact, exact, measure, tex } from "./_kit";
+import { ask, asked, compact, exact, measure, tex, moving } from "./_kit";
 
 /**
  * 2025 q1 in 3D (batch 3): a javelin at the Maccabiah, followed by the computer from the top of its path (t = 0) until it
@@ -64,14 +64,14 @@ export const scene: Scene3D = {
   frame: (m, t, part) => {
     const items: Item[] = [];
     for (const key of SHOWS[part]) {
-      const s = m.state(t)[`${key}.b`], c = javelinCenter(s.x, s.y, s.vx, s.vy), l = Math.hypot(s.vx, s.vy);
+      const s = m.state(t)[`${key}.b`], c = javelinCenter(s.x, s.y, s.vx, s.vy);
       const tone = key === "a" ? "paint" : "paint2";
       items.push(...compact([
         { kind: "box", id: `jav${key}`, at: c, size: [LEN, THICK, THICK], rotZ: Math.atan2(s.vy, s.vx), tone },
         // the first throw's top speed is data (in proportion, only at the top, ה); otherwise a fixed length
         part === 4 && key === "a"
           ? exact(scene, "vx", add([s.x, s.y, 0], [0, 1.2, 0]), [s.vx, 0, 0], "vel", "vel")
-          : asked(`v${key}`, add([s.x, s.y, 0], [0, 1.2, 0]), [s.vx / l, s.vy / l, 0], 7, undefined, "vel"),
+          : (part === 0 ? asked(`v${key}`, add([s.x, s.y, 0], [0, 1.2, 0]), [s.vx, s.vy, 0], 7, undefined, "vel") : moving(scene, m, part, [`${key}.b`], `v${key}`, add([s.x, s.y, 0], [0, 1.2, 0]), [s.vx, s.vy, 0], 7, { floor: 0 })),
       ]));
     }
     const landed = t >= m.events["a.land"] - 1e-9;

@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2018-q5";
 import type { Item, Legend3, Panel3, Row3, Scene3D, Table3, V3 } from "../types";
-import { ask, asked, compact, tex } from "./_kit";
+import { ask, compact, tex, moving } from "./_kit";
 
 /**
  * 2018 q5 in 3D (batch 4): a cart M on a smooth surface, a spring compressed 20 cm to a wall on the left, a ruler on the
@@ -38,7 +38,7 @@ const CHANGES = [
   { heb: "שינוי: מכווצים את הקפיץ", tex: "10\\,\\text{cm}", then: "במקום 20 cm." },
   { heb: "שינוי: קפיץ שהקבוע שלו כפול,", tex: "K_1 = 2K" },
 ];
-const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v", heb: "המהירות של העגלה (האורך לא מראה את הגודל)" }];
+const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v", heb: "המהירות של העגלה (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" }];
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = LEG): Panel3 => ({ given: gv, asked: q, legend });
 
 export const scene: Scene3D = {
@@ -71,7 +71,7 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "spring", id: "spring", from: [0, H * 0.55, 0], to: [c[0] - LEN / 2, H * 0.55, 0], coils: 12, radius: 0.016, wire: 0.003, tone: "line" },
       { kind: "vehicle", id: "cart", at: c, len: LEN, look: "cart", tone: "paint", label: { tex: "M", tone: "text", onBody: "only" } },
-      part <= 2 && Math.abs(s.vx) > 1e-6 && asked("v", [c[0], H + 0.06, 0], [Math.sign(s.vx), 0, 0], 0.12, undefined, "vel"),
+      part <= 2 && Math.abs(s.vx) > 1e-6 && moving(scene, m, part, ["b"], "v", [c[0], H + 0.06, 0], [s.vx, 0, 0], 0.12),
     ]);
     // a photo every 0.1 s: a mark on the ruler at each recorded place, up to now
     for (let i = 0; i <= Math.min(10, Math.floor(t / 0.1 + 1e-9)); i++) {

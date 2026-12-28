@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2026-q4";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, compact, measure, tex } from "./_kit";
+import { ask, asked, compact, measure, tex, moving } from "./_kit";
 
 /**
  * 2026 q4 in 3D (batch 3): a 100 g block is sent from C at 4 m/s along a flat stretch CB and up a slope BA, in four
@@ -43,6 +43,7 @@ const G: Record<string, Row3[]> = {
 const LEG = {
   v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (האורך לא מראה את הגודל)" } as Legend3,
   f: { tone: "contact", tex: "\\vec f_k", heb: "כוח החיכוך (האורך לא מראה את הגודל)" } as Legend3,
+  fMain: { tone: "force", tex: "\\vec f_k", heb: "כוח החיכוך (האורך לא מראה את הגודל)" } as Legend3,
   F: { tone: "force", tex: "\\vec F", heb: "הכוח החיצוני (האורך לא מראה את הגודל)" } as Legend3,
 };
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[]): Panel3 => ({ given: gv, asked: q, legend });
@@ -71,9 +72,9 @@ export const scene: Scene3D = {
     const dir = Math.sign(v);
     const items: Item[] = compact([
       { kind: "box", id: "block", at: c, size: [SIZE, SIZE, SIZE], rotZ: up ? -al : 0, tone: "body", look: "wood" },
-      Math.abs(v) > 1e-6 && asked("v", add(c, mul(up ? [sn, cs, 0] : [0, 1, 0], SIZE * 0.75)), mul(along, dir), 0.24, undefined, "vel"),
+      Math.abs(v) > 1e-6 && (part === 4 ? asked("v", add(c, mul(up ? [sn, cs, 0] : [0, 1, 0], SIZE * 0.75)), mul(along, dir), 0.24, undefined, "vel") : moving(scene, m, part, [`${run}.b`], "v", add(c, mul(up ? [sn, cs, 0] : [0, 1, 0], SIZE * 0.75)), mul(along, v), 0.24)),
       // friction against the motion (experiments 2–4), from the face on the track
-      run !== "e1" && Math.abs(v) > 1e-6 && asked("f", onTrack(s), mul(along, -dir), 0.16, undefined, "contact"),
+      run !== "e1" && Math.abs(v) > 1e-6 && asked("f", add(add(onTrack(s), mul(up ? [sn, cs, 0] : [0, 1, 0], 0.015)), add(mul(along, (-dir * SIZE) / 2), [0, 0, SIZE / 2 + 0.01])), mul(along, -dir), 0.16, undefined, run === "e2" ? "force" : "contact"),
       // F: along the motion (ד), or horizontal to the left (ה)
       run === "e3" && asked("F", c, along, 0.2, undefined, "force"),
       run === "e4" && asked("F", c, [-1, 0, 0], 0.2, undefined, "force"),
@@ -98,12 +99,13 @@ export const scene: Scene3D = {
       panel: panel(G.e1, [{ heb: "הגובה של A, שבה הגוף נעצר לרגע:", tex: "h = ?" }], [LEG.v]),
     },
     {
+      stress: "חיכוך",
       caption: "עכשיו יש חיכוך, והגוף נעצר נמוך יותר. ההפרש בין האנרגיה שהייתה ב-C לבין האנרגיה ב-A₁ הוא בדיוק מה שהחיכוך לקח.",
-      panel: panel(G.e2, [{ heb: "העבודה של כוח החיכוך מ-C עד", tex: "A_1", then: ":" }], [LEG.v, LEG.f]),
+      panel: panel(G.e2, [{ heb: "העבודה של כוח החיכוך מ-C עד", tex: "A_1", then: ":" }], [LEG.v, LEG.fMain]),
     },
     {
       caption: "בדרך חזרה החיכוך שוב נגד התנועה, ולכן הוא שוב לוקח אנרגיה. האם הדרך חזרה מ-A₁ ל-C ארוכה, קצרה או שווה לדרך הלוך?",
-      panel: panel(G.e2, [{ heb: "גודל המהירות כשהגוף חולף שוב ב-C:", tex: "v_C = ?" }], [LEG.v, LEG.f]),
+      panel: panel(G.e2, [{ heb: "גודל המהירות כשהגוף חולף שוב ב-C:", tex: "v_C = ?" }], [LEG.v, LEG.fMain]),
     },
     {
       caption: "האנרגיה הקינטית בסוף שווה לזו שבהתחלה, אבל הגוף עלה לגובה A₁, והחיכוך לקח אנרגיה. מי הכניס את כל האנרגיה הזאת?",

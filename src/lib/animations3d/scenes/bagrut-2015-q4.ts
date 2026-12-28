@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2015-q4";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, heb, tex } from "./_kit";
+import { ask, asked, compact, heb, tex, moving } from "./_kit";
 
 /**
  * 2015 q4 in 3D (batch 6): a simple pendulum in a lab. A small ball hangs from a beam under the ceiling on a light string;
@@ -82,7 +82,7 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "line", id: "string", pts: [PIVOT, end], tone: "text", width: 1.5 },
       { kind: "sphere", id: "ball", at: c, r: BALL, tone: "body", look: "ball" },
-      !broken && sp > 1e-6 && asked("v", c, [b.vx, b.vy, 0], 0.3, undefined, "vel"),
+      !broken && sp > 1e-6 && (part === 1 ? asked("v", c, [b.vx, b.vy, 0], 0.3, undefined, "vel") : moving(scene, m, part, ["b"], "v", c, [b.vx, b.vy, 0], 0.3)),
       part === 3 && atP3 && asked("F", P(0, -L + 0.08), [0, 1, 0], 0.3),
     ]);
     // ד and ה: the two release points as see-through copies (experiment 1 from point 1, experiment 2 from point 2)

@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2018-q4";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, compact, tex } from "./_kit";
+import { ask, asked, compact, tex, moving } from "./_kit";
 
 /**
  * 2018 q4 in 3D (batch 2): Robins' ballistic pendulum, in a workshop. A 15 g bullet stops inside a 4.985 kg block that
@@ -86,7 +86,7 @@ export const scene: Scene3D = {
       { kind: "line", id: "vertical", pts: [PIV, blockAt(0, -S / 2 - 0.04)], tone: "line", dashed: true },
       { kind: "label", id: "nameA", at: blockAt(0, -S / 2 - 0.04), label: tex("A", "data"), offsetPx: [0, 14] },
       { kind: "label", id: "nameL", at: [-0.02, YP - L / 2, 0], label: tex("\\ell", "data"), offsetPx: [-14, 0] },
-      sp > 1e-6 && !atB && asked("v", add(c, [0, S / 2 + 0.06, 0]), [b.vx / sp, b.vy / sp, 0], 0.12, undefined, "vel"),
+      sp > 1e-6 && !atB && moving(scene, m, part, ["swing:b"], "v", add(c, [0, S / 2 + 0.06, 0]), [b.vx, b.vy, 0], 0.12),
       atB && { kind: "label", id: "nameB", at: c, label: tex("B", "data"), offsetPx: [44, 0] },
       atB && { kind: "label", id: "nameTh", at: [0.035, YP - 0.2, 0], label: tex("\\theta", "data"), offsetPx: [6, 0] },
     ]));
@@ -112,7 +112,8 @@ export const scene: Scene3D = {
       panel: panel(givenC, [{ heb: "המהירות של הקליע ברגע הפגיעה:", tex: "V_0 = ?" }]),
     },
     {
-      caption: "האנרגיה שאבדה = האנרגיה הקינטית לפני הפגיעה פחות האנרגיה הקינטית מיד אחריה. אל תשתמשו בגובה B כאן: השאלה על רגע החדירה בלבד.",
+      stress: "חיכוך",
+      caption: "האנרגיה שאבדה = האנרגיה הקינטית לפני הפגיעה פחות האנרגיה הקינטית מיד אחריה. היא הלכה על החיכוך של הקליע בתוך העץ. אל תשתמשו בגובה B כאן: השאלה על רגע החדירה בלבד.",
       panel: panel(givenC, [{ heb: "האנרגיה המכנית שאבדה בזמן החדירה:", tex: "\\Delta E = ?" }]),
     },
   ],

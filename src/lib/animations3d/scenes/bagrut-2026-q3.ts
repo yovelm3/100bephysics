@@ -1,7 +1,7 @@
 import { spec as base, h, iB, iC, iD, low, main, r, xE } from "../../animations/q/bagrut-2026-q3";
 import type { Item, Legend3, Panel3, Pick3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, compact, measure, tex } from "./_kit";
+import { ask, asked, compact, measure, tex, moving } from "./_kit";
 
 /**
  * 2026 q3 in 3D (batch 3): a smooth toy track in a lab: from A down to B, around a vertical loop (r = 10 cm, center O,
@@ -61,7 +61,7 @@ const PICKS: Pick3[] = [-90, -135, -110, 170].map((deg, i) => ({
   dots: [{ at: [50, 50], tex: "C" }, { at: [20, 20], tex: "O" }],
   arrow: { from: [50, 50], deg },
 }));
-const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (האורך לא מראה את הגודל)" }];
+const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" }];
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = LEG): Panel3 => ({ given: gv, asked: q, legend });
 /** Which story each part plays: the whole track, the low release, or the flight after E. */
 const RUN = ["t", "t", "f", "t", "l", "f"] as const;
@@ -95,7 +95,7 @@ export const scene: Scene3D = {
       run === "l" && { kind: "track", id: "exitTrack", pts: EXIT3, width: WIDTH, smooth: true, floorY: 0 },
       { kind: "sphere", id: "body", at: c, r: R_BALL, tone: "body", look: "ball" },
       // at the floor the arrow ends at the point of impact (pointing into the floor it would be hidden by it)
-      sp > 1e-6 && asked("v", landed ? add(c, mul([v.vx / sp, v.vy / sp, 0], -0.42)) : c, [v.vx / sp, v.vy / sp, 0], run === "f" ? 0.42 : 0.16, undefined, "vel"),
+      sp > 1e-6 && (landed ? asked("v", add(c, mul([v.vx / sp, v.vy / sp, 0], -0.42)), [v.vx, v.vy, 0], 0.42, undefined, "vel") : moving(scene, m, part, [`${run}:b`], "v", c, [v.vx, v.vy, 0], run === "f" ? 0.42 : 0.16, run === "f" ? { floor: 0 } : {})),
     ]);
     // the points' names, still, beside the track (outside the loop)
     const name = (id: string, at: V3, L: string, off: [number, number]) => items.push({ kind: "label", id, at, label: tex(L, "data"), offsetPx: off });

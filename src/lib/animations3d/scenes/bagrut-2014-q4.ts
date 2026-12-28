@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2014-q4";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, heb, tex } from "./_kit";
+import { ask, compact, heb, tex, moving } from "./_kit";
 
 /**
  * 2014 q4 in 3D (batch 6): a snowy sledging track of straight stretches and arcs of radius 5 m, with no friction. The
@@ -41,7 +41,7 @@ const given: Row3[] = [
 ];
 const givenS: Row3[] = [...given, { heb: "גיל יושב על מאזני קפיץ שמקבילים למסלול, ורגליו באוויר." }];
 const givenE: Row3[] = [...given, { heb: "הקטע DF ישר, בשיפוע", tex: "53^\\circ", then: ". השלג נמס בו, ויש חיכוך." }, { heb: "המזחלת נעצרת לרגע בנקודה E." }];
-const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec V", heb: "המהירות של המזחלת (האורך לא מראה את הגודל)" }];
+const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec V", heb: "המהירות של המזחלת (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" }];
 const panel = (gv: Row3[], q: Row3[], legend = LEG): Panel3 => ({ given: gv, asked: q, legend });
 
 export const scene: Scene3D = {
@@ -67,7 +67,7 @@ export const scene: Scene3D = {
     const sp = Math.hypot(b.vx, b.vy), reached = (e: number) => t >= e - 1e-9;
     const items: Item[] = compact([
       { kind: "box", id: "sled", at, size: SLED, rotZ: rot, tone: "body", look: "wood", label: { heb: "גיל", tone: "text", onBody: true } },
-      !still && sp > 1e-6 && asked("v", [at[0], at[1] + 1.1, at[2] + 0.4], [b.vx, b.vy, 0], 1.8, undefined, "vel"),
+      !still && sp > 1e-6 && moving(scene, m, part, ["b"], "v", [at[0], at[1] + 1.1, at[2] + 0.4], [b.vx, b.vy, 0], 1.8),
       still && { kind: "line", id: "DE", pts: PATH.filter((p) => p[0] >= POINT.D[0] - 1e-9 && p[0] <= POINT.E[0] + 1e-9).map((p) => [p[0], p[1] + 0.05, W / 2 + 0.1] as V3), tone: "ask", width: 4 },
     ]);
     const Q: [string, boolean, [number, number], boolean, [number, number]][] = [
@@ -99,6 +99,7 @@ export const scene: Scene3D = {
       panel: panel(givenS, [{ heb: "מה מראים המאזניים, בניוטון, כשהמזחלת עוברת בנקודה E?", tex: "N = ?" }]),
     },
     {
+      stress: "חיכוך",
       still: EV.E,
       caption: "בלי חיכוך המזחלת הייתה ממשיכה למעלה. כאן היא נעצרת ב-E, כי החיכוך בקטע DE לקח לה אנרגיה. כמה אנרגיה, ובאיזה מרחק?",
       panel: panel(givenE, [{ heb: "גודל כוח החיכוך שפעל על המזחלת בקטע DE:", tex: "f = ?" }], []),

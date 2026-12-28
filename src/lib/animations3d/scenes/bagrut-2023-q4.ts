@@ -1,6 +1,6 @@
 import { spec as base, MAIN, LOW, RLOOP as R, HS, NS, SL, B0, H1 } from "../../animations/q/bagrut-2023-q4";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, measure, SKETCH_NOTE, tex } from "./_kit";
+import { ask, asked, compact, measure, SKETCH_NOTE, tex, moving } from "./_kit";
 
 /**
  * 2023 q4 in 3D (batch 7), in a lab: a smooth track on the floor, from the release point P down to A, then around a
@@ -93,7 +93,7 @@ export const scene: Scene3D = {
       { kind: "sphere", id: "ball", at: c, r: RB, tone: "body", look: "ball" },
       { kind: "sphere", id: "lamp", at: [0.16, 2 * R + 0.045, -0.04], r: 0.014, tone: lit ? "paint" : "soft" },
       { kind: "label", id: "nP", at: [p[0][0], p[0][1], 0], label: tex("P", "data"), offsetPx: [-14, -10] },
-      sp > 1e-6 && asked("v", c, [s.vx / sp, s.vy / sp, 0], 0.14, undefined, "vel"),
+      sp > 1e-6 && (part === 6 ? asked("v", c, [s.vx, s.vy, 0], 0.14, undefined, "vel") : moving(scene, m, part, ["h:b"], "v", c, [s.vx, s.vy, 0], 0.14)),
       // at C (from א2 on): the weight and the sensor's push, both down, fixed lengths (m and N_C are asked)
       part >= 1 && part !== 6 && atC && asked("w", [c[0] - 0.006, c[1], 0], [0, -1, 0], 0.1, undefined, "weight"),
       part >= 1 && part !== 6 && atC && asked("N", [c[0] + 0.006, c[1] + RB, 0], [0, -1, 0], 0.1, undefined, "contact"),

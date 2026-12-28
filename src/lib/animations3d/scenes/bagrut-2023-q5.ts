@@ -58,6 +58,7 @@ const givenE: Row3[] = [
 ];
 const LEG = {
   v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (מעליו)" } as Legend3,
+  f: { tone: "force", tex: "\\vec f_k", heb: "כוח החיכוך, נגד התנועה (האורך לא מראה את הגודל)" } as Legend3,
   vf: { tone: "vel", tex: "\\vec v_A,\\ \\vec v_B", heb: "המהירויות של הגופים (האורך לא מראה את הגודל)" } as Legend3,
   ve: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף בכל מישור (האורך לא מראה את הגודל)" } as Legend3,
 };
@@ -93,6 +94,8 @@ export const scene: Scene3D = {
         { kind: "track", id: "slope", pts: SLOPE, width: 0.3, smooth: true, floorY: 0 },
         { kind: "box", id: big ? "B" : "A", at, size: [s, s, s], rotZ: rot, tone: big ? "b2" : "body", look: "crate", label: { tex: big ? "B" : "A", tone: "text", onBody: true } },
         sp > 1e-6 && exact(scene, "v", [at[0], at[1] + s / 2 + 0.12, 0], [b.vx, b.vy, 0], "vel", "vel"),
+        // ב (owner, 2026-12-28): the friction in crimson along the floor, against the motion
+        part === 2 && b.y < 1e-6 && b.x > 1e-6 && sp > 1e-6 && asked("f", [at[0] - s / 2, 0.02, s / 2 + 0.02], [-1, 0, 0], 0.25, undefined, "force"),
       ]));
       // ב: the given distance on the floor, from the foot of the incline to where A stops (a plain dimension)
       if (part === 2 && t >= m.events["a.stop"] - 1e-9) items.push({ kind: "dim", id: "xA", from: [0, 0.005, 0.25], to: [xA, 0.005, 0.25], text: "x_A" });
@@ -143,8 +146,9 @@ export const scene: Scene3D = {
       panel: panel(given, [{ heb: "האם התנע של הגוף נשמר במישור המשופע? ובמשטח האופקי?" }]),
     },
     {
+      stress: "חיכוך",
       caption: "כל האנרגיה שהייתה לגוף בגובה h נעלמת על המשטח בגלל החיכוך. כתבו את זה כמשוואה אחת, ותראו מה מצטמצם.",
-      panel: panel(givenB, [{ heb: "מקדם החיכוך בין המשטח האופקי לבין A:", tex: "\\mu = ?" }]),
+      panel: panel(givenB, [{ heb: "מקדם החיכוך בין המשטח האופקי לבין A:", tex: "\\mu = ?" }], [LEG.v, LEG.f]),
     },
     {
       still: 0, follow: false, views: RUN_VIEWS,

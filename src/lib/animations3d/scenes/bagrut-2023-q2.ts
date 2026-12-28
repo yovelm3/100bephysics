@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2023-q2";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact } from "./_kit";
+import { ask, asked, compact, exact, moving } from "./_kit";
 
 /**
  * 2023 q2 in 3D (batch 7), in a lab: body A hangs from a rope that a winch on an overhead gantry pulls up (the external
@@ -46,7 +46,7 @@ const L = {
   wA: { tone: "weight", tex: "m_A\\vec g", heb: "הכובד על A" } as Legend3,
   wB: { tone: "weight", tex: "m_B\\vec g", heb: "הכובד על B (האורך לא מראה את הגודל)" } as Legend3,
   T: { tone: "contact", tex: "\\vec T", heb: "המתיחות בחוט, על A ועל B (לפי הגרף)" } as Legend3,
-  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגופים (האורך לא מראה את הגודל)" } as Legend3,
+  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגופים (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" } as Legend3,
   F2: { tone: "force", tex: "\\vec F_2", heb: "הכוח שדוחף את A למטה (האורך לא מראה את הגודל)" } as Legend3,
 };
 const ALL = [L.F1, L.wA, L.T, L.wB, L.v];
@@ -87,7 +87,7 @@ export const scene: Scene3D = {
     const topA: V3 = [X, A[1] + HA / 2, 0], botA: V3 = [X, A[1] - HA / 2, 0], topB: V3 = [X, B[1] + HB / 2, 0];
     const sens: V3 = [X, (botA[1] + topB[1]) / 2, 0];
     const forces = part >= 1 && part !== 4;
-    const moving = Math.abs(s.b.vy) > 1e-6 && part !== 4 && !lone;
+    const running = Math.abs(s.b.vy) > 1e-6 && part !== 4 && !lone;
     const items: Item[] = compact([
       { kind: "line", id: "rope", pts: [topA, [X, BEAM - 0.14, 0]], tone: "soft", width: 2 },
       { kind: "box", id: "A", at: A, size: [HA, HA, HA], tone: "body", look: "crate", label: { tex: "A", tone: "text", onBody: true } },
@@ -101,7 +101,7 @@ export const scene: Scene3D = {
       forces && !lone && exact(scene, "TB", [X + 0.03, topB[1], 0], [0, T(t), 0], "force", "contact"),
       forces && !lone && asked("wB", [X - 0.06, B[1], 0], [0, -1, 0], 0.3, undefined, "weight"),
       lone && asked("F2", botA, [0, -1, 0], 0.32, undefined, "force"),
-      moving && asked("v", [X - 0.32, B[1], 0], [0, 1, 0], 0.25, undefined, "vel"),
+      running && moving(scene, m, part, ["b"], "v", [X - 0.32, B[1], 0], [0, m.state(t).b.vy, 0], 0.25),
     ]);
     const BADGE: V3 = [0.42, 2.25, 0];
     const Q = ["\\Sigma \\vec F\\;?", "a = ?", "m_B = ?", "F_1 = ?", "?", "F_2\\;?\\;m_Bg"];

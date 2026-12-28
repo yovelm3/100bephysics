@@ -1,6 +1,6 @@
 import type { Hold, Model } from "../../animations/engine";
 import { followPoints, len, mul, structurePoints, unit } from "../math";
-import type { Item, Label3, Scene3D, Tone3, V3 } from "../types";
+import type { Graph3, Item, Label3, Legend3, Scene3D, Tone3, V3 } from "../types";
 
 /** Helpers shared by the 3D scenes. A point of the 2D model (meters, y up) is placed at z = 0 in the scene. */
 
@@ -20,6 +20,36 @@ export function exact(sc: Pick<Scene3D, "scale">, id: string, from: V3, phys: V3
 /** An arrow of an asked quantity: exact direction, fixed length (never the answer), orange when this part asks it. */
 export function asked(id: string, from: V3, dir: V3, length: number, label?: string, tone: Tone3 = "ask"): Item {
   return { kind: "arrow", id, from, vec: mul(unit(dir), length), tone, fixed: true, label: label ? tex(label, tone) : undefined };
+}
+
+const tops = new WeakMap<Model, Map<string, number>>();
+/** The greatest speed of these bodies (keys of the model's state) in the part's window, from the verified model. */
+function topSpeed(sc: Scene3D, m: Model, part: number, keys: string[]): number {
+  const of = tops.get(m) ?? tops.set(m, new Map()).get(m)!, id = `${sc.id}:${part}:${keys.join()}`;
+  let top = of.get(id);
+  if (top === undefined) {
+    const [a, b] = partWindow(sc, m, part);
+    const times = [...Array.from({ length: 121 }, (_, i) => a + ((b - a) * i) / 120), ...Object.values(m.events).filter((e) => e >= a && e <= b).flatMap((e) => [e - 1e-6, e])];
+    top = Math.max(...times.flatMap((t) => { const s = m.state(Math.max(a, t)); return keys.map((k) => Math.hypot(s[k].vx, s[k].vy)); }));
+    of.set(id, top);
+  }
+  return top;
+}
+
+/**
+ * A velocity that grows and shrinks with the body (owner, 2026-12-28: the arrow must get shorter as the body slows down),
+ * where the speed itself is asked: `length` at the part's fastest moment and in proportion before and after it. There is
+ * no scale and no number, so it gives no value away. Not for a part that asks to compare speeds or to name the kind of
+ * motion (there the length would be the answer: `asked`). `keys`: the bodies that share one scale. `floor`: an arrow
+ * that would sink into the ground slides back along itself, so its tip ends on the ground (as approved in 2026 q3 ג).
+ */
+export function moving(sc: Scene3D, m: Model, part: number, keys: string[], id: string, from: V3, v: V3, length: number, o: { label?: string; tone?: Tone3; floor?: number } = {}): Item | null {
+  const top = topSpeed(sc, m, part, keys), share = top > 0 ? Math.min(1, len(v) / top) : 0;
+  if (share < 0.02) return null;
+  const vec = mul(unit(v), length * share), under = o.floor === undefined ? 0 : o.floor - (from[1] + vec[1]);
+  const back = under > 0 && vec[1] < 0 ? mul(vec, Math.min(1, under / -vec[1])) : ([0, 0, 0] as V3);
+  const tone = o.tone ?? "vel";
+  return { kind: "arrow", id, from: [from[0] - back[0], from[1] - back[1], from[2] - back[2]], vec, tone, fixed: true, grows: true, label: o.label ? tex(o.label, tone) : undefined };
 }
 
 /** What a part asks, in orange, next to a point (offset in screen pixels). */
@@ -87,6 +117,19 @@ export const halo = (id: string, at: V3, r: number): Item => ({ kind: "halo", id
 /** The scales of a part's arrows in proportion: its own (`Part3.scale`), else the scene's. */
 export const partScale = (sc: Scene3D, part: number): Scene3D["scale"] => sc.parts?.[part]?.scale ?? sc.scale;
 export const partPace = (sc: Scene3D, part: number) => sc.parts?.[part]?.pace ?? sc.base.parts[part].pace;
+
+/** A graph's time marker means something only when the graph's axis is the time, or the scene says where it stands (`at`). */
+export const liveCursor = (g: Graph3) => !!g.x.at || /^t\b/.test(g.x.label);
+/** How long a part plays, in real seconds (owner, 2026-12-28: a short animation was missed, a marker on a graph ran too fast). */
+export const PLAY_SECONDS = { min: 5, graph: 8, max: 20 };
+/** The pace that is really played: the part's own, slowed (or quickened) evenly so the part is comfortable to watch. */
+export function playPace(sc: Scene3D, m: Model, part: number): number {
+  const [a, b] = partWindow(sc, m, part), pace = partPace(sc, part), g = sc.parts?.[part]?.panel?.graph;
+  if (b - a < 1e-9) return pace;
+  return Math.min(PLAY_SECONDS.max, Math.max(g && liveCursor(g) ? PLAY_SECONDS.graph : PLAY_SECONDS.min, (b - a) * pace)) / (b - a);
+}
+/** A list of arrows only for what is not plain: a velocity alone (always blue, along the motion) needs none (owner, 2026-12-28). */
+export const shownLegend = (l: Legend3[] | undefined) => (l && l.some((r) => r.tone !== "vel") ? l : []);
 
 /** A body's name, written large on the body itself (m₁, A, …). */
 export const name = (s: string): Label3 => ({ tex: s, tone: "text" });

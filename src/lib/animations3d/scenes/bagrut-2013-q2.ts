@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2013-q2";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { SKETCH_NOTE, ask, asked, compact, exact, heb } from "./_kit";
+import { SKETCH_NOTE, ask, compact, exact, heb, moving } from "./_kit";
 
 /**
  * 2013 q2 in 3D (batch 6): a body is let go from rest at the top of a tall tower and falls with air friction f = kV²
@@ -28,7 +28,7 @@ const given: Row3[] = [
   { heb: "ו-", tex: "V", then: "היא המהירות של הגוף." },
 ];
 const givenD: Row3[] = [...given, { heb: "נתון:", tex: "k = 0.25,\\quad m = 10\\,\\text{kg}" }];
-const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec V", heb: "המהירות של הגוף (האורך לא מראה את הגודל)" }];
+const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec V", heb: "המהירות של הגוף (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" }];
 const LEG_F: Legend3[] = [
   ...LEG,
   { tone: "weight", tex: "m\\vec g", heb: "כוח הכובד, ממרכז הגוף" },
@@ -59,7 +59,7 @@ export const scene: Scene3D = {
     const forces = part !== 2;
     const items: Item[] = compact([
       { kind: "sphere", id: "ball", at: c, r: BALL, tone: "body", look: "ball" },
-      V > 1e-3 && asked("v", P(6, c[1]), [0, -1, 0], 12, undefined, "vel"),
+      V > 1e-3 && moving(scene, m, part, ["b"], "v", P(6, c[1]), [0, -V, 0], 12, { floor: 0 }),
       forces && exact(scene, "mg", c, [0, -mass * g, 0], "force", "weight"),
       forces && kk * V * V > 1 && exact(scene, "f", P(0, c[1] + BALL), [0, kk * V * V, 0], "force", "force"),
     ]);

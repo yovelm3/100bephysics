@@ -54,9 +54,10 @@ export type Item =
    * An arrow from a point; `vec` is in world units. An arrow in proportion has `per` (which scale of the scene) and
    * `mag`, the physical size it stands for (N, m/s, m/s²): its length is exactly scale × mag, in the exact direction.
    * An arrow of a quantity that the question asks has the exact direction and a fixed length (no `per`, no `mag`),
-   * so its length never gives the answer away.
+   * so its length never gives the answer away. `grows` (owner, 2026-12-28): a velocity whose size is asked still grows and
+   * shrinks with the model's speed, relative to the fastest moment of the part, with no scale or number (`moving` in _kit).
    */
-  | { kind: "arrow"; id: string; from: V3; vec: V3; tone: Tone3; label?: Label3; per?: "force" | "vel" | "acc"; mag?: number; fixed?: boolean }
+  | { kind: "arrow"; id: string; from: V3; vec: V3; tone: Tone3; label?: Label3; per?: "force" | "vel" | "acc"; mag?: number; fixed?: boolean; grows?: boolean }
   /** A floating label at a point (offset in screen pixels). */
   | { kind: "label"; id: string; at: V3; label: Label3; offsetPx?: [number, number] }
   /** A dimension line with end ticks and a data label (given data only, never a computed value). */
@@ -247,6 +248,8 @@ export type Part3 = {
   pace?: number;
   panel?: Panel3;
   note?: string;
+  /** The word the caption is about (owner, 2026-12-28), e.g. "חיכוך": drawn bold, in the crimson of its arrow. */
+  stress?: string;
   views?: Scene3D["views"];
   /**
    * The camera of this part. Default: a fixed picture that holds the whole case (see `Scene3D.follow`).

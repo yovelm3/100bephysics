@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2016-q3";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, heb, tex } from "./_kit";
+import { ask, asked, compact, heb, tex, moving } from "./_kit";
 
 /**
  * 2016 q3 in 3D (batch 5): a lab model of the question's track: a smooth quarter circle ABC of radius R (A level with
@@ -43,8 +43,9 @@ const given: Row3[] = [
   { heb: "הזווית בין הרדיוס ל-B לבין הרדיוס ל-A:", tex: "\\theta" },
 ];
 const givenD: Row3[] = [...given, { heb: "הקטע CD אופקי ומחוספס. הגוף נעצר ב-D:", tex: "CD = 2R" }];
-const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec V", heb: "המהירות של הגוף (האורך לא מראה את הגודל)" }];
+const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec V", heb: "המהירות של הגוף (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" }];
 const LEG_A: Legend3[] = [...LEG, { tone: "ask", tex: "\\vec a", heb: "התאוצה שנשאלת, בנקודה B (האורך לא מראה את הגודל)" }];
+const LEG_F: Legend3[] = [...LEG, { tone: "force", tex: "\\vec f", heb: "כוח החיכוך, נגד התנועה (האורך לא מראה את הגודל)" }];
 const panel = (gv: Row3[], q: Row3[], legend = LEG, more?: Partial<Panel3>): Panel3 => ({ given: gv, asked: q, legend, ...more });
 
 export const scene: Scene3D = {
@@ -79,10 +80,14 @@ export const scene: Scene3D = {
     const toO: V3 = [O[0] - B_AT[0], O[1] - B_AT[1], 0], tang: V3 = [Math.sin(TH), -Math.cos(TH), 0];
     const items: Item[] = compact([
       { kind: "box", id: "block", at, size: [S, S, S], rotZ: rot, tone: "body", look: "crate", label: { tex: "m", tone: "text", onBody: true } },
-      sp > 1e-6 && asked("v", [at[0], at[1] + S / 2 + 0.12, 0.16], [b.vx, b.vy, 0], 0.35, undefined, "vel"),
+      sp > 1e-6 && moving(scene, m, part, [onArc ? "arc:b" : "floor:b"], "v", [at[0], at[1] + S / 2 + 0.12, 0.16], [b.vx, b.vy, 0], 0.35),
       part === 1 && atB && asked("aR", B_AT, toO, 0.35),
-      part === 2 && atB && asked("aT", B_AT, tang, 0.35),
-      part === 3 && { kind: "dim", id: "CD", from: P(0, -0.12), to: P(2 * R, -0.12), text: "2R" },
+      part === 2 && atB && asked("aT", [at[0] + (tang[0] * S) / 2, at[1] + (tang[1] * S) / 2, S / 2 + 0.02], tang, 0.35),
+      // ד, ה2 (owner, 2026-12-28): the friction in crimson, against the motion, from the block's rear lower edge
+      (part === 3 || part === 5) && sp > 1e-6 && asked("f", [at[0] - S / 2, Y0 + 0.02, S / 2 + 0.02], [-1, 0, 0], 0.3, undefined, "force"),
+      // the measure's own text would sit over the block's way: the name stands under the line instead
+      part === 3 && { kind: "dim", id: "CD", from: P(0, -0.14), to: P(2 * R, -0.14), text: "" },
+      part === 3 && { kind: "label", id: "CDL", at: P(R, -0.14), label: tex("2R", "data"), offsetPx: [0, 18] },
     ]);
     const BADGE: V3 = P(1.4, 1.1);
     const Q: [string, boolean][] = [["V_B = ?", false], ["a_R = ?", false], ["a_T = ?", false], ["\\mu = ?", false], ["איזה גרף, מ-A עד C?", true], ["איזה גרף, מ-C עד D?", true]];
@@ -104,8 +109,9 @@ export const scene: Scene3D = {
       panel: panel(given, [{ heb: "התאוצה המשיקית בנקודה B:", tex: "a_T = ?" }], LEG_A),
     },
     {
+      stress: "חיכוך",
       caption: "ב-C יש לגוף את כל האנרגיה שאיבד בירידה, כאנרגיה קינטית. לאורך CD החיכוך לוקח את כולה. כמה עבודה עושה החיכוך בדרך של 2R?",
-      panel: panel(givenD, [{ heb: "מקדם החיכוך בין הגוף למישור המחוספס:", tex: "\\mu = ?" }]),
+      panel: panel(givenD, [{ heb: "מקדם החיכוך בין הגוף למישור המחוספס:", tex: "\\mu = ?" }], LEG_F),
     },
     {
       continuous: true,
@@ -115,7 +121,7 @@ export const scene: Scene3D = {
     {
       continuous: true,
       caption: "בקטע המחוספס החיכוך קבוע, אז התאוצה קבועה והגוף מאט בקצב קבוע. האם הוא עובר אותה דרך בכל שנייה? חשבו מה זה אומר על הקצב שבו האנרגיה יורדת.",
-      panel: panel(givenD, [{ heb: "איזה מהגרפים I עד IV מתאר את האנרגיה המכנית בקטע CD?" }], LEG, { graphs: GRAPHS }),
+      panel: panel(givenD, [{ heb: "איזה מהגרפים I עד IV מתאר את האנרגיה המכנית בקטע CD?" }], LEG_F, { graphs: GRAPHS }),
     },
   ],
 };

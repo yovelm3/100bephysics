@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2017-q7";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, tex } from "./_kit";
+import { ask, asked, compact, tex, moving } from "./_kit";
 
 /**
  * 2017 q7 in 3D (batch 4): a lab cart (1.2 kg) on a smooth bench, a horizontal spring (30 N/m) to a fixed post on the
@@ -50,7 +50,7 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "spring", id: "spring", from: [0, H * 0.55, 0], to: [c[0] - LEN / 2, H * 0.55, 0], coils: 12, radius: 0.012, wire: 0.0025, tone: "line" },
       { kind: "vehicle", id: "cart", at: c, len: LEN, look: "cart", tone: "paint" },
-      part !== 2 && part !== 4 && Math.abs(s.vx) > 1e-6 && asked("v", [c[0], H + 0.05, 0], [Math.sign(s.vx), 0, 0], 0.1, undefined, "vel"),
+      part !== 2 && part !== 4 && Math.abs(s.vx) > 1e-6 && (part === 0 ? asked("v", [c[0], H + 0.05, 0], [s.vx, 0, 0], 0.1, undefined, "vel") : moving(scene, m, part, ["b"], "v", [c[0], H + 0.05, 0], [s.vx, 0, 0], 0.1)),
     ]);
     items.push(ask("ask", [0.25, 0.22, 0], ["v,\\ a\\;?", "t = ?", "\\vec v,\\ \\vec a\\;?", "v,\\ a = ?", "v = 0,\\ a \\ne 0\\;?"][part], [0, 0]));
     return items;

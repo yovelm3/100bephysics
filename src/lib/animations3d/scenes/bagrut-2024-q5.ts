@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2024-q5";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, tex } from "./_kit";
+import { ask, asked, compact, exact, tex, moving } from "./_kit";
 
 /**
  * 2024 q5 in 3D (batch 5): a 2 kg crate on a rough workshop floor, pulled to the right by a horizontal force F whose
@@ -37,9 +37,11 @@ const givenD: Row3[] = [...given, { heb: "מ-A הגוף ממשיך עד שהוא
 const givenE: Row3[] = [{ heb: "משטח אופקי מחוספס:", tex: "m = 2\\,\\text{kg},\\ \\mu = 0.2" }, { heb: "מקרה אחר: הכוח", tex: "F_1", then: "נוטה כלפי מעלה בזווית" }, { tex: "\\alpha", then: "והגרף מתאר את הרכיב האופקי שלו." }, { heb: "מ-A הגוף ממשיך עד שהוא נעצר בנקודה C." }];
 const LEG: Legend3[] = [
   { tone: "force", tex: "\\vec F", heb: "הכוח שמושך את הגוף (עד A)" },
-  { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (האורך לא מראה את הגודל)" },
+  { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" },
 ];
 const LEG_f: Legend3[] = [...LEG, { tone: "contact", tex: "\\vec f_k", heb: "כוח החיכוך, נגד התנועה" }];
+/** ב asks about the friction alone (owner, 2026-12-28): it stands out in crimson, without F. */
+const LEG_W: Legend3[] = [{ tone: "force", tex: "\\vec f_k", heb: "כוח החיכוך, נגד התנועה" }, { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף" }];
 const LEG_E: Legend3[] = [{ tone: "force", tex: "\\vec F_1", heb: "הכוח הנטוי (האורך לא מראה את הגודל)" }];
 const panel = (gv: Row3[], q: Row3[], legend = LEG): Panel3 => ({ given: gv, asked: q, legend, graph: GRAPH });
 
@@ -66,10 +68,10 @@ export const scene: Scene3D = {
     const b = m.state(t).b, C = crateAt(b.x), pulling = part < 4 && t < m.events.A - 1e-9;
     const items: Item[] = compact([
       { kind: "box", id: "crate", at: C, size: [S, S, S], tone: "body", look: "crate", label: { tex: "m", tone: "text", onBody: true } },
-      pulling && exact(scene, "F", [C[0] + S / 2, C[1], 0], [F(b.x), 0, 0], "force", "force"),
+      part !== 1 && pulling && exact(scene, "F", [C[0] + S / 2, C[1], 0], [F(b.x), 0, 0], "force", "force"),
       part === 4 && asked("F1", [C[0] + S / 2, C[1] + 0.05, 0], [Math.cos(ANG), Math.sin(ANG), 0], 1.0, undefined, "force"),
-      (part === 1 || part === 3) && b.vx > 1e-9 && exact(scene, "f", [C[0], 0.02, S / 2 + 0.02], [-4, 0, 0], "force", "contact"),
-      b.vx > 1e-9 && asked("v", [C[0], S + 0.25, 0], [1, 0, 0], 1.0, undefined, "vel"),
+      (part === 1 || part === 3) && b.vx > 1e-9 && exact(scene, "f", [C[0], 0.02, S / 2 + 0.02], [-4, 0, 0], "force", part === 1 ? "force" : "contact"),
+      b.vx > 1e-9 && moving(scene, m, part, ["b"], "v", [C[0], S + 0.25, 0], [b.vx, 0, 0], 1.0),
     ]);
     const BADGE: V3 = [4.5, 1.9, 0];
     const show = part === 2 ? t >= m.events.A - 1e-9 : part === 3 ? t >= m.events.B - 1e-9 : true;
@@ -83,8 +85,9 @@ export const scene: Scene3D = {
       panel: panel(given, [{ heb: "מה מבטא השטח מתחת לגרף, וכמה הוא?" }]),
     },
     {
+      stress: "חיכוך",
       caption: "החיכוך הקינטי קבוע לכל אורך הדרך, כי הכוח הנורמלי לא משתנה. הוא תמיד נגד התנועה: מה הסימן של העבודה שלו?",
-      panel: panel(given, [{ heb: "העבודה של כוח החיכוך מההתחלה עד A:", tex: "W_f = ?" }], LEG_f),
+      panel: panel(given, [{ heb: "העבודה של כוח החיכוך מההתחלה עד A:", tex: "W_f = ?" }], LEG_W),
     },
     {
       caption: "הגוף יצא ממנוחה. העבודה של כל הכוחות יחד שווה לשינוי באנרגיה הקינטית שלו. מה כבר חישבתם בשני הסעיפים הקודמים?",

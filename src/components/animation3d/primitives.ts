@@ -334,7 +334,7 @@ export class SceneGraph {
       case "arrow": {
         const g = new THREE.Group();
         let shaft: THREE.Object3D;
-        if (it.fixed) {
+        if (it.fixed && !it.grows) {
           // an asked quantity (fixed length, never in proportion): a segmented shaft, so it never looks like a known size
           shaft = new THREE.Group();
           for (let i = 0; i < 5; i++) shaft.add(new THREE.Mesh(new THREE.CylinderGeometry(u * 0.34, u * 0.34, 0.13, 12).translate(0, 0.065 + i * 0.2175, 0), this.mat(it.tone)));
@@ -1300,7 +1300,7 @@ export type LabelSpec = { id: string; tex?: string; heb?: string; texAfter?: str
 export function labelSpecs(items: Item[]): LabelSpec[] {
   const out: LabelSpec[] = [];
   for (const it of items) {
-    if (it.kind === "dim") { out.push({ id: it.id, tex: it.text, tone: it.tone ?? "data", anchor: [(it.from[0] + it.to[0]) / 2, (it.from[1] + it.to[1]) / 2, (it.from[2] + it.to[2]) / 2], perp: [it.from, it.to] }); continue; }
+    if (it.kind === "dim") { if (it.text) out.push({ id: it.id, tex: it.text, tone: it.tone ?? "data", anchor: [(it.from[0] + it.to[0]) / 2, (it.from[1] + it.to[1]) / 2, (it.from[2] + it.to[2]) / 2], perp: [it.from, it.to] }); continue; }
     if (!("label" in it) || !it.label) continue;
     const L = it.label, tone = L.tone ?? ("tone" in it ? it.tone : "text");
     const base = { id: it.id, tone, ...("tex" in L ? { tex: L.tex } : { heb: L.heb, texAfter: L.texAfter }) };

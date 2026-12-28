@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2011-q1";
 import { add, mul } from "../math";
 import type { Item, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, heb, asked, compact, measure, tex } from "./_kit";
+import { ask, heb, asked, compact, measure, tex, moving } from "./_kit";
 
 /**
  * 2011 q1 in 3D: a cart runs down an incline in the lab, pulling a paper tape through a ticker timer that marks a dot
@@ -73,7 +73,7 @@ export const scene: Scene3D = {
       // drawn as an upright strip seen from the front (a flat tape lying on the plank would be edge-on to the camera)
       { kind: "box", id: "tape", at: onSlope((back - TAIL) / 2, TAPE_H), size: [(back + TAIL) * k, 0.014 * k, 0.004 * k], rotZ: THETA, tone: "soft", look: "paper" },
       // the asked speed (ג) and acceleration (ד): along the incline, fixed length
-      asked("v", onSlope(back + CART / 2, 0.11), U, 0.12 * k, "\\vec v", part === 2 ? "ask" : "vel"),
+      part === 0 ? asked("v", onSlope(back + CART / 2, 0.11), U, 0.12 * k, "\\vec v", "vel") : moving(scene, m, part, ["b"], "v", onSlope(back + CART / 2, 0.11), mul(U, Math.hypot(m.state(t).b.vx, m.state(t).b.vy)), 0.12 * k, { label: "\\vec v", tone: part === 2 ? "ask" : "vel" }),
       part === 3 && asked("a", onSlope(back + CART / 2, 0.17), U, 0.09 * k, "\\vec a", "ask"),
     ]);
     // the dots printed so far, each where the tape has carried it

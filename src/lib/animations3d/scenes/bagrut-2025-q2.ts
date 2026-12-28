@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2025-q2";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, compact, tex } from "./_kit";
+import { ask, asked, compact, tex, moving } from "./_kit";
 
 /**
  * 2025 q2 in 3D (batch 3): a small block on a plank whose angle can be changed, in a lab. א–ג2: the block at rest (still
@@ -40,7 +40,7 @@ const LEG = {
   N: { tone: "contact", tex: "\\vec N", heb: "הכוח הנורמלי" } as Legend3,
   f: { tone: "contact", tex: "\\vec f_s", heb: "כוח החיכוך הסטטי" } as Legend3,
   fAsk: { tone: "ask", tex: "\\vec f_s", heb: "כוח החיכוך הסטטי (מה ששואלים)" } as Legend3,
-  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (האורך לא מראה את הגודל)" } as Legend3,
+  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" } as Legend3,
 };
 const NOTE_FIXED = "כל החצים באורך קבוע: השאלה לא נותנת את גודל הכוחות.";
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[]): Panel3 => ({ given: gv, asked: q, legend });
@@ -73,7 +73,7 @@ export const scene: Scene3D = {
       forces && asked("N", face, normal, 0.16, undefined, "contact"),
       // friction: along the face, from the middle of the contact, just above the plank so it is not hidden in it
       forces && asked("f", add(face, mul(normal, 0.012)), mul(along, -1), 0.14, undefined, part === 1 ? "ask" : "contact"),
-      part === 4 && Math.abs(v) > 1e-6 && asked("v", add(c, mul(normal, SIZE * 0.9)), along, 0.16, undefined, "vel"),
+      part === 4 && Math.abs(v) > 1e-6 && moving(scene, m, part, ["b"], "v", add(c, mul(normal, SIZE * 0.9)), mul(along, Math.abs(v)), 0.16),
     ]);
     // the angle at the foot of the plank, named as the part names it
     items.push({ kind: "label", id: "angle", at: BOTTOM, label: tex(ANGLE[part], "data"), offsetPx: [-62, -10] });
@@ -89,6 +89,7 @@ export const scene: Scene3D = {
       panel: panel(given, [{ heb: "תרשים הכוחות על הגוף, עם שם כל כוח ומי מפעיל אותו" }], []),
     },
     {
+      stress: "חיכוך",
       still: 0,
       caption: "הגוף במנוחה, אז החיכוך הסטטי מאזן בדיוק את הרכיב של הכובד לאורך המישור. מה קורה לרכיב הזה כשהמישור נעשה פחות תלול?",
       panel: panel(given, [{ heb: "אחרי הקטנת הזווית: כוח החיכוך גדל, קטן או לא השתנה?" }], [LEG.w, LEG.N, LEG.fAsk]),

@@ -1,8 +1,8 @@
 import { spec as base } from "../../animations/q/bagrut-2018-q3";
 import { arc } from "../../animations/kits";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { add, mul } from "../math";
-import { ask, asked, at2, compact, exact, tex, relevantOnly } from "./_kit";
+import { add, mul, unit } from "../math";
+import { ask, asked, at2, compact, exact, tex, relevantOnly, moving } from "./_kit";
 
 /**
  * 2018 q3 in 3D (batch 2): a ski run on ice. AC is an arc over a hill and CG an arc through a dip, both of R = 60 m;
@@ -49,7 +49,7 @@ const givenE: Row3[] = [
   { heb: "גובה הנקודה L:", tex: "h_2 = 36\\,\\text{m}" },
 ];
 const L_ = {
-  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של המחליקה (האורך לא מראה את הגודל)" } as Legend3,
+  v: { tone: "vel", tex: "\\vec v", heb: "המהירות של המחליקה (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" } as Legend3,
   w: { tone: "weight", tex: "m\\vec g", heb: "הכובד על המחליקה" } as Legend3,
   N: { tone: "contact", tex: "\\vec N", heb: "הכוח שהמסלול מפעיל על המחליקה (באורך קבוע)" } as Legend3,
   F: { tone: "ask", tex: "\\vec F", heb: "הכוח שהמחליקה מפעילה על המסלול (באורך קבוע)" } as Legend3,
@@ -89,7 +89,7 @@ export const scene: Scene3D = {
     const reached = (n: string) => t >= m.events[n] - 1e-9;
     const items: Item[] = compact([
       { kind: "actor", id: "skier", at: feet, facing: 1, height: PERSON * k, pose: "stand", character: "skater" },
-      sp > 1e-6 && asked("v", add(chest, [0, 0.35 * PERSON * k, 0]), tan, 16 * k, undefined, part === 3 ? "ask" : "vel"),
+      sp > 1e-6 && moving(scene, m, part, ["b"], "v", add(chest, [0, 0.35 * PERSON * k, 0]), mul(unit(tan), sp), 16 * k, { tone: part === 3 ? "ask" : "vel" }),
     ]);
     if (part === 0) items.push(ask("askB", add(pt("B"), [0, 13 * k, 0]), "\\Sigma \\vec F_B\\;?", [0, 0]));
     if (part === 1 || part === 2) {
@@ -143,6 +143,7 @@ export const scene: Scene3D = {
       panel: panel(givenC, [{ heb: "הכוח שהמחליקה מפעילה על המסלול ב-E (גודל וכיוון):", tex: "\\vec F = ?" }], [L_.w, L_.N, L_.F]),
     },
     {
+      stress: "חיכוך",
       caption: "החיכוך רק לוקח אנרגיה, אף פעם לא מוסיף. השוו את הגובה של L לגובה של A, שממנו המחליקה יצאה ממנוחה. האם אפשר לעלות גבוה יותר עם פחות אנרגיה?",
       panel: panel(givenE, [{ heb: "האם המחליקה מגיעה לנקודה L?" }]),
     },

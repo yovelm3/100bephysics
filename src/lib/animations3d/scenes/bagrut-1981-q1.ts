@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-1981-q1";
 import type { Model } from "../../animations/engine";
 import type { Graph3, Item, Panel3, Row3, Scene3D } from "../types";
-import { ask, asked, compact, measure } from "./_kit";
+import { ask, asked, compact, measure, moving } from "./_kit";
 
 /**
  * 1981 q1 in 3D: a rocket is launched straight up from the surface of a planet. Its engines work for 10 s (18 m/s²);
@@ -53,7 +53,7 @@ export const scene: Scene3D = {
     const items = compact([
       { kind: "vehicle", id: "rocket", at: [0, y * k, 0], len: L * k, look: "rocket", tone: "b2", flame: burning && t > 0 },
       // the velocity: asked at the impact (ז); exact direction, fixed length; none at the top
-      Math.abs(b.vx) > 1e-6 && asked("v", [side * k, (y + L * 0.5) * k, 0], [0, Math.sign(b.vx), 0], L * 0.8 * k, "\\vec v", part === 6 ? "ask" : "vel"),
+      Math.abs(b.vx) > 1e-6 && moving(scene, m, part, ["b"], "v", [side * k, (y + L * 0.5) * k, 0], [0, b.vx, 0], L * 0.8 * k, { label: "\\vec v", tone: part === 6 ? "ask" : "vel" }),
       part === 2 && burning && asked("a", [-side * k, (y + L * 0.3) * k, 0], [0, 1, 0], L * 0.8 * k, "\\vec a", "ask"),
     ]);
     if (part === 0 && after(m, t, "burnout")) items.push(ask("askT", [0, m.values["x@burnout"] * k, 0], "t = ?", [-60, 0]));

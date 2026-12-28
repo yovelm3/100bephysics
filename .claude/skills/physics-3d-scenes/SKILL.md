@@ -85,8 +85,9 @@ the spring scale hooks on understands how the force travels through the system.
    shared geometries and materials, low segment counts and canvas textures drawn once. The target is smooth playback in
    a mid-range phone browser (WebGL), next to KaTeX labels.
 3. **Every force has a visible point of action** on the apparatus (rope attachment, contact face, hook). When a
-   body is too low and an arrow would sink into the floor, draw the force diagram on a raised, larger see-through copy
-   that moves with the body, linked by a dashed line and captioned "תרשים כוחות" (the 2016 q1 ד pattern).
+   body is too low and an arrow would sink into the floor, start it at the body's face, in front of the floor or track.
+   The full force diagram belongs to the solution only (owner, 2026-12-28; the raised see-through copy of 2016 q1 ד is
+   withdrawn).
 4. **People** use the realistic `actor` (the site mascot is postponed by the owner). Never a halo ring around a person.
 
 ## Pillar 3 – 3D rendering quality and anti-artifact rules
@@ -213,7 +214,7 @@ Apply these in every batch, not only where they were first decided.
   right one from the question's figures, shows no force arrow at all (the arrows would be the answer): 2019 q3 א,
   2018 q2 א, 2018 q3 א. Likewise a part that asks *whether* there is a net force (2019 q6 ב) or about the direction of
   the acceleration (2018 q3 ב1, ב2) draws none: give drawing aids instead (the tangent and the radius at the point).
-- **Speeds that are asked anywhere are fixed everywhere.** If any part asks a speed (or a quantity that a speed gives
+- **Speeds that are asked anywhere are fixed everywhere (replaced on 2026-12-28, see "Owner rules of 2026-12-28").** If any part asks a speed (or a quantity that a speed gives
   away, like the kinetic energy right after a hit), that body's velocity is a fixed-length arrow in every part
   (2018 q3, 2018 q4, 2019 q6), with the legend saying "the length does not show the size".
 - **A part outside the verified model** (air friction in 2018 q1 ה, a not-modelled path GL in 2018 q3 ה): never
@@ -286,6 +287,19 @@ Apply these in every batch, not only where they were first decided.
 - **Full solution beside the animation.** Every 3D player on the question page has a "לפתרון המלא" button that opens
   the part's full solution under it. The solution shows every algebraic step and rounds only the final answer
   (`docs/solution-rules.md`, rules 23–26).
+
+## Owner rules of 2026-12-28 (his review of Bagrut 2016, for every scene; tested in `owner-2026-12-28.test.ts`)
+
+- **Controls above the picture**, play first from the right. Never below it.
+- **A comfortable pace:** every moving part plays for 5 to 20 real seconds, at least 8 with a live marker on a graph
+  (`playPace`, `PLAY_SECONDS`). A graph's marker shows only when x is the time or `x.at` gives it a meaning (`liveCursor`).
+- **A velocity grows and shrinks with the speed, also when it is asked** (`moving`: relative to the part's fastest moment,
+  so no number is given away). Fixed length only where the length itself is the answer (compare two speeds, describe
+  the motion), and on orbits and collisions.
+- **Friction parts:** the friction arrow in crimson, against the motion, and the word bold in the caption (`stress`).
+- **A force-diagram part shows no diagram;** it is in the full solution.
+- **Less text:** no name over a body anyone recognises; no arrows list when it would hold only velocities (`shownLegend`).
+- **An arrow starts at the body's face, in front of the track,** and never enters the track or the ground (`floor`).
 
 ## Pillar 5 – Mandatory verification and companion skills
 

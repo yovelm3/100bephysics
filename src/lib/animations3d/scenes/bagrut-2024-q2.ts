@@ -43,6 +43,7 @@ const given: Row3[] = [
 const givenT: Row3[] = [...given, { heb: "המדידות:" }, TABLE];
 const givenE: Row3[] = [...given, { heb: "מדידה נוספת:", tex: "F = 1.5\\,\\text{N}" }];
 const LEG: Legend3[] = [{ tone: "force", tex: "\\vec F", heb: "המשיכה בקצה החוט" }];
+const LEG_FR: Legend3[] = [{ tone: "force", tex: "\\vec f_k", heb: "כוח החיכוך, נגד התנועה (האורך לא מראה את הגודל)" }];
 const LEG_A: Legend3[] = [...LEG, { tone: "ask", tex: "\\vec a", heb: "התאוצה של התיבה (האורך לא מראה את הגודל)" }];
 const panel = (gv: Row3[], q: Row3[], legend = LEG, g?: Partial<Panel3>): Panel3 => ({ given: gv, asked: q, legend, ...g });
 
@@ -74,7 +75,9 @@ export const scene: Scene3D = {
       { kind: "pulley", id: "pulley", at: [PX, PY, 0], r: RP, angle: -x / RP },
       { kind: "line", id: "string", pts: [[x + S / 2, S / 2, 0], ...arc, E], tone: "soft", width: 2 },
       { kind: "actor", id: "student", at: [PX + 0.3, FLOOR, 0.04], facing: -1, height: 1.7, pose: "reach", hands: [[E[0] + 0.012, E[1] + 0.03, 0.012], [E[0] + 0.012, E[1] - 0.03, -0.012]], character: "filmer" },
-      part >= 1 && exact(scene, "F", [E[0] + 0.07, E[1] - 0.05, 0], [0, -F, 0], "force", "force"),
+      part >= 1 && part !== 5 && exact(scene, "F", [E[0] + 0.07, E[1] - 0.05, 0], [0, -F, 0], "force", "force"),
+      // ו (owner, 2026-12-28): the friction alone, in crimson, against the motion
+      part === 5 && asked("f", [C[0] - S / 2, 0.015, S / 2 + 0.02], [-1, 0, 0], 0.2, undefined, "force"),
       (part === 1 || part === 6) && asked("a", [C[0], S + 0.06, 0], [1, 0, 0], 0.18),
     ]);
     const BADGE: V3 = [0.35, 0.45, 0];
@@ -93,8 +96,9 @@ export const scene: Scene3D = {
       panel: panel(given, [{ heb: "תרשים הכוחות על התיבה: שם כל כוח ומי מפעיל אותו" }], []),
     },
     {
+      stress: "חיכוך",
       to: toMoved,
-      caption: "החוט מעביר את המשיכה של היד אל התיבה. כתבו את החוק השני לאורך התנועה, ואת שיווי המשקל בכיוון האנכי בשביל הכוח הנורמלי.",
+      caption: "החוט מעביר את המשיכה של היד אל התיבה. כתבו את החוק השני לאורך התנועה, ואת שיווי המשקל בכיוון האנכי בשביל הכוח הנורמלי. בלעדיו אין חיכוך.",
       panel: panel(given, [{ heb: "ביטוי לתאוצה כפונקציה של הכוח, בעזרת", tex: "m,\\ \\mu,\\ g" }, { tex: "a(F) = ?" }], LEG_A),
     },
     {
@@ -114,9 +118,10 @@ export const scene: Scene3D = {
       panel: panel(givenT, [{ heb: "המסה של התיבה:", tex: "m = ?" }], LEG, { graph: SCATTER }),
     },
     {
+      stress: "חיכוך",
       to: toMoved,
-      caption: "המשיכו את הקו שמאלה עד הציר האנכי. בביטוי מסעיף ב, איזה חלק לא תלוי ב-F בכלל?",
-      panel: panel(givenT, [{ heb: "מקדם החיכוך בין התיבה למשטח:", tex: "\\mu = ?" }], LEG, { graph: SCATTER }),
+      caption: "המשיכו את הקו שמאלה עד הציר האנכי. בביטוי מסעיף ב, איזה חלק לא תלוי ב-F בכלל? שם מסתתר מקדם החיכוך.",
+      panel: panel(givenT, [{ heb: "מקדם החיכוך בין התיבה למשטח:", tex: "\\mu = ?" }], LEG_FR, { graph: SCATTER }),
     },
     {
       still: 0,

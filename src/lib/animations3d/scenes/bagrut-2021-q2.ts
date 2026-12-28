@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2021-q2";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, tex } from "./_kit";
+import { ask, compact, tex, moving } from "./_kit";
 
 /**
  * 2021 q2 in 3D (batch 8), in a lab: a pulley hangs from the ceiling on string S₂; string S₁ runs over it to A (3 kg) and
@@ -28,7 +28,7 @@ const given: Row3[] = [
 ];
 const givenC: Row3[] = [...given, { heb: "משחררים את A. התייחסו לזמן מהשחרור ועד רגע לפני ש-A פוגע ברצפה." }];
 const givenE: Row3[] = [...givenC, { tex: "m_A = 3\\,\\text{kg},\\ m_B = 2\\,\\text{kg}" }];
-const LEG_V: Legend3 = { tone: "vel", tex: "\\vec v_A,\\ \\vec v_B", heb: "המהירויות של הגופים (האורך לא מראה את הגודל)" };
+const LEG_V: Legend3 = { tone: "vel", tex: "\\vec v_A,\\ \\vec v_B", heb: "המהירויות של הגופים (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" };
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = [LEG_V]): Panel3 => ({ given: gv, asked: q, legend });
 
 /** The whole system, level and from the front: the still parts see the same picture as the running ones. */
@@ -54,7 +54,7 @@ export const scene: Scene3D = {
   frame: (m, t, part) => {
     const s = m.state(t), A = aAt(s.A.y), B = bAt(s.B.y), topA = A[1] + SA / 2, topB = B[1] + SB / 2;
     const s2 = part === 2 || part === 8, s1 = part === 5;
-    const moving = Math.abs(s.A.vy) > 1e-6;
+    const running = Math.abs(s.A.vy) > 1e-6;
     const items: Item[] = compact([
       { kind: "line", id: "S2", pts: [[0, YP, 0], [0, CEIL, 0]], tone: s2 ? "force" : "soft", width: 2, pulse: s2 },
       { kind: "pulley", id: "pulley", at: [0, YP, 0], r: RP, angle: (s.A.y - m.state(0).A.y) / RP },
@@ -62,8 +62,8 @@ export const scene: Scene3D = {
       { kind: "line", id: "strB", pts: [[XB, YP, 0], [XB, topB, 0]], tone: s1 ? "force" : "soft", width: 2, pulse: s1 },
       { kind: "box", id: "A", at: A, size: [SA, SA, SA], tone: "body", look: "crate", label: { tex: "A", tone: "text", onBody: true } },
       { kind: "box", id: "B", at: B, size: [SB, SB, SB], tone: "b2", look: "crate", label: { tex: "B", tone: "text", onBody: true } },
-      moving && asked("vA", [XA + 0.24, A[1], 0], [0, -1, 0], 0.3, undefined, "vel"),
-      moving && asked("vB", [XB - 0.24, B[1], 0], [0, 1, 0], 0.3, undefined, "vel"),
+      running && moving(scene, m, part, ["A", "B"], "vA", [XA + 0.24, A[1], 0], [0, m.state(t).A.vy, 0], 0.3),
+      running && moving(scene, m, part, ["A", "B"], "vB", [XB - 0.24, B[1], 0], [0, m.state(t).B.vy, 0], 0.3),
     ]);
     const BADGE: V3 = [0, 0.62, 0];
     const Q = ["", "", "T_2 = ?", "a_A\\;?\\;a_B", "\\Sigma F_A\\;?\\;\\Sigma F_B", "T_A\\;?\\;T_B", "a = ?", "\\vec a_A = ?", "T_2 = ?"];

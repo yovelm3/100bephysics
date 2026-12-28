@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2022-q5";
 import type { Item, Legend3, Panel3, Pick3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, tex } from "./_kit";
+import { ask, asked, compact, tex, moving } from "./_kit";
 
 /**
  * 2022 q5 in 3D (batch 8), in a hall: a student of rhythmic gymnastics throws a 400 g ball straight up from 1 m; it
@@ -80,7 +80,7 @@ export const scene: Scene3D = {
       { kind: "actor", id: "gymnast", at: [XG, 0, 0.08], facing: 1, height: 1.65, pose: "reach", hands: [hold, [hold[0], hold[1] - 0.05, -0.04]], character: "filmer" },
       { kind: "sphere", id: "ball1", at: B, r: R, tone: "paint", look: "ball" },
       C && { kind: "sphere", id: "ball2", at: C, r: R, tone: "paint2", look: "ball" },
-      part !== 5 && Math.abs(b.vy) > 1e-6 && asked("v", [XB + 0.3, B[1], 0], [0, Math.sign(b.vy), 0], 0.45, undefined, "vel"),
+      part !== 5 && Math.abs(b.vy) > 1e-6 && (part === 1 ? asked("v", [XB + 0.3, B[1], 0], [0, Math.sign(b.vy), 0], 0.45, undefined, "vel") : moving(scene, m, part, [two ? "e.b" : "a.b"], "v", [XB + 0.3, B[1], 0], [0, b.vy, 0], 0.45, { floor: 0 })),
     ]);
     const BADGE: V3 = [0.25, 4.4, 0];
     const ground = t >= m.events["a.ground"] - 1e-9;
