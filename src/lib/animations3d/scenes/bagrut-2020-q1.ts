@@ -55,6 +55,7 @@ const VIEW: Scene3D["views"] = {
 export const scene: Scene3D = {
   id: base.id,
   world: "planet",
+  fx: {},
   base,
   k,
   // 20 m/s → 1.6 units (16 m); 274 N → 1.1 units: in proportion

@@ -3,7 +3,7 @@ import type { Fx3, Item, World3 } from "@/lib/animations3d/types";
 import { furnish, livingWall, oakFloor } from "./living";
 
 /**
- * The realistic look of a scene (pilot on Bagrut 2016, 2026-12-28), only for a scene that asks for it (`Scene3D.fx`).
+ * The realistic look of a scene (pilot on Bagrut 2016, approved 2026-12-28 for 2016 to 2026), only for a scene that asks for it (`Scene3D.fx`).
  * It changes surfaces, light and surroundings, never a place, a speed or an arrow: everything here is drawn around the
  * items the scene hands over. No image files: every texture is computed once in the browser from seeded noise.
  * There is no environment map (PMREM fails with the logarithmic depth buffer on Windows): reflections of the room come
@@ -122,7 +122,7 @@ function canvasHeight(c: HTMLCanvasElement) {
 
 /* ---------- the materials ---------- */
 
-export type Surface3 = "chrome" | "galv" | "anodized" | "graphite" | "rough" | "paint" | "glass" | "steel" | "crate" | "wood" | "tile" | "rubber" | "hull";
+export type Surface3 = "chrome" | "galv" | "anodized" | "graphite" | "rough" | "paint" | "glass" | "steel" | "crate" | "wood" | "tile" | "rubber" | "hull" | "concrete" | "grass" | "rock" | "road" | "ice";
 
 /** The room as a polished surface mirrors it: a cream floor, mint walls, a pale ceiling, tall sunny windows. */
 const LAB_ENV = /* glsl */ `
@@ -143,6 +143,19 @@ vec3 a3Env(vec3 d, float r){
   float s = max(0.0, dot(d, normalize(vec3(0.5, 1.1, 0.8))));
   return vec3(0.02, 0.024, 0.035) + vec3(1.0, 0.95, 0.86) * 2.6 * pow(s, mix(60.0, 3.0, r)) + vec3(0.09, 0.085, 0.08) * smoothstep(0.3, -0.9, d.y);
 }`;
+
+/** Outdoors: a deep blue above, a pale haze at the horizon, muted grass below, and the sun's soft gleam. */
+const SKY_ENV = /* glsl */ `
+vec3 a3Env(vec3 d, float r){
+  float b = 0.02 + r * 0.5;
+  vec3 c = mix(vec3(0.2, 0.24, 0.15), vec3(0.72, 0.78, 0.82), smoothstep(-b, b, d.y));
+  c = mix(c, vec3(0.2, 0.36, 0.58), smoothstep(0.05, 0.95, d.y) * 0.85);
+  float s = max(0.0, dot(d, normalize(vec3(0.5, 1.1, 0.8))));
+  return c + vec3(1.0, 0.94, 0.8) * 2.4 * pow(s, mix(90.0, 4.0, r)) / (1.0 + 3.0 * r);
+}`;
+/** A workshop: a dark floor and brick, a dim roof, and a row of tall daylight windows. */
+const HALL_ENV = LAB_ENV.replace("vec3(0.36, 0.34, 0.29), vec3(0.42, 0.52, 0.47)", "vec3(0.14, 0.145, 0.16), vec3(0.3, 0.24, 0.21)").replace("vec3(0.8, 0.84, 0.8)", "vec3(0.24, 0.26, 0.29)").replace("vec3(3.2, 2.9, 2.3)", "vec3(2.6, 2.8, 3.0)");
+const ENVS: Record<World3, string> = { lab: LAB_ENV, workshop: HALL_ENV, outdoor: SKY_ENV, space: SPACE_ENV, planet: SPACE_ENV };
 
 export class Realism {
   private made: THREE.Texture[] = [];
@@ -167,7 +180,7 @@ export class Realism {
    * reflection from the mirror picture instead.
    */
   private studio(m: THREE.MeshStandardMaterial, gain: number, extra: { mirror?: boolean } = {}) {
-    const env = this.world === "space" ? SPACE_ENV : LAB_ENV;
+    const env = ENVS[this.world ?? "lab"];
     m.onBeforeCompile = (sh) => {
       sh.uniforms.a3Gain = { value: gain };
       let pars = `uniform float a3Gain;\n${env}\n`, light = "", end = "";
@@ -194,8 +207,24 @@ export class Realism {
         .replace("#include <lights_fragment_maps>", `#include <lights_fragment_maps>\n${light}`)
         .replace("#include <opaque_fragment>", `${end}#include <opaque_fragment>`);
     };
-    m.customProgramCacheKey = () => `a3:${this.world === "space" ? "s" : "l"}${extra.mirror ? "m" : ""}`;
+    m.customProgramCacheKey = () => `a3:${this.world ?? "lab"}${extra.mirror ? "m" : ""}`;
     m.needsUpdate = true;
+  }
+
+  /**
+   * A wide ground without the tile pattern of its repeated drawing: the same drawing read again much larger, as slow
+   * patches of light and dark. `gain` gives back the brightness that the neutral color curve takes from dark colors.
+   */
+  private ground(m: THREE.MeshStandardMaterial, gain: number) {
+    m.color.setScalar(gain);
+    m.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", `
+        vec3 a3w = texture2D(map, vMapUv * 0.043 + 0.31).rgb * texture2D(map, vMapUv.yx * 0.173).rgb;
+        vec3 a3m = textureLod(map, vMapUv, 9.0).rgb;
+        #include <map_fragment>
+        diffuseColor.rgb = mix(a3m, diffuseColor.rgb / diffuse, 0.75) * diffuse * mix(vec3(1.0), a3w / (a3m * a3m), 0.6);`);
+    };
+    m.customProgramCacheKey = () => "a3:ground";
   }
 
   /** Dresses a material the scene graph made: its bumps, its polish and its reflections. The colors stay the scene's. */
@@ -234,6 +263,12 @@ export class Realism {
         m.roughness = 0.8; this.studio(m, 0.7);
         break;
       }
+      // the grounds that do not shine: their own drawing stays, and the light shows their grain
+      case "concrete": this.ground(m, 2.7); m.normalMap = this.tex("slab", () => normalMap(fbm(n, 6, 6, 5, 83), n, n, 3)); bump(0.5); m.roughness = 0.9; break;
+      case "grass": this.ground(m, 1.45); m.normalMap = this.tex("turf", () => normalMap(fbm(n, 32, 32, 3, 87), n, n, 5)); bump(0.8); m.roughness = 1; break;
+      case "rock": this.ground(m, 2.1); m.normalMap = this.tex("regolith", () => normalMap(fbm(n, 5, 5, 6, 89), n, n, 5)); bump(1); m.roughness = 1; break;
+      case "road": m.normalMap = this.tex("grit", () => normalMap(fbm(n, 48, 48, 3, 57), n, n, 7)); bump(0.35); break;
+      case "ice": m.roughness = 0.1; this.studio(m, 0.45); break;
       case "tile": {
         m.map?.dispose();
         this.mirror ??= new Mirror();
@@ -427,23 +462,65 @@ function wallPicture(px: number, blur: boolean) {
   return t;
 }
 
+/** The mean color of the workshop's brick, for what is written over it. */
+export const BRICK: [number, number, number] = [125, 98, 86];
+/** The workshop's wall: old red-brown brick, tall steel-framed windows, a grey-painted band and a steel skirting. */
+function brickPicture(px: number, windows = true) {
+  const c = document.createElement("canvas");
+  c.width = px; c.height = px / 2;
+  const x = c.getContext("2d")!, u = px / 2048;
+  x.scale(u, u);
+  x.fillStyle = "#7a6a60"; x.fillRect(0, 0, 2048, 1024);
+  for (let row = 0; row < (windows ? 41 : 52); row++) for (let i = -1; i < 32; i++) {
+    const k = hash(i & 31, row, 0, 5), w = hash(i & 31, row, 1, 5);
+    x.fillStyle = `rgb(${Math.round(136 + 18 * k)},${Math.round(106 + 13 * k + 6 * w)},${Math.round(92 + 12 * k)})`;
+    x.fillRect(i * 64 + (row % 2) * 32 + 2, row * 20 + 2, 60, 16);
+  }
+  if (windows) for (const x0 of [140, 820, 1500]) {
+    const y0 = 60, w = 250, h = 400, glow = x.createRadialGradient(x0 + w / 2, y0 + h / 2, 60, x0 + w / 2, y0 + h / 2, 420);
+    glow.addColorStop(0, "rgba(214,228,240,0.55)"); glow.addColorStop(1, "rgba(214,228,240,0)");
+    x.fillStyle = glow; x.fillRect(x0 - 300, 0, w + 600, 900);
+    x.fillStyle = "#23272c"; x.fillRect(x0 - 12, y0 - 12, w + 24, h + 24);
+    const s = x.createLinearGradient(0, y0, 0, y0 + h);
+    s.addColorStop(0, "#9fb1be"); s.addColorStop(1, "#7d8f9b");
+    x.fillStyle = s; x.fillRect(x0, y0, w, h);
+    x.fillStyle = "#23272c";
+    for (const k of [1 / 4, 1 / 2, 3 / 4]) x.fillRect(x0 + w * k - 3, y0, 6, h);
+    for (const k of [1, 2, 3, 4]) x.fillRect(x0, y0 + (h * k) / 5 - 3, w, 6);
+    x.fillStyle = "#7d8288"; x.fillRect(x0 - 26, y0 + h + 12, w + 52, 16);
+  }
+  if (windows) {
+    x.fillStyle = "#7b858e"; x.fillRect(0, 820, 2048, 204);
+    x.fillStyle = "#96a0a9"; x.fillRect(0, 814, 2048, 8);
+    const ao = x.createLinearGradient(0, 820, 0, 1024);
+    ao.addColorStop(0, "rgba(16,18,22,0)"); ao.addColorStop(1, "rgba(16,18,22,0.45)");
+    x.fillStyle = ao; x.fillRect(0, 820, 2048, 204);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
 /**
- * A real room around a lab scene, instead of a stretched picture: plastered mint walls with a tiled wainscot and tall
+ * A real room around a lab or workshop scene, instead of a stretched picture: plastered mint walls with a tiled wainscot and tall
  * windows, light falling from them. The size follows the scene (`span`), the wall stands behind every body, and the walls
  * are seen only from inside, so a student who turns the picture around still sees the bodies.
  * A close-up (`fx.room: "blur"`) gets the same wall out of focus, as a camera would show it.
  */
-export function room(rm: Realism, center: THREE.Vector3, floorY: number, span: number) {
-  const g = new THREE.Group(), blur = rm.fx.room === "blur", living = rm.fx.room === "living";
-  const W = span * 5, H = span * 2.4, D = span * (blur ? 1.6 : 0.62), px = blur ? 64 : rm.quality === "high" ? 2048 : 1024;
-  const t = copy(keep(`wall ${living} ${px}`, () => (living ? livingWall(px) : wallPicture(px, blur))));
+export function room(rm: Realism, center: THREE.Vector3, floorY: number, span: number, depth = 0) {
+  const g = new THREE.Group(), blur = rm.fx.room === "blur", living = rm.fx.room === "living", hall = rm.world === "workshop";
+  const W = span * 5, H = span * 2.4, D = Math.max(depth, span * (blur ? 1.6 : 0.62)), px = blur ? 64 : rm.quality === "high" ? 2048 : 1024;
+  const t = copy(keep(`wall ${living} ${hall} ${px} ${blur}`, () => (living ? livingWall(px) : hall ? brickPicture(px) : wallPicture(px, blur))));
   const mat = new THREE.MeshBasicMaterial({ map: t, toneMapped: false, fog: false });
   const plain = new THREE.MeshBasicMaterial({ color: living ? 0xf7f1e4 : 0xeef8f2, toneMapped: false, fog: false });
+  // above the windows' height a hall's wall goes on in brick (a plastered one in its plain color)
+  if (hall) { const up = copy(keep("wall brick", () => brickPicture(1024, false))); up.wrapT = THREE.RepeatWrapping; plain.map = up; plain.color.setHex(0xffffff); }
   const tw = span * 2.4, th = span * 1.2;
   const wall = (w: number, at: [number, number], ry: number) => {
     const low = new THREE.PlaneGeometry(w, th).translate(0, th / 2, 0), uv = low.getAttribute("uv");
     for (let i = 0; i < uv.count; i++) uv.setX(i, ((uv.getX(i) - 0.5) * w) / tw + 0.5);
-    const high = new THREE.PlaneGeometry(w, H - th).translate(0, th + (H - th) / 2, 0);
+    const high = new THREE.PlaneGeometry(w, H - th).translate(0, th + (H - th) / 2, 0), uv2 = high.getAttribute("uv");
+    for (let i = 0; i < uv2.count; i++) uv2.setXY(i, ((uv2.getX(i) - 0.5) * w) / tw + 0.5, (uv2.getY(i) * (H - th)) / th);
     for (const [geo, m] of [[low, mat], [high, plain]] as const) { const o = new THREE.Mesh(geo, m); o.position.set(center.x + at[0], floorY, center.z + at[1]); o.rotation.y = ry; g.add(o); }
   };
   wall(W, [0, -D], 0);

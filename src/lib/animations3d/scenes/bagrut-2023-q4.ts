@@ -60,6 +60,7 @@ const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = [L.v], extra: Partial<
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},

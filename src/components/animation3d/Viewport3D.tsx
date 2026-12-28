@@ -7,7 +7,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { edgeReach, extentOf, followFit, followPoints, layoutLabels, pickAxisColor, preferredCenter, roomLift, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
-import { ContactShadows, deviceQuality, Governor, NO_MIRROR, Realism, room, type Quality } from "./realism";
+import { BRICK, ContactShadows, deviceQuality, Governor, NO_MIRROR, Realism, room, type Quality } from "./realism";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
 
 export type ViewMode = { mode: "flat" | "persp"; nonce: number };
@@ -143,8 +143,10 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     if (rm) {
       camera.layers.enable(NO_MIRROR);
       if (rm.fx.room) {
-        const ground = setting.find((i) => i.kind === "ground"), blur = rm.fx.room === "blur";
-        walls = room(rm, center, ground ? ground.y : 0, blur ? span * 5 : span);
+        const ground = setting.find((i) => i.kind === "ground"), blur = rm.fx.room === "blur", low = ground ? ground.y : 0;
+        // people at the back of the room stand in front of its wall; a table-top case gets a room taller than its table
+        const back = Math.max(0, ...setting.map((i) => (i.kind === "actor" ? center.z - i.at[2] + i.height * 0.4 : 0)));
+        walls = room(rm, center, low, blur ? span * 5 : Math.max(span, 1.6 * (center.y - low), back * 0.6), back);
         world.add(walls.root);
         bg?.dispose(); bg = null;
         world.background = new THREE.Color(HORIZON[env!]); world.fog = null;
@@ -230,8 +232,8 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
         const f = followFit(fit, views[v.mode].dir, e.aspect, e.fov, 0, 1.1);
         if (!f) return null;
         const aim = new THREE.Vector3(...f.target);
-        // a wide, low case in a room: it stands low in the picture, under the wall, instead of over an empty floor
-        if (scene.fx?.room) aim.y += roomLift(fit, f, e.fov);
+        // a wide, low case: it stands low in the picture, under the wall or the sky, instead of over an empty floor
+        if (scene.fx && dirV.y < 0.3 && setting.some((i) => i.kind === "ground")) aim.y += roomLift(fit, f, e.fov);
         return { target: lowered(aim, dirV, f.dist, FOV[v.mode]), dist: f.dist };
       })() : null;
       if (whole) { target.target.copy(whole.target); target.dist = whole.dist; target.pos = target.target.clone().add(new THREE.Vector3(...views[v.mode].dir).normalize().multiplyScalar(whole.dist)); }
@@ -317,7 +319,8 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       for (let i = 0; i < px.length; i += 4) { sum[0] += px[i]; sum[1] += px[i + 1]; sum[2] += px[i + 2]; }
       const n = px.length / 4;
       // a room's wall is bright all over: one color for every part, also where the badge touches a window
-      ae.style.color = pickAxisColor([sum[0] / n, sum[1] / n, sum[2] / n], rm?.fx.room ? 1.6 : 2.5);
+      // (a workshop's too: the color that reads on its brick)
+      ae.style.color = rm?.fx.room && scene.world === "workshop" ? pickAxisColor(BRICK) : pickAxisColor([sum[0] / n, sum[1] / n, sum[2] / n], rm?.fx.room ? 1.6 : 2.5);
     };
     // the positive direction, once, in the side margin: its screen direction follows the camera
     let axisAngle = NaN;

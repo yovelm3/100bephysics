@@ -106,6 +106,9 @@ export function fitPoints(sc: Scene3D, m: Model, part: number, n = 60): V3[] {
   const steps = b > a ? n : 0;
   for (let i = 0; i <= steps; i++) pts.push(...followPoints(sc.frame(m, steps ? a + ((b - a) * i) / steps : a, part)));
   if (sc.framed?.length) pts.push(...structurePoints(sc.frame(m, a, part).filter((i) => sc.framed!.includes(i.id))));
+  // (realistic scenes) a person standing on the ground needs no room under it, so the case is drawn larger
+  const ground = sc.fx && sc.setting(m).find((i) => i.kind === "ground");
+  if (ground) for (const p of pts) p[1] = Math.max(p[1], ground.y);
   return pts;
 }
 

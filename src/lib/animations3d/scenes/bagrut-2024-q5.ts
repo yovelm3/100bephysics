@@ -48,6 +48,7 @@ const panel = (gv: Row3[], q: Row3[], legend = LEG): Panel3 => ({ given: gv, ask
 export const scene: Scene3D = {
   id: base.id,
   world: "workshop",
+  fx: { room: true, beams: true },
   base,
   k,
   // 15 N → 1.2 m: the forces in proportion

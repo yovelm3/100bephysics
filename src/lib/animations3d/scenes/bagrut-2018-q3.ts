@@ -65,6 +65,7 @@ const pt = (n: string): V3 => { const p = PATH[IDX[n]]; return P(p[0], p[1]); };
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // 800 N → 1.2 units (12 m): the weight in proportion (ד)

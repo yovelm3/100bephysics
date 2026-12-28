@@ -52,6 +52,7 @@ const panel = (gv: Row3[], q: Row3[], legend: Legend3[], graph = false): Panel3 
 export const scene: Scene3D = {
   id: base.id,
   world: "workshop",
+  fx: { room: true, beams: true },
   base,
   k,
   // 5 N → 0.3 m: in proportion

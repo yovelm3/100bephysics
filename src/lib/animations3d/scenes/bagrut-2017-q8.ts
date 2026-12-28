@@ -35,6 +35,7 @@ const panel = (gv: Row3[], q: Row3[]): Panel3 => ({ given: gv, asked: q, legend:
 export const scene: Scene3D = {
   id: base.id,
   world: "space",
+  fx: {},
   base,
   k,
   scale: {},

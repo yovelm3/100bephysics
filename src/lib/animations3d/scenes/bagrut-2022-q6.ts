@@ -67,6 +67,7 @@ const ROUTE: Scene3D["views"] = {
 export const scene: Scene3D = {
   id: base.id,
   world: "space",
+  fx: {},
   base,
   k,
   scale: {},

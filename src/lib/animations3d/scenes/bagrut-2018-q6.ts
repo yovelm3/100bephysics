@@ -48,6 +48,7 @@ const BADGE = P(0, 1.3 * r1);
 export const scene: Scene3D = {
   id: base.id,
   world: "space",
+  fx: {},
   base,
   k,
   scale: {},

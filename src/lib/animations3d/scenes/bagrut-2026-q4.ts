@@ -51,6 +51,7 @@ const panel = (gv: Row3[], q: Row3[], legend: Legend3[]): Panel3 => ({ given: gv
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},
@@ -58,11 +59,10 @@ export const scene: Scene3D = {
     flat: { target: [0.1, 0.45, 0], dir: [0, 0, 1], span: [2.4, 1.2] },
     persp: { target: [0.1, 0.45, 0], dir: [0.1, 0.05, 1], span: [2.4, 1.2] },
   },
+  framed: ["track", "roughTrack"],
   allowNumbers: ["20"],
   setting: () => [
     { kind: "ground", id: "floor", y: -0.02, center: [0.2, 0], size: [6, 3], rough: false },
-    // the track: from the slope's top down to B, then the flat stretch past C (the order sets the deck's underside)
-    { kind: "track", id: "track", pts: [onTrack(TOP), onTrack(LBC), [LBC + 0.2, 0, 0]], width: 0.3, smooth: false, floorY: -0.02 },
   ],
   frame: (m, t, part) => {
     const run = RUN[part], st = m.state(t)[`${run}.b`], s = st.x, v = st.vx;
@@ -71,6 +71,9 @@ export const scene: Scene3D = {
     const along: V3 = up ? [-cs, sn, 0] : [-1, 0, 0];
     const dir = Math.sign(v);
     const items: Item[] = compact([
+      // the track: from the slope's top down to B, then the flat stretch past C (the order sets the deck's underside);
+      // polished in the first experiment (no friction), rough in the others
+      { kind: "track", id: run === "e1" ? "track" : "roughTrack", pts: [onTrack(TOP), onTrack(LBC), [LBC + 0.2, 0, 0]], width: 0.3, smooth: run === "e1", floorY: -0.02 },
       { kind: "box", id: "block", at: c, size: [SIZE, SIZE, SIZE], rotZ: up ? -al : 0, tone: "body", look: "wood" },
       Math.abs(v) > 1e-6 && (part === 4 ? asked("v", add(c, mul(up ? [sn, cs, 0] : [0, 1, 0], SIZE * 0.75)), mul(along, dir), 0.24, undefined, "vel") : moving(scene, m, part, [`${run}.b`], "v", add(c, mul(up ? [sn, cs, 0] : [0, 1, 0], SIZE * 0.75)), mul(along, v), 0.24)),
       // friction against the motion (experiments 2–4), from the face on the track

@@ -69,6 +69,7 @@ const RUN = ["t", "t", "f", "t", "l", "f"] as const;
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},

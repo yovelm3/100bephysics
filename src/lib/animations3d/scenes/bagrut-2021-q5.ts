@@ -49,6 +49,7 @@ const panel = (gv: Row3[], q: Row3[], graphs: Graph3[] = [FG]): Panel3 => ({ giv
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},
@@ -60,7 +61,7 @@ export const scene: Scene3D = {
   allowNumbers: ["2", "1.25", "1"],
   setting: () => [
     { kind: "ground", id: "floor", y: -0.03, center: [0.8, 0], size: [6, 3], rough: false },
-    { kind: "track", id: "track", pts: [[X0, 0, 0], [xB, 0, 0], [xC, hC, 0], [END, hC, 0]], width: 0.18, smooth: false, floorY: -0.03 },
+    { kind: "track", id: "track", pts: [[X0, 0, 0], [xB, 0, 0], [xC, hC, 0], [END, hC, 0]], width: 0.18, smooth: true, floorY: -0.03 },
     { kind: "label", id: "nA", at: [X0 + 0.05, 0, 0.12], label: tex("A", "data"), offsetPx: [0, 16] },
     { kind: "label", id: "nB", at: [xB, 0, 0.12], label: tex("B", "data"), offsetPx: [0, 16] },
     { kind: "label", id: "nC", at: [xC, hC, 0.12], label: tex("C", "data"), offsetPx: [0, 16] },

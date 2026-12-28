@@ -45,6 +45,7 @@ const panel = (gv: Row3[], q: Row3[], graph = true): Panel3 => ({ given: gv, ask
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // 14 m/s → 1.4 units (14 m)

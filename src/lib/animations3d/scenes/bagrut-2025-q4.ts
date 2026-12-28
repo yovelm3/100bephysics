@@ -41,6 +41,7 @@ const FIXED = 0.2;
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 0.6 m/s → 0.24 m: A's velocity in proportion

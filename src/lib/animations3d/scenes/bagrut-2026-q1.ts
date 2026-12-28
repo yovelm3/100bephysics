@@ -74,6 +74,7 @@ const OPTIONS: Graph3[] = OPT.map((pts, i) => ({ title: `גרף ${i + 1}`, x: { 
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},

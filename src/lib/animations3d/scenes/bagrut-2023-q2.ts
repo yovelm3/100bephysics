@@ -61,6 +61,7 @@ const RISE_VIEWS: Scene3D["views"] = {
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 30 N → 0.36 m: the known forces in proportion

@@ -37,6 +37,7 @@ const panel = (gv: Row3[], q: Row3[]): Panel3 => ({ given: gv, asked: q, legend:
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},
@@ -73,7 +74,7 @@ export const scene: Scene3D = {
     }
     if (part === 3) {
       items.push(
-        { kind: "track", id: "ramp", pts: [[RAMP0, 0, 0], [RAMP1, RAMPH, 0]], width: 0.22, smooth: true, floorY: -0.6 },
+        { kind: "track", id: "ramp", pts: [[RAMP0, 0, 0], [RAMP1, RAMPH, 0]], width: 0.22, smooth: false, floorY: -0.6 },
         { kind: "pin", id: "C", at: C_AT, h: 0.06, tone: "data", label: { tex: "C", tone: "data" } },
         { kind: "line", id: "hC", pts: [[C_AT[0], 0, 0.12], [C_AT[0], HC, 0.12]], tone: "data", dashed: true },
         { kind: "label", id: "hCL", at: [C_AT[0], HC / 2, 0.12], label: { tex: "h_C = 0.1\\,\\text{m}", tone: "data" }, offsetPx: [-62, 0] },

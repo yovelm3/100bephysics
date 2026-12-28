@@ -44,6 +44,7 @@ const panel = (gv: Row3[], q: Row3[], extra: Partial<Panel3> = {}): Panel3 => ({
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // 30 m/s → 1.2 units (60 m): in proportion

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { verifySpec, type Model } from "../animations/engine";
-import { followFit, followPoints, helixPoints, layoutLabels, len, preferredCenter, slackFor, startPlayback, stepPlayback, sub, windowHolds } from "./math";
+import { roomLift, followFit, followPoints, helixPoints, layoutLabels, len, preferredCenter, slackFor, startPlayback, stepPlayback, sub, windowHolds } from "./math";
 import katex from "katex";
 import { SCENES3D } from "./scenes";
 import { fitPoints, isVector, partCamera, partHolds, partPace, partScale, partWindow, roadIds } from "./scenes/_kit";
@@ -274,8 +274,12 @@ describe("3D camera: a fixed picture of the whole case (owner, 2026-12-13)", () 
         const fit = fitPoints(sc, m, p);
         const [a, b] = window(sc, m, p);
         const moving = samples(a, b, 25).flatMap((t) => followPoints(sc.frame(m, t, p)));
+        // (realistic scenes) nothing is under the ground, and a low case is moved down in the picture (`roomLift`)
+        const ground = sc.fx && sc.setting(m).find((i) => i.kind === "ground");
+        if (ground) for (const q of moving) q[1] = Math.max(q[1], ground.y);
         for (const dir of [sc.views.flat.dir, sc.views.persp.dir]) for (const aspect of [4 / 5, 4 / 3]) {
           const f = followFit(fit, dir, aspect, 38, 0, 1.1)!;
+          if (ground && dir[1] / len(dir) < 0.3) f.target = [f.target[0], f.target[1] + roomLift(fit, f, 38), f.target[2]];
           inPicture([...fit, ...moving], f, dir, aspect, `${id} part ${p} aspect ${aspect.toFixed(2)}`);
         }
         // a level, front-facing camera: it looks almost straight at the side of the case, never from far above;

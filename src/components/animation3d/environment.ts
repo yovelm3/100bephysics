@@ -274,7 +274,7 @@ export function scenery(it: Extract<Item, { kind: "scenery" }>): THREE.Object3D 
     const rr = rng(seed), N = 160, waves = [0, 1, 2, 3].map((i) => ({ f: (2 + i * 3.1 + rr() * 2) * Math.PI, p: rr() * 6, a: 1 / (i + 1.4) }));
     const top = (u: number) => 0.45 + waves.reduce((s, w) => s + w.a * Math.sin(w.f * u + w.p) * 0.32, 0) + (rr() - 0.5) * 0.04;
     const pos: number[] = [], col: number[] = [], rock = new THREE.Color(base), white = new THREE.Color(0xeef2f6);
-    const row = (u: number) => { const x = it.x0 + (it.x1 - it.x0) * u, t = Math.max(0.05, top(u)) * h; return { x, t, cap: Math.max(0, t - h * 0.12) }; };
+    const row = (u: number) => { const x = it.x0 + (it.x1 - it.x0) * u, t = Math.max(0.05, top(u)) * h * Math.min(1, 12 * Math.min(u, 1 - u) + 0.02); return { x, t, cap: Math.max(0, t - h * 0.12) }; };
     const pts = Array.from({ length: N + 1 }, (_, i) => row(i / N));
     const push = (x: number, y: number, c: THREE.Color) => { pos.push(x, y, z); col.push(c.r, c.g, c.b); };
     for (let i = 0; i < N; i++) {

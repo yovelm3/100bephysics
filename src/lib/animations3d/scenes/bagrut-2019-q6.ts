@@ -70,6 +70,7 @@ const BADGE: V3 = [0, 0, -(r * k) - 1.6];
 export const scene: Scene3D = {
   id: base.id,
   world: "space",
+  fx: {},
   base,
   k,
   scale: { vel: 0.00022 },

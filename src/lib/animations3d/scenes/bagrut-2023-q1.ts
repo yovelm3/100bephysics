@@ -60,12 +60,14 @@ const panel = (gv: Row3[], q: Row3[], legend = LEG, extra: Partial<Panel3> = {})
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 3 m/s → 0.6 m: in proportion
   scale: { vel: 0.2 },
   // the bench only carries the incline: it stays out of the fixed picture, so the incline and the body fill it
   unframed: ["bench"],
+  framed: ["slope", "roughSlope"],
   views: {
     flat: { target: [0.7, 1.2, 0], dir: [0, 0, 1], span: [2, 1.4] },
     persp: { target: [0.7, 1.2, 0], dir: [0.12, 0.08, 1], span: [2, 1.4] },
@@ -75,12 +77,13 @@ export const scene: Scene3D = {
   setting: () => [
     { kind: "ground", id: "floor", y: 0, center: [0.7, 0], size: [5, 4], rough: false },
     { kind: "box", id: "bench", at: [0.7, BENCH / 2, 0], size: [1.9, BENCH, 0.7], tone: "soft", look: "wood" },
-    { kind: "track", id: "slope", pts: [FOOT, TOP], width: 0.24, smooth: true, floorY: BENCH },
     { kind: "pin", id: "K", at: add(FOOT, [0, 0, 0.14]), h: 0.08, tone: "data", label: tex("K", "data") },
   ],
   frame: (m, t, part) => {
     const s = m.state(t)[`${RUN[part]}.b`], C = bodyAt(s.x, s.y), v = Math.hypot(s.vx, s.vy);
     const items: Item[] = compact([
+      // polished in the two experiments, rough in the part that adds friction
+      { kind: "track", id: part === 4 ? "roughSlope" : "slope", pts: [FOOT, TOP], width: 0.24, smooth: part !== 4, floorY: BENCH },
       { kind: "box", id: "body", at: C, size: [W, H, 0.07], rotZ: th, tone: "body", look: "crate" },
       { kind: "pin", id: "A", at: add(onSlope(sA), [0, 0, 0.14]), h: 0.08, tone: "data", label: tex("A", "data") },
       part === 3 && { kind: "pin", id: "B", at: add(onSlope(sB), [0, 0, 0.14]), h: 0.08, tone: "data", label: tex("B", "data") },

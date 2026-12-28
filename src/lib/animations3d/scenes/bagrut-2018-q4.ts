@@ -42,6 +42,7 @@ const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = [L_.v]): Panel3 => ({ 
 export const scene: Scene3D = {
   id: base.id,
   world: "workshop",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},

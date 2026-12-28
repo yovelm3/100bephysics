@@ -60,6 +60,7 @@ const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = [L.v]): Panel3 => ({ g
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 1.5 m/s → 0.3 m: in proportion

@@ -50,6 +50,7 @@ const panel = (gv: Row3[], q: Row3[], legend = LEG, g?: Partial<Panel3>): Panel3
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 4.5 N → 0.25 m: arrows in proportion

@@ -65,6 +65,7 @@ const AFTER: Graph3 = {
 export const scene: Scene3D = {
   id: base.id,
   world: "workshop",
+  fx: { room: true, beams: true },
   base,
   k,
   // 5 N → 1.25 m; 3.8 m/s → 1.5 m: in proportion

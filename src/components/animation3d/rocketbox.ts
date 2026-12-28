@@ -34,7 +34,7 @@ function load(look: Look): Promise<THREE.Group> {
       const mgr = new THREE.LoadingManager();
       mgr.setURLModifier((u) => (/\.tga$/i.test(u) ? BLANK : u));
       new FBXLoader(mgr).load(look.dir + look.file, (g) => {
-        const tl = new THREE.TextureLoader();
+        const tl = new THREE.TextureLoader(), pictures: Promise<void>[] = [];
         g.traverse((o) => {
           const m = o as THREE.SkinnedMesh;
           if (!m.isMesh) return;
@@ -46,7 +46,9 @@ function load(look: Look): Promise<THREE.Group> {
             const mat = new THREE.MeshStandardMaterial({ name: om.name, roughness: 0.78, metalness: 0 });
             if (spec) {
               const [, file, alpha] = spec;
-              const t = tl.load(look.dir + file);
+              let done = () => undefined as void;
+              pictures.push(new Promise((r) => { done = r; }));
+              const t = tl.load(look.dir + file, () => done(), undefined, () => done());
               t.colorSpace = THREE.SRGBColorSpace;
               t.anisotropy = 4;
               mat.map = t;
@@ -57,6 +59,7 @@ function load(look: Look): Promise<THREE.Group> {
           });
           m.material = mats.length === 1 ? mats[0] : mats;
         });
+        g.userData.pictures = Promise.all(pictures);
         resolve(g);
       }, undefined, reject);
     });
@@ -113,7 +116,7 @@ export class RocketboxActor implements CharacterActor {
   private last: ActorItem | null = null;
   private alive = true;
 
-  constructor(look: string) {
+  constructor(look: string, ready?: () => void) {
     this.look = look;
     this.root.add(this.pivot);
     this.pivot.add(this.body);
@@ -137,6 +140,8 @@ export class RocketboxActor implements CharacterActor {
       m.updateMatrixWorld(true);
       this.restFoot = this.lowY(m);
       if (this.last) this.update(this.last);
+      ready?.();
+      (src.userData.pictures as Promise<unknown>).then(() => ready?.());
     }).catch(() => { /* the scene still plays without the person */ });
   }
 

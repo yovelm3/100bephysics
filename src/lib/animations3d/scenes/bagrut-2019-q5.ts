@@ -34,6 +34,7 @@ const mRow: Row3 = { heb: "בסעיפי ה:", tex: "m = m_A + m_B" };
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 0.27 m/s → 0.4 m; 20 N → 0.36 m: in proportion

@@ -46,6 +46,7 @@ const panel = (q: Row3[], legend: Legend3[]): Panel3 => ({ given, asked: q, lege
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 100 m/s → 0.3 m: the bullet's velocity in proportion

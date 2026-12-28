@@ -50,6 +50,7 @@ const pin = (id: string, x: number, name: string): Item => ({ kind: "pin", id, a
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 6 N (at C) → 0.6 m, 5 m/s → 1 m: in proportion

@@ -45,6 +45,7 @@ const askHeb = (id: string, at: V3, s: string): Item => ({ kind: "label", id, at
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // 50 m/s → 2.5 units (50 m): arrows in proportion

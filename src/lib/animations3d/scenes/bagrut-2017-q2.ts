@@ -44,6 +44,7 @@ const panel = (gv: Row3[], q: Row3[], legend: Legend3[], key: "fill" | "six" = "
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 4 N → 0.4 m; 2.5 m/s → 0.3 m
@@ -56,7 +57,7 @@ export const scene: Scene3D = {
     persp: { target: [0.75, 1.15, 0], dir: [0.15, 0.08, 1], span: [2.4, 1.6] },
   },
   setting: () => [
-    { kind: "track", id: "bench", pts: [[-0.35, TOP, 0], [PX - 0.02, TOP, 0]], width: 0.4, smooth: true, floorY: 0 },
+    { kind: "track", id: "bench", pts: [[-0.35, TOP, 0], [PX - 0.02, TOP, 0]], width: 0.4, smooth: false, floorY: 0 },
     { kind: "ground", id: "floor", y: 0, center: [0.7, 0], size: [5, 3], rough: false },
     { kind: "box", id: "clamp", at: [PX - 0.02, TOP - 0.02, 0], size: [0.05, 0.08, 0.06], tone: "soft", look: "steel" },
   ],

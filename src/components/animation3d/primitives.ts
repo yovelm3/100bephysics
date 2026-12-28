@@ -152,6 +152,12 @@ function metallic(color: number, rough: number, metal: number, extra: Partial<TH
 
 const VECTOR_TONES = new Set<Tone3>(["ask", "force", "weight", "contact", "vel", "acc"]);
 
+/** Texture coordinates of a unit box that stands for `size`: one repeat every `cell`, face by face. */
+function grain(geo: THREE.BoxGeometry, [w, h, d]: V3, cell: number) {
+  const uv = geo.getAttribute("uv"), faces = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let i = 0; i < uv.count; i++) { const [a, b] = faces[Math.floor(i / 4)]; uv.setXY(i, uv.getX(i) * Math.max(1, a / cell), uv.getY(i) * Math.max(1, b / cell)); }
+}
+
 export class SceneGraph {
   readonly root = new THREE.Group();
   private nodes = new Map<string, Node>();
@@ -176,7 +182,10 @@ export class SceneGraph {
   private floorPlane(w: number, d: number) {
     const f = this.floor!;
     if (!this.floorMat && this.rm?.world === "lab") this.floorMat = this.rm.dress("tile", new THREE.MeshStandardMaterial());
-    if (!this.floorMat) this.floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(f.surface), roughness: f.surface === "tile" ? 0.5 : f.surface === "concrete" ? 0.85 : 1 });
+    if (!this.floorMat) {
+      this.floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(f.surface), roughness: f.surface === "tile" ? 0.5 : f.surface === "concrete" ? 0.85 : 1 });
+      this.rm?.dress(f.surface, this.floorMat);
+    }
     const geo = new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2);
     const uv = geo.getAttribute("uv"), tile = TILE_M[f.surface] * f.k;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * w) / tile, (uv.getY(i) * d) / tile);
@@ -334,7 +343,10 @@ export class SceneGraph {
       }
       case "box": {
         if (it.look === "rover" && this.rm) return rover(this.rm);
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? (it.opacity === undefined ? this.crate(it.tone) : faded(this.crate(it.tone))) : it.look === "building" ? this.building() : it.look === "steel" || it.look === "rover" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "water" ? this.fixedMat("water", 0x3f86a3, 0.2, 0.1) : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        const geo = new THREE.BoxGeometry(1, 1, 1);
+        // the grain of brushed steel and of asphalt keeps its size on a wide plate or a long road
+        if (this.rm && (it.look === "steel" || it.look === "road" || it.look === "asphalt")) grain(geo, it.size, u * (it.look === "steel" ? 30 : 12));
+        const m = new THREE.Mesh(geo, it.look === "crate" ? (it.opacity === undefined ? this.crate(it.tone) : faded(this.crate(it.tone))) : it.look === "building" ? this.building() : it.look === "steel" || it.look === "rover" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "water" ? this.fixedMat("water", 0x3f86a3, 0.2, 0.1) : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
@@ -568,7 +580,7 @@ export class SceneGraph {
         }
         // the real Earth (NASA Blue Marble, public domain) with a thin glow of atmosphere
         const earth = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0 });
-        new THREE.TextureLoader().load("/textures/earth-blue-marble.jpg", (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; earth.map = t; earth.needsUpdate = true; });
+        new THREE.TextureLoader().load("/textures/earth-blue-marble.jpg", (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; earth.map = t; earth.needsUpdate = true; this.rm?.ready(); });
         const sphere = new THREE.Mesh(new THREE.SphereGeometry(it.r, 96, 64), earth);
         sphere.receiveShadow = true;
         g.add(sphere);
@@ -602,6 +614,7 @@ export class SceneGraph {
           rib.position.set(Math.cos(a), 0, Math.sin(a)); turn.add(rib);
         }
         const floor = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.98, 0.03, 64).translate(0, -0.015, 0), this.metal("galv"));
+        if (this.rm) { const uv = floor.geometry.getAttribute("uv"); for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 5, uv.getY(i) * 5); }
         floor.name = "floor"; floor.receiveShadow = true;
         const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 16).translate(0, 0.3, 0), this.metal("chrome"));
         axle.name = "axle";
@@ -648,7 +661,7 @@ export class SceneGraph {
         return g;
       }
       case "actor": {
-        const a = createActor(it.character);
+        const a = createActor(it.character, () => this.rm?.ready());
         a.root.userData.actor = a;
         return a.root;
       }
@@ -1091,6 +1104,7 @@ export class SceneGraph {
       // asphalt: a lighter, medium grey country road (owner, 2026-12-17), so a strong body color and the white paint read on it
       const p = { road: [0x2c2f34, 0.92], asphalt: [0x64676c, 0.95], marking: [0xf7f6f0, 0.55], shoulder: [0x9d978a, 1], paper: [0xfbf8ef, 0.85] }[kind];
       m = new THREE.MeshStandardMaterial({ color: p[0], roughness: p[1], metalness: 0 });
+      if (kind === "road" || kind === "asphalt") this.rm?.dress(this.rm.world === "lab" ? "rough" : "road", m as THREE.MeshStandardMaterial);
       this.extra.set(key, m);
     }
     return m;
@@ -1116,6 +1130,7 @@ export class SceneGraph {
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
       m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.08, metalness: 0.05, color: 0xffffff });
+      this.rm?.dress("ice", m as THREE.MeshStandardMaterial);
       this.extra.set("fixed:ice", m);
     }
     return m;

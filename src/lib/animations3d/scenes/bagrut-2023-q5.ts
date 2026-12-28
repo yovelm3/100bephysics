@@ -73,6 +73,7 @@ const RUN_VIEWS: Scene3D["views"] = {
 export const scene: Scene3D = {
   id: base.id,
   world: "workshop",
+  fx: { room: true, beams: true },
   base,
   k,
   // 3.5 m/s → 0.7 m: in proportion

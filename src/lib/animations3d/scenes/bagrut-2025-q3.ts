@@ -49,6 +49,7 @@ const SHOW: { forces: boolean; v: boolean; flash?: "A" | "B"; askTA?: boolean }[
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 3 N → 0.12 m: the known forces in proportion
@@ -57,8 +58,11 @@ export const scene: Scene3D = {
     flat: { target: [0, 0.3, 0], dir: [0, 0, 1], span: [0.75, 0.6] },
     persp: { target: [0, 0.3, 0], dir: [0.1, 0.115, 1], span: [0.75, 0.6] },
   },
+  unframed: ["leg0", "leg1", "leg2", "leg3"],
   allowNumbers: ["37", "30"],
   setting: () => [
+    { kind: "ground", id: "floor", y: -0.75, center: [0, 0], size: [5, 3], rough: false },
+    ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], i): Item => ({ kind: "box", id: `leg${i}`, at: [x * 0.4, -0.395, z * 0.25], size: [0.05, 0.71, 0.05], tone: "soft", look: "wood" })),
     { kind: "box", id: "bench", at: [0, -0.02, 0], size: [0.9, 0.04, 0.6], tone: "soft", look: "wood" },
     { kind: "box", id: "motor", at: [0, 0.04, 0], size: [0.14, 0.08, 0.14], tone: "soft", look: "steel" },
     { kind: "box", id: "rod", at: [0, (0.08 + TOP + 0.02) / 2, 0], size: [0.018, TOP + 0.02 - 0.08, 0.018], tone: "soft", look: "steel" },

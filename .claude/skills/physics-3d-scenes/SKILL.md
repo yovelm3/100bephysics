@@ -310,9 +310,9 @@ Apply these in every batch, not only where they were first decided.
 - **Less text:** no name over a body anyone recognises; no arrows list when it would hold only velocities (`shownLegend`).
 - **An arrow starts at the body's face, in front of the track,** and never enters the track or the ground (`floor`).
 
-## The realistic look (pilot of 2026-12-28, Bagrut 2016 only, waiting for the owner's approval)
+## The realistic look (approved by the owner on 2026-12-28 for Bagrut 2016 to 2026)
 
-- Opt in per scene with `fx` (`Fx3` in `types.ts`); the code is `realism.ts`. Do not add `fx` to another scene before the
+- Opt in per scene with `fx` (`Fx3` in `types.ts`); the code is `realism.ts`. Do not add `fx` to a scene older than 2016 before the
   owner approves (tested). It may change surfaces, light and surroundings, never a place, a speed, an arrow or a label.
 - No image files, no environment map, no post-processing pass. Noise, normal and roughness maps are computed once per
   visit (`keep`); a room's reflection is a formula in the material (`studio`); contact darkness is one soft spot per body.
@@ -322,6 +322,14 @@ Apply these in every batch, not only where they were first decided.
 - A wide, low case in a room stands low in the picture, under the wall (`roomLift`), never over an empty floor; the
   positive-direction badge keeps one color over the wall and the windows. Before showing an exam, photograph every part
   on desktop and phone and look for bodies too small to recognise (2016 q1, q3, q5 were).
+- Rolled out to all of 2017 to 2026 (2026-12-28), and required on every new scene of these years; not on older ones
+  (tested). `lab` and `workshop`: `fx: { room: true, beams: true }` and a `ground` item in `setting`. `outdoor`, `space`
+  and `planet`: `fx: {}`. The reflections follow the world (`ENVS`); grass, concrete and rock get `ground()` (no tile
+  pattern) and never a mirror.
+- A track's surface tells the truth about friction: `smooth: false` (a coarse surface) only where the question has
+  friction, also when it changes between parts (draw the track in `frame`, listed in `framed`). Add the scene to `ROUGH`
+  in `realism-pilot.test.ts`.
+- Files that arrive late (a person, the Earth) must call `rm.ready()`, or a still picture stays without them.
 - `?fx=off|low|medium|high` holds one quality for comparisons; check phone, dark and `npm run e2e:3d` as always.
 
 ## Pillar 5 – Mandatory verification and companion skills

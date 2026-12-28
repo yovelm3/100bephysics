@@ -50,6 +50,7 @@ const panel = (given: Row3[], q: Row3[], legend: Legend3[], graph?: Graph3): Pan
 export const scene: Scene3D = {
   id: base.id,
   world: "space",
+  fx: {},
   base,
   k,
   scale: {},

@@ -56,6 +56,7 @@ const VIEWS: Scene3D["views"] = {
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // 3 m/s → 1.2 m: the drone's speed in proportion

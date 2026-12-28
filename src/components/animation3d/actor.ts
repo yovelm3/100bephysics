@@ -17,26 +17,26 @@ export interface CharacterActor {
   dispose(): void;
 }
 
-export const ACTORS: Record<string, () => CharacterActor> = {
+export const ACTORS: Record<string, (ready?: () => void) => CharacterActor> = {
   human: () => new HumanActor(),
   /** A figure skater (owner, 2026-12-21, from his reference photo, 2018 q3), a library person since 2026-12-24: a light-
    * blue top (never the cobalt of a velocity arrow), skin-tone tights, white skate boots with steel blades, gliding with
    * her arms out. */
-  skater: () => new RocketboxActor("skater"),
+  skater: (ready) => new RocketboxActor("skater", ready),
   /** A footballer from the Rocketbox library (owner, 2026-12-24): a realistic invented person in a yellow jersey. */
-  footballer: () => new RocketboxActor("footballer"),
+  footballer: (ready) => new RocketboxActor("footballer", ready),
   /** The people of the older scenes (owner, 2026-12-24, after approving the 2017 q1 sample): realistic invented
    * people from the same library, each in everyday clothes that are never an arrow's color. */
-  worker: () => new RocketboxActor("worker"),
-  student: () => new RocketboxActor("student"),
-  thrower: () => new RocketboxActor("thrower"),
-  rider: () => new RocketboxActor("rider"),
-  filmer: () => new RocketboxActor("filmer"),
-  watcher: () => new RocketboxActor("watcher"),
+  worker: (ready) => new RocketboxActor("worker", ready),
+  student: (ready) => new RocketboxActor("student", ready),
+  thrower: (ready) => new RocketboxActor("thrower", ready),
+  rider: (ready) => new RocketboxActor("rider", ready),
+  filmer: (ready) => new RocketboxActor("filmer", ready),
+  watcher: (ready) => new RocketboxActor("watcher", ready),
   /** Yitzhak on the bungee (2005 q5): a man in a grey hoodie and sneakers, with a webbing harness and a steel ring. */
-  jumper: () => new RocketboxActor("jumper"),
+  jumper: (ready) => new RocketboxActor("jumper", ready),
 };
-export const createActor = (character?: string): CharacterActor => (ACTORS[character ?? "human"] ?? ACTORS.human)();
+export const createActor = (character?: string, ready?: () => void): CharacterActor => (ACTORS[character ?? "human"] ?? ACTORS.human)(ready);
 
 // ───────────── a realistic person: natural proportions (height 1), facing +x, right side toward +z ─────────────
 

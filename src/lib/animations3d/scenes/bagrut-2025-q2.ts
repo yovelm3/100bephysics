@@ -49,6 +49,7 @@ const ANGLE = ["\\alpha_0", "\\alpha_1 < \\alpha_0", "\\alpha_2", "\\alpha_2", "
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},

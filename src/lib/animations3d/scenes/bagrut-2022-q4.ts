@@ -51,6 +51,7 @@ const VIEWS: Scene3D["views"] = {
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 5.5 m/s → 0.44 m: in proportion
@@ -61,7 +62,7 @@ export const scene: Scene3D = {
   allowNumbers: ["1", "2", "3", "4", "5", "1.30", "1.12", "0.88", "0.73", "0.53", "0.25"],
   setting: () => [
     { kind: "ground", id: "floor", y: -0.03, center: [-0.4, 0], size: [5, 3], rough: false },
-    { kind: "track", id: "track", pts: [[XA - 0.08 * Math.cos(th), h0 + 0.08 * Math.sin(th), 0], [0, 0, 0], [xD + S / 2, 0, 0]], width: 0.22, smooth: false, floorY: -0.03 },
+    { kind: "track", id: "track", pts: [[XA - 0.08 * Math.cos(th), h0 + 0.08 * Math.sin(th), 0], [0, 0, 0], [xD + S / 2, 0, 0]], width: 0.22, smooth: true, floorY: -0.03 },
     // the rough BC: a strip of coarse surface on the track
     { kind: "box", id: "rough", at: [l / 2, 0.002, 0], size: [l, 0.004, 0.22], tone: "soft", look: "asphalt" },
     { kind: "box", id: "wall", at: [xD + S / 2 + 0.03, 0.3, 0], size: [0.06, 0.66, 0.4], tone: "line", look: "steel" },
