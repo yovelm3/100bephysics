@@ -171,6 +171,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     let w = 1, h = 1;
     // the realistic look draws a new picture only when something in it changed (and for a moment after)
     let wake = Infinity;
+    if (rm) rm.ready = () => { wake = performance.now(); };
     // the student turned or zoomed by hand: the picture is theirs (a new screen shape no longer refits it)
     let touched = false;
     controls.addEventListener("start", () => { touched = true; });

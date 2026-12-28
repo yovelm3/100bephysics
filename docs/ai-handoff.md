@@ -943,3 +943,16 @@ The batch is added to `STILL_TEXT`.
 - Room scenes: a wide, low case now stands low in the picture (`roomLift`), so there is no large empty floor. The positive-direction badge keeps one color in every part.
 - Checks: 1705 tests and the build pass; browser run: 85 of 85 scenes with zero console problems. All 28 parts of 2016 viewed on desktop and at phone size; dark mode on one part of q1 and of q5. No real phone tested.
 - Still open: the owner's approval to roll the look out to the other 2016 to 2026 questions; note 32 (2016 q4), whose space under the table is still empty on a phone.
+
+## Step: 2016 q1 (a cat that walks, a living room) and 2016 q4 (six different parts), 2026-12-28
+
+**Asked by the owner:** the cat must walk rather than slide; use ready models and backgrounds; ask him before building. His answers: a Siamese cat, a living room, one case for q4 part 6, free sources only.
+
+**Done:**
+- **2016 q4:** a new 2D model with a constant contact force, so the velocities are exactly the straight-line graph printed in the question. Each of the six parts has its own picture: one faded body, holds at the start and end of contact, two net forces in two colors, contact time shaded on the graph, before and after side by side, and M exchanged for M′.
+- **2016 q1:** `src/components/animation3d/living.ts` loads the cat (0.9 MB, CC BY 4.0) and the furniture (about 0.95 MB, CC0). The walking clip is driven by the model's distance. A planted paw moves less than 4 % of a step (tested on the real file).
+- The procedural cat was removed. The older simple cat is the fallback when the file does not load.
+
+**Found by looking at late frames, then fixed:** M′ was painted as plain "M" and looked the same as M; a shadow stayed on the track while no body was there.
+
+**Not done:** not checked on a real phone. The new look exists only in the five 2016 questions. Rolling it out needs the owner's approval, and so does the lighter review process (`docs/decisions/raw/2026-12-28-lighter-review.md`). Nothing is merged to `main`.

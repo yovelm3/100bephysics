@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { Fx3, Item, World3 } from "@/lib/animations3d/types";
+import { furnish, livingWall, oakFloor } from "./living";
 
 /**
  * The realistic look of a scene (pilot on Bagrut 2016, 2026-12-28), only for a scene that asks for it (`Scene3D.fx`).
@@ -121,7 +122,7 @@ function canvasHeight(c: HTMLCanvasElement) {
 
 /* ---------- the materials ---------- */
 
-export type Surface3 = "chrome" | "galv" | "anodized" | "graphite" | "rough" | "paint" | "glass" | "steel" | "crate" | "wood" | "tile" | "rubber" | "fur" | "hull";
+export type Surface3 = "chrome" | "galv" | "anodized" | "graphite" | "rough" | "paint" | "glass" | "steel" | "crate" | "wood" | "tile" | "rubber" | "hull";
 
 /** The room as a polished surface mirrors it: a cream floor, mint walls, a pale ceiling, tall sunny windows. */
 const LAB_ENV = /* glsl */ `
@@ -148,6 +149,8 @@ export class Realism {
   private cache = new Map<string, THREE.Texture>();
   /** The floor's mirror picture, when the device is strong enough. */
   mirror: Mirror | null = null;
+  /** Called when a file has arrived (a model, a floor): the picture is drawn again. */
+  ready: () => void = () => undefined;
   constructor(readonly fx: Fx3, public quality: Quality, readonly world: World3 | undefined) {}
 
   private tex(key: string, make: () => THREE.Texture) {
@@ -163,7 +166,7 @@ export class Realism {
    * the mirrored direction (so the Fresnel effect and the metal's color stay physically right). A floor takes its
    * reflection from the mirror picture instead.
    */
-  private studio(m: THREE.MeshStandardMaterial, gain: number, extra: { mirror?: boolean; fuzz?: boolean } = {}) {
+  private studio(m: THREE.MeshStandardMaterial, gain: number, extra: { mirror?: boolean } = {}) {
     const env = this.world === "space" ? SPACE_ENV : LAB_ENV;
     m.onBeforeCompile = (sh) => {
       sh.uniforms.a3Gain = { value: gain };
@@ -186,14 +189,12 @@ export class Realism {
         // polished stone: a little of the room straight on, much more at a glancing angle, nothing in the matte joints
         end = `outgoingLight = mix(outgoingLight, a3r, a3Gain * (1.0 - smoothstep(0.5, 0.62, material.roughness)) * (0.16 + 0.6 * pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.0)));\n`;
       } else light = `radiance += a3Env(${dir}, material.roughness) * a3Gain;`;
-      // fur and thin ears: light that wraps around the edge and comes through (a cheap stand-in for subsurface light)
-      if (extra.fuzz) end = "outgoingLight += diffuseColor.rgb * vec3(1.25, 1.05, 0.85) * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.2) * 0.9;\n";
       sh.fragmentShader = sh.fragmentShader
         .replace("#include <common>", `#include <common>\n${pars}`)
         .replace("#include <lights_fragment_maps>", `#include <lights_fragment_maps>\n${light}`)
         .replace("#include <opaque_fragment>", `${end}#include <opaque_fragment>`);
     };
-    m.customProgramCacheKey = () => `a3:${this.world === "space" ? "s" : "l"}${extra.mirror ? "m" : ""}${extra.fuzz ? "f" : ""}`;
+    m.customProgramCacheKey = () => `a3:${this.world === "space" ? "s" : "l"}${extra.mirror ? "m" : ""}`;
     m.needsUpdate = true;
   }
 
@@ -207,11 +208,6 @@ export class Realism {
       case "paint": m.metalness = 0.1; m.roughness = 0.16; this.studio(m, 1.6); break;
       case "hull": m.metalness = 0.1; m.roughness = 0.45; this.studio(m, 1); break;
       case "rubber": this.studio(m, 0.5); break;
-      case "fur": {
-        m.normalMap = this.tex("fur", () => normalMap(fbm(n, 10, 44, 3, 5), n, n, 5)); bump(0.8);
-        this.studio(m, 0.12, { fuzz: true });
-        break;
-      }
       case "galv": case "anodized": case "graphite": {
         // brushed metal: fine streaks along the surface, and worn patches that shine a little more
         const streak = () => fbm(n, 3, 128, 2, 21), wear = () => fbm(n, 4, 4, 4, 33);
@@ -240,10 +236,17 @@ export class Realism {
       }
       case "tile": {
         m.map?.dispose();
+        this.mirror ??= new Mirror();
+        if (this.fx.room === "living") {
+          const oak = oakFloor(() => this.ready());
+          this.made.push(oak.map, oak.normal);
+          m.map = oak.map; m.normalMap = oak.normal; m.roughness = 0.5; m.metalness = 0; bump(0.5);
+          this.studio(m, this.fx.floorShine ?? 0.3, { mirror: true });
+          break;
+        }
         const k = keep(`terrazzo ${this.size}`, () => terrazzo(this.quality === "high" ? 1024 : 512, this.size)), t = { map: copy(k.map), normal: copy(k.normal), rough: copy(k.rough) };
         this.made.push(t.map, t.normal, t.rough);
         m.map = t.map; m.normalMap = t.normal; m.roughnessMap = t.rough; m.roughness = 0.62; m.metalness = 0; bump(0.35);
-        this.mirror ??= new Mirror();
         this.studio(m, this.fx.floorShine ?? 0.6, { mirror: true });
         break;
       }
@@ -431,11 +434,11 @@ function wallPicture(px: number, blur: boolean) {
  * A close-up (`fx.room: "blur"`) gets the same wall out of focus, as a camera would show it.
  */
 export function room(rm: Realism, center: THREE.Vector3, floorY: number, span: number) {
-  const g = new THREE.Group(), blur = rm.fx.room === "blur";
+  const g = new THREE.Group(), blur = rm.fx.room === "blur", living = rm.fx.room === "living";
   const W = span * 5, H = span * 2.4, D = span * (blur ? 1.6 : 0.62), px = blur ? 64 : rm.quality === "high" ? 2048 : 1024;
-  const t = copy(keep(`wall ${px}`, () => wallPicture(px, blur)));
+  const t = copy(keep(`wall ${living} ${px}`, () => (living ? livingWall(px) : wallPicture(px, blur))));
   const mat = new THREE.MeshBasicMaterial({ map: t, toneMapped: false, fog: false });
-  const plain = new THREE.MeshBasicMaterial({ color: 0xeef8f2, toneMapped: false, fog: false });
+  const plain = new THREE.MeshBasicMaterial({ color: living ? 0xf7f1e4 : 0xeef8f2, toneMapped: false, fog: false });
   const tw = span * 2.4, th = span * 1.2;
   const wall = (w: number, at: [number, number], ry: number) => {
     const low = new THREE.PlaneGeometry(w, th).translate(0, th / 2, 0), uv = low.getAttribute("uv");
@@ -447,6 +450,7 @@ export function room(rm: Realism, center: THREE.Vector3, floorY: number, span: n
   wall(W, [-W / 2, W / 2 - D], Math.PI / 2);
   wall(W, [W / 2, W / 2 - D], -Math.PI / 2);
   const extra: THREE.Mesh[] = [];
+  if (living) g.add(furnish(floorY, center.z - D, () => rm.ready()));
   if (!blur && rm.fx.beams) {
     // light in the air: pale slanted sheets from the windows, behind every body, barely there
     const bc = document.createElement("canvas"); bc.width = 128; bc.height = 128;
@@ -499,7 +503,10 @@ export class ContactShadows {
     const tracks = items.filter((i): i is Extract<Item, { kind: "track" }> => i.kind === "track");
     for (const it of items) {
       if (it.kind !== "box" && it.kind !== "vehicle" && it.kind !== "sphere") continue;
-      if (("opacity" in it && it.opacity) || (it.kind === "box" && it.look !== "crate")) continue;
+      if (it.kind === "box" && it.look !== "crate") continue;
+      // a body that fades in or out: its shadow on the floor fades with it (at 0 there is none)
+      const solid = ("opacity" in it ? it.opacity : undefined) ?? 1;
+      if (solid < 1 && it.kind !== "box") continue;
       const b = it as Body, size = b.kind === "box" ? b.size : b.kind === "sphere" ? [2 * b.r, 2 * b.r, 2 * b.r] : [b.len, 0, b.len * 0.42];
       const [x, y, z] = b.at, bottom = b.kind === "vehicle" ? y : y - size[1] / 2;
       let best: { y: number; tilt: number; gap: number; deep: number } | null = null;
@@ -523,8 +530,8 @@ export class ContactShadows {
       const at = best.tilt ? this.on(tracks, x, y) ?? [x, best.y] : [x, best.y];
       m.position.set(at[0] - Math.sin(best.tilt) * this.lift, at[1] + Math.cos(best.tilt) * this.lift, z);
       m.rotation.z = best.tilt; m.scale.set(size[0] * 1.5 * grow, 1, best.deep * grow);
-      m.material.opacity = 0.62 * near * near;
-      m.visible = near > 0.02;
+      m.material.opacity = 0.62 * near * near * solid;
+      m.visible = near > 0.02 && solid > 0.01;
     }
     for (const [id, m] of this.spots) if (!seen.has(id)) { this.root.remove(m); m.geometry.dispose(); m.material.dispose(); this.spots.delete(id); }
   }
@@ -541,110 +548,9 @@ export class ContactShadows {
   dispose() { for (const m of this.spots.values()) { m.geometry.dispose(); m.material.dispose(); } this.tex.dispose(); }
 }
 
-/* ---------- models made of one smooth skin ---------- */
+/* ---------- the space models ---------- */
 
-/** A closed skin around soft shapes that melt into each other (naive surface nets over a grid). */
-function skin(f: (x: number, y: number, z: number) => number, lo: [number, number, number], hi: [number, number, number], step: number) {
-  const n = lo.map((v, i) => Math.ceil((hi[i] - v) / step) + 1), [nx, ny, nz] = n;
-  const v = new Float32Array(nx * ny * nz), id = (i: number, j: number, k: number) => i + nx * (j + ny * k);
-  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) v[id(i, j, k)] = f(lo[0] + i * step, lo[1] + j * step, lo[2] + k * step);
-  const vert = new Int32Array(v.length).fill(-1), pos: number[] = [], idx: number[] = [];
-  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-    let sx = 0, sy = 0, sz = 0, c = 0;
-    const corner = (a: number, b: number, d: number) => v[id(i + a, j + b, k + d)];
-    for (const [a, b] of EDGES) {
-      const p = corner(...a), q = corner(...b);
-      if (p < 0 === q < 0) continue;
-      const t = p / (p - q); c++;
-      sx += a[0] + t * (b[0] - a[0]); sy += a[1] + t * (b[1] - a[1]); sz += a[2] + t * (b[2] - a[2]);
-    }
-    if (!c) continue;
-    vert[id(i, j, k)] = pos.length / 3;
-    pos.push(lo[0] + (i + sx / c) * step, lo[1] + (j + sy / c) * step, lo[2] + (k + sz / c) * step);
-  }
-  const quad = (a: number, b: number, c: number, d: number, flip: boolean) => { if (flip) idx.push(a, c, b, a, d, c); else idx.push(a, b, c, a, c, d); };
-  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
-    const s = v[id(i, j, k)] < 0;
-    if (s !== v[id(i + 1, j, k)] < 0) quad(vert[id(i, j - 1, k - 1)], vert[id(i, j, k - 1)], vert[id(i, j, k)], vert[id(i, j - 1, k)], !s);
-    if (s !== v[id(i, j + 1, k)] < 0) quad(vert[id(i - 1, j, k - 1)], vert[id(i - 1, j, k)], vert[id(i, j, k)], vert[id(i, j, k - 1)], !s);
-    if (s !== v[id(i, j, k + 1)] < 0) quad(vert[id(i - 1, j - 1, k)], vert[id(i, j - 1, k)], vert[id(i, j, k)], vert[id(i - 1, j, k)], !s);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-  return g;
-}
 type C3 = [number, number, number];
-const EDGES: [C3, C3][] = [];
-for (let a = 0; a < 8; a++) for (const b of [1, 2, 4]) if (!(a & b)) EDGES.push([[a & 1, (a >> 1) & 1, (a >> 2) & 1], [(a | b) & 1, ((a | b) >> 1) & 1, ((a | b) >> 2) & 1]]);
-
-const capsule = (p: C3, a: C3, b: C3, ra: number, rb = ra) => {
-  const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], q = [p[0] - a[0], p[1] - a[1], p[2] - a[2]];
-  const t = Math.min(1, Math.max(0, (q[0] * d[0] + q[1] * d[1] + q[2] * d[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1)));
-  return Math.hypot(q[0] - t * d[0], q[1] - t * d[1], q[2] - t * d[2]) - (ra + (rb - ra) * t);
-};
-const melt = (a: number, b: number, k: number) => { const h = Math.max(0, k - Math.abs(a - b)) / k; return Math.min(a, b) - h * h * k * 0.25; };
-
-/** Tabby fur painted on a skin: dark bands across the back, a pale belly, chest and muzzle. */
-function tabby(g: THREE.BufferGeometry, leg = false) {
-  const p = g.getAttribute("position"), col = new Float32Array(p.count * 3), uv = new Float32Array(p.count * 2);
-  const base = new THREE.Color(0x8a7a68), dark = new THREE.Color(0x453a30), pale = new THREE.Color(0xe9dfd0), c = new THREE.Color();
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-    const wob = 2.2 * noise3(x * 9 + 40, y * 9 + 40, z * 9 + 40, 3), band = Math.sin((leg ? y * 70 : x * 46) + wob * 2.2);
-    c.copy(base).lerp(dark, THREE.MathUtils.smoothstep(band, 0.1, 0.75) * 0.8);
-    if (!leg) c.lerp(dark, 0.5 * THREE.MathUtils.smoothstep(y, 0.44, 0.48) * (x < 0.25 ? 1 : 0));
-    c.lerp(pale, leg ? THREE.MathUtils.smoothstep(-y, 0.2, 0.25) : Math.max(THREE.MathUtils.smoothstep(-y, -0.285, -0.24), THREE.MathUtils.smoothstep(x, 0.445, 0.48) * (y < 0.49 ? 1 : 0)));
-    col.set([c.r, c.g, c.b], i * 3); uv.set([(x + z) * 4, y * 4], i * 2);
-  }
-  g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-  return g;
-}
-
-/** A cat of length 1 facing +x, standing on y = 0: one smooth body, four legs that step with the distance run. */
-export function cat(rm: Realism) {
-  const g = new THREE.Group(), fur = rm.dress("fur", new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
-  const step = rm.quality === "high" ? 0.0125 : 0.017;
-  const body = keep(`cat ${step}`, () => tabby(skin((x, y, z) => {
-    const p: C3 = [x, y, Math.abs(z)];
-    let d = capsule([x, y, z], [-0.24, 0.37, 0], [0.02, 0.355, 0], 0.092, 0.084);
-    d = melt(d, capsule([x, y, z], [0.02, 0.355, 0], [0.2, 0.37, 0], 0.084, 0.092), 0.06);
-    d = melt(d, capsule(p, [-0.24, 0.35, 0.045], [-0.2, 0.28, 0.06], 0.062, 0.045), 0.05); // haunches
-    d = melt(d, capsule(p, [0.2, 0.36, 0.04], [0.19, 0.28, 0.05], 0.05, 0.036), 0.05); // shoulders
-    d = melt(d, capsule([x, y, z], [0.22, 0.39, 0], [0.34, 0.48, 0], 0.062, 0.056), 0.06); // neck
-    d = melt(d, Math.hypot(x - 0.385, (y - 0.505) * 1.08, z * 0.98) - 0.078, 0.04); // head
-    d = melt(d, Math.hypot(x - 0.448, (y - 0.482) * 1.25, z * 0.95) - 0.034, 0.035); // muzzle
-    d = melt(d, capsule(p, [0.37, 0.55, 0.042], [0.362, 0.612, 0.052], 0.03, 0.006), 0.018); // ears
-    return d;
-  }, [-0.4, 0.2, -0.16], [0.52, 0.66, 0.16], step))).clone();
-  const add = (geo: THREE.BufferGeometry, m: THREE.Material, parent: THREE.Object3D = g) => { const o = new THREE.Mesh(geo, m); o.castShadow = true; parent.add(o); return o; };
-  add(body, fur);
-  for (const [x, z, s] of [[0.19, 0.052, 1], [0.19, -0.052, -1], [-0.23, 0.058, -1], [-0.23, -0.058, 1]]) {
-    // a leg from its joint: thigh, shin and paw, slightly bent like a real one
-    const hind = x < 0, b = hind ? -0.035 : 0.012, L = new THREE.Group();
-    const top = 0.3;
-    const geo = keep(`leg ${hind} ${step}`, () => tabby(skin((px, y, pz) => {
-      let d = capsule([px, y, pz], [0, 0, 0], [hind ? 0.03 : -0.004, -0.13, 0], 0.042, 0.027);
-      d = melt(d, capsule([px, y, pz], [hind ? 0.03 : -0.004, -0.13, 0], [b, -0.265, 0], 0.026, 0.02), 0.02);
-      return melt(d, capsule([px, y, pz], [b, -0.28, 0], [b + 0.035, -0.281, 0], 0.021, 0.018), 0.02);
-    }, [-0.09, -0.32, -0.06], [0.1, 0.06, 0.06], step), true)).clone();
-    add(geo, fur, L);
-    L.position.set(x, top, z); L.name = "leg"; L.userData.swing = s;
-    g.add(L);
-  }
-  // the tail, thinning and curling up, and the eyes and nose
-  const curve = new THREE.CatmullRomCurve3([[-0.29, 0.39, 0], [-0.39, 0.42, 0], [-0.45, 0.5, 0.01], [-0.46, 0.6, 0.015], [-0.42, 0.68, 0.01]].map(([x, y, z]) => new THREE.Vector3(x, y, z)));
-  const tail = new THREE.TubeGeometry(curve, 28, 0.024, 10), tp = tail.getAttribute("position");
-  for (let i = 0; i < tp.count; i++) { const f = Math.floor(i / 11) / 28, c = curve.getPointAt(Math.min(1, f)), k = f > 0.999 ? 0 : 1 - 0.35 * f; tp.setXYZ(i, c.x + (tp.getX(i) - c.x) * k, c.y + (tp.getY(i) - c.y) * k, c.z + (tp.getZ(i) - c.z) * k); }
-  tail.computeVertexNormals();
-  add(tabby(tail), fur);
-  const eye = rm.dress("glass", new THREE.MeshStandardMaterial({ color: 0x9db53c })), black = new THREE.MeshStandardMaterial({ color: 0x15120f, roughness: 0.3 });
-  for (const z of [-1, 1]) {
-    const e = add(new THREE.SphereGeometry(0.0145, 14, 10), eye); e.position.set(0.443, 0.52, z * 0.036);
-    const q = add(new THREE.SphereGeometry(0.0085, 10, 8), black); q.position.set(0.4535, 0.521, z * 0.0395); q.scale.set(0.6, 1.2, 0.6);
-  }
-  const nose = add(new THREE.SphereGeometry(0.0095, 10, 8), new THREE.MeshStandardMaterial({ color: 0xb06a62, roughness: 0.5 })); nose.position.set(0.481, 0.492, 0);
-  return g;
-}
 
 /** A space shuttle about 2 units long, nose toward +x, its back up (+y): white body, dark belly, delta wings, engines off. */
 export function shuttle(rm: Realism) {

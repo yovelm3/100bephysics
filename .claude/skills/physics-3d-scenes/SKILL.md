@@ -253,6 +253,15 @@ Apply these in every batch, not only where they were first decided.
   steps down past the badge and past any other label, so labels anchored above the picture (high lanes) never pile
   up in the corner.
 
+- **Walking animals, ready models and exchanged bodies (owner, 2026-12-28, 2016 q1 and q4).** A body that walks takes
+  real steps: the clip's time comes from the distance of the verified model, never from a clock. Measure how far the clip's
+  planted paws push back per cycle (`CAT_STRIDE`), use whole cycles between the two rest points and derive the drawn
+  length from them, so a paw never slides (`living.test.ts`). It stands where the model is at rest. Ready models come only
+  from free sources with a clear license, credited in a `CREDITS.md` beside the files; CC BY also needs a `fine` line under
+  the picture. Furniture stays behind the lanes. A body that replaces another gets a different color and its own name with
+  the prime (M′). Its shadow fades with it. When a question repeats one motion in all its parts, give every part its own
+  story (2016 q4), and check the last frames of each part by eye, not only the first.
+
 ## Owner rules of 2026-12-21 (every existing and future scene)
 
 - **The 3D scene IS the figure.** On the question page a question with a 3D scene never shows the static drawing of the

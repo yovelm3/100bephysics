@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2016-q1";
 import type { Item, Panel3, Row3, Scene3D } from "../types";
-import { vehicleBox } from "../types";
+import { CAT_STRIDE, vehicleBox } from "../types";
 import { ask, asked, compact, heb, measure, SKETCH_NOTE, tex, moving } from "./_kit";
 
 /**
@@ -15,15 +15,19 @@ import { ask, asked, compact, heb, measure, SKETCH_NOTE, tex, moving } from "./_
  * the friction coefficient: the friction in crimson, fixed length (the mass is not given), against the motion.
  * Look (owner, 2026-12-17, approved for every scene on 2026-12-20): the toy is a small radio-controlled racing car in
  * racing yellow, and the rougher toy of ה the same car in racing green (strong paints that are never an arrow's color).
+ * The cat (owner, 2026-12-28) is a ready Siamese that really walks: its steps follow the distance of the model, so a
+ * planted paw does not slide. The place is a living room: an oak floor, and a sofa, an armchair and a rug at the back.
  * ד (owner, 2026-12-28): the force diagram is only in the full solution; the animation shows the friction alone.
  */
 const k = 1;
-export const CAT_LEN = 2.6, TOY_LEN = 1.9;
+const AB = 13;
+/** The cat walks 16 whole cycles of its legs from A to B, and its length is the one whose planted paws then never slide. */
+export const STRIDE = AB / 16, CAT_LEN = STRIDE / CAT_STRIDE;
+export const TOY_LEN = 1.9;
+/** It stands at A and at B; the first and the last step take it into its walk and out of it. */
+export const gaitAt = (x: number) => { const f = Math.min(1, Math.max(0, Math.min(x, AB - x) / 0.35)); return f * f * (3 - 2 * f); };
 export const TOY = vehicleBox("sportscar", TOY_LEN);
 export const Z_CAT = -1.4, Z_TOY = 0.5, Z_TOY2 = 1.9;
-const AB = 13;
-/** The cat's legs: six full cycles from A to B, so it stands square on all four at both ends. */
-const STRIDE = AB / 6;
 const SETTING: Item[] = [
   { kind: "ground", id: "ground", y: 0, center: [6.5, 0], size: [26, 12], rough: false },
   ...([[0, "A"], [AB, "B"]] as const).flatMap(([x, n]): Item[] => [
@@ -31,6 +35,9 @@ const SETTING: Item[] = [
     { kind: "label", id: `mark${n}L`, at: [x, 0, 2.5], label: tex(n, "data"), offsetPx: [0, 16] },
   ]),
 ];
+
+/** The cat's license (CC BY 4.0) asks for this line where the cat is shown. */
+const CREDIT = "דמות החתול: Siamese Cat, vinish.dev, CC BY 4.0";
 
 const given: Row3[] = [
   { heb: "החתול מאיץ ממנוחה בתאוצה", tex: "1\\,\\text{m/s}^2" },
@@ -44,7 +51,7 @@ const panel = (a: Row3[], extra: Row3[] = []): Panel3 => ({ given: [...given, ..
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
-  fx: { room: true, beams: true },
+  fx: { room: "living", beams: true, floorShine: 0.2 },
   base,
   k,
   scale: {},
@@ -57,9 +64,9 @@ export const scene: Scene3D = {
   setting: () => SETTING,
   frame: (m, t, part) => {
     const s = m.state(t), cat = s["base.cat"], toy = s["base.toy"], toy2 = s["double.toy"];
-    const catTop = 0.62 * CAT_LEN;
+    const catTop = 0.65 * CAT_LEN;
     const items = compact([
-      part < 3 && { kind: "vehicle", id: "cat", at: [cat.x, 0, Z_CAT], len: CAT_LEN, look: "cat", tone: "body", facing: 1, stride: STRIDE },
+      part < 3 && { kind: "vehicle", id: "cat", at: [cat.x, 0, Z_CAT], len: CAT_LEN, look: "cat", tone: "body", facing: 1, stride: STRIDE, gait: gaitAt(cat.x) },
       part < 3 && cat.vx > 1e-6 && moving(scene, m, part, ["base.cat"], "vCat", [cat.x - 0.4, catTop + 0.4, Z_CAT], [cat.vx, 0, 0], 2, { label: "\\vec v", tone: part === 0 ? "ask" : "vel" }),
       part >= 2 && { kind: "vehicle", id: "toy", at: [toy.x, 0, Z_TOY], len: TOY_LEN, look: "sportscar", tone: "paint", facing: 1 },
       part >= 2 && toy.vx > 1e-6 && moving(scene, m, part, ["base.toy", "double.toy"], "vToy", [toy.x - 0.4, TOY[1] + 0.35, Z_TOY], [toy.vx, 0, 0], 2, { label: part === 4 ? undefined : "\\vec v", tone: part === 2 ? "ask" : "vel" }),
@@ -80,15 +87,21 @@ export const scene: Scene3D = {
   },
   parts: [
     {
+      pace: 1.5,
+      fine: CREDIT,
       caption: "החתול מתחיל ממנוחה, מאיץ, רץ קצת במהירות קבועה, ואז בולם ונעצר. עקבו אחרי השלבים: את המהירות שלו בכל שלב צריך לשרטט בגרף.",
       panel: panel([{ heb: "גרף המהירות של החתול לפי הזמן:", tex: "v(t) = ?" }]),
       note: SKETCH_NOTE,
     },
     {
+      pace: 1.5,
+      fine: CREDIT,
       caption: "החתול יוצא מ-A ועוצר בדיוק ב-B. כל שלב של הריצה מוסיף מרחק משלו, וכשמחברים את כולם מקבלים את המרחק מ-A ל-B.",
       panel: panel([{ heb: "המרחק בין A ל-B:", tex: "d = ?" }]),
     },
     {
+      pace: 1.5,
+      fine: CREDIT,
       caption: "הצעצוע יוצא מ-A יחד עם החתול, מאט כל הזמן בגלל החיכוך, ועוצר בדיוק ב-B, קצת לפני שהחתול מגיע. באיזו מהירות שמעון שלח אותו?",
       panel: panel([{ heb: "המהירות ההתחלתית של הצעצוע:", tex: "v_0 = ?" }]),
     },

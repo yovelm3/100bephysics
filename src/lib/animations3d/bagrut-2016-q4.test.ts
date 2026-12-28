@@ -1,3 +1,4 @@
+import { nameText } from "@/components/animation3d/primitives";
 import { describe, expect, it } from "vitest";
 import { M_SWAP } from "../animations/q/bagrut-2016-q4";
 import { scene as sc, swapFade } from "./scenes/bagrut-2016-q4";
@@ -56,5 +57,10 @@ describe("2016 q4: six parts, six stories", () => {
     expect(M_SWAP).toBeLessThan(0.5);
     expect(JSON.stringify([sc.parts![5], at(5, 0), at(5, 0.004).filter((i) => i.kind === "label")])).not.toContain(String(M_SWAP));
     expect(sc.parts![5].panel!.graph).toBeUndefined();
+  });
+  it("ו: the name painted on the new body is M′, not M", () => {
+    expect(nameText({ tex: "M'", tone: "text", onBody: true })).toBe("M\u2032");
+    expect(nameText({ tex: "M", tone: "text", onBody: true })).toBe("M");
+    expect(nameText({ tex: "m_1", tone: "text", onBody: true })).toBe("m1");
   });
 });

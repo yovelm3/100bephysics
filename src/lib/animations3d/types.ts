@@ -122,8 +122,9 @@ export type Item =
    * rule 2) and say so in the scene; the point that moves is still exactly the model's. `facing`: +1 right, −1 left.
    * `flame`: a rocket's engines are on. `tilt`: turned about z around `at` (radians; a cart on an incline). `tone`: the color of its paint (never a force or velocity color).
    * `stride`: how far an animal gets in one full cycle of its legs (world units); without it the legs stand still.
+   * `gait`: 0 it stands, 1 it walks (in between at the first and last step).
    */
-  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number; tilt?: number; stride?: number }
+  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number; tilt?: number; stride?: number; gait?: number }
   /** Puffs of dust off a rough surface: place, radius and opacity of each, computed by the scene from the model's own past. */
   | { kind: "dust"; id: string; puffs: { at: V3; r: number; a: number }[] }
   /**
@@ -160,12 +161,15 @@ export function vehicleBox(look: VehicleLook, len: number): V3 {
     case "truck": return [len, 0.34 * len, 0.24 * len];
     case "motorcycle": return [len, 0.78 * len, 0.3 * len];
     case "cart": return [len, 0.38 * len, 0.5 * len];
-    case "cat": return [len, 0.62 * len, 0.26 * len];
+    case "cat": return [len, 0.65 * len, 0.37 * len];
     case "rocket": return [0.16 * len, len, 0.16 * len];
     case "boat": return [len, 0.34 * len, 0.36 * len];
     case "drone": return [len, 0.24 * len, len];
   }
 }
+
+/** How far the cat gets in one cycle of its legs, for a cat of length 1: exactly what its planted paws push back (tested). */
+export const CAT_STRIDE = 0.3108;
 
 /** `kick`: a footballer's kick, timed by `phase` (seconds since the foot meets the ball). */
 export type ActorPose = "stand" | "reach" | "fall" | "kick";
@@ -290,8 +294,8 @@ export type World3 = "outdoor" | "workshop" | "lab" | "space" | "planet";
  * and surroundings: never a place, a speed, an arrow or a label. Weaker devices drop the costly parts by themselves.
  */
 export type Fx3 = {
-  /** A real room around a lab scene: `true`, or `"blur"` for a close-up (the wall out of focus). */
-  room?: true | "blur";
+  /** A real room around a lab scene: `true`, `"blur"` for a close-up (the wall out of focus), or `"living"` for a living room (2016 q1). */
+  room?: true | "blur" | "living";
   /** Faint light in the air from the windows, behind every body. */
   beams?: boolean;
   /** How strongly the polished floor mirrors, 0 to 1 (default 0.6). */

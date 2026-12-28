@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { createActor, type CharacterActor } from "./actor";
-import { cat, dustSprite, dustTexture, NO_MIRROR, rover, shuttle, type Realism } from "./realism";
+import { SiameseCat } from "./living";
+import { dustSprite, dustTexture, NO_MIRROR, rover, shuttle, type Realism } from "./realism";
 import { floorTexture, net, scenery, TILE_M, type Surface } from "./environment";
 import { helixPoints } from "@/lib/animations3d/math";
 import { vehicleBox, type Item, type Label3, type Tone3, type V3, type VehicleLook } from "@/lib/animations3d/types";
@@ -97,8 +98,8 @@ function stampCanvas(text: string, p: Palette): HTMLCanvasElement {
   g.fillText(text, 128, 138);
   return c;
 }
-/** The plain text of a simple TeX name ("A", "m_1"): letters and digits only. */
-const plainName = (tex: string) => tex.replace(/\\[a-zA-Z]+/g, "").replace(/[^A-Za-z0-9]/g, "");
+/** The plain text of a simple TeX name ("A", "m_1", "M'"): letters, digits and a prime (M and M′ are two bodies). */
+const plainName = (tex: string) => tex.replace(/\\prime/g, "'").replace(/\\[a-zA-Z]+/g, "").replace(/[^A-Za-z0-9']/g, "").replace(/'/g, "\u2032");
 
 /**
  * Where a vehicle's name is painted (owner, 2026-12-15: names on the bodies, not floating beside them): the middle of the
@@ -628,7 +629,12 @@ export class SceneGraph {
         return g;
       }
       case "dust": return new THREE.Group();
-      case "vehicle": return it.look === "cat" && this.rm ? cat(this.rm) : this.vehicle(it.look, it.tone, it.opacity);
+      case "vehicle": {
+        if (it.look !== "cat") return this.vehicle(it.look, it.tone, it.opacity);
+        const c = new SiameseCat(() => this.vehicle("cat", it.tone), () => this.rm?.ready());
+        c.root.userData.cat = c;
+        return c.root;
+      }
       case "scenery": return scenery(it);
       case "net": return net(it);
       case "canopy": {
@@ -784,6 +790,8 @@ export class SceneGraph {
         // the wheels roll with the distance driven (no slipping), the flame shows only while the engines work
         o.traverse((c) => { if (c.name === "wheel") c.rotation.z = -(it.at[0] / it.len) / (c.userData.r as number) * f; });
         o.traverse((c) => { if (c.name === "rotor") c.rotation.y = it.at[0] * 60 / it.len; });
+        // the cat walks by the distance covered, and stands when it is at rest
+        (o.userData.cat as SiameseCat | undefined)?.pose(it.stride ? it.at[0] / it.stride : 0, it.gait ?? 0);
         // an animal's legs step with the distance run: diagonal pairs together, a full cycle every `stride`
         if (it.stride) { const a = 0.42 * Math.sin((2 * Math.PI * it.at[0]) / it.stride); for (const c of o.children) if (c.name === "leg") c.rotation.z = a * c.userData.swing; }
         const flame = o.getObjectByName("flame");
@@ -1168,11 +1176,12 @@ export class SceneGraph {
     const key = `crate:${tone}`;
     const hit = this.extra.get(key);
     if (hit) return hit;
-    const dark = tone === "b2";
+    // a second body is dark walnut; a body that takes another's place is stained green, so the exchange is seen
+    const green = tone === "paint2", dark = tone === "b2";
     const c = document.createElement("canvas");
     c.width = c.height = 256;
     const g = c.getContext("2d")!;
-    const base = dark ? [112, 66, 36] : [190, 132, 70];
+    const base = green ? [74, 128, 88] : dark ? [112, 66, 36] : [190, 132, 70];
     let s = dark ? 7 : 11;
     const rnd = () => ((s = (s * 16807) % 2147483647) % 1000) / 1000;
     for (let i = 0; i < 4; i++) {
@@ -1181,7 +1190,7 @@ export class SceneGraph {
       g.fillRect(0, i * 64, 256, 64);
       for (let j = 0; j < 26; j++) {
         // wood grain: thin wavy streaks along each plank
-        g.strokeStyle = `rgba(${dark ? "40,20,8" : "90,58,26"},${0.1 + rnd() * 0.18})`;
+        g.strokeStyle = `rgba(${green ? "18,48,28" : dark ? "40,20,8" : "90,58,26"},${0.1 + rnd() * 0.18})`;
         g.lineWidth = 0.6 + rnd() * 1.2;
         const y0 = i * 64 + 4 + rnd() * 56, a = 1 + rnd() * 3, f = 0.01 + rnd() * 0.03;
         g.beginPath();
@@ -1192,7 +1201,7 @@ export class SceneGraph {
       g.fillRect(0, i * 64, 256, 2);
     }
     // the frame and a diagonal brace, with nails
-    const frame = dark ? "#4a2a14" : "#8a5a2b";
+    const frame = green ? "#2f5c40" : dark ? "#4a2a14" : "#8a5a2b";
     g.fillStyle = frame;
     g.fillRect(0, 0, 256, 26); g.fillRect(0, 230, 256, 26); g.fillRect(0, 0, 26, 256); g.fillRect(230, 0, 26, 256);
     g.save(); g.translate(128, 128); g.rotate(-Math.PI / 4); g.fillRect(-170, -11, 340, 22); g.restore();

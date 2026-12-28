@@ -23,6 +23,12 @@ From the same library and license, the model files unchanged, the textures resiz
 | `jumper/` | Yitzhak on the bungee (2005 q5); a webbing harness and a steel ring are drawn in code | Male_Adult_04 |
 | `skater/` | the figure skater (2018 q3); the body texture repainted: a light-blue top, skin-tone tights and white boots, as in the owner's reference photo; steel blades drawn in code | Female_Adult_17 |
 
+## `siamese/` (the cat of 2016 q1, 2026-12-28)
+
+"Siamese Cat" by [vinish.dev](https://vinish.dev/free-3d-models/), licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes made here: only the standing and walking clips were
+kept, the mesh was simplified and its numbers stored more compactly.
+
 ---
 
 MIT License
