@@ -56,6 +56,14 @@ export function readPalette(el: Element, bright = false): Palette {
   return p;
 }
 
+/** A see-through copy of a material, for one body (its opacity is set at every moment); its textures stay shared. */
+function faded<M extends THREE.Material>(m: M): M {
+  const c = m.clone() as M;
+  c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey;
+  c.transparent = true; c.userData = { faded: true };
+  return c;
+}
+
 /** Hebrew letters in a name: it is written on a wide plate (2:1) instead of a square one. */
 export const isHebrew = (text: string) => /[\u0590-\u05ff]/.test(text);
 /** The plate's width over its height (see `stampCanvas`). */
@@ -274,7 +282,7 @@ export class SceneGraph {
     this.root.remove(n.obj);
     const actor = n.obj.userData.actor as CharacterActor | undefined;
     if (actor) actor.dispose();
-    else n.obj.traverse((o) => { const g = (o as THREE.Mesh).geometry; if (g) g.dispose(); });
+    else n.obj.traverse((o) => { const g = (o as THREE.Mesh).geometry, m = (o as THREE.Mesh).material as THREE.Material | undefined; if (g) g.dispose(); if (m?.userData?.faded) m.dispose(); });
     this.nodes.delete(id);
   }
 
@@ -325,7 +333,7 @@ export class SceneGraph {
       }
       case "box": {
         if (it.look === "rover" && this.rm) return rover(this.rm);
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" || it.look === "rover" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "water" ? this.fixedMat("water", 0x3f86a3, 0.2, 0.1) : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? (it.opacity === undefined ? this.crate(it.tone) : faded(this.crate(it.tone))) : it.look === "building" ? this.building() : it.look === "steel" || it.look === "rover" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "water" ? this.fixedMat("water", 0x3f86a3, 0.2, 0.1) : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
@@ -665,6 +673,12 @@ export class SceneGraph {
           const aspect = plateAspect(name), side = 0.8 * Math.min(it.size[0] / aspect, it.size[1]);
           plate.scale.set((side * aspect) / it.size[0], side / it.size[1], 1);
           plate.position.set(0, 0, 0.5 + 0.004 / it.size[2]);
+        }
+        // a crate that this part is not about, or that is being exchanged: see-through, with its name
+        if (it.look === "crate" && it.opacity !== undefined) {
+          const box = o as THREE.Mesh, own = box.material as THREE.Material;
+          own.opacity = it.opacity; own.depthWrite = it.opacity > 0.95; box.visible = it.opacity > 0.01; box.castShadow = it.opacity > 0.5;
+          if (plate) { if (!plate.userData.own) { plate.material = faded(plate.material as THREE.Material); plate.userData.own = true; } (plate.material as THREE.Material).opacity = Math.min(1, it.opacity * 1.4); }
         }
         break;
       }

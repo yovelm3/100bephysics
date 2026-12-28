@@ -222,7 +222,12 @@ export type Graph3 = {
   x: { label: string; max: number; ticks?: number[]; tScale?: number; at?: (t: number) => number };
   y: { label: string; min: number; max: number; ticks?: number[] };
   /** `dots`: the points alone (measurements), not joined by a line. */
-  lines: { pts: [number, number][]; tone: Tone3; name?: string; dots?: boolean }[];
+  /** `mark`: a point rides on this line at the current moment; `faint`: the line is there, but this part is not about it. */
+  lines: { pts: [number, number][]; tone: Tone3; name?: string; dots?: boolean; mark?: boolean; faint?: boolean }[];
+  /** A stretch of x that this part is about (e.g. the time of a contact), softly shaded. */
+  band?: { from: number; to: number; name: string };
+  /** `false`: no line at the current moment (the picture shows two moments at once). */
+  cursor?: false;
   /** Hebrew words under the graph (e.g. which graph it is in the question). */
   title?: string;
 };

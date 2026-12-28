@@ -230,7 +230,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
         if (!f) return null;
         const aim = new THREE.Vector3(...f.target);
         // a wide, low case in a room: it stands low in the picture, under the wall, instead of over an empty floor
-        if (scene.fx?.room === true) aim.y += roomLift(fit, f, e.fov);
+        if (scene.fx?.room) aim.y += roomLift(fit, f, e.fov);
         return { target: lowered(aim, dirV, f.dist, FOV[v.mode]), dist: f.dist };
       })() : null;
       if (whole) { target.target.copy(whole.target); target.dist = whole.dist; target.pos = target.target.clone().add(new THREE.Vector3(...views[v.mode].dir).normalize().multiplyScalar(whole.dist)); }

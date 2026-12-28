@@ -1505,7 +1505,12 @@ describe("3D batch 5: priority 1, 2024, 2016 and 2015 (2026-12-24)", () => {
       "bagrut-2024-q4": (m, t) => [["A", q4.boxA(m.state(t).a.x)], ["B", q4.boxB(m.state(t).b.x)]],
       "bagrut-2024-q5": (m, t) => [["crate", q5.crateAt(m.state(t).b.x)]],
       "bagrut-2016-q3": (m, t, p) => { const arc = p <= 2 || p === 4, b = m.state(t)[arc ? "arc:b" : "floor:b"]; return [["block", d3.blockAt(b.x, b.y, arc).at]]; },
-      "bagrut-2016-q4": (m, t) => [["m", d4.boxM(m.state(t).a.x)], ["M", d4.boxBig(m.state(t).b.x)]],
+      "bagrut-2016-q4": (m, t, p) => {
+        const s = m.state(t), dx = p === 4 ? -d4.APART : 0, aside = (v: V3, d: number): V3 => [v[0] + d, v[1], v[2]];
+        if (p === 5) return [["m", d4.boxM(s["swap.a"].x)], ["oldM", d4.boxBig(s["swap.b"].x)], ["M", d4.boxBig(s["swap.b"].x)]];
+        const z = m.state(d4.afterTime(m.events.sep, t));
+        return [["m", aside(d4.boxM(s.a.x), dx)], ["M", aside(d4.boxBig(s.b.x), dx)], ...(p === 4 ? [["m2", aside(d4.boxM(z.a.x), d4.APART)], ["M2", aside(d4.boxBig(z.b.x), d4.APART)]] as [string, V3][] : [])];
+      },
       "bagrut-2016-q5": (m, t) => [["shuttle", [m.state(t).b.x * 1e-6, 0, -m.state(t).b.y * 1e-6]]],
       "bagrut-2015-q2": (m, t) => [0, 1, 2, 3, 4].map((i): [string, V3] => [`b${i}`, f2.blockAt(m.state(t)[`m${i}.b`].x, i)]),
     };
@@ -1557,7 +1562,7 @@ describe("3D batch 5: priority 1, 2024, 2016 and 2015 (2026-12-24)", () => {
 
   it("force-diagram parts and parts about a direction or a pair of forces show no force; asked speeds keep a fixed length", async () => {
     const NONE: [string, number, string[]][] = [["bagrut-2024-q2", 0, ["F", "a"]], ["bagrut-2024-q3", 0, ["T", "mg"]], ["bagrut-2024-q4", 4, ["F"]],
-      ["bagrut-2016-q4", 3, ["F"]], ["bagrut-2015-q2", 0, []], ["bagrut-2015-q3", 0, []], ["bagrut-2015-q3", 2, []]];
+      ["bagrut-2016-q4", 3, ["FM", "Fm"]], ["bagrut-2015-q2", 0, []], ["bagrut-2015-q3", 0, []], ["bagrut-2015-q3", 2, []]];
     for (const [id, p, ids] of NONE) {
       const sc = await load(id), m = sc.base.formula(), [a, b] = window(sc, m, p);
       for (const t of samples(a, b, 20)) {
@@ -1578,8 +1583,8 @@ describe("3D batch 5: priority 1, 2024, 2016 and 2015 (2026-12-24)", () => {
     { const sc = await load("bagrut-2024-q1"), m = sc.base.formula();
       for (const t of samples(0, 45, 181)) expect(sc.frame(m, t, 6).filter((i) => i.id === "drop").length).toBeLessThanOrEqual(1);
       expect(byId(sc.frame(m, 4.5, 6), "drop")).toBeUndefined(); }
-    // the parts outside the model (2024 q2 ה at rest, 2024 q5 ה slanted pull, 2016 q4 ו another box) are still pictures
-    for (const [id, p] of [["bagrut-2024-q2", 6], ["bagrut-2024-q5", 4], ["bagrut-2016-q4", 5]] as const) expect((await load(id)).parts![p].still, `${id} ${p}`).toBe(0);
+    // the parts outside the model (2024 q2 ה at rest, 2024 q5 ה slanted pull) are still pictures
+    for (const [id, p] of [["bagrut-2024-q2", 6], ["bagrut-2024-q5", 4]] as const) expect((await load(id)).parts![p].still, `${id} ${p}`).toBe(0);
   });
 
   it("every part opens on the fixed whole-case picture, with no follow camera", async () => {

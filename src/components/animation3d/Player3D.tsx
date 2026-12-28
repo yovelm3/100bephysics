@@ -11,6 +11,12 @@ import { Viewport3D, type ViewMode } from "./Viewport3D";
 const tex = (s: string) => katex.renderToString(s, { throwOnError: false });
 const num = (n: number) => String(Math.round(n * 1e6) / 1e6).replace("-", "−");
 
+/** The height of a line of straight pieces at x. */
+function yAt(pts: [number, number][], x: number) {
+  const i = Math.max(1, pts.findIndex((p) => p[0] >= x)), [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+  return x1 === x0 ? y1 : y0 + ((y1 - y0) * Math.min(1, Math.max(0, (x - x0) / (x1 - x0))));
+}
+
 /**
  * The graph that the question gives (data), in the side panel: axes, the printed numbers only, its lines, and a thin
  * line at the current moment of the animation. Colors from the page's `--d-*` variables (light and dark).
@@ -27,6 +33,7 @@ function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: bo
   return (
     <figure className="flex flex-col gap-1">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={g.title ?? "הגרף מהשאלה"} style={{ direction: "ltr" }}>
+        {g.band && <rect x={X(g.band.from)} y={top - 4} width={X(g.band.to) - X(g.band.from)} height={H - b - top + 8} fill="var(--d-ask)" opacity="0.16" />}
         <line x1={l} y1={y0} x2={W - r + 4} y2={y0} stroke="var(--d-line)" strokeWidth="1.4" />
         <line x1={l} y1={H - b + 4} x2={l} y2={top - 6} stroke="var(--d-line)" strokeWidth="1.4" />
         <path d={`M${W - r - 1} ${y0 - 4} L${W - r + 5} ${y0} L${W - r - 1} ${y0 + 4}`} fill="none" stroke="var(--d-line)" strokeWidth="1.4" />
@@ -45,14 +52,16 @@ function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: bo
         ))}
         {g.lines.map((ln, i) => ln.dots
           ? ln.pts.map(([x, y], j) => <circle key={`${i}-${j}`} className="a3-dot" style={{ animationDelay: `${0.15 * j}s` }} cx={X(x)} cy={Yv(y)} r="3.4" fill={col(ln.tone)} />)
-          : <polyline key={i} pathLength={1000} points={ln.pts.map(([x, y]) => `${X(x)},${Yv(y)}`).join(" ")} fill="none" stroke={col(ln.tone)} strokeWidth="2.4" strokeLinejoin="round" />)}
+          : <polyline key={i} pathLength={1000} points={ln.pts.map(([x, y]) => `${X(x)},${Yv(y)}`).join(" ")} fill="none" stroke={col(ln.tone)} strokeWidth={ln.faint ? 1.6 : 2.4} opacity={ln.faint ? 0.35 : 1} strokeLinejoin="round" />)}
+        {cursor && g.lines.filter((ln) => ln.mark).map((ln, i) => <circle key={`m${i}`} cx={X(tc)} cy={Yv(yAt(ln.pts, tc))} r="5" fill={col(ln.tone)} stroke="var(--d-paper)" strokeWidth="1.6" />)}
         {cursor && <line x1={X(tc)} y1={top - 4} x2={X(tc)} y2={H - b + 4} stroke="var(--d-runner)" strokeWidth="1.2" strokeDasharray="3 3" />}
         <foreignObject x={l + 4} y={0} width={W - l} height={18}><div style={{ fontSize: 10, color: "var(--d-label)" }} dangerouslySetInnerHTML={{ __html: tex(g.y.label) }} /></foreignObject>
         <foreignObject x={W - 110} y={H - 15} width={110} height={16}><div style={{ fontSize: 10, color: "var(--d-label)", textAlign: "right" }} dangerouslySetInnerHTML={{ __html: tex(g.x.label) }} /></foreignObject>
       </svg>
-      {(g.title || g.lines.some((ln) => ln.name)) && (
+      {(g.title || g.band || g.lines.some((ln) => ln.name)) && (
         <figcaption className="flex flex-wrap gap-x-3 text-xs">
           {g.title && <span>{g.title}</span>}
+          {g.band && <span className="inline-flex items-center gap-1"><span aria-hidden="true" style={{ display: "inline-block", width: 14, height: 10, background: "var(--d-ask)", opacity: 0.3 }} />{g.band.name}</span>}
           {g.lines.filter((ln) => ln.name).map((ln, i) => (
             <span key={i} className="inline-flex items-center gap-1"><span aria-hidden="true" style={{ display: "inline-block", width: 14, height: 3, background: col(ln.tone) }} />{ln.name}</span>
           ))}

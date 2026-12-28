@@ -119,7 +119,7 @@ export const partScale = (sc: Scene3D, part: number): Scene3D["scale"] => sc.par
 export const partPace = (sc: Scene3D, part: number) => sc.parts?.[part]?.pace ?? sc.base.parts[part].pace;
 
 /** A graph's time marker means something only when the graph's axis is the time, or the scene says where it stands (`at`). */
-export const liveCursor = (g: Graph3) => !!g.x.at || /^t\b/.test(g.x.label);
+export const liveCursor = (g: Graph3) => g.cursor !== false && (!!g.x.at || /^t\b/.test(g.x.label));
 /** How long a part plays, in real seconds (owner, 2026-12-28: a short animation was missed, a marker on a graph ran too fast). */
 export const PLAY_SECONDS = { min: 5, graph: 8, max: 20 };
 /** The pace that is really played: the part's own, slowed (or quickened) evenly so the part is comfortable to watch. */
