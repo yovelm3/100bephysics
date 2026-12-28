@@ -35,9 +35,9 @@ export type OnBody = boolean | "only";
 
 export type Item =
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
-  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "football" | "station"; dir?: V3; opacity?: number }
+  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "football" | "station" | "shuttle"; dir?: V3; opacity?: number }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians), or about the vertical (`rotY`, a turning arm). */
-  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; rotY?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "wood" | "road" | "asphalt" | "marking" | "shoulder" | "paper" | "water" }
+  | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; rotY?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "wood" | "road" | "asphalt" | "marking" | "shoulder" | "paper" | "water" | "rover" }
   /**
    * A helical spring between two points. The coil count and the wire thickness never change: only the pitch does,
    * so the wire is not stretched or squashed. `slack` bends the center line sideways (a loose spring, in world units),
@@ -121,8 +121,11 @@ export type Item =
    * hundreds of meters a real car would be a few pixels on a phone, so scenes draw vehicles larger than life (owner's
    * rule 2) and say so in the scene; the point that moves is still exactly the model's. `facing`: +1 right, −1 left.
    * `flame`: a rocket's engines are on. `tilt`: turned about z around `at` (radians; a cart on an incline). `tone`: the color of its paint (never a force or velocity color).
+   * `stride`: how far an animal gets in one full cycle of its legs (world units); without it the legs stand still.
    */
-  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number; tilt?: number }
+  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number; tilt?: number; stride?: number }
+  /** Puffs of dust off a rough surface: place, radius and opacity of each, computed by the scene from the model's own past. */
+  | { kind: "dust"; id: string; puffs: { at: V3; r: number; a: number }[] }
   /**
    * Scenery behind a road (owner, 2026-12-17, from his photo of a road through a pine forest): never a body, never in the
    * fixed picture's fit (list its id in `unframed`), drawn the same in both themes. `pines`: a forest of simple pines
@@ -277,8 +280,23 @@ export type Part3 = {
  */
 export type World3 = "outdoor" | "workshop" | "lab" | "space" | "planet";
 
+/**
+ * The realistic look (pilot on Bagrut 2016, 2026-12-28; `src/components/animation3d/realism.ts`). Only surfaces, light
+ * and surroundings: never a place, a speed, an arrow or a label. Weaker devices drop the costly parts by themselves.
+ */
+export type Fx3 = {
+  /** A real room around a lab scene: `true`, or `"blur"` for a close-up (the wall out of focus). */
+  room?: true | "blur";
+  /** Faint light in the air from the windows, behind every body. */
+  beams?: boolean;
+  /** How strongly the polished floor mirrors, 0 to 1 (default 0.6). */
+  floorShine?: number;
+};
+
 export type Scene3D = {
   id: string;
+  /** The realistic look; without it the scene is drawn as before. */
+  fx?: Fx3;
   /** The surroundings (default: a plain studio in the page's colors). */
   world?: World3;
   /** The verified 2D spec: its model, its part windows, captions and key moments are used as they are. */

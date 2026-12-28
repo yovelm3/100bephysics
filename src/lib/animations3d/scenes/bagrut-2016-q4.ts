@@ -42,6 +42,7 @@ const panel = (gv: Row3[], q: Row3[], legend = LEG): Panel3 => ({ given: gv, ask
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: "blur", floorShine: 0.3 },
   base,
   k,
   // 2 m/s → 2 mm (20 mm in the scene): the velocities in proportion

@@ -7,6 +7,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { edgeReach, extentOf, followFit, followPoints, layoutLabels, pickAxisColor, preferredCenter, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
+import { ContactShadows, deviceQuality, Governor, NO_MIRROR, Realism, room, type Quality } from "./realism";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
 
 export type ViewMode = { mode: "flat" | "persp"; nonce: number };
@@ -81,9 +82,17 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     // a daytime sky or a lab room stays bright on a dark page too (see readPalette)
     const bright = scene.world === "outdoor" || scene.world === "lab";
     let palette = readPalette(el, bright);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // the realistic look, where the scene asks for it. `?fx=off|low|medium|high` in the address holds one quality still
+    // (comparisons and measurements); otherwise the device is guessed and slow frames lower it
+    const held = new URLSearchParams(window.location.search).get("fx");
+    const quality: Quality = held === "low" || held === "medium" || held === "high" ? held : deviceQuality();
+    const rm = scene.fx && held !== "off" ? new Realism(scene.fx, quality, scene.world) : null;
+    const ratio = (q: Quality | null) => Math.min(window.devicePixelRatio || 1, q === "low" ? 1.5 : 2);
+    renderer.setPixelRatio(ratio(rm && quality));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = rm ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+    // color grading: a neutral curve that keeps the palette's colors and only rolls off the brightest highlights
+    if (rm) renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.domElement.setAttribute("aria-hidden", "true");
     renderer.domElement.style.display = "block";
     renderer.domElement.style.touchAction = "none";
@@ -100,7 +109,8 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     sun.position.copy(center).add(new THREE.Vector3(span * 0.5, span * 1.1, span * 0.8));
     sun.target.position.copy(center);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.setScalar(rm && quality === "low" ? 1024 : 2048);
+    if (rm) sun.shadow.radius = quality === "low" ? 1.5 : 3;
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = unit * 0.05;
     Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: span * 0.05, far: span * 4 });
@@ -126,9 +136,31 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       if (env === "workshop") { hemi.intensity = 1.05; sun.intensity = 1.9; }
     }
     const surface = env ? FLOOR[env] : null;
-    const graph = new SceneGraph(palette, unit, surface ? { surface, k: scene.k } : null);
+    const graph = new SceneGraph(palette, unit, surface ? { surface, k: scene.k } : null, rm);
     world.add(graph.root);
     const setting = scene.setting(scene.base.formula());
+    let walls: ReturnType<typeof room> | null = null, contacts: ContactShadows | null = null;
+    if (rm) {
+      camera.layers.enable(NO_MIRROR);
+      if (rm.fx.room) {
+        const ground = setting.find((i) => i.kind === "ground"), blur = rm.fx.room === "blur";
+        walls = room(rm, center, ground ? ground.y : 0, blur ? span * 5 : span);
+        world.add(walls.root);
+        bg?.dispose(); bg = null;
+        world.background = new THREE.Color(HORIZON[env!]); world.fog = null;
+        // the light that a plain background does not need: a little less from everywhere, a little more from the sun
+        hemi.intensity = 1.05; sun.intensity = 2;
+      }
+      if (env === "space") { sun.position.copy(center).add(new THREE.Vector3(span * 0.75, span * 1.1, span * 0.5)); hemi.intensity = 0.6; }
+      else { contacts = new ContactShadows(unit * 0.06); world.add(contacts.root); }
+      if (quality === "low" && walls) for (const b of walls.beams) b.visible = false;
+    }
+    // slow frames lower the quality by itself: the mirror first, then the fine pixels
+    const governor = new Governor(quality, !rm || held !== null, (q) => {
+      rm!.setQuality(q); renderer.setPixelRatio(ratio(q)); resize();
+      if (q === "low" && walls) for (const b of walls.beams) b.visible = false;
+    });
+    const mirrorY = setting.find((i) => i.kind === "ground")?.y ?? 0;
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -137,13 +169,15 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 
     let w = 1, h = 1;
+    // the realistic look draws a new picture only when something in it changed (and for a moment after)
+    let wake = Infinity;
     // the student turned or zoomed by hand: the picture is theirs (a new screen shape no longer refits it)
     let touched = false;
     controls.addEventListener("start", () => { touched = true; });
     let snapRef: ((v: ViewMode, instant?: boolean) => void) | null = null;
     const resize = () => {
       const nw = el.clientWidth || 1, nh = el.clientHeight || 1, changed = Math.abs(nw / nh - w / h) > 1e-3;
-      w = nw; h = nh;
+      w = nw; h = nh; wake = performance.now();
       renderer.setSize(w, h, false);
       renderer.domElement.style.width = `${w}px`; renderer.domElement.style.height = `${h}px`;
       camera.aspect = w / h;
@@ -383,7 +417,8 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     renderer.domElement.addEventListener("touchstart", onTouch, { passive: true });
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0, visible = true, lastItems: Item[] | null = null, last = 0;
+    let raf = 0, visible = true, lastItems: Item[] | null = null, last = 0, drew = false;
+    const eye = new THREE.Vector3(), aim = new THREE.Vector3();
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
@@ -411,7 +446,19 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       }
       controls.enabled = !tween;
       controls.update();
-      if (itemsRef.current !== lastItems) { lastItems = itemsRef.current; graph.sync([...setting, ...lastItems].filter((i) => i.kind !== "halo")); }
+      if (itemsRef.current !== lastItems) {
+        lastItems = itemsRef.current; wake = now;
+        const all = [...setting, ...lastItems].filter((i) => i.kind !== "halo");
+        graph.sync(all); contacts?.update(all);
+      }
+      if (rm) {
+        if (tween || eye.distanceToSquared(camera.position) + aim.distanceToSquared(controls.target) > 1e-12 * camera.far) { eye.copy(camera.position); aim.copy(controls.target); wake = now; }
+        // awake for 0.4 s after the last change, so the badge in the corner can still read the pixels behind it
+        if (now - wake > 400 && !graph.pulses) { drew = false; return; }
+        if (drew) governor.frame(dt * 1000);
+        drew = true;
+        if (rm.mirror && governor.quality === "high") rm.mirror.render(renderer, world, camera, mirrorY, graph.floors);
+      }
       graph.tick(now, reduceMotion);
       if (stars) { stars.position.copy(camera.position); stars.scale.setScalar(camera.far * 0.9); }
       renderer.render(world, camera);
@@ -427,7 +474,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(el);
     // the host page may switch light/dark (data-theme on any ancestor): recolor
-    const recolor = () => { palette = readPalette(el, bright); graph.setPalette(palette); if (!env) world.background = palette.paper.clone(); };
+    const recolor = () => { wake = performance.now(); palette = readPalette(el, bright); graph.setPalette(palette); if (!env) world.background = palette.paper.clone(); };
     const mo = new MutationObserver(recolor);
     for (let n: Element | null = el; n; n = n.parentElement) mo.observe(n, { attributes: true, attributeFilter: ["data-theme", "class"] });
 
@@ -439,6 +486,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       ro.disconnect(); io.disconnect(); mo.disconnect();
       controls.dispose();
       graph.dispose();
+      walls?.dispose(); contacts?.dispose(); rm?.dispose();
       bg?.dispose();
       if (stars) { stars.geometry.dispose(); (stars.material as THREE.Material).dispose(); }
       renderer.dispose();

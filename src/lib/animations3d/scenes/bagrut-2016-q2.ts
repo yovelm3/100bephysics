@@ -50,6 +50,7 @@ const panel = (gv: Row3[], q: Row3[], graph?: Graph3): Panel3 => ({ given: gv, a
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 1.7 m/s → 0.34 m
@@ -74,7 +75,7 @@ export const scene: Scene3D = {
       const arc: V3[] = Array.from({ length: 17 }, (_, j) => { const a = Math.PI - (Math.PI * j) / 16; return [OX[i] + RP * Math.cos(a), PY + RP * Math.sin(a), 0]; });
       items.push(...compact([
         { kind: "pulley", id: `pulley${i}`, at: [OX[i], PY, 0], r: RP, angle: (m.state(0)[`${key}.A`].y - A.y) / RP },
-        { kind: "line", id: `string${i}`, pts: [[cA[0], cA[1] + S / 2, 0], ...arc, [cB[0], cB[1] + S / 2, 0]], tone: "soft", width: 3 },
+        { kind: "line", id: `string${i}`, pts: [[cA[0], cA[1] + S / 2, 0], ...arc, [cB[0], cB[1] + S / 2, 0]], tone: "line", width: 3 },
         { kind: "box", id: `A${i}`, at: cA, size: [S, S, S], tone: "body", look: "crate", label: { tex: "A", tone: "text", onBody: true } },
         { kind: "box", id: `B${i}`, at: cB, size: [S, S, S], tone: "b2", look: "crate", label: { tex: "B", tone: "text", onBody: true } },
         part !== 3 && moving && Math.abs(A.vy) > 1e-6 && exact(scene, `vA${i}`, [cA[0] - S / 2 - 0.05, cA[1], 0], [0, A.vy, 0], "vel", "vel"),

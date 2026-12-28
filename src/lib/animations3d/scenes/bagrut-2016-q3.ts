@@ -1,4 +1,5 @@
 import { spec as base } from "../../animations/q/bagrut-2016-q3";
+import type { Model } from "../../animations/engine";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { ask, asked, compact, heb, tex, moving } from "./_kit";
 
@@ -28,6 +29,20 @@ export function blockAt(x: number, y: number, onArc: boolean): { at: V3; rot: nu
 }
 const ARC: V3[] = Array.from({ length: 61 }, (_, i) => { const a = Math.PI + (Math.PI / 2) * (i / 60); return P(R * Math.cos(a), R + R * Math.sin(a)); });
 
+/**
+ * Dust from the rough stretch: a puff left at the block's rear edge every 0.03 s of the model's own past, rising a little,
+ * widening and fading within 0.24 s; thinner as the block slows down, none after it stops.
+ */
+function dust(m: Model, t: number): Item {
+  const puffs: { at: V3; r: number; a: number }[] = [], v0 = m.state(0)["floor:b"].vx || 1;
+  for (let i = Math.max(0, Math.ceil((t - 0.24) / 0.03)); i * 0.03 <= t; i++) {
+    const age = (t - i * 0.03) / 0.24, b = m.state(i * 0.03)["floor:b"], z = 0.05 * Math.sin(i * 2.4);
+    puffs.push({ at: P(b.x - S / 2 - 0.01, 0.012 + 0.05 * age), r: 0.015 + 0.045 * age, a: 0.5 * (b.vx / v0) * (1 - age) });
+    puffs[puffs.length - 1].at[2] = z;
+  }
+  return { kind: "dust", id: "dust", puffs };
+}
+
 const AX = { x: { label: "t", max: 100 }, y: { label: "E", min: 0, max: 60 } };
 const G = (title: string, pts: [number, number][]): Graph3 => ({ ...AX, lines: [{ pts, tone: "body" }], title });
 const GRAPHS: Graph3[] = [
@@ -51,6 +66,7 @@ const panel = (gv: Row3[], q: Row3[], legend = LEG, more?: Partial<Panel3>): Pan
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},
@@ -83,6 +99,8 @@ export const scene: Scene3D = {
       sp > 1e-6 && moving(scene, m, part, [onArc ? "arc:b" : "floor:b"], "v", [at[0], at[1] + S / 2 + 0.12, 0.16], [b.vx, b.vy, 0], 0.35),
       part === 1 && atB && asked("aR", B_AT, toO, 0.35),
       part === 2 && atB && asked("aT", [at[0] + (tang[0] * S) / 2, at[1] + (tang[1] * S) / 2, S / 2 + 0.02], tang, 0.35),
+      // a little dust off the rough stretch, only behind the block
+      !onArc && dust(m, t),
       // ד, ה2 (owner, 2026-12-28): the friction in crimson, against the motion, from the block's rear lower edge
       (part === 3 || part === 5) && sp > 1e-6 && asked("f", [at[0] - S / 2, Y0 + 0.02, S / 2 + 0.02], [-1, 0, 0], 0.3, undefined, "force"),
       // the measure's own text would sit over the block's way: the name stands under the line instead

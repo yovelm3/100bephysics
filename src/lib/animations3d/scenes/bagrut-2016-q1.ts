@@ -22,10 +22,12 @@ export const CAT_LEN = 1.8, TOY_LEN = 0.9;
 export const TOY = vehicleBox("sportscar", TOY_LEN);
 export const Z_CAT = -1.4, Z_TOY = 0.6, Z_TOY2 = 1.8;
 const AB = 13;
+/** The cat's legs: six full cycles from A to B, so it stands square on all four at both ends. */
+const STRIDE = AB / 6;
 const SETTING: Item[] = [
   { kind: "ground", id: "ground", y: 0, center: [6.5, 0], size: [26, 12], rough: false },
   ...([[0, "A"], [AB, "B"]] as const).flatMap(([x, n]): Item[] => [
-    { kind: "box", id: `mark${n}`, at: [x, 0.004, 0.2], size: [0.08, 0.008, 4.6], tone: "soft", look: "marking" },
+    { kind: "box", id: `mark${n}`, at: [x, 0.004, 0.2], size: [0.08, 0.008, 4.6], tone: "line" },
     { kind: "label", id: `mark${n}L`, at: [x, 0, 2.5], label: tex(n, "data"), offsetPx: [0, 16] },
   ]),
 ];
@@ -42,6 +44,7 @@ const panel = (a: Row3[], extra: Row3[] = []): Panel3 => ({ given: [...given, ..
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},
@@ -56,7 +59,7 @@ export const scene: Scene3D = {
     const s = m.state(t), cat = s["base.cat"], toy = s["base.toy"], toy2 = s["double.toy"];
     const catTop = 0.62 * CAT_LEN;
     const items = compact([
-      part < 3 && { kind: "vehicle", id: "cat", at: [cat.x, 0, Z_CAT], len: CAT_LEN, look: "cat", tone: "body", facing: 1 },
+      part < 3 && { kind: "vehicle", id: "cat", at: [cat.x, 0, Z_CAT], len: CAT_LEN, look: "cat", tone: "body", facing: 1, stride: STRIDE },
       part < 3 && cat.vx > 1e-6 && moving(scene, m, part, ["base.cat"], "vCat", [cat.x - 0.4, catTop + 0.4, Z_CAT], [cat.vx, 0, 0], 1.3, { label: "\\vec v", tone: part === 0 ? "ask" : "vel" }),
       part >= 2 && { kind: "vehicle", id: "toy", at: [toy.x, 0, Z_TOY], len: TOY_LEN, look: "sportscar", tone: "paint", facing: 1 },
       part >= 2 && toy.vx > 1e-6 && moving(scene, m, part, ["base.toy", "double.toy"], "vToy", [toy.x - 0.4, TOY[1] + 0.35, Z_TOY], [toy.vx, 0, 0], 1.3, { label: "\\vec v", tone: part === 2 ? "ask" : "vel" }),

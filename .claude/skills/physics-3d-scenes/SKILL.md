@@ -301,6 +301,17 @@ Apply these in every batch, not only where they were first decided.
 - **Less text:** no name over a body anyone recognises; no arrows list when it would hold only velocities (`shownLegend`).
 - **An arrow starts at the body's face, in front of the track,** and never enters the track or the ground (`floor`).
 
+## The realistic look (pilot of 2026-12-28, Bagrut 2016 only, waiting for the owner's approval)
+
+- Opt in per scene with `fx` (`Fx3` in `types.ts`); the code is `realism.ts`. Do not add `fx` to another scene before the
+  owner approves (tested). It may change surfaces, light and surroundings, never a place, a speed, an arrow or a label.
+- No image files, no environment map, no post-processing pass. Noise, normal and roughness maps are computed once per
+  visit (`keep`); a room's reflection is a formula in the material (`studio`); contact darkness is one soft spot per body.
+- The floor's mirror (one half-size extra picture) only on `high`. Vectors, measures and guide lines sit on the
+  `NO_MIRROR` layer. Motion blur is rejected: it smears positions the student reads.
+- Particles come from the scene (`dust`), computed from the model's own past, only where a rough surface makes them.
+- `?fx=off|low|medium|high` holds one quality for comparisons; check phone, dark and `npm run e2e:3d` as always.
+
 ## Pillar 5 – Mandatory verification and companion skills
 
 Run this workflow for every new scene and every fix. Stop at the end and show the owner.

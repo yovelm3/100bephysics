@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { createActor, type CharacterActor } from "./actor";
+import { cat, dustSprite, dustTexture, NO_MIRROR, rover, shuttle, type Realism } from "./realism";
 import { floorTexture, net, scenery, TILE_M, type Surface } from "./environment";
 import { helixPoints } from "@/lib/animations3d/math";
 import { vehicleBox, type Item, type Label3, type Tone3, type V3, type VehicleLook } from "@/lib/animations3d/types";
@@ -140,6 +141,8 @@ function metallic(color: number, rough: number, metal: number, extra: Partial<TH
   return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal * SHINE, ...extra });
 }
 
+const VECTOR_TONES = new Set<Tone3>(["ask", "force", "weight", "contact", "vel", "acc"]);
+
 export class SceneGraph {
   readonly root = new THREE.Group();
   private nodes = new Map<string, Node>();
@@ -155,17 +158,22 @@ export class SceneGraph {
   /** The names painted on boxes (one material per name), redrawn when the theme changes. */
   private stamps = new Map<string, THREE.MeshBasicMaterial>();
   /** `floor`: a real surface for the ground (grass or parquet), with `k` world units per meter to size its tiles. */
-  constructor(private palette: Palette, private unit: number, private floor: { surface: Surface; k: number } | null = null) {}
+  constructor(private palette: Palette, private unit: number, private floor: { surface: Surface; k: number } | null = null, private rm: Realism | null = null) {}
+  /** The floor planes (left out of their own mirror picture). */
+  readonly floors: THREE.Mesh[] = [];
+  private dustMap: THREE.Texture | null = null;
 
   /** A ground plane whose texture repeats every tile of the surface (in meters). */
   private floorPlane(w: number, d: number) {
     const f = this.floor!;
+    if (!this.floorMat && this.rm?.world === "lab") this.floorMat = this.rm.dress("tile", new THREE.MeshStandardMaterial());
     if (!this.floorMat) this.floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(f.surface), roughness: f.surface === "tile" ? 0.5 : f.surface === "concrete" ? 0.85 : 1 });
     const geo = new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2);
     const uv = geo.getAttribute("uv"), tile = TILE_M[f.surface] * f.k;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * w) / tile, (uv.getY(i) * d) / tile);
     const m = new THREE.Mesh(geo, this.floorMat);
     m.receiveShadow = true;
+    this.floors.push(m);
     return m;
   }
 
@@ -181,6 +189,9 @@ export class SceneGraph {
       else if (kind === "ghost") m = new THREE.MeshStandardMaterial({ color, roughness: 0.9, transparent: true, opacity: 0.55, depthWrite: false });
       else m = new THREE.MeshStandardMaterial({ color, roughness: kind === "glossy" ? 0.18 : kind === "matte" ? 1 : 0.55, metalness: kind === "glossy" ? 0.25 : 0.02, side: THREE.DoubleSide });
       m.userData.tone = tone;
+      if (this.rm && kind === "glossy" && (tone === "paint" || tone === "paint2")) this.rm.dress("paint", m as THREE.MeshStandardMaterial);
+      // a vector keeps its own color in any light (the night side of a planet, a shadow)
+      if (this.rm && kind === "solid" && VECTOR_TONES.has(tone)) { const s = m as THREE.MeshStandardMaterial; s.emissive.copy(color); s.emissiveIntensity = 0.4; }
       this.mats.set(key, m);
     }
     return m;
@@ -188,7 +199,7 @@ export class SceneGraph {
 
   setPalette(p: Palette) {
     this.palette = p;
-    for (const m of this.mats.values()) (m as THREE.MeshStandardMaterial).color?.copy(p[m.userData.tone as Tone3]);
+    for (const m of this.mats.values()) { const s = m as THREE.MeshStandardMaterial, c = p[m.userData.tone as Tone3]; s.color?.copy(c); if (s.emissiveIntensity === 0.4) s.emissive.copy(c); }
     for (const [text, m] of this.stamps) { const t = m.map as THREE.CanvasTexture; t.image = stampCanvas(text, p); t.needsUpdate = true; }
   }
 
@@ -225,7 +236,11 @@ export class SceneGraph {
       seen.add(it.id);
       let n = this.nodes.get(it.id);
       if (n && n.kind !== it.kind) { this.drop(it.id); n = undefined; }
-      if (!n) { n = { kind: it.kind, obj: this.create(it) }; this.nodes.set(it.id, n); this.root.add(n.obj); }
+      if (!n) { 
+        n = { kind: it.kind, obj: this.create(it) }; this.nodes.set(it.id, n); this.root.add(n.obj);
+        // vectors, measures and construction lines are never mirrored in a polished floor
+        if (this.rm && (it.kind === "arrow" || it.kind === "dim" || it.kind === "ring" || it.kind === "dust" || (it.kind === "line" && (it.dashed || it.faint)))) n.obj.traverse((o) => o.layers.set(NO_MIRROR));
+      }
       this.update(n, it);
     }
     for (const id of [...this.nodes.keys()]) if (!seen.has(id)) this.drop(id);
@@ -236,6 +251,8 @@ export class SceneGraph {
    * and swelling, about 1.5 times a second, also while the animation is paused. With reduced motion they stay crimson and
    * thick, without blinking.
    */
+  /** Something blinks (the picture changes also while nothing moves). */
+  get pulses() { return this.pulsing.size > 0; }
   tick(now: number, still = false) {
     // about 1.5 times a second: crimson ⇄ a bright white-amber flash, with the glow and the thickness
     // half the time crimson, half the time the flash, with short soft changes between them (not a slow fade)
@@ -267,7 +284,7 @@ export class SceneGraph {
     for (const m of this.extra.values()) { (m as THREE.MeshStandardMaterial).map?.dispose(); m.dispose(); }
     this.grain?.dispose();
     for (const m of this.stamps.values()) { m.map?.dispose(); m.dispose(); }
-    this.floorMat?.map?.dispose(); this.floorMat?.dispose();
+    this.floorMat?.map?.dispose(); this.floorMat?.dispose(); this.dustMap?.dispose();
   }
 
   /** Screen obstacles for the labels: the bodies (center and a radius in world units). */
@@ -300,13 +317,15 @@ export class SceneGraph {
         return g;
       }
       case "sphere": {
-        if (it.look === "station") return this.station();
+        if (it.look === "shuttle" && this.rm) return shuttle(this.rm);
+        if (it.look === "station" || it.look === "shuttle") return this.station();
         const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), it.opacity ? this.ghost(it.opacity) : it.look === "ball" ? this.steel(it.tone) : it.look === "football" ? this.football() : this.mat(it.tone));
         m.castShadow = true;
         return m;
       }
       case "box": {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "water" ? this.fixedMat("water", 0x3f86a3, 0.2, 0.1) : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
+        if (it.look === "rover" && this.rm) return rover(this.rm);
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), it.look === "crate" ? this.crate(it.tone) : it.look === "building" ? this.building() : it.look === "steel" || it.look === "rover" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "water" ? this.fixedMat("water", 0x3f86a3, 0.2, 0.1) : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       }
@@ -355,7 +374,8 @@ export class SceneGraph {
         const g = new THREE.Group();
         if (this.floor) {
           // a real floor: the scene's area, and the same floor far around it (fog fades it into the horizon)
-          g.add(this.floorPlane(it.size[0], it.size[1]));
+          // (in a real room one plane: two would not meet tile to tile)
+          if (!this.rm) g.add(this.floorPlane(it.size[0], it.size[1]));
           const far = this.floorPlane(Math.max(...it.size) * 30, Math.max(...it.size) * 30);
           far.position.y = -u * 0.1;
           g.add(far);
@@ -416,14 +436,15 @@ export class SceneGraph {
           return new THREE.Vector3(d.y, -d.x, 0);
         });
         const strip = (A: (i: number) => THREE.Vector3, B: (i: number) => THREE.Vector3) => {
-          const pos: number[] = [], idx: number[] = [];
-          pts.forEach((_, i) => { const a = A(i), b = B(i); pos.push(a.x, a.y, a.z, b.x, b.y, b.z); if (i > 0) { const k = 2 * (i - 1); idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } });
+          const pos: number[] = [], idx: number[] = [], uv: number[] = [];
+          let s = 0;
+          pts.forEach((_, i) => { const a = A(i), b = B(i); pos.push(a.x, a.y, a.z, b.x, b.y, b.z); if (i > 0) s += pts[i].distanceTo(pts[i - 1]) / it.width; uv.push(s, 0, s, 1); if (i > 0) { const k = 2 * (i - 1); idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } });
           const geo = new THREE.BufferGeometry();
-          geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+          geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
           return geo;
         };
         const at = (i: number, z: number, depth = 0) => pts[i].clone().addScaledVector(down[i], depth).setZ(pts[i].z + z);
-        const top = new THREE.Mesh(strip((i) => at(i, half), (i) => at(i, -half)), ice ? this.ice() : this.metal(it.smooth ? "graphite" : "galv"));
+        const top = new THREE.Mesh(strip((i) => at(i, half), (i) => at(i, -half)), ice ? this.ice() : this.rm && !it.smooth ? this.roughTrack() : this.metal(it.smooth ? "graphite" : "galv"));
         top.receiveShadow = true;
         // the deck under the surface: the same faces turned the other way, and its two side walls
         const deckMat = this.deck(ice);
@@ -502,7 +523,8 @@ export class SceneGraph {
           for (let i = 0; i < 9; i++) { x.fillStyle = mars ? "rgba(92,44,28,0.45)" : "rgba(70,72,76,0.35)"; x.beginPath(); x.ellipse(rnd() * 512, 60 + rnd() * 140, 30 + rnd() * 50, 18 + rnd() * 30, rnd() * 3, 0, 7); x.fill(); }
           for (let i = 0; i < 160; i++) { const cx = rnd() * 512, cy = rnd() * 256, r = 1.5 + rnd() ** 3 * 14; x.strokeStyle = "rgba(230,230,226,0.45)"; x.lineWidth = 1; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); x.fillStyle = "rgba(60,60,64,0.25)"; x.beginPath(); x.arc(cx + r * 0.2, cy + r * 0.2, r * 0.8, 0, 7); x.fill(); }
           const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-          const moon = new THREE.Mesh(new THREE.SphereGeometry(it.r, 64, 40), new THREE.MeshStandardMaterial({ map: t, roughness: 1, metalness: 0 }));
+          const moon = new THREE.Mesh(new THREE.SphereGeometry(it.r, 96, 64), new THREE.MeshStandardMaterial({ map: t, roughness: 1, metalness: 0 }));
+          if (this.rm && !mars) this.rm.planet(moon.material);
           moon.receiveShadow = true;
           g.add(moon);
           return g;
@@ -597,7 +619,8 @@ export class SceneGraph {
         g.add(head, post, foot);
         return g;
       }
-      case "vehicle": return this.vehicle(it.look, it.tone, it.opacity);
+      case "dust": return new THREE.Group();
+      case "vehicle": return it.look === "cat" && this.rm ? cat(this.rm) : this.vehicle(it.look, it.tone, it.opacity);
       case "scenery": return scenery(it);
       case "net": return net(it);
       case "canopy": {
@@ -623,7 +646,7 @@ export class SceneGraph {
     switch (it.kind) {
       case "sphere": {
         o.position.set(...it.at); o.scale.setScalar(it.r); o.userData.r = it.r;
-        if (it.look === "station" && it.dir) {
+        if ((it.look === "station" || it.look === "shuttle") && it.dir) {
           // modules along the velocity, the truss across it, "up" kept up
           const x = v3(it.dir).setY(0);
           if (x.lengthSq() > 1e-12) {
@@ -685,6 +708,16 @@ export class SceneGraph {
         head.position.y = L;
         break;
       }
+      case "dust": {
+        this.dustMap ??= dustTexture();
+        while (o.children.length < it.puffs.length) { const s = dustSprite(this.dustMap); s.layers.set(NO_MIRROR); o.add(s); }
+        o.children.forEach((c, i) => {
+          const p = it.puffs[i], s = c as THREE.Sprite;
+          s.visible = !!p && p.a > 0.01;
+          if (s.visible) { s.position.set(...p.at); s.scale.setScalar(2 * p.r); s.material.opacity = p.a; }
+        });
+        break;
+      }
       case "label": o.position.set(...it.at); break;
       case "pin": o.position.set(...it.at); o.scale.setScalar(it.h); break;
       case "dim": {
@@ -737,6 +770,8 @@ export class SceneGraph {
         // the wheels roll with the distance driven (no slipping), the flame shows only while the engines work
         o.traverse((c) => { if (c.name === "wheel") c.rotation.z = -(it.at[0] / it.len) / (c.userData.r as number) * f; });
         o.traverse((c) => { if (c.name === "rotor") c.rotation.y = it.at[0] * 60 / it.len; });
+        // an animal's legs step with the distance run: diagonal pairs together, a full cycle every `stride`
+        if (it.stride) { const a = 0.42 * Math.sin((2 * Math.PI * it.at[0]) / it.stride); for (const c of o.children) if (c.name === "leg") c.rotation.z = a * c.userData.swing; }
         const flame = o.getObjectByName("flame");
         if (flame) flame.visible = !!it.flame;
         // the name on the side that faces the viewer; mirrored back when the vehicle faces left, so it always reads right
@@ -984,8 +1019,16 @@ export class SceneGraph {
     if (!m) {
       const p = { chrome: [0xe3e7ec, 0.16, 1], galv: [0xaab2bb, 0.42, 0.75], anodized: [0x2a3442, 0.32, 0.8], graphite: [0x2f3640, 0.55, 0.35] }[kind];
       m = metallic(p[0], p[1], p[2], { side: THREE.FrontSide });
+      this.rm?.dress(kind, m as THREE.MeshStandardMaterial);
       this.extra.set(key, m);
     }
+    return m;
+  }
+
+  /** A rough stretch of track that looks rough (a coarse, matte surface), in the realistic look. */
+  private roughTrack() {
+    let m = this.extra.get("track:rough");
+    if (!m) { m = this.rm!.dress("rough", new THREE.MeshStandardMaterial()); this.extra.set("track:rough", m); }
     return m;
   }
 
@@ -1006,7 +1049,11 @@ export class SceneGraph {
   /** A fixed material that does not follow the theme (a vehicle's tyres and glass, a pin's stem and rim), made once per key. */
   private fixedMat(key: string, color: number, rough: number, metal = 0, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) {
     let m = this.extra.get(`fixed:${key}`);
-    if (!m) { m = metallic(color, rough, metal, extra); this.extra.set(`fixed:${key}`, m); }
+    if (!m) {
+      m = metallic(color, rough, metal, extra); this.extra.set(`fixed:${key}`, m);
+      const kind = ({ glass: "glass", rim: "steel", tyre: "rubber" } as const)[key];
+      if (this.rm && kind) this.rm.dress(kind, m as THREE.MeshStandardMaterial);
+    }
     return m;
   }
 
@@ -1072,6 +1119,7 @@ export class SceneGraph {
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
       m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0 });
+      this.rm?.dress("wood", m as THREE.MeshStandardMaterial);
       this.extra.set("fixed:wood", m);
     }
     return m;
@@ -1089,7 +1137,7 @@ export class SceneGraph {
   private deck(ice: boolean) {
     const key = ice ? "fixed:deck-ice" : "fixed:deck";
     let m = this.extra.get(key);
-    if (!m) { m = ice ? new THREE.MeshStandardMaterial({ color: 0xc9d6df, roughness: 0.8, side: THREE.DoubleSide }) : metallic(0xaab2bb, 0.42, 0.75, { side: THREE.DoubleSide }); this.extra.set(key, m); }
+    if (!m) { m = ice ? new THREE.MeshStandardMaterial({ color: 0xc9d6df, roughness: 0.8, side: THREE.DoubleSide }) : metallic(0xaab2bb, 0.42, 0.75, { side: THREE.DoubleSide }); if (!ice) this.rm?.dress("galv", m as THREE.MeshStandardMaterial); this.extra.set(key, m); }
     return m;
   }
 
@@ -1151,6 +1199,7 @@ export class SceneGraph {
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.82, metalness: 0 });
+    this.rm?.dress("crate", m);
     this.extra.set(key, m);
     return m;
   }
@@ -1192,7 +1241,7 @@ export class SceneGraph {
   private steel(tone: Tone3) {
     const copper = tone === "b2", key = copper ? "copper" : "steel";
     let m = this.extra.get(key);
-    if (!m) { m = metallic(copper ? 0xd08a58 : 0xd4dbe2, 0.22, 0.9); this.extra.set(key, m); }
+    if (!m) { m = metallic(copper ? 0xd08a58 : 0xd4dbe2, 0.22, 0.9); this.rm?.dress("steel", m as THREE.MeshStandardMaterial); this.extra.set(key, m); }
     return m;
   }
 

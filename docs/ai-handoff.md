@@ -1,6 +1,6 @@
 # Handoff for Gemini: 3D animations pilot, "100 בפיזיקה"
 
-Written by Claude Code on 2026-12-13, last updated 2026-12-27. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
+Written by Claude Code on 2026-12-13, last updated 2026-12-28. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
 ## Project in one paragraph
 
@@ -919,3 +919,20 @@ The batch is added to `STILL_TEXT`.
 **Next.**
 - Batch 9: 2020 q2–q6, then the remaining 2006–2012 questions.
 - Parked owner items: the thin road on the phone (now also 2021 q1), 2018 q4 force diagrams per body, and the others listed in earlier entries.
+
+---
+
+## 2026-12-28: owner rules from Bagrut 2016 on every scene, and the realistic-look pilot
+
+**Owner rules (commit `c54471d`):** notes 24 to 31 became standing rules applied to all 85 scenes and enforced by `owner-2026-12-28.test.ts`. Note 32 (2016 q4) is on hold until a design talk with the owner.
+
+**Realistic look, Bagrut 2016 q1 to q5 only, waiting for the owner's approval.** Scenes opt in with `fx`; the code is `src/components/animation3d/realism.ts`. It changes surfaces, light and surroundings, never motion, arrows or labels. The verdict on each of the 12 techniques is in `docs/decisions/raw/2026-12-28-realism-pilot.md`.
+- Used: procedural noise, normal maps, roughness maps, soft shadows, planar reflection (`high` only), dust (q3 only), tone mapping.
+- Approximated: environment light, ambient occlusion, subsurface, volumetric light. Rejected: motion blur.
+- Not covered by 2016: road, free fall, water, glass.
+
+**Measured on a software renderer (relative numbers only, no real phone tested):** frame time about 1.4x to 1.6x the old look on `high` and 1.2x to 1.4x on `low`; longest task on opening about 0.55 s before, 1.3 to 1.7 s on `high`, 0.8 to 1.0 s on `medium`; no draws while idle (it used to draw all the time).
+
+**Checks:** 1703 tests and the build pass. Browser run over all scenes: 85 of 85 with zero console problems. Screenshots viewed for all five questions on desktop, phone and dark mode, one to three parts each, not every part. Known weak spots: small bodies in q1 and q5, and a lot of empty floor in q1 on a phone.
+
+**Open:** the owner's approval of the look; the lighter review process (`docs/decisions/raw/2026-12-28-lighter-review.md`); Meshy through Higgsfield needs credits (nothing was spent). Do not add `fx` to other scenes and do not merge to `main` before the approval.

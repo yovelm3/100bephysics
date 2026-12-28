@@ -33,12 +33,13 @@ const panel = (gv: Row3[], q: Row3[]): Panel3 => ({ given: gv, asked: q, legend:
 export const scene: Scene3D = {
   id: base.id,
   world: "space",
+  fx: {},
   base,
   k,
   scale: {},
   views: {
     flat: { target: [0, 0, 0], dir: [0, 1, 0.002], span: [2.9 * 1.25 * R * k, 2.9 * 1.25 * R * k] },
-    persp: { target: [0, 0, 0], dir: [0, 1, 0.3], span: [2.8 * 1.25 * R * k, 2.8 * 1.25 * R * k] },
+    persp: { target: [0, 0, 0], dir: [0, 1, 0.12], span: [2.8 * 1.25 * R * k, 2.8 * 1.25 * R * k] },
     flatLabel: "מבט מלמעלה (2D)",
   },
   setting: (m) => {
@@ -52,8 +53,8 @@ export const scene: Scene3D = {
     const b = m.state(t).b, ship = P(b.x, b.y), sl = Math.hypot(b.vx, b.vy);
     const drives = part === 1 || part === 2, a = roverAngle(t, drives), rv = roverAt(a);
     const items: Item[] = compact([
-      { kind: "sphere", id: "shuttle", at: ship, r: SHIP, tone: "body", look: "station", dir: [b.vx / sl, 0, -b.vy / sl] },
-      { kind: "box", id: "rover", at: rv, size: [ROVER, ROVER * 0.6, ROVER * 0.7], rotY: a, tone: "b2", look: "steel" },
+      { kind: "sphere", id: "shuttle", at: ship, r: SHIP, tone: "body", look: "shuttle", dir: [b.vx / sl, 0, -b.vy / sl] },
+      { kind: "box", id: "rover", at: rv, size: [ROVER, ROVER * 0.6, ROVER * 0.7], rotY: a, tone: "b2", look: "rover" },
       asked("vS", ship, [b.vx, 0, -b.vy], 4.5, undefined, "vel"),
       drives && asked("vR", rv, [-Math.sin(a), 0, -Math.cos(a)], 4.5, undefined, "vel"),
     ]);
