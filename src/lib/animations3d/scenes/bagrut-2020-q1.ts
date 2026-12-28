@@ -74,7 +74,8 @@ export const scene: Scene3D = {
       part === 2 && burning && asked("F", [-0.25, at[1] + LANDER * k, 0], [0, 1, 0], 1.8, undefined, "force"),
       part === 2 && burning && exact(scene, "w", [0.25, mid[1], 0], [0, -m * gM, 0], "force", "weight"),
     ]);
-    const BADGE: V3 = [-2.6, 9.6, 0], hStop = mm.state(stop).L.y;
+    // (above the start of the drop, so a wide question never covers the lander on a phone)
+    const BADGE: V3 = [-2.6, 12.7, 0], hStop = mm.state(stop).L.y;
     if (part === 0) items.push({ kind: "label", id: "ask", at: BADGE, label: { heb: "מהי נפילה חופשית?", tone: "ask" }, offsetPx: [0, 0] });
     if (part === 1) items.push({ kind: "label", id: "ask", at: BADGE, label: { heb: "אילו כוחות עד 10 שניות?", tone: "ask" }, offsetPx: [0, 0] });
     if (part === 2) items.push(ask("ask", BADGE, "F = ?", [0, 0]));

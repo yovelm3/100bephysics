@@ -956,3 +956,23 @@ The batch is added to `STILL_TEXT`.
 **Found by looking at late frames, then fixed:** M′ was painted as plain "M" and looked the same as M; a shadow stayed on the track while no body was there.
 
 **Not done:** not checked on a real phone. The new look exists only in the five 2016 questions. Rolling it out needs the owner's approval, and so does the lighter review process (`docs/decisions/raw/2026-12-28-lighter-review.md`). Nothing is merged to `main`.
+
+---
+
+## Realistic look rolled out to Bagrut 2017 to 2026 (2026-12-28)
+
+The owner approved the 2016 look ("approve, apply to the rest"); see `docs/decisions/approved/2026-12-28-realism-rollout.md`.
+
+**What was done:**
+- All 54 scenes of 2017 to 2026 have `fx`: a room with light beams in `lab` and `workshop`, surfaces and light only in `outdoor`, `space` and `planet`.
+- New surfaces: concrete, grass, rock, road and ice. A brick workshop wall. Reflection formulas per world.
+- Tracks look rough only where the question has friction, also when it changes between parts (2026 q4, 2023 q1).
+- The fixed picture no longer reserves room under a person's feet, and keeps a person's full width in the picture.
+- Pictures that load late (people, the Earth) now trigger a redraw, so still parts show them.
+- Motion, arrows and answers come from the same verified models as before.
+
+**Checks:** 1719 tests, production build, `e2e:3d` on all 85 scenes with no console errors. All 314 parts of these years were viewed on desktop in light mode, and one part per scene at phone size in dark mode.
+
+**Not checked:** a real phone, and every part at phone size.
+
+**Open:** nothing is merged to `main`. Owner note 23 (the fixed character) is postponed. The lighter review process (`docs/decisions/raw/2026-12-28-lighter-review.md`) is undecided. Next is batch 9: 2020 q2 to q6, then 2012 to 2006.

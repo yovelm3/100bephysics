@@ -108,6 +108,8 @@ export function fitPoints(sc: Scene3D, m: Model, part: number, n = 60): V3[] {
   if (sc.framed?.length) pts.push(...structurePoints(sc.frame(m, a, part).filter((i) => sc.framed!.includes(i.id))));
   // (realistic scenes) a person standing on the ground needs no room under it, so the case is drawn larger
   const ground = sc.fx && sc.setting(m).find((i) => i.kind === "ground");
+  // and has a body's width, not a line's: the picture never cuts them in half on a phone
+  if (sc.fx) for (const i of sc.frame(m, a, part)) if (i.kind === "actor" && !sc.unframed?.includes(i.id)) for (const s of [-0.17, 0.17]) pts.push([i.at[0] + s * i.height, i.at[1] + i.height / 2, i.at[2]]);
   if (ground) for (const p of pts) p[1] = Math.max(p[1], ground.y);
   return pts;
 }
