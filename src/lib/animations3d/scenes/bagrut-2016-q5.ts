@@ -14,7 +14,7 @@ import { ask, asked, compact, heb } from "./_kit";
  * velocities have the exact direction and a fixed length. Text never moves: the bodies carry no labels (the side panel
  * says who is where), and every badge stands still.
  */
-const k = 1e-6, R = 1.5318627450980391e7, V = 1.25e4, ROVER = 2.4, SHIP = 1.4;
+const k = 1e-6, R = 1.5318627450980391e7, V = 1.25e4, ROVER = 1.9, ROVER_LEN = 3.3, SHIP = 1.8;
 const P = (x: number, y: number): V3 => [x * k, 0, -y * k];
 /** The rover on the equator: its angle (the 2D spec's), on the rim, a little out so it stands on the surface. */
 export const roverAngle = (t: number, drives: boolean) => Math.PI / 2 + (drives ? (t * V) / R : 0);
@@ -54,9 +54,9 @@ export const scene: Scene3D = {
     const drives = part === 1 || part === 2, a = roverAngle(t, drives), rv = roverAt(a);
     const items: Item[] = compact([
       { kind: "sphere", id: "shuttle", at: ship, r: SHIP, tone: "body", look: "shuttle", dir: [b.vx / sl, 0, -b.vy / sl] },
-      { kind: "box", id: "rover", at: rv, size: [ROVER, ROVER * 0.6, ROVER * 0.7], rotY: a, tone: "b2", look: "rover" },
-      asked("vS", ship, [b.vx, 0, -b.vy], 4.5, undefined, "vel"),
-      drives && asked("vR", rv, [-Math.sin(a), 0, -Math.cos(a)], 4.5, undefined, "vel"),
+      { kind: "box", id: "rover", at: rv, size: [ROVER, ROVER * 0.9, ROVER_LEN], rotY: a, tone: "b2", look: "rover" },
+      asked("vS", ship, [b.vx, 0, -b.vy], 6, undefined, "vel"),
+      drives && asked("vR", rv, [-Math.sin(a), 0, -Math.cos(a)], 6, undefined, "vel"),
     ]);
     const BADGE = P(-1.35 * R, 1.5 * R);
     const Q: [string, boolean][] = [["על מי הכיסא דוחף יותר?", true], ["למה המד מראה פחות?", true], ["R = ?", false], ["M = ?", false], ["a \\;?\\; g^*", false]];

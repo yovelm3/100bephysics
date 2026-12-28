@@ -933,6 +933,13 @@ The batch is added to `STILL_TEXT`.
 
 **Measured on a software renderer (relative numbers only, no real phone tested):** frame time about 1.4x to 1.6x the old look on `high` and 1.2x to 1.4x on `low`; longest task on opening about 0.55 s before, 1.3 to 1.7 s on `high`, 0.8 to 1.0 s on `medium`; no draws while idle (it used to draw all the time).
 
-**Checks:** 1703 tests and the build pass. Browser run over all scenes: 85 of 85 with zero console problems. Screenshots viewed for all five questions on desktop, phone and dark mode, one to three parts each, not every part. Known weak spots: small bodies in q1 and q5, and a lot of empty floor in q1 on a phone.
+**Checks:** 1703 tests and the build pass. Browser run over all scenes: 85 of 85 with zero console problems. Screenshots viewed for all five questions on desktop, phone and dark mode, one to three parts each, not every part. Weak spots found then (small bodies in q1 and q5, empty floor in q1) are fixed in the follow-up below.
 
 **Open:** the owner's approval of the look; the lighter review process (`docs/decisions/raw/2026-12-28-lighter-review.md`); Meshy through Higgsfield needs credits (nothing was spent). Do not add `fx` to other scenes and do not merge to `main` before the approval.
+
+### Follow-up, same day: Bagrut 2016 fixed first (the owner's choice)
+
+- q1: cat 2.6 m and toys 1.9 m (were 1.8 and 0.9); q3: block 18 cm (was 12); q5: larger shuttle and rover, rover in racing yellow with light wheels. All documented enlargements; motion unchanged.
+- Room scenes: a wide, low case now stands low in the picture (`roomLift`), so there is no large empty floor. The positive-direction badge keeps one color in every part.
+- Checks: 1705 tests and the build pass; browser run: 85 of 85 scenes with zero console problems. All 28 parts of 2016 viewed on desktop and at phone size; dark mode on one part of q1 and of q5. No real phone tested.
+- Still open: the owner's approval to roll the look out to the other 2016 to 2026 questions; note 32 (2016 q4), whose space under the table is still empty on a phone.

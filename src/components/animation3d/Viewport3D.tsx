@@ -4,7 +4,7 @@ import katex from "katex";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { edgeReach, extentOf, followFit, followPoints, layoutLabels, pickAxisColor, preferredCenter, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
+import { edgeReach, extentOf, followFit, followPoints, layoutLabels, pickAxisColor, preferredCenter, roomLift, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
 import { ContactShadows, deviceQuality, Governor, NO_MIRROR, Realism, room, type Quality } from "./realism";
@@ -227,7 +227,11 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       // the fixed picture of the whole case: the same direction as the view, standing where it holds every point
       const whole = fit && follow === null ? (() => {
         const f = followFit(fit, views[v.mode].dir, e.aspect, e.fov, 0, 1.1);
-        return f && { target: lowered(new THREE.Vector3(...f.target), dirV, f.dist, FOV[v.mode]), dist: f.dist };
+        if (!f) return null;
+        const aim = new THREE.Vector3(...f.target);
+        // a wide, low case in a room: it stands low in the picture, under the wall, instead of over an empty floor
+        if (scene.fx?.room === true) aim.y += roomLift(fit, f, e.fov);
+        return { target: lowered(aim, dirV, f.dist, FOV[v.mode]), dist: f.dist };
       })() : null;
       if (whole) { target.target.copy(whole.target); target.dist = whole.dist; target.pos = target.target.clone().add(new THREE.Vector3(...views[v.mode].dir).normalize().multiplyScalar(whole.dist)); }
       controls.minDistance = target.dist * (follow !== null ? 0.04 : whole ? 0.08 : 0.25); controls.maxDistance = target.dist * 4;
@@ -311,7 +315,8 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       const sum = [0, 0, 0];
       for (let i = 0; i < px.length; i += 4) { sum[0] += px[i]; sum[1] += px[i + 1]; sum[2] += px[i + 2]; }
       const n = px.length / 4;
-      ae.style.color = pickAxisColor([sum[0] / n, sum[1] / n, sum[2] / n]);
+      // a room's wall is bright all over: one color for every part, also where the badge touches a window
+      ae.style.color = pickAxisColor([sum[0] / n, sum[1] / n, sum[2] / n], rm?.fx.room ? 1.6 : 2.5);
     };
     // the positive direction, once, in the side margin: its screen direction follows the camera
     let axisAngle = NaN;

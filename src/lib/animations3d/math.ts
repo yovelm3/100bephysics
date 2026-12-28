@@ -244,6 +244,16 @@ export function followFit(points: V3[], dir: V3, aspect: number, fovDeg: number,
   return { target, dist };
 }
 
+/**
+ * How far a level camera may look up (world units) so a low, wide case stands in the lower part of the picture: most of
+ * the empty height that is left under it moves above it. Zero when the case already fills the height. The picture's size
+ * does not change, and room stays under the case for its marks and names.
+ */
+export function roomLift(points: V3[], f: { target: V3; dist: number }, fovDeg: number): number {
+  const half = f.dist * Math.tan(((fovDeg / 2) * Math.PI) / 180), low = f.target[1] - Math.min(...points.map((p) => p[1]));
+  return Math.max(0, 0.62 * half - low);
+}
+
 /** Relative luminance of an sRGB color (0–255 channels), as in WCAG. */
 export function luminance([r, g, b]: [number, number, number]): number {
   const f = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
@@ -272,9 +282,9 @@ export const ARROW_HEXES = ["#dc2626", "#ef4444", "#1d4ed8", "#3b82f6", "#0d9488
 /**
  * The positive-direction badge's color, chosen per scene from what is behind it (owner, 2026-12-21): a bright color
  * whose hue is far from every arrow's color, with the highest contrast against the background (at least 2.5:1, with a dark outline
- * and a halo, when any candidate reaches it). White and near-black are the last resort.
+ * and a halo, when any candidate reaches it). White and near-black are the last resort. `min`: the contrast a bright color must reach.
  */
-export function pickAxisColor(bg: [number, number, number]): string {
+export function pickAxisColor(bg: [number, number, number], min = 2.5): string {
   const far = (hex: string) => {
     const c = rgbOf(hex), mx = Math.max(...c), mn = Math.min(...c);
     if (mx - mn < 40) return true; // a grey: no hue to clash with
@@ -284,5 +294,5 @@ export function pickAxisColor(bg: [number, number, number]): string {
   const colored = AXIS_CANDIDATES.filter((c) => far(c) && rgbOf(c).some((v, _, arr) => Math.max(...arr) - Math.min(...arr) >= 40));
   const best = (list: string[]) => list.reduce((p, c) => (contrast(rgbOf(c), bg) > contrast(rgbOf(p), bg) ? c : p));
   const pick = best(colored);
-  return contrast(rgbOf(pick), bg) >= 2.5 ? pick : best(AXIS_CANDIDATES.filter(far));
+  return contrast(rgbOf(pick), bg) >= min ? pick : best(AXIS_CANDIDATES.filter(far));
 }

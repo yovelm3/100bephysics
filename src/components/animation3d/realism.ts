@@ -682,8 +682,9 @@ export function shuttle(rm: Realism) {
  */
 export function rover(rm: Realism) {
   const g = new THREE.Group();
-  const body = rm.dress("hull", new THREE.MeshStandardMaterial({ color: 0xf0f1ee })), gold = rm.dress("galv", new THREE.MeshStandardMaterial({ color: 0xc89b45 }));
-  const tyre = new THREE.MeshStandardMaterial({ color: 0x24272c, roughness: 0.9 }), glass = rm.dress("glass", new THREE.MeshStandardMaterial({ color: 0x16222e }));
+  const body = rm.dress("hull", new THREE.MeshStandardMaterial({ color: 0xf2c230 })), gold = rm.dress("galv", new THREE.MeshStandardMaterial({ color: 0xe6e8ea }));
+  // light mesh wheels (like a lunar rover's) and racing yellow: dark ones vanished against the rock and the night
+  const tyre = new THREE.MeshStandardMaterial({ color: 0xaeb4bb, roughness: 0.8 }), glass = rm.dress("glass", new THREE.MeshStandardMaterial({ color: 0x16222e }));
   const add = (geo: THREE.BufferGeometry, m: THREE.Material, p: C3) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
   for (const z of [-0.36, 0, 0.36]) for (const y of [-0.38, 0.38]) {
     add(new THREE.CylinderGeometry(0.17, 0.17, 0.2, 24), tyre, [-0.33, y, z]);

@@ -310,6 +310,9 @@ Apply these in every batch, not only where they were first decided.
 - The floor's mirror (one half-size extra picture) only on `high`. Vectors, measures and guide lines sit on the
   `NO_MIRROR` layer. Motion blur is rejected: it smears positions the student reads.
 - Particles come from the scene (`dust`), computed from the model's own past, only where a rough surface makes them.
+- A wide, low case in a room stands low in the picture, under the wall (`roomLift`), never over an empty floor; the
+  positive-direction badge keeps one color over the wall and the windows. Before showing an exam, photograph every part
+  on desktop and phone and look for bodies too small to recognise (2016 q1, q3, q5 were).
 - `?fx=off|low|medium|high` holds one quality for comparisons; check phone, dark and `npm run e2e:3d` as always.
 
 ## Pillar 5 – Mandatory verification and companion skills

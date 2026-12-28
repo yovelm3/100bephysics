@@ -9,7 +9,7 @@ import { ask, asked, compact, heb, tex, moving } from "./_kit";
  * slides down the arc and stops at D on the rough part, 2R after C. Every place is the verified model's
  * (`base.formula()`, its two pieces: `arc:b` on the quarter circle, `floor:b` on CD, R drawn 1 m and θ 40°, as in the 2D
  * spec): the block's bottom touches the model's point, its face along the tangent.
- * Rule 2 (documented enlargement): the block is drawn 12 cm across (the question calls it a body, with no size); its
+ * Rule 2 (documented enlargement): the block is drawn 18 cm across (the question calls it a body, with no size); its
  * bottom middle is the model's point. The whole track stands on a stand 0.5 m above the lab floor.
  * Arrows: the speed at B is asked (א), so the velocity has a fixed length in every part. The two accelerations at B
  * are asked (ב radial, ג tangential): exact directions, fixed lengths, only at B in their own part. No force arrows:
@@ -17,7 +17,7 @@ import { ask, asked, compact, heb, tex, moving } from "./_kit";
  * question's four graphs are in the side panel. Text never moves: the arrow carries no label (the legend names it), the
  * points A, B, C, D, θ and R stand still, and every badge stands still.
  */
-const k = 1, R = 1, TH = (40 * Math.PI) / 180, Y0 = 0.5, S = 0.12;
+const k = 1, R = 1, TH = (40 * Math.PI) / 180, Y0 = 0.5, S = 0.18;
 const O: V3 = [0, Y0 + R, 0];
 const P = (x: number, y: number): V3 => [x, Y0 + y, 0];
 const B_AT = P(-R * Math.cos(TH), R - R * Math.sin(TH));

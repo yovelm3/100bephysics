@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SCENES3D } from "./scenes";
 import { partWindow } from "./scenes/_kit";
-import type { Item } from "./types";
+import { pickAxisColor, roomLift } from "./math";
+import type { Item, V3 } from "./types";
 
 const load = async (id: string) => (await SCENES3D[id]()).scene;
 const PILOT = [1, 2, 3, 4, 5].map((q) => `bagrut-2016-q${q}`);
@@ -41,6 +42,19 @@ describe("the realistic look", () => {
     const sc = await load("bagrut-2016-q1"), m = sc.base.formula();
     const cat = sc.frame(m, m.events["base.catStop"], 1).find((i) => i.id === "cat") as Extract<Item, { kind: "vehicle" }>;
     expect(Math.abs(Math.sin((2 * Math.PI * cat.at[0]) / cat.stride!))).toBeLessThan(1e-6);
+  });
+
+  it("a low, wide case stands in the lower part of a room's picture, and a tall one stays where it is", () => {
+    const f = { target: [0, 1, 0] as V3, dist: 60 }, half = 60 * Math.tan((7 * Math.PI) / 180);
+    const lift = roomLift([[-7, 0, 0], [7, 2, 0]], f, 14);
+    expect(lift).toBeGreaterThan(0);
+    // still inside the picture, with room under it for the names of the places
+    expect((f.target[1] + lift - 0) / half).toBeLessThan(0.7);
+    expect(roomLift([[0, -7, 0], [0, 9, 0]], f, 14)).toBe(0);
+  });
+
+  it("the positive direction keeps one color over a room's wall and over its window", () => {
+    expect(new Set([[222, 238, 228], [160, 186, 156], [245, 240, 220]].map((c) => pickAxisColor(c as [number, number, number], 1.6))).size).toBe(1);
   });
 
   it("2016 q5: the shuttle and the rover never touch", async () => {

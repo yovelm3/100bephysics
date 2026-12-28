@@ -8,7 +8,7 @@ import { ask, asked, compact, heb, measure, SKETCH_NOTE, tex, moving } from "./_
  * The cat speeds up at 1 m/s² for 2 s, runs at 2 m/s for 5 s and stops in 1 s at B; the toy slides with friction only
  * and stops at B 1.5 s before the cat. Every place is the verified model's (`base.formula()`): AB = 13 m, the toy stops
  * at 6.5 s, the cat at 8 s; in ה a second toy with twice the friction stops halfway (its own verified scenario).
- * Rule 2 (owner): on a 13 m floor the cat is drawn 1.8 m long (about 3.5 times life size) and the toy cars 90 cm (their size
+ * Rule 2 (owner): on a 13 m floor the cat is drawn 2.6 m long (about 5 times life size) and the toy cars 1.9 m (their size
  * is not given), so they show on a phone; each point is the middle of the body, the model's x. The bodies run in lanes
  * side by side. ה is about the two toys only: the cat is not drawn there.
  * Arrows: the cat's speed (א, its graph) and the toy's speed (ג) are asked: fixed length, exact direction. ד asks for
@@ -18,9 +18,9 @@ import { ask, asked, compact, heb, measure, SKETCH_NOTE, tex, moving } from "./_
  * ד (owner, 2026-12-28): the force diagram is only in the full solution; the animation shows the friction alone.
  */
 const k = 1;
-export const CAT_LEN = 1.8, TOY_LEN = 0.9;
+export const CAT_LEN = 2.6, TOY_LEN = 1.9;
 export const TOY = vehicleBox("sportscar", TOY_LEN);
-export const Z_CAT = -1.4, Z_TOY = 0.6, Z_TOY2 = 1.8;
+export const Z_CAT = -1.4, Z_TOY = 0.5, Z_TOY2 = 1.9;
 const AB = 13;
 /** The cat's legs: six full cycles from A to B, so it stands square on all four at both ends. */
 const STRIDE = AB / 6;
@@ -60,17 +60,19 @@ export const scene: Scene3D = {
     const catTop = 0.62 * CAT_LEN;
     const items = compact([
       part < 3 && { kind: "vehicle", id: "cat", at: [cat.x, 0, Z_CAT], len: CAT_LEN, look: "cat", tone: "body", facing: 1, stride: STRIDE },
-      part < 3 && cat.vx > 1e-6 && moving(scene, m, part, ["base.cat"], "vCat", [cat.x - 0.4, catTop + 0.4, Z_CAT], [cat.vx, 0, 0], 1.3, { label: "\\vec v", tone: part === 0 ? "ask" : "vel" }),
+      part < 3 && cat.vx > 1e-6 && moving(scene, m, part, ["base.cat"], "vCat", [cat.x - 0.4, catTop + 0.4, Z_CAT], [cat.vx, 0, 0], 2, { label: "\\vec v", tone: part === 0 ? "ask" : "vel" }),
       part >= 2 && { kind: "vehicle", id: "toy", at: [toy.x, 0, Z_TOY], len: TOY_LEN, look: "sportscar", tone: "paint", facing: 1 },
-      part >= 2 && toy.vx > 1e-6 && moving(scene, m, part, ["base.toy", "double.toy"], "vToy", [toy.x - 0.4, TOY[1] + 0.35, Z_TOY], [toy.vx, 0, 0], 1.3, { label: "\\vec v", tone: part === 2 ? "ask" : "vel" }),
-      part === 4 && { kind: "vehicle", id: "toy2", at: [toy2.x, 0, Z_TOY2], len: TOY_LEN, look: "sportscar", tone: "paint2", facing: 1, label: tex("\\mu' = 2\\mu", "text") },
-      part === 4 && toy2.vx > 1e-6 && moving(scene, m, part, ["base.toy", "double.toy"], "vToy2", [toy2.x - 0.4, TOY[1] + 0.35, Z_TOY2], [toy2.vx, 0, 0], 1.3, { label: "\\vec v'" }),
+      part >= 2 && toy.vx > 1e-6 && moving(scene, m, part, ["base.toy", "double.toy"], "vToy", [toy.x - 0.4, TOY[1] + 0.35, Z_TOY], [toy.vx, 0, 0], 2, { label: part === 4 ? undefined : "\\vec v", tone: part === 2 ? "ask" : "vel" }),
+      part === 4 && { kind: "vehicle", id: "toy2", at: [toy2.x, 0, Z_TOY2], len: TOY_LEN, look: "sportscar", tone: "paint2", facing: 1 },
+      // its friction, written under it (above it, it would hang over the other toy)
+      part === 4 && { kind: "label", id: "toy2L", at: [toy2.x, 0, Z_TOY2 + TOY[2] / 2], label: tex("\\mu' = 2\\mu", "text"), offsetPx: [0, 16] },
+      part === 4 && toy2.vx > 1e-6 && moving(scene, m, part, ["base.toy", "double.toy"], "vToy2", [toy2.x - 0.4, TOY[1] + 0.35, Z_TOY2], [toy2.vx, 0, 0], 2),
     ]);
     if (part === 0) items.push(ask("askV", [cat.x, catTop, Z_CAT], "v(t) = ?", [0, -64]));
     if (part === 1 && t >= m.events["base.catStop"] - 1e-9) items.push(...measure("dAB", [0, 1.6, Z_CAT], [AB, 1.6, Z_CAT], "d = ?", [0, -16]));
     if (part === 2) items.push(ask("askV0", [0, TOY[1], Z_TOY], "v_0 = ?", [-10, -70]));
     if (part === 3) {
-      if (toy.vx > 1e-6) items.push(asked("f", [toy.x - TOY_LEN / 2, 0.1, Z_TOY + TOY[2] / 2 + 0.05], [-1, 0, 0], 1.1, "\\vec f", "force"));
+      if (toy.vx > 1e-6) items.push(asked("f", [toy.x - TOY_LEN / 2, 0.22, Z_TOY + TOY[2] / 2 + 0.05], [-1, 0, 0], 1.7, "\\vec f", "force"));
       items.push(ask("askMu", [AB / 2, 2.6, Z_TOY], "\\mu = ?", [0, 0]));
     }
     if (part === 4 && t >= m.events["double.toyStop"] - 1e-9) items.push({ kind: "label", id: "askSame", at: [AB / 2, 1.3, Z_TOY2], label: heb("מה לא משתנה?", "ask"), offsetPx: [0, -16] });
