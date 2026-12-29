@@ -88,7 +88,7 @@ the spring scale hooks on understands how the force travels through the system.
    body is too low and an arrow would sink into the floor, start it at the body's face, in front of the floor or track.
    The full force diagram belongs to the solution only (owner, 2026-12-28; the raised see-through copy of 2016 q1 ד is
    withdrawn).
-4. **People** use the realistic `actor` (the site mascot is postponed by the owner). Never a halo ring around a person.
+4. **People** use the realistic `actor` (the site mascot is cancelled by the owner). Never a halo ring around a person.
 
 ## Pillar 3 – 3D rendering quality and anti-artifact rules
 

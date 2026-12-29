@@ -975,4 +975,4 @@ The owner approved the 2016 look ("approve, apply to the rest"); see `docs/decis
 
 **Not checked:** a real phone, and every part at phone size.
 
-**Open:** nothing is merged to `main`. Owner note 23 (the fixed character) is postponed. The lighter review process (`docs/decisions/raw/2026-12-28-lighter-review.md`) is undecided. Next is batch 9: 2020 q2 to q6, then 2012 to 2006.
+**Open:** nothing is merged to `main`. Owner note 23 (the fixed character) was deleted at his request on 2026-12-29, so no owner notes are open. In the 2020 exam only q1 has a 3D scene; q2 to q6 do not have one yet. The lighter review process (`docs/decisions/raw/2026-12-28-lighter-review.md`) is undecided. Next is batch 9: 2020 q2 to q6, then 2012 to 2006.
