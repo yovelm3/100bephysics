@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 2,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "מכונית מאיצה לפי גרף, ואחר כך בולמת מול כדור: סוג התנועה בכל שלב, השוואת תאוצות, מהירות ממוצעת מהשטח, זמן ומרחק עצירה, ומרחק הבלימה לפי המהירות.",
   "concepts": [
     "גרף מהירות-זמן",

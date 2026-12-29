@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "מסילה חלקה עם לולאה: גובה השחרור מהמהירות בקצה, כיוון התאוצה בלולאה, מהירות הפגיעה בקרקע, הגובה המינימלי $2.5r$, ושיא הזריקה מול $H$.",
   "concepts": [
     "שימור אנרגיה מכנית",

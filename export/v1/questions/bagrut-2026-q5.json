@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 4,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "קליע שנתקע בגוף הקשור בחוט, בשלושה מקרים עם אותו תנע: המהירות המשותפת, המתיחות בתנועה המעגלית, באיזה מקרה החוט בסכנה, ולמה התנע לא נשמר בסיבוב.",
   "concepts": [
     "התנגשות פלסטית",

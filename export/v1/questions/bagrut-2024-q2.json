@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "תיבה על משטח מחוספס נמשכת בחוט: ביטוי לתאוצה, דיאגרמת פיזור וקו מגמה, מסה ומקדם חיכוך מהגרף, ומשיכה חלשה מדי.",
   "concepts": [
     "חיכוך קינטי",

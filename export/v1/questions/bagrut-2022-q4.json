@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 4,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "גוף נע הלוך ושוב במסילה עם קטע מחוספס וקיר: תרשים כוחות, עבודת החיכוך, הגובה המרבי לפי מספר ההלוכים, דיאגרמת פיזור וקו מגמה, הגובה ההתחלתי והמקדם מהקו, ועבודת הקיר.",
   "concepts": [
     "עבודת חיכוך",

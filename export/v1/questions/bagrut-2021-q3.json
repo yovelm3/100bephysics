@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "זריקה אופקית מגבהים שונים: גרפי המהירות בכל ציר, ריבוע המרחק לפי הגובה, דיאגרמת פיזור וקו מגמה, המהירות ההתחלתית מהשיפוע, והמהירות בפגיעה.",
   "concepts": [
     "זריקה אופקית",

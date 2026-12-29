@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 4,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "גשושית במסלול סביב הירח: יחס כוחות הכבידה, המהירות במסלול, מתי מותר להשתמש בחוק קפלר, העבודה בנחיתה רכה, ולמה הגזים נפלטים קדימה.",
   "concepts": [
     "חוק הכבידה",

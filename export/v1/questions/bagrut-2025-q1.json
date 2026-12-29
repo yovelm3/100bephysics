@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "כידון מרגע השיא: מהירות קבועה באופק ונפילה חופשית באנך. מהירות הפגיעה מהזווית, גובה השיא, והטלה שנייה עם שיא נמוך יותר.",
   "concepts": [
     "זריקה אופקית",

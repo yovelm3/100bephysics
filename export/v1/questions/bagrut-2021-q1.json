@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "שתי מכוניות נוסעות זו לקראת זו ועוצרות יחד: סימן התאוצה, זמן ומרחק עצירה, תאוצת הבלימה, המרחק ההתחלתי וגרף המהירויות.",
   "concepts": [
     "תאוצה קבועה",

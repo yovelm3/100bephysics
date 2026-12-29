@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "מערכת Trappist-1: ערכים חסרים לפי קפלר, מהירות לפי המרחק, תאוצה ומשקל, מסת הכוכב, ותוספת האנרגיה להימלט לעומת השמש.",
   "concepts": [
     "החוק השלישי של קפלר",

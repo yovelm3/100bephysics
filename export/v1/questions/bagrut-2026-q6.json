@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "כוכב לכת דמיוני: איפה הכוכב לפי חוקי קפלר, השוואת לוויינים בשני מסלולים, מסה מהשיפוע של גרף השדה, מהירות מילוט, ורדיוס מקצה הגרף.",
   "concepts": [
     "חוקי קפלר",

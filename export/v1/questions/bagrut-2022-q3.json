@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "גוף על שולחן מסתובב, קשור בחבל דרך חור לסלסלה תלויה: תרשימי כוחות, התדירות, כיוון החיכוך כשמוסיפים משקולת, המקדם המינימלי, ומה קורה כשמוסיפים גוף על השולחן.",
   "concepts": [
     "תנועה מעגלית אופקית",

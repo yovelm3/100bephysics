@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "תיבה פוגעת בקיר עם חיישן כוח: המתקף מהשטח, וקטורי התנע והמתקף, המהירות אחרי, גרף התאוצה, והכוח הקבוע עם אותו מתקף.",
   "concepts": [
     "מתקף",

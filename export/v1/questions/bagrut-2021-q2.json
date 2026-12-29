@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "מכונת אטווד תלויה: תרשימי כוחות על הגוף ועל הגלגלת, המתיחות במנוחה, השוואת תאוצות, כוחות שקולים ומתיחויות, התאוצה והמתיחות בחוט העליון.",
   "concepts": [
     "תרשים כוחות",

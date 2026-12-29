@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 4,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "גוף שעולה במישור משופע בארבעה ניסויים: הגובה בלי חיכוך, עבודת החיכוך, המהירות בחזרה, עבודת כוח בכיוון התנועה, והשוואה לכוח אופקי.",
   "concepts": [
     "שימור אנרגיה",

@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "החללית בראשית 2: הנקודה שבה כדור הארץ והירח מושכים בכוחות שווים, יחס רדיוסי המסלולים של שתי נחתות, תאוצה במסלול, הסימטריה בנוסחת הכבידה, וכיוון הסילון לעצירה.",
   "concepts": [
     "חוק הכבידה",

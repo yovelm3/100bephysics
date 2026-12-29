@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "גוף על חוט שקשור לקצה מוט מסתובב: תרשים כוחות, מתיחות, השוואה למצב מנוחה, תדירות, ותדירות מרבית לפני שהחוט נקרע.",
   "concepts": [
     "מעגל אופקי",

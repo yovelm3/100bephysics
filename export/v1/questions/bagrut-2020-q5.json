@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "משקולת על קפיץ אנכי: משוואת המקום, המהירות בחצי המשרעת, המסה שנוספה מזמן המחזור, הירידה של שיווי המשקל, וגרף התאוצה לפי ההעתק.",
   "concepts": [
     "תנועה הרמונית פשוטה",

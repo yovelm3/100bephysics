@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "מכונת אטווד: תרשימי כוחות, פסילת ביטויים לפי גודל ויחידות, $a = \\frac{m_1 - m_2}{m_1 + m_2}g$, ויחס המסות מתנועה של מטר בשנייה.",
   "concepts": [
     "מכונת אטווד",

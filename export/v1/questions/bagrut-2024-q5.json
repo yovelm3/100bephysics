@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "גוף נמשך בכוח שמשתנה עם המקום על משטח מחוספס: עבודה מהשטח, עבודת חיכוך, מהירות, מקום העצירה, והשוואה לכוח בזווית.",
   "concepts": [
     "עבודה כשטח",

@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "אורנוס ושני ירחים: תאוצת הנפילה על פני אורנוס, התאוצה וזמן המחזור של מירנדה, יחס זמני המחזור לפי קפלר, ומה קורה ליחס סביב כדור הארץ.",
   "concepts": [
     "חוק הכבידה",

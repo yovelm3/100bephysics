@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 4,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "שני גופים על שני מדרונות עם גלגלת וחיכוך: תרשימי כוחות, משוואות לכל גוף, מקדם החיכוך מהתאוצה, והתאוצה כשהתנועה הפוכה.",
   "concepts": [
     "תרשים כוחות",

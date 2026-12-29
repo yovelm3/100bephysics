@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "לוויין במסלול אליפטי ולוויין במסלול מעגלי: מהירות לפי קפלר, עבודת הכבידה, רדיוס מזמן המחזור, עבודה למעבר מסלול, וזמן המחזור החדש.",
   "concepts": [
     "החוק השני של קפלר",

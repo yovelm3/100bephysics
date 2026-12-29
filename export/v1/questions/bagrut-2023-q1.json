@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "גוף על מישור משופע בשני ניסויים: כיוון חיובי מהגרף, מרחקים מהשטחים, מקום ההתחלה בניסוי השני, ומה החיכוך עושה לגרפים.",
   "concepts": [
     "גרף מהירות-זמן",

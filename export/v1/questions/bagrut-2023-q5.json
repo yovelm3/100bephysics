@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "גוף מחליק במישור חלק ונעצר על משטח מחוספס: מתי נשמרות האנרגיה והתנע, מקדם החיכוך, השפעת המסה, מתקף בהתנגשות אלסטית, ומתקף בשתי זוויות.",
   "concepts": [
     "שימור אנרגיה מכנית",

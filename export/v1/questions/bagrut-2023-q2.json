@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "שני גופים תלויים בחוט עם חיישן כוח: תרשימי כוחות, ביטוי לתאוצה, מסה מהמתיחות במנוחה, הכוח החיצוני בשלושה פרקי זמן, סוג התנועה, והשוואה לכוח שמחליף את החוט.",
   "concepts": [
     "חוקי ניוטון",

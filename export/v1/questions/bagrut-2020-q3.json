@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "מעגל תנועה עם חמישה נתיבים: תרשים כוחות ומשוואות, המהירות המרבית לפי הרדיוס, גרף וקו מגמה, מקדם החיכוך מהשיפוע, ואיזו מכונית מקיפה הכי מהר.",
   "concepts": [
     "תנועה מעגלית",

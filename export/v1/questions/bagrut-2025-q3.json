@@ -12,7 +12,10 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "difficulty": 3,
-  "verification": null,
+  "verification": {
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "summary": "כדור על שני חוטים סביב מוט מסתובב: המתיחות בחוט המשופע מהציר האנכי, התדירות מהציר הרדיאלי, ומה קורה כשמאפסים את החוט האופקי או מגדילים את התדירות.",
   "concepts": [
     "תנועה מעגלית אופקית",
