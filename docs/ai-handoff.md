@@ -1002,3 +1002,17 @@ The owner approved the 2016 look ("approve, apply to the rest"); see `docs/decis
 **Not checked:** a real phone; every part at phone size.
 
 **Open:** steps 2 to 4 above. The 42 questions of 2020 to 2026 still have `verification: null`. The player package does not exist yet. The partner still sees the 198 questions of 2026-12-08 on `main`. The lighter review process is undecided.
+
+---
+
+## Partner package `bagrut-mechanics-2016-2026` (2026-12-29)
+
+**Done:** `npm run package:partner` builds `out/bagrut-mechanics-2016-2026` and a 9.2 MB zip (git-ignored): the 64 questions of 2016 to 2026 in exchange format v1 (byte-identical to `export/v1`), their drawings, and `player/`, a standalone 3D player for an iframe (`?q=&part=&theme=&solution=1`, `postMessage` API, one chunk per question, no inline scripts). Integration guide: `scripts/package-partner/README.md`. Shared build code moved to `scripts/package-lib.ts`.
+
+**Uranus radius, decided:** 26.1e6 m stays (2024 q6 part 1 = 8.52). It is printed in the Ministry's sheet in force at that exam (from summer 2020) and in the answer sheet. The new sheet (from summer 2027) prints 25.56e6 m and 86.81e24 kg, which give 8.86; NASA also gives 25,559 km (equatorial). A note was added to the solution. An answer of 8.86 is still marked wrong.
+
+**Checks:** 1729 tests, production build, all 368 parts opened in a frame on another origin under a strict CSP (some also with `sandbox="allow-scripts"`), 0 problems (`scripts/package-partner/check.cjs`).
+
+**Not checked:** the partner's real site, a real phone, Windows. The partner's original instruction file is not on disk; the package follows `docs/exchange-format-v1.md`.
+
+**Open:** owner's approval of the package name (`docs/decisions/raw/2026-12-29-partner-package-name.md`), then a separate approval for delivery. `main` still holds the 198-question export of 2026-12-08. Merging this branch would publish the export of all 240 questions, wider than the agreed 2016 to 2026 scope. Next: grade 12 electricity samples.
