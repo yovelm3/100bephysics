@@ -12,7 +12,7 @@ import { asset } from "./assets";
  */
 const VERT = "varying vec2 vA3g;\n#include <common>";
 const PARS = `
-uniform sampler2D a3Grass, a3Field, a3Soil; uniform float a3PerM, a3Ready; varying vec2 vA3g;
+uniform sampler2D a3Grass, a3Field, a3Soil; uniform float a3PerM, a3Ready, a3Snow; varying vec2 vA3g;
 float a3Hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float a3Noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(a3Hash(i), a3Hash(i + vec2(1, 0)), f.x), mix(a3Hash(i + vec2(0, 1)), a3Hash(i + vec2(1, 1)), f.x), f.y); }
@@ -34,11 +34,13 @@ const MAP = `
   float w = 1.0 / (max(px, 1e-6) * 420.0), wl = floor(log2(w)), wf = fract(log2(w));
   float big = mix(a3Fbm(m * exp2(wl)), a3Fbm(m * exp2(wl + 1.0)), wf);
   c *= mix(vec3(0.84, 0.9, 0.82), vec3(1.2, 1.12, 1.02), smoothstep(0.25, 0.75, big));
+  // snow: the same ground's light and dark, soft and white
+  c = mix(c, vec3(0.6, 0.64, 0.69) * (0.86 + 0.14 * smoothstep(0.03, 0.2, dot(c, vec3(0.333)))), a3Snow);
   diffuseColor.rgb = mix(vec3(0.14, 0.17, 0.065), c, a3Ready) * A3_GAIN;
 }`;
 
 /** The ground's material: the photos above, on world coordinates (`k` scene units to a meter). */
-export function photoGround(m: THREE.MeshStandardMaterial, k: number, ready: () => void): THREE.Texture[] {
+export function photoGround(m: THREE.MeshStandardMaterial, k: number, snow: boolean, ready: () => void): THREE.Texture[] {
   let left = 3;
   const on = { value: 0 }, tl = new THREE.TextureLoader();
   const one = (f: string) => {
@@ -49,7 +51,7 @@ export function photoGround(m: THREE.MeshStandardMaterial, k: number, ready: () 
   const [grass, field, soil] = ["grass.jpg", "field.jpg", "soil.jpg"].map(one);
   m.map?.dispose(); m.map = null; m.roughness = 1; m.metalness = 0;
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, { a3Grass: { value: grass }, a3Field: { value: field }, a3Soil: { value: soil }, a3PerM: { value: 1 / k }, a3Ready: on });
+    Object.assign(sh.uniforms, { a3Grass: { value: grass }, a3Field: { value: field }, a3Soil: { value: soil }, a3PerM: { value: 1 / k }, a3Ready: on, a3Snow: { value: snow ? 1 : 0 } });
     sh.vertexShader = sh.vertexShader.replace("#include <common>", VERT).replace("#include <begin_vertex>", "#include <begin_vertex>\nvA3g = (modelMatrix * vec4(position, 1.0)).xz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>\n#define A3_GAIN 1.45\n${PARS}`).replace("#include <map_fragment>", MAP);
   };
@@ -68,7 +70,7 @@ export function landscape(file: string, turn: number, haze: string, ready: () =>
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthTest: false, depthWrite: false, fog: false, toneMapped: false,
     uniforms: { map: { value: map }, turn: { value: turn }, on: { value: 0 }, far: { value: new THREE.Color(haze) } },
-    vertexShader: "varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); }",
+    vertexShader: "varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = vec4(p.xy, 0.0, p.w); }",
     fragmentShader: `varying vec3 vD; uniform sampler2D map; uniform float turn, on; uniform vec3 far;
       void main(){ vec3 d = normalize(vD); float az = atan(d.x, -d.z) / 6.2831853, el = degrees(asin(d.y)) * ${WIDE}.0 - 1.6;
         vec3 c = texture2D(map, vec2(az * ${WIDE}.0 + turn, clamp((el - ${LOW}.0) / ${HIGH - LOW}.0, 0.002, 0.998))).rgb;
@@ -80,5 +82,10 @@ export function landscape(file: string, turn: number, haze: string, ready: () =>
   m.renderOrder = -1000; m.frustumCulled = false;
   return { mesh: m, dispose() { map.dispose(); mat.dispose(); m.geometry.dispose(); } };
 }
-/** The landscapes to choose from: file, where it starts (turns), and the color of its far ground. */
-export const SKIES: (readonly [string, number, string] | null)[] = [null, ["sky1", 0.55, "#74844f"], ["sky2", 0.2, "#64754e"], ["sky3", 0.62, "#707f4a"], ["sky4", 0.5, "#7f8f57"]];
+/** The landscape the owner picked (2026-12-29: green hills and clouds): file, where it starts (turns), the color of its far ground. */
+export const SKY = ["sky", 0.55, "#74844f"] as const;
+/** Trying another landscape on a review page: `?land=file,turn,rrggbb[,snow]`. */
+export function triedLand(): { file: string; turn: number; haze: string; snow: boolean } | null {
+  const m = /^([a-z0-9_]+),([\d.]+),([0-9a-f]{6})(,snow)?$/.exec(new URLSearchParams(window.location.search).get("land") ?? "");
+  return m && { file: m[1], turn: Number(m[2]), haze: `#${m[3]}`, snow: !!m[4] };
+}

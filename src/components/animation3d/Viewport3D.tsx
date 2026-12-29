@@ -8,7 +8,7 @@ import { edgeReach, extentOf, followFit, followPoints, layoutLabels, pickAxisCol
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
 import { BRICK, ContactShadows, deviceQuality, Governor, NO_MIRROR, Realism, room, type Quality } from "./realism";
-import { landscape, SKIES } from "./ground";
+import { landscape, SKY, triedLand } from "./ground";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
 
 export type ViewMode = { mode: "flat" | "persp"; nonce: number };
@@ -144,8 +144,10 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     let walls: ReturnType<typeof room> | null = null, contacts: ContactShadows | null = null;
     if (rm) {
       camera.layers.enable(NO_MIRROR);
-      const sky = SKIES[Number(new URLSearchParams(window.location.search).get("sky") ?? 0)];
-      if (env === "outdoor" && sky) { land = landscape(sky[0], sky[1], sky[2], () => rm.ready()); world.add(land.mesh); (world.fog as THREE.Fog).color.set(sky[2]); }
+      if (env === "outdoor") {
+        const t = triedLand(), sky = t ? ([t.file, t.turn, t.haze] as const) : SKY;
+        land = landscape(...sky, () => rm.ready()); world.add(land.mesh); (world.fog as THREE.Fog).color.set(sky[2]);
+      }
       if (rm.fx.room) {
         const ground = setting.find((i) => i.kind === "ground"), blur = rm.fx.room === "blur", low = ground ? ground.y : 0;
         // people at the back of the room stand in front of its wall; a table-top case gets a room taller than its table
@@ -177,7 +179,8 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     let w = 1, h = 1;
     // the realistic look draws a new picture only when something in it changed (and for a moment after)
     let wake = Infinity;
-    if (rm) rm.ready = () => { wake = performance.now(); };
+    let axisColorSig = "";
+    if (rm) rm.ready = () => { wake = performance.now(); axisColorSig = ""; };
     // the student turned or zoomed by hand: the picture is theirs (a new screen shape no longer refits it)
     let touched = false;
     controls.addEventListener("start", () => { touched = true; });
@@ -306,7 +309,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     // the positive direction's color is chosen from what is really behind the badge (owner, 2026-12-21): the rendered
     // pixels there are read once whenever the picture settles in a new pose or size (never every frame), and the
     // brightest clear color is picked (`pickAxisColor`, never an arrow's color)
-    let axisColorSig = "", axisColorAt = 0;
+    let axisColorAt = 0;
     const sampleAxis = () => {
       const ae = axisEl.current;
       if (!ae || !axis || !ae.offsetWidth) return;
