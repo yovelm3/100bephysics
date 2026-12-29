@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
 import type { ActorItem, CharacterActor } from "./actor";
+import { asset } from "./assets";
 import { ACTOR_WAIST } from "@/lib/animations3d/types";
 
 /**
@@ -33,7 +34,7 @@ function load(look: Look): Promise<THREE.Group> {
       // the file names its own .tga textures: they are replaced below, so they are never fetched
       const mgr = new THREE.LoadingManager();
       mgr.setURLModifier((u) => (/\.tga$/i.test(u) ? BLANK : u));
-      new FBXLoader(mgr).load(look.dir + look.file, (g) => {
+      new FBXLoader(mgr).load(asset(look.dir + look.file), (g) => {
         const tl = new THREE.TextureLoader(), pictures: Promise<void>[] = [];
         g.traverse((o) => {
           const m = o as THREE.SkinnedMesh;
@@ -48,7 +49,7 @@ function load(look: Look): Promise<THREE.Group> {
               const [, file, alpha] = spec;
               let done = () => undefined as void;
               pictures.push(new Promise((r) => { done = r; }));
-              const t = tl.load(look.dir + file, () => done(), undefined, () => done());
+              const t = tl.load(asset(look.dir + file), () => done(), undefined, () => done());
               t.colorSpace = THREE.SRGBColorSpace;
               t.anisotropy = 4;
               mat.map = t;

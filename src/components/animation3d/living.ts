@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { asset } from "./assets";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 
 /**
@@ -29,7 +30,7 @@ export class SiameseCat {
   private idle: THREE.AnimationAction | null = null;
   private last: [number, number] = [0, 0];
   constructor(fallback: () => THREE.Object3D, ready: () => void) {
-    load("/characters/siamese/model.glb").then((g) => {
+    load(asset("/characters/siamese/model.glb")).then((g) => {
       const cat = clone(g.scene);
       cat.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.frustumCulled = false; } });
       cat.rotation.y = Math.PI / 2; cat.scale.setScalar(1 / LEN); cat.position.x = -MID / LEN;
@@ -61,7 +62,7 @@ const TABLE_TOP = 0.76;
 /** The furniture and a rug, set along the wall at `wallZ`, all behind the lanes. */
 export function furnish(floorY: number, wallZ: number, ready: () => void): THREE.Group {
   const g = new THREE.Group();
-  for (const [name, x, out, turn] of FURNITURE) load(`/rooms/living/${name}.glb`).then((f) => {
+  for (const [name, x, out, turn] of FURNITURE) load(asset(`/rooms/living/${name}.glb`)).then((f) => {
     const o = f.scene.clone(true);
     o.traverse((c) => { const m = c as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     const s = name === "plant" ? BIG * 1.9 : BIG;
@@ -131,7 +132,7 @@ export function livingWall(px: number): THREE.Texture {
 /** The oak floor (CC0), its boards along the run. */
 export function oakFloor(ready: () => void): { map: THREE.Texture; normal: THREE.Texture } {
   const tl = new THREE.TextureLoader(), one = (f: string, color: boolean) => {
-    const t = tl.load(`/rooms/living/${f}`, ready);
+    const t = tl.load(asset(`/rooms/living/${f}`), ready);
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; if (color) t.colorSpace = THREE.SRGBColorSpace;
     return t;
   };

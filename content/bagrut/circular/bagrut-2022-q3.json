@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "source": {
     "year": 2022,
     "label": "2022 שאלה 3"

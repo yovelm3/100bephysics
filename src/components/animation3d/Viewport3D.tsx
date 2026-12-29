@@ -499,6 +499,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       bg?.dispose();
       if (stars) { stars.geometry.dispose(); (stars.material as THREE.Material).dispose(); }
       renderer.dispose();
+      renderer.forceContextLoss(); // a browser keeps only 16 contexts: going over many parts on one page would lose the live one
       renderer.domElement.remove();
       for (const l of labels.values()) l.el.remove();
       for (const d of halos.values()) d.remove();

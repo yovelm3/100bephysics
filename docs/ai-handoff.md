@@ -2,6 +2,14 @@
 
 Written by Claude Code on 2026-12-13, last updated 2026-12-28. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
+## 2026-12-29 (2): independent re-solve of 2020–2026 and the offline 2016–2026 folder
+- **Done:** all 42 questions of 2020–2026 solved from the text alone, then compared (`scripts/verify/independent-2020-2026.py`): 200 auto-checked parts, 192 equal, 8 settled one by one (reasons in the script), no wrong answer. The 44 open parts were read as text and formulas; the drawings inside those solutions were not opened one by one. `batch-15` in `docs/changelog-data.json`. `scripts/verify/arithmetic.py` recomputes every numeric line of the solutions.
+- **Fixed:** 2021 q6 b accepts 304 N and 310 N (2 %); rounded numbers in lines of 2022 q5, 2023 q3, 2023 q4; the 3D viewport now releases its WebGL context on unmount (a page kept 16 dead contexts).
+- **New:** `npm run package:years` builds `out/bagrut-2016-2026` (+ zip, not in git): `start.html`, one page per year (questions, drawings, solutions, a 3D figure per part, works offline from disk), one PDF per year. `scripts/package-years/check.cjs` opened all 368 figures offline with 0 problems. Asset paths go through `src/components/animation3d/assets.ts`, which the partner player can reuse.
+- **Decided:** the partner gets mechanics 2016–2026 only (64 questions); then grade-12 electricity; then older mechanics.
+- **Open:** the Uranus radius in the students' data sheet (2024 q6 a: 26.1e6 m from the answer key gives 8.52). `origin/main` still exports 198 older questions; what to do with them in the delivery is undecided. Not tested on Windows or a real phone.
+- **Next:** the standalone player package for B-Master, then one delivery after the owner's explicit approval.
+
 ## Project in one paragraph
 
 This is a Hebrew physics-practice site for the Israeli bagrut exam (mechanics). The stack is Next.js 16, TypeScript, Supabase and three.js. The content (198 questions) is delivered to students through a partner site, B-Master, from the export in `export/v1/`. The contract for that export is `docs/exchange-format-v1.md`. The owner is a physics teacher, not a developer.

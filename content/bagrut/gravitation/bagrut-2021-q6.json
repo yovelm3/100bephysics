@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "source": {
     "year": 2021,
     "label": "2021 שאלה 6"
@@ -71,7 +75,8 @@
       "answer": {
         "type": "number",
         "value": 304.3507172033818,
-        "unit": "N"
+        "unit": "N",
+        "tolerancePct": 2
       },
       "skills": [
         "principle",
@@ -108,6 +113,9 @@
           "what": "מציבים",
           "why": "הנתונים",
           "tex": "N = \\frac{6.67 \\times 10^{-11} \\cdot 5.97 \\times 10^{24} \\cdot 70}{(9.57\\times10^{6})^2} \\approx 304.351\\,\\text{N}"
+        },
+        {
+          "explain": "* דוגמה נוספת למי שרוצה: אפשר גם בלי המסה. כוח הכבידה קטן ביחס הפוך לריבוע המרחק ממרכז כדור הארץ, ולכן $N = 700 \\cdot \\left(\\frac{6.37}{9.57}\\right)^2 \\approx 310.137\\,\\text{N}$. ההפרש הקטן נובע מהעיגול של תאוצת הכובד ל-$10\\,\\text{m/s}^2$ בחישוב המסה. שתי התשובות מתקבלות."
         }
       ],
       "finalAnswer": "$N \\approx 304.351\\,\\text{N}$",

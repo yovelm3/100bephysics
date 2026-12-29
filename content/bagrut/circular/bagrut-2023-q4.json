@@ -5,7 +5,11 @@
   "level": "high-school",
   "highSchoolChallenge": false,
   "media3dUrl": null,
-  "verification": null,
+  "verification": {
+    "status": "verified",
+    "batch": "batch-15",
+    "date": "2026-12-29"
+  },
   "source": {
     "year": 2023,
     "label": "2023 שאלה 4"
@@ -58,7 +62,7 @@
           "caption": "תרשים הכוחות על הכדור בנקודה C"
         },
         {
-          "explain": "בדיקה במספרים: המסה מסעיף ג, $m \\approx 0.009\\,\\text{kg}$, ולכן הכובד $mg \\approx 0.094\\,\\text{N}$. בשורה של הטבלה שבה $h = 1.0\\,\\text{m}$ החיישן הראה $N_C = 0.75\\,\\text{N}$, יותר מהכובד."
+          "explain": "בדיקה במספרים: המסה מסעיף ג, $m \\approx 0.0094\\,\\text{kg}$, ולכן הכובד $mg \\approx 0.094\\,\\text{N}$. בשורה של הטבלה שבה $h = 1.0\\,\\text{m}$ החיישן הראה $N_C = 0.75\\,\\text{N}$, יותר מהכובד."
         }
       ],
       "finalAnswer": "כובד (כדור הארץ, $\\approx 0.094\\,\\text{N}$) וכוח נורמלי (המסילה), שניהם כלפי מטה",
@@ -119,7 +123,7 @@
           "tex": "N_C = \\frac{2mgh}{R} - 4mg - mg = \\frac{2mgh}{R} - 5mg"
         },
         {
-          "explain": "בדיקה במספרים: $m \\approx 0.009\\,\\text{kg}$ ו-$R \\approx 0.157\\,\\text{m}$ מסעיף ג, בשורה של הטבלה שבה $h = 1.0\\,\\text{m}$."
+          "explain": "בדיקה במספרים: $m \\approx 0.0094\\,\\text{kg}$ ו-$R \\approx 0.157\\,\\text{m}$ מסעיף ג, בשורה של הטבלה שבה $h = 1.0\\,\\text{m}$."
         },
         {
           "what": "ריבוע המהירות ב-C",
@@ -129,7 +133,7 @@
         {
           "what": "הכוח",
           "why": "מציבים במשוואת הכוחות",
-          "tex": "N_C = \\frac{0.009 \\cdot 13.733}{0.157} - 0.094 \\approx 0.73\\,\\text{N}"
+          "tex": "N_C = \\frac{0.0094 \\cdot 13.733}{0.157} - 0.094 \\approx 0.73\\,\\text{N}"
         }
       ],
       "finalAnswer": "$N_C = \\frac{2mgh}{R} - 5mg$ (ב-$h = 1.0\\,\\text{m}$: $\\approx 0.73\\,\\text{N}$, כמו בטבלה)",
@@ -229,7 +233,7 @@
         {
           "what": "המסה",
           "why": "מחלקים בתאוצת הכובד",
-          "tex": "m = 0.009\\,\\text{kg} = 9.4\\,\\text{g}"
+          "tex": "m = 0.0094\\,\\text{kg} = 9.4\\,\\text{g}"
         },
         {
           "what": "השיפוע מהגרף",
@@ -247,7 +251,7 @@
           "tex": "R = \\frac{2 \\cdot 0.094}{1.2} \\approx 0.157\\,\\text{m}"
         }
       ],
-      "finalAnswer": "$R \\approx 0.157\\,\\text{m}$, $m \\approx 0.009\\,\\text{kg}$",
+      "finalAnswer": "$R \\approx 0.157\\,\\text{m}$, $m \\approx 0.0094\\,\\text{kg}$",
       "keyAnswer": "R = 0.157 m ; m = 9.4×10^-3 kg"
     },
     {

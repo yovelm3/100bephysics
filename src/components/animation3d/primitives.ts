@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { asset } from "./assets";
 import { createActor, type CharacterActor } from "./actor";
 import { SiameseCat } from "./living";
 import { dustSprite, dustTexture, NO_MIRROR, rover, shuttle, type Realism } from "./realism";
@@ -582,7 +583,7 @@ export class SceneGraph {
         }
         // the real Earth (NASA Blue Marble, public domain) with a thin glow of atmosphere
         const earth = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0 });
-        new THREE.TextureLoader().load("/textures/earth-blue-marble.jpg", (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; earth.map = t; earth.needsUpdate = true; this.rm?.ready(); });
+        new THREE.TextureLoader().load(asset("/textures/earth-blue-marble.jpg"), (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; earth.map = t; earth.needsUpdate = true; this.rm?.ready(); });
         const sphere = new THREE.Mesh(new THREE.SphereGeometry(it.r, 96, 64), earth);
         sphere.receiveShadow = true;
         g.add(sphere);
