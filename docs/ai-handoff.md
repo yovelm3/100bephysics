@@ -1015,4 +1015,4 @@ The owner approved the 2016 look ("approve, apply to the rest"); see `docs/decis
 
 **Not checked:** the partner's real site, a real phone, Windows. The partner's original instruction file is not on disk; the package follows `docs/exchange-format-v1.md`.
 
-**Open:** owner's approval of the package name (`docs/decisions/raw/2026-12-29-partner-package-name.md`), then a separate approval for delivery. `main` still holds the 198-question export of 2026-12-08. Merging this branch would publish the export of all 240 questions, wider than the agreed 2016 to 2026 scope. Next: grade 12 electricity samples.
+**Open:** the owner approved the package name (`docs/decisions/approved/2026-12-29-partner-package-name.md`); delivery still needs his separate approval. `main` still holds the 198-question export of 2026-12-08. Merging this branch would publish the export of all 240 questions, wider than the agreed 2016 to 2026 scope. Next: grade 12 electricity samples.
