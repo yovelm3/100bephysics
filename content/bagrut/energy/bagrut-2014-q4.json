@@ -51,6 +51,9 @@
       ],
       "solution": [
         {
+          "explain": "אין חיכוך, והכוח הנורמלי ניצב לתנועה. לכן האנרגיה המכנית נשמרת, והירידה בגובה הופכת למהירות. את הגובה מודדים מהקרקע."
+        },
+        {
           "what": "שימור אנרגיה",
           "why": "גובה אפס (מישור הייחוס): הקרקע. האנרגיה המכנית נשמרת: אין חיכוך, והכוח הנורמלי ניצב לתנועה. המזחלת יוצאת ממנוחה בגובה שתים עשרה מטר, והנקודה B בגובה שבעה מטר",
           "tex": "m \\cdot 10 \\cdot 12 = \\tfrac{1}{2}m\\,V_B^2 + m \\cdot 10 \\cdot 7",
@@ -96,6 +99,9 @@
       ],
       "solution": [
         {
+          "explain": "כותבים את שימור האנרגיה עם מסה כלשהי, ובודקים אם היא נשארת בתשובה."
+        },
+        {
           "what": "שימור אנרגיה עם מסה כלשהי",
           "why": "גם האנרגיה הקינטית וגם אנרגיית הגובה פרופורציוניות למסה. נסמן ב-Δh את הירידה בגובה",
           "tex": "\\tfrac{1}{2}m V^2 = m g\\,\\Delta h",
@@ -110,9 +116,22 @@
           "what": "כופלים ב-2 ומוציאים שורש",
           "why": "המהירות לא תלויה במסה",
           "tex": "V = \\sqrt{2g\\,\\Delta h}"
+        },
+        {
+          "explain": "בדיקה במספרים: משווים בין גיל, $65\\,\\text{kg}$, לבין נער של $40\\,\\text{kg}$. המזחלת $35\\,\\text{kg}$, והירידה מ-$A$ ל-$B$ היא $5\\,\\text{m}$."
+        },
+        {
+          "what": "עם גיל",
+          "why": "המסה הכוללת מאה קילוגרם",
+          "tex": "\\tfrac{1}{2} \\cdot 100\\,V^2 = 100 \\cdot 10 \\cdot 5 \\;\\Rightarrow\\; V = 10\\,\\text{m/s}"
+        },
+        {
+          "what": "עם הנער האחר",
+          "why": "המסה הכוללת שבעים וחמישה קילוגרם",
+          "tex": "\\tfrac{1}{2} \\cdot 75\\,V^2 = 75 \\cdot 10 \\cdot 5 \\;\\Rightarrow\\; V = 10\\,\\text{m/s}"
         }
       ],
-      "finalAnswer": "לא: המהירות לא תלויה במסה",
+      "finalAnswer": "לא: המהירות לא תלויה במסה ($10\\,\\text{m/s}$ גם במסה של $100\\,\\text{kg}$ וגם במסה של $75\\,\\text{kg}$)",
       "keyAnswer": "לא",
       "rubric": [
         "גם האנרגיה הקינטית וגם אנרגיית הגובה פרופורציוניות למסה",
@@ -201,6 +220,9 @@
       ],
       "solution": [
         {
+          "explain": "המאזניים מראים את הכוח הנורמלי על גיל. בנקודה $E$ המסלול ישר, ולכן אין תאוצה בכיוון הניצב לו, והכוחות בכיוון הזה מתאזנים."
+        },
+        {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על גיל בקטע הישר: כוח הכובד כלפי מטה, והכוח הנורמלי של המאזניים ניצב למסלול\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"137.3\" y1=\"283\" x2=\"317.8\" y2=\"43.4\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"143.3\" y1=\"275\" x2=\"146.3\" y2=\"286.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"155.4\" y1=\"259.1\" x2=\"158.3\" y2=\"270.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"167.4\" y1=\"243.1\" x2=\"170.4\" y2=\"254.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"179.4\" y1=\"227.1\" x2=\"182.4\" y2=\"238.1\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"191.5\" y1=\"211.2\" x2=\"194.4\" y2=\"222.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"203.5\" y1=\"195.2\" x2=\"206.5\" y2=\"206.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"215.5\" y1=\"179.2\" x2=\"218.5\" y2=\"190.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"227.6\" y1=\"163.2\" x2=\"230.5\" y2=\"174.2\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"239.6\" y1=\"147.3\" x2=\"242.6\" y2=\"158.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"251.6\" y1=\"131.3\" x2=\"254.6\" y2=\"142.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"263.7\" y1=\"115.3\" x2=\"266.7\" y2=\"126.3\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"275.7\" y1=\"99.3\" x2=\"278.7\" y2=\"110.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"287.8\" y1=\"83.4\" x2=\"290.7\" y2=\"94.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"299.8\" y1=\"67.4\" x2=\"302.8\" y2=\"78.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"311.8\" y1=\"51.4\" x2=\"314.8\" y2=\"62.4\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"178,160.9 211.7,116.2 242,139.1 208.3,183.8\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">m<tspan dy=\"5\" font-size=\"13\">G</tspan><tspan dy=\"-5\">g</tspan></text>\n<line x1=\"210\" y1=\"150\" x2=\"157.3\" y2=\"110.3\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"142.9\" y=\"105.4\" text-anchor=\"middle\">N</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
           "caption": "תרשים הכוחות על גיל בנקודה E"
         },
@@ -218,7 +240,7 @@
         {
           "what": "מציבים",
           "why": "המסה של גיל לבד, כי המאזניים מראים את הכוח עליו",
-          "tex": "N = 65 \\cdot 10 \\cdot \\cos 53^\\circ = 650 \\cdot 0.602"
+          "tex": "N = 65 \\cdot 10 \\cdot \\cos 53^\\circ = 650 \\cdot 0.6018"
         },
         {
           "what": "מחשבים",
@@ -263,7 +285,7 @@
         {
           "what": "אורך הקטע",
           "why": "הקטע ישר ומשופע. הגובה שלו הוא הניצב שמול הזווית, ולכן האורך הוא הגובה חלקי הסינוס של הזווית",
-          "tex": "DE = \\frac{7}{\\sin 53^\\circ} = \\frac{7}{0.799}"
+          "tex": "DE = \\frac{7}{\\sin 53^\\circ} = \\frac{7}{0.7986}"
         },
         {
           "what": "מחשבים",

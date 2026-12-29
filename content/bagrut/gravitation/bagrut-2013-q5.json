@@ -49,6 +49,9 @@
       ],
       "solution": [
         {
+          "explain": "בלי התנגדות אוויר נשארים שני כוחות: מה שמושך את הרקטה למטה, ומה שדוחף אותה למעלה."
+        },
+        {
           "what": "כוח הכבידה",
           "why": "כדור הארץ מושך את הרקטה כלפי מטה",
           "tex": "Mg"
@@ -61,9 +64,22 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הרקטה: כוח הדחף כלפי מעלה, גדול מכוח הכובד כלפי מטה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"56\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"44\" text-anchor=\"middle\">F</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"218.1\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"242.1\" text-anchor=\"middle\">Mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n</svg>\n",
           "caption": "תרשים הכוחות על הרקטה"
+        },
+        {
+          "explain": "בדיקה במספרים: משתמשים בנתוני השאלה."
+        },
+        {
+          "what": "כוח הכובד",
+          "why": "המסה כפול תאוצת הכובד",
+          "tex": "Mg = 7.3 \\times 10^5 \\cdot 10 = 7.3 \\times 10^6\\,\\text{N}"
+        },
+        {
+          "what": "משווים לכוח המנוע",
+          "why": "כוח המנוע גדול יותר, ולכן החץ שלו ארוך יותר",
+          "tex": "1.16 \\times 10^7 > 7.3 \\times 10^6"
         }
       ],
-      "finalAnswer": "שני כוחות: $Mg$ כלפי מטה ו-$F$ כלפי מעלה",
+      "finalAnswer": "שני כוחות: $Mg$ כלפי מטה ו-$F$ כלפי מעלה ($F = 1.16 \\times 10^7\\,\\text{N}$ ו-$Mg = 7.3 \\times 10^6\\,\\text{N}$)",
       "keyAnswer": null,
       "rubric": [
         "כוח הכובד, שכדור הארץ מפעיל, כלפי מטה",
@@ -85,6 +101,9 @@
         "algebra"
       ],
       "solution": [
+        {
+          "explain": "הרקטה כבר באוויר, ולכן כן השיגור לא דוחף אותה. התאוצה נקבעת מההפרש בין כוח המנוע לכובד."
+        },
         {
           "what": "משוואת כוחות",
           "why": "החוק השני של ניוטון: הרקטה מאיצה. בחרנו כיוון חיובי כלפי מעלה, כיוון התאוצה (לא נקבע בשאלה). בכיוון הזה הדחף, ונגדו הכובד",
@@ -126,13 +145,29 @@
       ],
       "solution": [
         {
+          "explain": "לרקטה אין במה להידחף, כי אין מתחתיה כביש או מים. היא נדחפת מהגזים שהיא עצמה פולטת."
+        },
+        {
           "what": "החוק השלישי של ניוטון",
           "why": "המנוע דוחף גזים אחורה במהירות גדולה, והגזים דוחפים את הרקטה קדימה בכוח שווה והפוך",
           "tex": "\\vec F_{1,2} = -\\vec F_{2,1}",
           "eq": "\\vec F_{1,2} = -\\vec F_{2,1}"
+        },
+        {
+          "explain": "בדיקה במספרים: משתמשים בכוח המרבי מנתוני השאלה."
+        },
+        {
+          "what": "הרקטה על הגזים",
+          "why": "אחורה, כלומר כלפי מטה בזמן השיגור",
+          "tex": "F_{1,2} = -1.16 \\times 10^7\\,\\text{N}"
+        },
+        {
+          "what": "הגזים על הרקטה",
+          "why": "אותו גודל, כלפי מעלה",
+          "tex": "F_{2,1} = 1.16 \\times 10^7\\,\\text{N}"
         }
       ],
-      "finalAnswer": "הרקטה דוחפת גזים אחורה, והגזים דוחפים אותה קדימה",
+      "finalAnswer": "הרקטה דוחפת גזים אחורה, והגזים דוחפים אותה קדימה ($1.16 \\times 10^7\\,\\text{N}$ לכל כיוון)",
       "keyAnswer": null,
       "rubric": [
         "המנוע שורף דלק ופולט גזים אחורה במהירות גדולה",
@@ -157,6 +192,9 @@
       ],
       "solution": [
         {
+          "explain": "הכוח קבוע, אבל הרקטה שורפת דלק ונעשית קלה יותר. בודקים איך זה משפיע על התאוצה."
+        },
+        {
           "what": "התאוצה מסעיף ב",
           "why": "מחלקים את משוואת הכוחות במסה. הדלק נשרף ונפלט, ולכן המסה של הרקטה קטנה",
           "tex": "a = \\frac{F}{M} - g"
@@ -165,9 +203,22 @@
           "what": "הכוח קבוע והמסה קטנה",
           "why": "החלק הראשון גדל, ולכן התאוצה גדלה",
           "tex": "M\\downarrow \\;\\Rightarrow\\; a\\uparrow"
+        },
+        {
+          "explain": "בדיקה במספרים: לוקחים לדוגמה רגע שבו המסה כבר ירדה ל-$7 \\times 10^5\\,\\text{kg}$."
+        },
+        {
+          "what": "התאוצה ברגע השיגור",
+          "why": "מסעיף ב",
+          "tex": "a \\approx 5.890\\,\\text{m/s}^2"
+        },
+        {
+          "what": "התאוצה אחרי שנשרף דלק",
+          "why": "אותו כוח, מסה קטנה יותר",
+          "tex": "a = \\frac{1.16 \\times 10^7}{7 \\times 10^5} - 10 \\approx 6.571\\,\\text{m/s}^2"
         }
       ],
-      "finalAnswer": "גדלה, כי המסה קטנה",
+      "finalAnswer": "גדלה, כי המסה קטנה (למשל מ-$\\approx 5.890$ ל-$\\approx 6.571\\,\\text{m/s}^2$ כשהמסה יורדת ל-$7 \\times 10^5\\,\\text{kg}$)",
       "keyAnswer": null,
       "rubric": [
         "לפי החוק השני של ניוטון התאוצה היא הדחף חלקי המסה, פחות תאוצת הכובד",
@@ -186,6 +237,9 @@
       ],
       "solution": [
         {
+          "explain": "בכל רגע הלוויין נע לאורך המסלול. לכן חץ המהירות נוגע במסלול ומצביע לכיוון התנועה."
+        },
+        {
           "what": "המהירות",
           "why": "המהירות תמיד משיקה למסלול, בכיוון התנועה, כלומר בכיוון השעון",
           "tex": "\\vec V"
@@ -193,9 +247,17 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-10 0 480 280\" direction=\"ltr\" role=\"img\" aria-label=\"המסלול האליפטי עם החצים: בנקודות B ו-D המהירות משיקה למסלול בכיוון השעון. בנקודה A התאוצה מכוונת אל כדור הארץ. בנקודות C ו-E הכוח השקול מכוון אל כדור הארץ\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<path d=\"M 60 140 A 170 100 0 1 0 400 140 A 170 100 0 1 0 60 140\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<circle cx=\"367.5\" cy=\"140\" r=\"16\" fill=\"var(--d-fill)\" stroke=\"var(--d-line)\" stroke-width=\"2\"/>\n<circle cx=\"400\" cy=\"140\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"414\" y=\"145\" text-anchor=\"middle\">A</text>\n<circle cx=\"230\" cy=\"240\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"230\" y=\"262\" text-anchor=\"middle\">B</text>\n<circle cx=\"60\" cy=\"140\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"46\" y=\"145\" text-anchor=\"middle\">C</text>\n<circle cx=\"120.7\" cy=\"63.4\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"108.7\" y=\"55.4\" text-anchor=\"middle\">D</text>\n<circle cx=\"224.1\" cy=\"40.1\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"224.1\" y=\"28.1\" text-anchor=\"middle\">E</text>\n<line x1=\"230\" y1=\"240\" x2=\"175\" y2=\"240\" stroke=\"var(--d-ask)\" stroke-width=\"2.4\" marker-end=\"url(#f-ask)\"/>\n<text class=\"label\" x=\"171\" y=\"256\" text-anchor=\"middle\">v</text>\n<line x1=\"120.7\" y1=\"63.4\" x2=\"165.6\" y2=\"41.3\" stroke=\"var(--d-ask)\" stroke-width=\"2.4\" marker-end=\"url(#f-ask)\"/>\n<text class=\"label\" x=\"169.6\" y=\"33.3\" text-anchor=\"middle\">v</text>\n<line x1=\"400\" y1=\"140\" x2=\"385\" y2=\"140\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"395\" y=\"128\" text-anchor=\"middle\">a</text>\n<line x1=\"60\" y1=\"140\" x2=\"110\" y2=\"140\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"110\" y=\"130\" text-anchor=\"middle\">F</text>\n<line x1=\"224.1\" y1=\"40.1\" x2=\"265.1\" y2=\"68.6\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"277.1\" y=\"68.6\" text-anchor=\"middle\">F</text>\n</svg>\n",
           "caption": "התרשים עם החצים"
+        },
+        {
+          "explain": "בדיקה במספרים: מפרקים את המהירות לרכיב לאורך המסלול ולרכיב הניצב לו."
+        },
+        {
+          "what": "הרכיב הניצב למסלול",
+          "why": "אם הוא לא היה אפס, הלוויין היה עוזב את המסלול",
+          "tex": "V_\\perp = 0"
         }
       ],
-      "finalAnswer": "המהירות משיקה למסלול, בכיוון השעון",
+      "finalAnswer": "המהירות משיקה למסלול, בכיוון השעון (הרכיב הניצב למסלול הוא $0$)",
       "keyAnswer": null,
       "intro": "ברגע מסוים הלוויין נפרד מהרקטה, וממשיך לנוע רק בהשפעת הכבידה של כדור הארץ. התרשים מראה את המסלול של הלוויין, שהוא אליפסה (לא בקנה מידה). הלוויין נע סביב כדור הארץ בכיוון השעון. העתיקו את התרשים, וסמנו עליו בחצים:",
       "rubric": [
@@ -215,6 +277,9 @@
       ],
       "solution": [
         {
+          "explain": "התאוצה תמיד בכיוון הכוח השקול. על הלוויין פועל רק כוח אחד, ולכן מספיק למצוא את הכיוון שלו."
+        },
+        {
           "what": "הכוח",
           "why": "הכוח היחיד על הלוויין הוא הכבידה, והוא מכוון אל מרכז כדור הארץ",
           "tex": "\\vec F_G"
@@ -228,9 +293,18 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-10 0 480 280\" direction=\"ltr\" role=\"img\" aria-label=\"המסלול האליפטי עם החצים: בנקודות B ו-D המהירות משיקה למסלול בכיוון השעון. בנקודה A התאוצה מכוונת אל כדור הארץ. בנקודות C ו-E הכוח השקול מכוון אל כדור הארץ\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<path d=\"M 60 140 A 170 100 0 1 0 400 140 A 170 100 0 1 0 60 140\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<circle cx=\"367.5\" cy=\"140\" r=\"16\" fill=\"var(--d-fill)\" stroke=\"var(--d-line)\" stroke-width=\"2\"/>\n<circle cx=\"400\" cy=\"140\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"414\" y=\"145\" text-anchor=\"middle\">A</text>\n<circle cx=\"230\" cy=\"240\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"230\" y=\"262\" text-anchor=\"middle\">B</text>\n<circle cx=\"60\" cy=\"140\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"46\" y=\"145\" text-anchor=\"middle\">C</text>\n<circle cx=\"120.7\" cy=\"63.4\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"108.7\" y=\"55.4\" text-anchor=\"middle\">D</text>\n<circle cx=\"224.1\" cy=\"40.1\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"224.1\" y=\"28.1\" text-anchor=\"middle\">E</text>\n<line x1=\"230\" y1=\"240\" x2=\"175\" y2=\"240\" stroke=\"var(--d-ask)\" stroke-width=\"2.4\" marker-end=\"url(#f-ask)\"/>\n<text class=\"label\" x=\"171\" y=\"256\" text-anchor=\"middle\">v</text>\n<line x1=\"120.7\" y1=\"63.4\" x2=\"165.6\" y2=\"41.3\" stroke=\"var(--d-ask)\" stroke-width=\"2.4\" marker-end=\"url(#f-ask)\"/>\n<text class=\"label\" x=\"169.6\" y=\"33.3\" text-anchor=\"middle\">v</text>\n<line x1=\"400\" y1=\"140\" x2=\"385\" y2=\"140\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"395\" y=\"128\" text-anchor=\"middle\">a</text>\n<line x1=\"60\" y1=\"140\" x2=\"110\" y2=\"140\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"110\" y=\"130\" text-anchor=\"middle\">F</text>\n<line x1=\"224.1\" y1=\"40.1\" x2=\"265.1\" y2=\"68.6\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"277.1\" y=\"68.6\" text-anchor=\"middle\">F</text>\n</svg>\n",
           "caption": "התרשים עם החצים"
+        },
+        {
+          "explain": "בדיקה במספרים: המרחקים לא נתונים. לוקחים לדוגמה את הנקודה $A$ במרחק $7 \\times 10^6\\,\\text{m}$ ממרכז כדור הארץ."
+        },
+        {
+          "what": "גודל התאוצה",
+          "why": "קבוע הכבידה כפול מסת כדור הארץ, חלקי המרחק בריבוע",
+          "tex": "a = \\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24}}{(7 \\times 10^6)^2} \\approx 8.140\\,\\text{m/s}^2",
+          "eq": "g^* = \\frac{GM}{r^2}"
         }
       ],
-      "finalAnswer": "התאוצה מכוונת אל מרכז כדור הארץ",
+      "finalAnswer": "התאוצה מכוונת אל מרכז כדור הארץ (בדוגמה $\\approx 8.140\\,\\text{m/s}^2$)",
       "keyAnswer": null,
       "rubric": [
         "הכוח היחיד על הלוויין הוא הכבידה, והוא מכוון אל מרכז כדור הארץ",
@@ -249,6 +323,9 @@
       ],
       "solution": [
         {
+          "explain": "הכוח היחיד על הלוויין הוא הכבידה, ולכן הוא גם הכוח השקול. הוא מצביע אל כדור הארץ מכל נקודה, ולא אל מרכז האליפסה."
+        },
+        {
           "what": "הכוח השקול",
           "why": "הכוח היחיד על הלוויין הוא הכבידה, ולכן הוא הכוח השקול. הוא מכוון אל מרכז כדור הארץ",
           "tex": "\\Sigma\\vec F = \\vec F_G"
@@ -256,9 +333,23 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-10 0 480 280\" direction=\"ltr\" role=\"img\" aria-label=\"המסלול האליפטי עם החצים: בנקודות B ו-D המהירות משיקה למסלול בכיוון השעון. בנקודה A התאוצה מכוונת אל כדור הארץ. בנקודות C ו-E הכוח השקול מכוון אל כדור הארץ\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<path d=\"M 60 140 A 170 100 0 1 0 400 140 A 170 100 0 1 0 60 140\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<circle cx=\"367.5\" cy=\"140\" r=\"16\" fill=\"var(--d-fill)\" stroke=\"var(--d-line)\" stroke-width=\"2\"/>\n<circle cx=\"400\" cy=\"140\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"414\" y=\"145\" text-anchor=\"middle\">A</text>\n<circle cx=\"230\" cy=\"240\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"230\" y=\"262\" text-anchor=\"middle\">B</text>\n<circle cx=\"60\" cy=\"140\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"46\" y=\"145\" text-anchor=\"middle\">C</text>\n<circle cx=\"120.7\" cy=\"63.4\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"108.7\" y=\"55.4\" text-anchor=\"middle\">D</text>\n<circle cx=\"224.1\" cy=\"40.1\" r=\"3.5\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<text class=\"label\" x=\"224.1\" y=\"28.1\" text-anchor=\"middle\">E</text>\n<line x1=\"230\" y1=\"240\" x2=\"175\" y2=\"240\" stroke=\"var(--d-ask)\" stroke-width=\"2.4\" marker-end=\"url(#f-ask)\"/>\n<text class=\"label\" x=\"171\" y=\"256\" text-anchor=\"middle\">v</text>\n<line x1=\"120.7\" y1=\"63.4\" x2=\"165.6\" y2=\"41.3\" stroke=\"var(--d-ask)\" stroke-width=\"2.4\" marker-end=\"url(#f-ask)\"/>\n<text class=\"label\" x=\"169.6\" y=\"33.3\" text-anchor=\"middle\">v</text>\n<line x1=\"400\" y1=\"140\" x2=\"385\" y2=\"140\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"395\" y=\"128\" text-anchor=\"middle\">a</text>\n<line x1=\"60\" y1=\"140\" x2=\"110\" y2=\"140\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"110\" y=\"130\" text-anchor=\"middle\">F</text>\n<line x1=\"224.1\" y1=\"40.1\" x2=\"265.1\" y2=\"68.6\" stroke=\"var(--d-label)\" stroke-width=\"2.4\" marker-end=\"url(#f-arr)\"/>\n<text class=\"label\" x=\"277.1\" y=\"68.6\" text-anchor=\"middle\">F</text>\n</svg>\n",
           "caption": "התרשים עם החצים"
+        },
+        {
+          "explain": "בדיקה במספרים: לוקחים לדוגמה לוויין של $1000\\,\\text{kg}$, ומרחקים ממרכז כדור הארץ: $2.8 \\times 10^7\\,\\text{m}$ ב-$E$ ו-$5 \\times 10^7\\,\\text{m}$ ב-$C$."
+        },
+        {
+          "what": "הכוח בנקודה E",
+          "why": "חוק הכבידה",
+          "tex": "F_E = \\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24} \\cdot 1000}{(2.8 \\times 10^7)^2} \\approx 508.758\\,\\text{N}",
+          "eq": "F = \\frac{GMm}{r^2}"
+        },
+        {
+          "what": "הכוח בנקודה C",
+          "why": "רחוק יותר, ולכן הכוח קטן יותר והחץ קצר יותר",
+          "tex": "F_C = \\frac{6.67 \\times 10^{-11} \\cdot 5.98 \\times 10^{24} \\cdot 1000}{(5 \\times 10^7)^2} \\approx 159.546\\,\\text{N}"
         }
       ],
-      "finalAnswer": "הכוח השקול מכוון אל מרכז כדור הארץ",
+      "finalAnswer": "הכוח השקול מכוון אל מרכז כדור הארץ (בדוגמה $\\approx 508.758\\,\\text{N}$ ב-$E$ ו-$\\approx 159.546\\,\\text{N}$ ב-$C$)",
       "keyAnswer": null,
       "rubric": [
         "הכוח היחיד על הלוויין הוא הכבידה",
@@ -281,6 +372,9 @@
       ],
       "solution": [
         {
+          "explain": "משווים בין המרחקים של שתי הנקודות מכדור הארץ. ככל שהלוויין קרוב יותר, הוא נע מהר יותר."
+        },
+        {
           "what": "החוק השני של קפלר",
           "why": "הקו מכדור הארץ ללוויין עובר שטחים שווים בזמנים שווים. קרוב לכדור הארץ הקו קצר, ולכן הלוויין צריך לנוע מהר יותר",
           "tex": "r_A < r_E \\;\\Rightarrow\\; V_A > V_E"
@@ -291,9 +385,28 @@
           "tex": "\\tfrac{1}{2}mV^2 - \\frac{GMm}{r} = E",
           "eq": "U_G = -\\frac{GMm}{r}",
           "check": true
+        },
+        {
+          "explain": "בדיקה במספרים: לוקחים לדוגמה מרחקים של $7 \\times 10^6\\,\\text{m}$ ב-$A$ ו-$2.8 \\times 10^7\\,\\text{m}$ ב-$E$, ומהירות של $10^4\\,\\text{m/s}$ ב-$A$. מחשבים לכל קילוגרם."
+        },
+        {
+          "what": "האנרגיה הפוטנציאלית",
+          "why": "בשתי הנקודות",
+          "tex": "\\frac{U_A}{m} \\approx -5.698\\times10^{7},\\quad \\frac{U_E}{m} \\approx -1.425\\times10^{7}\\quad(\\text{J/kg})",
+          "eq": "U_G = -\\frac{GMm}{r}"
+        },
+        {
+          "what": "שימור אנרגיה",
+          "why": "האנרגיה הקינטית בנקודה הרחוקה היא מה שנשאר",
+          "tex": "\\tfrac{1}{2}V_E^2 \\approx 5\\times10^{7} - 5.698\\times10^{7} + 1.425\\times10^{7} \\approx 7.264\\times10^{6}"
+        },
+        {
+          "what": "המהירות בנקודה E",
+          "why": "כופלים בשתיים ומוציאים שורש. קטנה מהמהירות בנקודה הקרובה",
+          "tex": "V_E \\approx \\sqrt{2 \\cdot 7.264\\times10^{6}} \\approx 3811.655\\,\\text{m/s}"
         }
       ],
-      "finalAnswer": "בנקודה $A$, הקרובה לכדור הארץ",
+      "finalAnswer": "בנקודה $A$, הקרובה לכדור הארץ (בדוגמה $1\\times10^{4}\\,\\text{m/s}$ ב-$A$, לעומת $\\approx 3811.655\\,\\text{m/s}$ ב-$E$)",
       "keyAnswer": null,
       "rubric": [
         "הנקודה A קרובה לכדור הארץ יותר מהנקודה E",

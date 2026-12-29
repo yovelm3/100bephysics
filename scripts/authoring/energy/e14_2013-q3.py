@@ -1,8 +1,9 @@
 from mk import *
 from lib import fbd
+from _car import car_fig
 STRICT["on"] = True
 
-E(id="bagrut-2013-q3", year=2013, label="2013 שאלה 3", topic="energy", sub="en-friction", diff=2,
+E(id="bagrut-2013-q3", year=2013, label="2013 שאלה 3", topic="energy", sub="en-friction", diff=2, fig=lambda: car_fig("מכונית נוסעת ימינה במהירות התחלתית על כביש ישר, מתחילה לבלום ונעצרת אחרי מרחק הבלימה", v="V₀", stop="ℓ"),
   stem=r"מכונית נוסעת במהירות $V_0$ על כביש ישר ואופקי. היא מתחילה לבלום בתאוצה קבועה שגודלה $a$, ונעצרת אחרי מרחק $\ell$.",
   parts=[
     P("א", r"מצאו ביטוי לקשר בין ריבוע המהירות $V_0^2$ לבין מרחק הבלימה $\ell$.", choice([r"$V_0^2 = 2a\ell$", r"$V_0^2 = a\ell$", r"$V_0^2 = \frac{a\ell}{2}$", r"$V_0^2 = 2a\ell^2$"], 0), ["principle", "algebra"], [

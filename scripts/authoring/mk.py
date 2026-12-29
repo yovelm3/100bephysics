@@ -160,9 +160,16 @@ def _opened(id, parts):
     for p in parts:
         line = lines.pop(p["label"], None)
         if line:
-            assert "explain" not in p["solution"][0], f"{id} {p['label']} already has an opening line"
             p["solution"].insert(0, X(line))
     assert not lines, f"{id}: openings for unknown parts {list(lines)}"
+    from _checks import CHECKS  # here, since _checks uses X and S of this module
+    checks = dict(CHECKS.get(id, {}))
+    for p in parts:
+        if p["label"] in checks:
+            rows, result = checks.pop(p["label"])
+            p["solution"] += rows
+            p["finalAnswer"] += f" ({result})"
+    assert not checks, f"{id}: checks for unknown parts {list(checks)}"
     return parts
 
 
