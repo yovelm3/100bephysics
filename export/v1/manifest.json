@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "subject": "physics",
-  "exportedAt": "2026-12-29T11:32:29.280Z",
-  "sourceCommit": "6cbf57b3b821f747aa4aced494b2eb77b6f067bd",
+  "exportedAt": "2026-12-29T11:51:41.000Z",
+  "sourceCommit": "62f03ec910935bbc93f3eda790a7e6c5a97b224f",
   "questionCount": 240,
   "files": [
     {
@@ -1807,7 +1807,7 @@
     },
     {
       "path": "questions/bagrut-2024-q6.json",
-      "sha256": "29578c4045f7993d6e52756c632e3ef1f0306384b84ed7dc2e2aede7cf14a553"
+      "sha256": "4c3531930d99809134197bf78bd127442d664b6d0ec7fd840592011931bbdcc8"
     },
     {
       "path": "questions/bagrut-2025-q1.json",
