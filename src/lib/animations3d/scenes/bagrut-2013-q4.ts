@@ -44,6 +44,7 @@ const BOUNCE = 0.3;
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // ד: 12 m/s → 1.2 units

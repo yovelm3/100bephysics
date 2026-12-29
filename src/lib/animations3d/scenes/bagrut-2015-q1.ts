@@ -70,6 +70,7 @@ const panel = (part: number, a: Row3[], extra: Row3[] = []): Panel3 => ({ given:
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   scale: {},

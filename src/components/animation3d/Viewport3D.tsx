@@ -8,6 +8,7 @@ import { edgeReach, extentOf, followFit, followPoints, layoutLabels, pickAxisCol
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
 import { BRICK, ContactShadows, deviceQuality, Governor, NO_MIRROR, Realism, room, type Quality } from "./realism";
+import { landscape, SKIES } from "./ground";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
 
 export type ViewMode = { mode: "flat" | "persp"; nonce: number };
@@ -86,7 +87,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     // (comparisons and measurements); otherwise the device is guessed and slow frames lower it
     const held = new URLSearchParams(window.location.search).get("fx");
     const quality: Quality = held === "low" || held === "medium" || held === "high" ? held : deviceQuality();
-    const rm = scene.fx && held !== "off" ? new Realism(scene.fx, quality, scene.world) : null;
+    const rm = scene.fx && held !== "off" ? new Realism(scene.fx, quality, scene.world, scene.k) : null;
     const ratio = (q: Quality | null) => Math.min(window.devicePixelRatio || 1, q === "low" ? 1.5 : 2);
     renderer.setPixelRatio(ratio(rm && quality));
     renderer.shadowMap.enabled = true;
@@ -139,9 +140,12 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     const graph = new SceneGraph(palette, unit, surface ? { surface, k: scene.k } : null, rm);
     world.add(graph.root);
     const setting = scene.setting(scene.base.formula());
+    let land: ReturnType<typeof landscape> | null = null;
     let walls: ReturnType<typeof room> | null = null, contacts: ContactShadows | null = null;
     if (rm) {
       camera.layers.enable(NO_MIRROR);
+      const sky = SKIES[Number(new URLSearchParams(window.location.search).get("sky") ?? 0)];
+      if (env === "outdoor" && sky) { land = landscape(sky[0], sky[1], sky[2], () => rm.ready()); world.add(land.mesh); (world.fog as THREE.Fog).color.set(sky[2]); }
       if (rm.fx.room) {
         const ground = setting.find((i) => i.kind === "ground"), blur = rm.fx.room === "blur", low = ground ? ground.y : 0;
         // people at the back of the room stand in front of its wall; a table-top case gets a room taller than its table
@@ -218,7 +222,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     const labelScale = () => Math.min(1.45, Math.max(0.85, Math.pow(refDist / Math.max(1e-9, camera.position.distanceTo(controls.target)), 0.3)));
     const depth = (dist: number) => {
       camera.near = dist / 200; camera.far = dist * 20; camera.updateProjectionMatrix();
-      if (world.fog instanceof THREE.Fog) { world.fog.near = dist * 2.2; world.fog.far = dist * 9; }
+      if (world.fog instanceof THREE.Fog) { world.fog.near = dist * 2.2; world.fog.far = dist * (land ? 14 : 9); }
     };
     const snap = (v: ViewMode, instant = false) => {
       touched = false;
@@ -457,7 +461,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       controls.update();
       if (itemsRef.current !== lastItems) {
         lastItems = itemsRef.current; wake = now;
-        const all = [...setting, ...lastItems].filter((i) => i.kind !== "halo");
+        const all = [...setting, ...lastItems].filter((i) => i.kind !== "halo" && !(land && i.kind === "scenery" && i.type === "mountains"));
         graph.sync(all); contacts?.update(all);
       }
       if (rm) {
@@ -495,7 +499,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       ro.disconnect(); io.disconnect(); mo.disconnect();
       controls.dispose();
       graph.dispose();
-      walls?.dispose(); contacts?.dispose(); rm?.dispose();
+      walls?.dispose(); contacts?.dispose(); rm?.dispose(); land?.dispose();
       bg?.dispose();
       if (stars) { stars.geometry.dispose(); (stars.material as THREE.Material).dispose(); }
       renderer.dispose();

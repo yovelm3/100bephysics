@@ -25,6 +25,7 @@ function assetsOf(ids: string[]) {
   for (const d of fs.readdirSync(path.join(root, "public/characters"))) if (new RegExp(`["']${d}["']`).test(text)) dirs.add(`characters/${d}`);
   if (/look: "cat"/.test(text) || /room: "living"/.test(text)) { dirs.add("characters/siamese"); dirs.add("rooms/living"); }
   if (/"planet"/.test(text)) dirs.add("textures");
+  if (/world: "outdoor"/.test(text)) dirs.add("ground");
   const list = [...dirs].flatMap((d) => fs.readdirSync(path.join(root, "public", d)).filter((n) => MIME[path.extname(n)]).map((n) => `${d}/${n}`));
   return `window.__FIGURE_ASSETS__=${JSON.stringify(Object.fromEntries(list.map((p) => [`/${p}`, `data:${MIME[path.extname(p)]};base64,${fs.readFileSync(path.join(root, "public", p)).toString("base64")}`])))};`;
 }

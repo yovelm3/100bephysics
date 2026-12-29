@@ -34,6 +34,7 @@ const panel = (q: Row3[], more?: Partial<Panel3>): Panel3 => ({ given, asked: q,
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   scale: {},
@@ -46,6 +47,7 @@ export const scene: Scene3D = {
   // the scale's readings, from the question's graph (and its axes' numbers)
   allowNumbers: ["47.5", "52.5", "50", "5", "10", "15", "20", "30", "40"],
   setting: () => [
+    { kind: "ground", id: "floor", y: 0, center: [0, 0], size: [5, 3], rough: false },
     // the cabin stands on the lab floor: its own floor is a raised slab (never in the floor's plane)
     { kind: "box", id: "cabinFloor", at: [0, FL / 2, 0], size: [W, FL, D], tone: "soft", look: "steel" },
     { kind: "box", id: "back", at: [0, H / 2, -D / 2], size: [W, H, 0.04], tone: "soft", look: "steel" },

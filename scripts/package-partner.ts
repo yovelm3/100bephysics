@@ -60,7 +60,7 @@ async function main() {
   // the people, the room and the Earth that these questions use
   const text = questions.map((q) => fs.readFileSync(path.join(root, `src/lib/animations3d/scenes/${q.id}.ts`), "utf8")).join("\n");
   const dirs = fs.readdirSync(path.join(root, "public/characters"), { withFileTypes: true }).filter((d) => d.isDirectory() && (d.name === "siamese" || new RegExp(`["']${d.name}["']`).test(text))).map((d) => `characters/${d.name}`);
-  for (const d of [...dirs, "rooms", "textures"]) fs.cpSync(path.join(root, "public", d), path.join(player, d), { recursive: true });
+  for (const d of [...dirs, "rooms", "textures", "ground"]) fs.cpSync(path.join(root, "public", d), path.join(player, d), { recursive: true });
   fs.copyFileSync(path.join(root, "public/characters/CREDITS.md"), path.join(player, "CREDITS.md"));
   fs.copyFileSync(path.join(root, "scripts/package-years/HEEBO-LICENSE.txt"), path.join(player, "fonts/HEEBO-LICENSE.txt"));
 

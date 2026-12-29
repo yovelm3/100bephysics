@@ -99,6 +99,7 @@ const panel = (asked: Row3[], extra: Row3[] = []): Panel3 => ({ given: [...given
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 1 N → 0.5 units (m·g = 2 N ≈ 1 unit); 1 m/s → 0.3 units

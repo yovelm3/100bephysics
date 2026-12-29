@@ -1,11 +1,13 @@
 import * as THREE from "three";
 import type { Fx3, Item, World3 } from "@/lib/animations3d/types";
+import { photoGround } from "./ground";
 import { furnish, livingWall, oakFloor } from "./living";
 
 /**
- * The realistic look of a scene (pilot on Bagrut 2016, approved 2026-12-28 for 2016 to 2026), only for a scene that asks for it (`Scene3D.fx`).
+ * The realistic look of a scene (pilot on Bagrut 2016, approved 2026-12-28 for 2016 to 2026 and 2026-12-29 for 2006 to 2015), only for a scene that asks for it (`Scene3D.fx`).
  * It changes surfaces, light and surroundings, never a place, a speed or an arrow: everything here is drawn around the
- * items the scene hands over. No image files: every texture is computed once in the browser from seeded noise.
+ * items the scene hands over. Every texture is computed once in the browser from seeded
+ * noise, except the living room (`living.ts`) and the outdoor ground (`ground.ts`), which are CC0 photos.
  * There is no environment map (PMREM fails with the logarithmic depth buffer on Windows): reflections of the room come
  * from a small formula in the material's own shader (`studio`), and a polished floor from one extra low-resolution
  * picture of the scene seen from under the floor (`Mirror`), only on strong devices.
@@ -164,7 +166,7 @@ export class Realism {
   mirror: Mirror | null = null;
   /** Called when a file has arrived (a model, a floor): the picture is drawn again. */
   ready: () => void = () => undefined;
-  constructor(readonly fx: Fx3, public quality: Quality, readonly world: World3 | undefined) {}
+  constructor(readonly fx: Fx3, public quality: Quality, readonly world: World3 | undefined, /** scene units to a meter */ readonly k = 1) {}
 
   private tex(key: string, make: () => THREE.Texture) {
     let t = this.cache.get(key);
@@ -265,7 +267,7 @@ export class Realism {
       }
       // the grounds that do not shine: their own drawing stays, and the light shows their grain
       case "concrete": this.ground(m, 2.7); m.normalMap = this.tex("slab", () => normalMap(fbm(n, 6, 6, 5, 83), n, n, 3)); bump(0.5); m.roughness = 0.9; break;
-      case "grass": this.ground(m, 1.45); m.normalMap = this.tex("turf", () => normalMap(fbm(n, 32, 32, 3, 87), n, n, 5)); bump(0.8); m.roughness = 1; break;
+      case "grass": this.made.push(...photoGround(m, this.k, () => this.ready())); break;
       case "rock": this.ground(m, 2.1); m.normalMap = this.tex("regolith", () => normalMap(fbm(n, 5, 5, 6, 89), n, n, 5)); bump(1); m.roughness = 1; break;
       case "road": m.normalMap = this.tex("grit", () => normalMap(fbm(n, 48, 48, 3, 57), n, n, 7)); bump(0.35); break;
       case "ice": m.roughness = 0.1; this.studio(m, 0.45); break;

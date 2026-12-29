@@ -51,6 +51,7 @@ const SETTING: Item[] = [
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   scale: {},

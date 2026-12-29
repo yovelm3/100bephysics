@@ -50,6 +50,7 @@ const panel = (gv: Row3[], q: Row3[], legend = LEG): Panel3 => ({ given: gv, ask
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // 25 m/s → 2.5 units (25 m); 1200 N → 0.6 units (6 m)

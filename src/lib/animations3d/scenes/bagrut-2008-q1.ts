@@ -59,6 +59,7 @@ const panel = (a: Row3[]): Panel3 => ({ given, asked: a, graph: GRAPH });
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // 30 m/s → 2.4 units (38 m): arrows in proportion

@@ -40,6 +40,7 @@ const SECOND: Record<number, string> = { 1: "fast", 2: "tires" };
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // 30 m/s → 2.4 units (24 m); 3000 N → 1 unit (10 m)

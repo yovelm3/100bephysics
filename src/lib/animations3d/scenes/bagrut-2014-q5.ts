@@ -41,6 +41,7 @@ const panel = (gv: Row3[], q: Row3[], legend = LEG): Panel3 => ({ given: gv, ask
 export const scene: Scene3D = {
   id: base.id,
   world: "space",
+  fx: {},
   base,
   k,
   // Phobos's 2.1 km/s → 2.5 units

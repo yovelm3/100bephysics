@@ -8,16 +8,16 @@ import type { Item, V3 } from "./types";
 const load = async (id: string) => (await SCENES3D[id]()).scene;
 const yearOf = (id: string) => Number(id.match(/^bagrut-(\d{4})/)?.[1] ?? 0);
 
-/** The realistic look (2026-12-28): a pilot on Bagrut 2016, then approved by the owner for 2016 to 2026. */
+/** The realistic look (2026-12-28): a pilot on Bagrut 2016, then approved by the owner for 2016 to 2026, and on 2026-12-29 for 2006 to 2015. */
 describe("the realistic look", () => {
-  it("every scene of 2016 to 2026 has it, and no older one (approved for these years only)", async () => {
-    for (const id of Object.keys(SCENES3D)) expect(!!(await load(id)).fx, id).toBe(yearOf(id) >= 2016);
+  it("every scene of 2006 to 2026 has it, and no older one (approved for these years only)", async () => {
+    for (const id of Object.keys(SCENES3D)) expect(!!(await load(id)).fx, id).toBe(yearOf(id) >= 2006);
   });
 
   it("a room only where the world is one, and always on a floor", async () => {
     for (const id of Object.keys(SCENES3D)) {
       const sc = await load(id);
-      if (yearOf(id) < 2017) continue;
+      if (yearOf(id) < 2006 || yearOf(id) === 2016) continue;
       const indoors = sc.world === "lab" || sc.world === "workshop";
       expect(!!sc.fx!.room, id).toBe(indoors);
       if (indoors) expect(sc.setting(sc.base.formula()).some((i) => i.kind === "ground"), id).toBe(true);
@@ -25,10 +25,10 @@ describe("the realistic look", () => {
   });
 
   it("a track looks rough exactly where the question has friction, and polished where it has none", async () => {
-    // question → the parts whose track is rough ("all", or their indices); every other track of 2017 to 2026 is polished
-    const ROUGH: Record<string, "all" | number[]> = { "bagrut-2020-q2": "all", "bagrut-2017-q2": "all", "bagrut-2017-q3": [3], "bagrut-2023-q1": [4], "bagrut-2024-q2": "all", "bagrut-2025-q2": "all", "bagrut-2026-q4": [1, 2, 3, 4] };
+    // question → the parts whose track is rough ("all", or their indices); every other track of 2006 to 2026 (2016 has its own tests) is polished
+    const ROUGH: Record<string, "all" | number[]> = { "bagrut-2015-q2": "all", "bagrut-2020-q2": "all", "bagrut-2017-q2": "all", "bagrut-2017-q3": [3], "bagrut-2023-q1": [4], "bagrut-2024-q2": "all", "bagrut-2025-q2": "all", "bagrut-2026-q4": [1, 2, 3, 4] };
     for (const id of Object.keys(SCENES3D)) {
-      if (yearOf(id) < 2017) continue;
+      if (yearOf(id) < 2006 || yearOf(id) === 2016) continue;
       const sc = await load(id), m = sc.base.formula();
       sc.base.parts.forEach((_, p) => {
         const all = [...sc.setting(m), ...sc.frame(m, partWindow(sc, m, p)[0], p)].filter((i): i is Extract<Item, { kind: "track" }> => i.kind === "track");

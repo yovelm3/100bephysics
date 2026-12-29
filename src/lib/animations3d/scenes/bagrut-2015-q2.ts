@@ -40,6 +40,7 @@ const panel = (q: Row3[], more?: Partial<Panel3>): Panel3 => ({ given, asked: q,
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
+  fx: { room: true, beams: true },
   base,
   k,
   // 3 m/s → 0.6 m: the velocities in proportion

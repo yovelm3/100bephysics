@@ -24,6 +24,7 @@ const panel = (asked: Row3[], extra: Row3[] = []): Panel3 => ({ given: [...given
 export const scene: Scene3D = {
   id: base.id,
   world: "space",
+  fx: {},
   base,
   k,
   // the speed is the same all the way round: 1 m/s → 0.00022 units (7.7 km/s ≈ 1.7 units)

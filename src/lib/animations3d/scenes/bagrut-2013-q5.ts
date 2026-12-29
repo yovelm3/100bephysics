@@ -66,6 +66,7 @@ const NOTE = "התרשים של המסלול לא בקנה מידה, כמו בש
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
+  fx: {},
   base,
   k,
   // 500 m/s → 5 units (500 m); 1.16·10⁷ N → 1 unit (100 m, beside a 60 m rocket)
