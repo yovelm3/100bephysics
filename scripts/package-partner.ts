@@ -25,11 +25,14 @@ async function main() {
   const copy = (f: string) => { if (known.get(f) !== sha(path.join(src, f))) throw new Error(`${f} differs from the manifest: run npm run export:bmaster`); fs.copyFileSync(path.join(src, f), path.join(out, f)); };
   const changed = execFileSync("git", ["diff", "--name-only", manifest.sourceCommit, "--", "content"], { cwd: root }).toString().trim();
   if (changed) throw new Error(`content changed since the export: run npm run export:bmaster\n${changed}`);
-  type Q = { id: string; verification: unknown; figure: { file: string } | null; parts: { label: string; hasAnimation: boolean }[] };
+  type Q = { id: string; verification: unknown; figure: { file: string } | null; parts: { label: string; hasAnimation: boolean; finalAnswer: string | null; solution: { explain?: string }[] }[] };
   const questions: Q[] = fs.readdirSync(path.join(src, "questions")).filter((f) => { const y = Number(/^bagrut-(\d{4})-q\d+\.json$/.exec(f)?.[1]); return y >= FROM && y <= TO; })
     .map((f) => { copy(`questions/${f}`); return JSON.parse(fs.readFileSync(path.join(src, "questions", f), "utf8")); });
   for (const q of questions) {
     const none = q.parts.filter((p) => !p.hasAnimation); if (none.length) throw new Error(`${q.id}: no animation for ${none.map((p) => p.label)}`);
+    // one form for every part: an opening explanation, the steps, a final answer with a number, and an animation
+    const odd = q.parts.filter((p) => !p.solution[0]?.explain || p.solution.length < 2 || !/\d/.test(p.finalAnswer ?? "")); if (odd.length) throw new Error(`${q.id}: not in the common form: ${odd.map((p) => p.label)}`);
+    if (!q.figure) throw new Error(`${q.id}: no drawing`);
     if (!q.verification) throw new Error(`${q.id} is not verified`);
     if (q.figure) copy(`figures/${q.figure.file}`);
   }

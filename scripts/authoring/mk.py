@@ -21,6 +21,9 @@ REGISTRY = []
 CURRENT_POS = 0
 
 
+from _openings import OPENINGS
+
+
 def X(text):
     return {"explain": text}
 
@@ -151,6 +154,18 @@ _VERIFIED = _load_verified()
 PUBLISH = True
 
 
+def _opened(id, parts):
+    """Every part starts with a short opening line (_openings.py), once."""
+    lines = dict(OPENINGS.get(id, {}))
+    for p in parts:
+        line = lines.pop(p["label"], None)
+        if line:
+            assert "explain" not in p["solution"][0], f"{id} {p['label']} already has an opening line"
+            p["solution"].insert(0, X(line))
+    assert not lines, f"{id}: openings for unknown parts {list(lines)}"
+    return parts
+
+
 def E(id, year, label, topic, sub, diff, stem, parts, concepts, summary, note=None, fig=None, alt="", review="", position=None):
     ex = {
         "id": id,
@@ -175,7 +190,7 @@ def E(id, year, label, topic, sub, diff, stem, parts, concepts, summary, note=No
         "concepts": concepts,
         "summary": summary,
         "position": position if position is not None else CURRENT_POS,
-        "parts": parts,
+        "parts": _opened(id, parts),
     }
     out_dir = os.path.join(ROOT, "content", "bagrut", topic)
     os.makedirs(out_dir, exist_ok=True)
