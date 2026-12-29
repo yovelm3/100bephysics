@@ -182,7 +182,8 @@ export function followPoints(items: Item[]): V3[] {
     else if (it.kind === "vehicle") {
       const [L, H] = vehicleBox(it.look, it.len), flame = it.look === "rocket" && it.flame ? 0.35 * it.len : 0;
       const c = Math.cos(it.tilt ?? 0), sn = Math.sin(it.tilt ?? 0);
-      for (const s of [-1, 1]) for (const y of [-flame, H]) { const x = (s * L) / 2; out.push([it.at[0] + x * c - y * sn, it.at[1] + x * sn + y * c, it.at[2]]); }
+      if (it.yaw !== undefined) for (const s of [-1, 1]) out.push([it.at[0] + (s * L * Math.cos(it.yaw)) / 2, it.at[1], it.at[2] - (s * L * Math.sin(it.yaw)) / 2]);
+      else for (const s of [-1, 1]) for (const y of [-flame, H]) { const x = (s * L) / 2; out.push([it.at[0] + x * c - y * sn, it.at[1] + x * sn + y * c, it.at[2]]); }
     }
     // a rotor's wall and a fan: their outline (they turn in place, so they are framed like structures)
     else if (it.kind === "drum") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1] - (it.floorDrop ?? 0), it.at[2]], [it.at[0] + s * it.r, it.at[1] + it.h, it.at[2]]);
@@ -207,6 +208,7 @@ export function structurePoints(items: Item[]): V3[] {
     else if (it.kind === "pin") out.push(it.at, [it.at[0], it.at[1] + it.h, it.at[2]]);
     // an orbit (a ring) and the planet: their edge all around, in their plane
     else if (it.kind === "ring") for (let i = 0; i < 16; i++) { const u = (i / 16) * 2 * Math.PI, c = Math.cos(u) * it.r, s = Math.sin(u) * it.r; out.push(it.normal === "y" ? [it.center[0] + c, it.center[1], it.center[2] + s] : it.normal === "x" ? [it.center[0], it.center[1] + c, it.center[2] + s] : [it.center[0] + c, it.center[1] + s, it.center[2]]); }
+    else if (it.kind === "roundabout") for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) out.push([x * it.r1, 0, z * it.r1]);
     else if (it.kind === "planet") { const c = it.at ?? [0, 0, 0]; for (const p of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) out.push([c[0] + p[0] * it.r, c[1] + p[1] * it.r, c[2] + p[2] * it.r]); }
   }
   return out;

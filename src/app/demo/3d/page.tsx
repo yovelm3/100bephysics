@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Card, Page } from "@/components/ui";
 import { SCENES3D } from "@/lib/animations3d/scenes";
 import { examParam, groupByYear } from "@/lib/exam-year";
-import { BATCH, BATCH_2, BATCH_3, BATCH_4, BATCH_5, BATCH_6, BATCH_7, BATCH_8, PILOT, QUESTIONS3D, TOPIC, type PilotQuestion } from "./content";
+import { BATCH, BATCH_2, BATCH_3, BATCH_4, BATCH_5, BATCH_6, BATCH_7, BATCH_8, BATCH_9, PILOT, QUESTIONS3D, TOPIC, type PilotQuestion } from "./content";
 
 export const metadata: Metadata = {
   title: "הנפשות תלת-ממד | 100 בפיזיקה",
@@ -37,6 +37,8 @@ export default async function Demo3DIndex({ searchParams }: PageProps<"/demo/3d"
         ))
       ) : (
         <>
+          <h2 className="text-lg font-bold">סבב 9: בגרות <span className="ltr">2020</span>, שאלות <span className="ltr">2</span> עד <span className="ltr">6</span></h2>
+          <List qs={ready(BATCH_9)} />
           <h2 className="text-lg font-bold">סבב 8: בגרות <span className="ltr">2022</span>, <span className="ltr">2021</span> ו-<span className="ltr">2020</span></h2>
           <List qs={ready(BATCH_8)} />
           <h2 className="text-lg font-bold">סבב 7: בגרות <span className="ltr">2024</span>, <span className="ltr">2023</span> ו-<span className="ltr">2022</span></h2>

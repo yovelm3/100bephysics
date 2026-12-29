@@ -26,7 +26,7 @@ describe("the realistic look", () => {
 
   it("a track looks rough exactly where the question has friction, and polished where it has none", async () => {
     // question → the parts whose track is rough ("all", or their indices); every other track of 2017 to 2026 is polished
-    const ROUGH: Record<string, "all" | number[]> = { "bagrut-2017-q2": "all", "bagrut-2017-q3": [3], "bagrut-2023-q1": [4], "bagrut-2024-q2": "all", "bagrut-2025-q2": "all", "bagrut-2026-q4": [1, 2, 3, 4] };
+    const ROUGH: Record<string, "all" | number[]> = { "bagrut-2020-q2": "all", "bagrut-2017-q2": "all", "bagrut-2017-q3": [3], "bagrut-2023-q1": [4], "bagrut-2024-q2": "all", "bagrut-2025-q2": "all", "bagrut-2026-q4": [1, 2, 3, 4] };
     for (const id of Object.keys(SCENES3D)) {
       if (yearOf(id) < 2017) continue;
       const sc = await load(id), m = sc.base.formula();

@@ -195,7 +195,7 @@ export class SceneGraph {
     return m;
   }
 
-  private mat(tone: Tone3, kind: "solid" | "glossy" | "matte" | "line" | "dash" | "faint" | "ghost" = "solid"): THREE.Material {
+  private mat(tone: Tone3, kind: "solid" | "glossy" | "matte" | "line" | "dash" | "faint" | "ghost" | "over" = "solid"): THREE.Material {
     const key = `${tone}:${kind}`;
     let m = this.mats.get(key);
     if (!m) {
@@ -206,10 +206,11 @@ export class SceneGraph {
       else if (kind === "faint") m = new THREE.LineDashedMaterial({ color, dashSize: this.unit * 2.2, gapSize: this.unit * 1.6, transparent: true, opacity: 0.5, depthWrite: false });
       else if (kind === "ghost") m = new THREE.MeshStandardMaterial({ color, roughness: 0.9, transparent: true, opacity: 0.55, depthWrite: false });
       else m = new THREE.MeshStandardMaterial({ color, roughness: kind === "glossy" ? 0.18 : kind === "matte" ? 1 : 0.55, metalness: kind === "glossy" ? 0.25 : 0.02, side: THREE.DoubleSide });
+      if (kind === "over") { m.depthTest = false; m.transparent = true; }
       m.userData.tone = tone;
       if (this.rm && kind === "glossy" && (tone === "paint" || tone === "paint2")) this.rm.dress("paint", m as THREE.MeshStandardMaterial);
       // a vector keeps its own color in any light (the night side of a planet, a shadow)
-      if (this.rm && kind === "solid" && VECTOR_TONES.has(tone)) { const s = m as THREE.MeshStandardMaterial; s.emissive.copy(color); s.emissiveIntensity = 0.4; }
+      if (this.rm && (kind === "solid" || kind === "over") && VECTOR_TONES.has(tone)) { const s = m as THREE.MeshStandardMaterial; s.emissive.copy(color); s.emissiveIntensity = 0.4; }
       this.mats.set(key, m);
     }
     return m;
@@ -372,14 +373,15 @@ export class SceneGraph {
         return l;
       }
       case "arrow": {
-        const g = new THREE.Group();
+        const g = new THREE.Group(), mat = this.mat(it.tone, it.over ? "over" : "solid");
         let shaft: THREE.Object3D;
         if (it.fixed && !it.grows) {
           // an asked quantity (fixed length, never in proportion): a segmented shaft, so it never looks like a known size
           shaft = new THREE.Group();
-          for (let i = 0; i < 5; i++) shaft.add(new THREE.Mesh(new THREE.CylinderGeometry(u * 0.34, u * 0.34, 0.13, 12).translate(0, 0.065 + i * 0.2175, 0), this.mat(it.tone)));
-        } else shaft = new THREE.Mesh(new THREE.CylinderGeometry(u * 0.32, u * 0.32, 1, 12).translate(0, 0.5, 0), this.mat(it.tone));
-        const head = new THREE.Mesh(new THREE.ConeGeometry(u * 0.95, 1, 18).translate(0, -0.5, 0), this.mat(it.tone));
+          for (let i = 0; i < 5; i++) shaft.add(new THREE.Mesh(new THREE.CylinderGeometry(u * 0.34, u * 0.34, 0.13, 12).translate(0, 0.065 + i * 0.2175, 0), mat));
+        } else shaft = new THREE.Mesh(new THREE.CylinderGeometry(u * 0.32, u * 0.32, 1, 12).translate(0, 0.5, 0), mat);
+        const head = new THREE.Mesh(new THREE.ConeGeometry(u * 0.95, 1, 18).translate(0, -0.5, 0), mat);
+        if (it.over) { head.renderOrder = 5; shaft.traverse((o) => { o.renderOrder = 5; }); }
         shaft.name = "shaft"; head.name = "head";
         g.add(shaft, head);
         return g;
@@ -642,6 +644,35 @@ export class SceneGraph {
         return g;
       }
       case "dust": return new THREE.Group();
+      case "roundabout": {
+        // flat layers, each lifted above the one under it by a share of the ring's width (as `road` does), so none flickers
+        const g = new THREE.Group(), W = it.r1 - it.r0, lift = W * 0.004;
+        const flat = (geo: THREE.BufferGeometry, y: number, m: THREE.Material) => { const f = new THREE.Mesh(geo.rotateX(-Math.PI / 2), m); f.position.y = y; f.receiveShadow = true; g.add(f); return f; };
+        const paint = this.surface("marking"), tar = this.surface("asphalt"), kerb = this.surface("shoulder");
+        // the four roads that lead to it, half a ring wide, under the ring
+        for (let i = 0; i < 4; i++) {
+          const L = W * 4, arm = new THREE.Group(), rd = new THREE.Mesh(new THREE.PlaneGeometry(L, W * 0.55).rotateX(-Math.PI / 2), tar), c = new THREE.Mesh(new THREE.PlaneGeometry(L, W * 0.012).rotateX(-Math.PI / 2), paint);
+          rd.position.set(it.r1 + L / 2 - W * 0.2, lift, 0); c.position.set(it.r1 + L / 2, 2 * lift, 0); rd.receiveShadow = true;
+          arm.add(rd, c); arm.rotation.y = Math.PI / 4 + (i * Math.PI) / 2; g.add(arm);
+        }
+        flat(new THREE.RingGeometry(it.r0, it.r1 + W * 0.05, 128), 3 * lift, kerb);
+        // the asphalt's grain keeps its size (a ring's own texture is stretched over its whole width)
+        const ring = new THREE.RingGeometry(it.r0, it.r1, 128, 1), uv = ring.getAttribute("uv");
+        for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 9, uv.getY(i) * 9);
+        flat(ring, 4 * lift, tar);
+        // the dashes of one circle: one curved dash, repeated around it
+        for (const r of it.marks) {
+          const n = Math.round((2 * Math.PI * r) / (W * 0.2)), dash = new THREE.InstancedMesh(new THREE.RingGeometry(r - W * 0.008, r + W * 0.008, 6, 1, 0, Math.PI / n).rotateX(-Math.PI / 2), paint, n);
+          for (let i = 0; i < n; i++) dash.setMatrixAt(i, new THREE.Matrix4().makeRotationY((i * 2 * Math.PI) / n));
+          dash.position.y = 5 * lift; g.add(dash);
+        }
+        // the island: a pale kerb and grass a little above the road
+        const kerbRing = new THREE.Mesh(new THREE.CylinderGeometry(it.r0, it.r0, W * 0.03, 96), kerb);
+        const grass = new THREE.Mesh(new THREE.CylinderGeometry(it.r0 * 0.95, it.r0 * 0.95, W * 0.04, 96), this.fixedMat("island", 0x6d8259, 1, 0));
+        kerbRing.position.y = W * 0.015; grass.position.y = W * 0.02; grass.receiveShadow = true;
+        g.add(kerbRing, grass);
+        return g;
+      }
       case "vehicle": {
         if (it.look !== "cat") return this.vehicle(it.look, it.tone, it.opacity);
         const c = new SiameseCat(() => this.vehicle("cat", it.tone), () => this.rm?.ready());
@@ -767,7 +798,7 @@ export class SceneGraph {
       case "ground": o.position.set(it.center[0], it.y, it.center[1]); break;
       case "pulley": o.position.set(...it.at); o.scale.setScalar(it.r); o.getObjectByName("wheel")!.rotation.z = it.angle; break;
       case "tower": o.position.set(...it.at); break;
-      case "track": break;
+      case "track": case "roundabout": break;
       case "drum": {
         o.position.set(...it.at); o.scale.set(it.r, it.h, it.r);
         o.getObjectByName("turn")!.rotation.y = -it.angle;
@@ -799,9 +830,9 @@ export class SceneGraph {
       case "canopy": { const w = it.r * Math.max(0.12, it.open); o.position.set(...it.at); o.scale.set(w, it.r, w); break; }
       case "vehicle": {
         const f = it.facing ?? 1, H = vehicleBox(it.look, it.len)[1];
-        o.position.set(...it.at); o.scale.set(it.len * f, it.len, it.len); o.rotation.z = it.tilt ?? 0; o.userData.r = H / 2;
+        o.position.set(...it.at); o.scale.set(it.len * f, it.len, it.len); o.rotation.z = it.tilt ?? 0; o.rotation.y = it.yaw ?? 0; o.userData.r = H / 2;
         // the wheels roll with the distance driven (no slipping), the flame shows only while the engines work
-        o.traverse((c) => { if (c.name === "wheel") c.rotation.z = -(it.at[0] / it.len) / (c.userData.r as number) * f; });
+        o.traverse((c) => { if (c.name === "wheel") c.rotation.z = -((it.travel ?? it.at[0]) / it.len) / (c.userData.r as number) * f; });
         o.traverse((c) => { if (c.name === "rotor") c.rotation.y = it.at[0] * 60 / it.len; });
         // the cat walks by the distance covered, and stands when it is at rest
         (o.userData.cat as SiameseCat | undefined)?.pose(it.stride ? it.at[0] / it.stride : 0, it.gait ?? 0);

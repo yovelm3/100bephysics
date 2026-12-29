@@ -90,5 +90,10 @@ export const SCENES3D: Record<string, () => Promise<{ scene: Scene3D }>> = {
   "bagrut-2021-q5": () => import("./bagrut-2021-q5"),
   "bagrut-2021-q6": () => import("./bagrut-2021-q6"),
   "bagrut-2020-q1": () => import("./bagrut-2020-q1"),
+  "bagrut-2020-q2": () => import("./bagrut-2020-q2"),
+  "bagrut-2020-q3": () => import("./bagrut-2020-q3"),
+  "bagrut-2020-q4": () => import("./bagrut-2020-q4"),
+  "bagrut-2020-q5": () => import("./bagrut-2020-q5"),
+  "bagrut-2020-q6": () => import("./bagrut-2020-q6"),
   "bagrut-2023-q6": () => import("./bagrut-2023-q6"),
 };

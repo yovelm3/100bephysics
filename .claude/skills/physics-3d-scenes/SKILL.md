@@ -240,6 +240,11 @@ Apply these in every batch, not only where they were first decided.
   there. A pick's dots (`Pick3.dots[].tex`) are plain letters or digits, never KaTeX commands (they render as text). A
   ball that is thrown and caught or bounces (2022 q5) has its bottom as the model point, like a ball on a floor. A
   collision part whose answer is the speeds after it ends at the hit (`to`), and the next part is a still at the hit.
+- **Batch 9 rules (2026-12-29).** An arrow that points into a planet or a moon is drawn over it (`over: true`), or the
+  sphere hides it (2020 q6). "Who finishes first?" (2020 q3 ו) is a still of the start with the given speeds, never the
+  race itself. A contact of a few milliseconds plays in slow motion around the contact, with the marker on the force
+  graph (2020 q4). An apparatus wall or stand is `steel`, never `look: "building"` (it gets house windows). A graph with
+  a negative horizontal half uses `x.min`. Vehicles on a curve: `yaw` from the model's velocity, `travel` for the wheels.
 - **A graph whose x is not the time** (a force against the distance, 2019 q4): the side graph's cursor uses
   `x.at(t)` from the verified model, never the time.
 - **Batch 3 rules (2026-12-22).** A motion in a horizontal plane that the question draws from above (2026 q5) sets

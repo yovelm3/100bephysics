@@ -23,21 +23,21 @@ function yAt(pts: [number, number][], x: number) {
  */
 function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: boolean }) {
   const W = 236, H = 150, l = 40, r = 10, top = 12, b = 28;
-  const X = (x: number) => l + (x / g.x.max) * (W - l - r);
+  const x0 = g.x.min ?? 0, X = (x: number) => l + ((x - x0) / (g.x.max - x0)) * (W - l - r), yx = X(Math.max(0, x0));
   const Yv = (y: number) => top + ((g.y.max - y) / (g.y.max - g.y.min)) * (H - top - b);
   // a vehicle's bright paint (yellow, green) is mixed toward the text color, as the labels are, so its line reads on the panel
   const col = (tone: keyof typeof TONE_VARS) => tone === "paint" || tone === "paint2"
     ? `color-mix(in srgb, var(${TONE_VARS[tone][0]}, ${TONE_VARS[tone][1]}) 74%, var(--d-label))`
     : `var(${TONE_VARS[tone][0]}, ${TONE_VARS[tone][1]})`;
-  const tc = Math.min(Math.max(g.x.at ? g.x.at(t) : t * (g.x.tScale ?? 1), 0), g.x.max), y0 = Yv(Math.min(Math.max(0, g.y.min), g.y.max));
+  const tc = Math.min(Math.max(g.x.at ? g.x.at(t) : t * (g.x.tScale ?? 1), x0), g.x.max), y0 = Yv(Math.min(Math.max(0, g.y.min), g.y.max));
   return (
     <figure className="flex flex-col gap-1">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={g.title ?? "הגרף מהשאלה"} style={{ direction: "ltr" }}>
         {g.band && <rect x={X(g.band.from)} y={top - 4} width={X(g.band.to) - X(g.band.from)} height={H - b - top + 8} fill="var(--d-ask)" opacity="0.16" />}
         <line x1={l} y1={y0} x2={W - r + 4} y2={y0} stroke="var(--d-line)" strokeWidth="1.4" />
-        <line x1={l} y1={H - b + 4} x2={l} y2={top - 6} stroke="var(--d-line)" strokeWidth="1.4" />
+        <line x1={yx} y1={H - b + 4} x2={yx} y2={top - 6} stroke="var(--d-line)" strokeWidth="1.4" />
         <path d={`M${W - r - 1} ${y0 - 4} L${W - r + 5} ${y0} L${W - r - 1} ${y0 + 4}`} fill="none" stroke="var(--d-line)" strokeWidth="1.4" />
-        <path d={`M${l - 4} ${top - 1} L${l} ${top - 7} L${l + 4} ${top - 1}`} fill="none" stroke="var(--d-line)" strokeWidth="1.4" />
+        <path d={`M${yx - 4} ${top - 1} L${yx} ${top - 7} L${yx + 4} ${top - 1}`} fill="none" stroke="var(--d-line)" strokeWidth="1.4" />
         {(g.x.ticks ?? []).map((x, i) => (
           <g key={`x${i}`}>
             <line x1={X(x)} y1={y0 - 3} x2={X(x)} y2={y0 + 3} stroke="var(--d-line)" />
@@ -46,8 +46,8 @@ function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: bo
         ))}
         {(g.y.ticks ?? []).map((y, i) => (
           <g key={`y${i}`}>
-            <line x1={l - 3} y1={Yv(y)} x2={l + 3} y2={Yv(y)} stroke="var(--d-line)" />
-            <text x={l - 6} y={Yv(y) + 3.5} textAnchor="end" fontSize="9.5" fill="var(--d-dim)">{num(y)}</text>
+            <line x1={yx - 3} y1={Yv(y)} x2={yx + 3} y2={Yv(y)} stroke="var(--d-line)" />
+            <text x={yx - 6} y={Yv(y) + 3.5} textAnchor="end" fontSize="9.5" fill="var(--d-dim)">{num(y)}</text>
           </g>
         ))}
         {g.lines.map((ln, i) => ln.dots
@@ -55,7 +55,7 @@ function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: bo
           : <polyline key={i} pathLength={1000} points={ln.pts.map(([x, y]) => `${X(x)},${Yv(y)}`).join(" ")} fill="none" stroke={col(ln.tone)} strokeWidth={ln.faint ? 1.6 : 2.4} opacity={ln.faint ? 0.35 : 1} strokeLinejoin="round" />)}
         {cursor && g.lines.filter((ln) => ln.mark).map((ln, i) => <circle key={`m${i}`} cx={X(tc)} cy={Yv(yAt(ln.pts, tc))} r="5" fill={col(ln.tone)} stroke="var(--d-paper)" strokeWidth="1.6" />)}
         {cursor && <line x1={X(tc)} y1={top - 4} x2={X(tc)} y2={H - b + 4} stroke="var(--d-runner)" strokeWidth="1.2" strokeDasharray="3 3" />}
-        <foreignObject x={l + 4} y={0} width={W - l} height={18}><div style={{ fontSize: 10, color: "var(--d-label)" }} dangerouslySetInnerHTML={{ __html: tex(g.y.label) }} /></foreignObject>
+        <foreignObject x={yx + 4} y={0} width={W - yx} height={18}><div style={{ fontSize: 10, color: "var(--d-label)" }} dangerouslySetInnerHTML={{ __html: tex(g.y.label) }} /></foreignObject>
         <foreignObject x={W - 110} y={H - 15} width={110} height={16}><div style={{ fontSize: 10, color: "var(--d-label)", textAlign: "right" }} dangerouslySetInnerHTML={{ __html: tex(g.x.label) }} /></foreignObject>
       </svg>
       {(g.title || g.band || g.lines.some((ln) => ln.name)) && (
@@ -129,7 +129,7 @@ function DataTable({ row }: { row: Row3 }) {
         <tbody>
           {t.rows.map((r, i) => (
             <tr key={i} className={i === 0 ? "border-b border-[var(--d-line)]" : ""}>
-              <th scope="row" className="w-[4.2em] border-e border-[var(--d-line)] px-1 py-1 text-start font-normal" dangerouslySetInnerHTML={{ __html: tex(r.head) }} />
+              <th scope="row" className={`${cols > 7 ? "w-[4.2em]" : "w-[6em]"} border-e border-[var(--d-line)] px-1 py-1 text-start font-normal`} dangerouslySetInnerHTML={{ __html: tex(r.head) }} />
               {r.cells.map((c, j) => <td key={j} className="px-0 py-1 text-center">{String(c)}</td>)}
             </tr>
           ))}

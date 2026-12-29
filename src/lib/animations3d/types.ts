@@ -56,8 +56,9 @@ export type Item =
    * An arrow of a quantity that the question asks has the exact direction and a fixed length (no `per`, no `mag`),
    * so its length never gives the answer away. `grows` (owner, 2026-12-28): a velocity whose size is asked still grows and
    * shrinks with the model's speed, relative to the fastest moment of the part, with no scale or number (`moving` in _kit).
+   * `over`: drawn over what stands before it (a pull that points into a planet, 2020 q6).
    */
-  | { kind: "arrow"; id: string; from: V3; vec: V3; tone: Tone3; label?: Label3; per?: "force" | "vel" | "acc"; mag?: number; fixed?: boolean; grows?: boolean }
+  | { kind: "arrow"; id: string; from: V3; vec: V3; tone: Tone3; label?: Label3; per?: "force" | "vel" | "acc"; mag?: number; fixed?: boolean; grows?: boolean; over?: boolean }
   /** A floating label at a point (offset in screen pixels). */
   | { kind: "label"; id: string; at: V3; label: Label3; offsetPx?: [number, number] }
   /** A dimension line with end ticks and a data label (given data only, never a computed value). */
@@ -123,8 +124,15 @@ export type Item =
    * `flame`: a rocket's engines are on. `tilt`: turned about z around `at` (radians; a cart on an incline). `tone`: the color of its paint (never a force or velocity color).
    * `stride`: how far an animal gets in one full cycle of its legs (world units); without it the legs stand still.
    * `gait`: 0 it stands, 1 it walks (in between at the first and last step).
+   * `yaw`: turned about the vertical (radians, counterclockwise from above; a car on a roundabout, 2020 q3); `travel`: the
+   * distance driven that its wheels roll by (default: its x).
    */
-  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number; tilt?: number; stride?: number; gait?: number }
+  | { kind: "vehicle"; id: string; at: V3; len: number; look: VehicleLook; facing?: 1 | -1; tone: Tone3; label?: Label3; flame?: boolean; opacity?: number; tilt?: number; yaw?: number; travel?: number; stride?: number; gait?: number }
+  /**
+   * A roundabout (2020 q3), flat on y = 0 around the origin: a grass island up to `r0`, a ring of asphalt from `r0` to
+   * `r1` with dashed white circles between the lanes (`marks`, their radii), and four roads that lead to it.
+   */
+  | { kind: "roundabout"; id: string; r0: number; r1: number; marks: number[] }
   /** Puffs of dust off a rough surface: place, radius and opacity of each, computed by the scene from the model's own past. */
   | { kind: "dust"; id: string; puffs: { at: V3; r: number; a: number }[] }
   /**
@@ -223,7 +231,8 @@ export type Graph3 = {
    * `at`: where the cursor stands at story time t, for a graph whose x is not the time (e.g. a force against the
    * distance travelled: the body's distance at that moment, from the verified model).
    */
-  x: { label: string; max: number; ticks?: number[]; tScale?: number; at?: (t: number) => number };
+  /** `min`: below zero when the graph has a left half (2020 q5 ה: the displacement); the y axis stands at x = 0. */
+  x: { label: string; min?: number; max: number; ticks?: number[]; tScale?: number; at?: (t: number) => number };
   y: { label: string; min: number; max: number; ticks?: number[] };
   /** `dots`: the points alone (measurements), not joined by a line. */
   /** `mark`: a point rides on this line at the current moment; `faint`: the line is there, but this part is not about it. */

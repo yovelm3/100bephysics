@@ -606,7 +606,7 @@ export class ContactShadows {
       const near = Math.max(0, 1 - best.gap / (size[0] * 2.5)), grow = 1 + 0.6 * (1 - near);
       const at = best.tilt ? this.on(tracks, x, y) ?? [x, best.y] : [x, best.y];
       m.position.set(at[0] - Math.sin(best.tilt) * this.lift, at[1] + Math.cos(best.tilt) * this.lift, z);
-      m.rotation.z = best.tilt; m.scale.set(size[0] * 1.5 * grow, 1, best.deep * grow);
+      m.rotation.z = best.tilt; m.rotation.y = b.kind === "vehicle" ? b.yaw ?? 0 : 0; m.scale.set(size[0] * 1.5 * grow, 1, best.deep * grow);
       m.material.opacity = 0.62 * near * near * solid;
       m.visible = near > 0.02 && solid > 0.01;
     }

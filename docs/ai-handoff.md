@@ -976,3 +976,21 @@ The owner approved the 2016 look ("approve, apply to the rest"); see `docs/decis
 **Not checked:** a real phone, and every part at phone size.
 
 **Open:** nothing is merged to `main`. Owner note 23 (the fixed character) was deleted at his request on 2026-12-29, so no owner notes are open. In the 2020 exam only q1 has a 3D scene; q2 to q6 do not have one yet. The lighter review process (`docs/decisions/raw/2026-12-28-lighter-review.md`) is undecided. Next is batch 9: 2020 q2 to q6, then 2012 to 2006.
+
+---
+
+## Bagrut 2020 q2 to q6 in 3D, and the "one delivery" decision (2026-12-29)
+
+**Owner's decision:** the partner (B-Master) gets questions, solutions, drawings and animations together, in one delivery (`docs/decisions/approved/2026-12-29-one-delivery.md`). Order: (1) 3D for 2020 q2 to q6, (2) independent from-scratch solving of the 42 questions of 2020 to 2026, (3) a standalone player package, (4) merge to `main` only after his explicit approval.
+
+**Done (step 1):** five new scenes, 26 parts: q2 two slopes with a pulley, q3 a five-lane roundabout, q4 a box hitting a force sensor, q5 a weight on a spring, q6 a lander around the Moon. All exams from 2016 to 2026 now have 3D scenes. Priority 1: 82 of 113 done; the other 31 are from 2006 to 2012 and do not hold up the delivery.
+
+**New building blocks:** `roundabout` item, vehicle `yaw` and `travel`, graph `x.min`, arrow `over` (drawn over a planet that would hide it).
+
+**Fixed on the way:** the 2D model of 2020 q4 played the 90 ms contact far too fast; it now plays in slow motion. The sensor's wall looked like an apartment building; the Moon hid the arrow of its own pull and the top of the orbit.
+
+**Checks:** 1729 tests, production build, `e2e:3d` on the five scenes with no console problems. All 26 parts viewed on desktop in light mode; eight at phone size, four of them in dark mode. ESLint: 2 old errors and 8 old warnings, all in files not touched here.
+
+**Not checked:** a real phone; every part at phone size.
+
+**Open:** steps 2 to 4 above. The 42 questions of 2020 to 2026 still have `verification: null`. The player package does not exist yet. The partner still sees the 198 questions of 2026-12-08 on `main`. The lighter review process is undecided.

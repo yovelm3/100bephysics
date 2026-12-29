@@ -1,4 +1,4 @@
-import { body, type Phase } from "../engine";
+import { body, type Model, type Phase } from "../engine";
 import { askLabel, storySpec } from "../kits";
 
 /**
@@ -18,6 +18,8 @@ const push: Phase[] = steps.map((sp, i) => {
   const ax = -mean(sp) / m;
   return { end: i === steps.length - 1 ? "leave" : `c${i}`, acc: { b: [ax, 0] }, dur: () => sp[1] - sp[0], force: () => ({ b: [ax, 0] }), until: (_s, t) => t >= tA + sp[1] - 1e-12 };
 });
+/** t = 0 of the question's graph: 10 ms before the touch (the graph is flat until 10 ms). */
+const ZERO = (mm: Model) => mm.events.touch - 0.01;
 export const spec = storySpec({
   id: "bagrut-2020-q4",
   view: { x0: -0.6, x1: 0.2, y0: -0.1, y1: 0.3 },
@@ -34,11 +36,11 @@ export const spec = storySpec({
   order: ["touch", ...push.map((p) => p.end), "away"],
   answers: { v: [v0 - 2.2 / m, 1e-6] },
   parts: [
-    { to: (m) => m.events.away, pace: 1, holds: (m) => [{ at: m.events.touch, label: "פגיעה" }], caption: "התיבה פוגעת בחיישן, והוא מודד כמה חזק היא לוחצת עליו בכל רגע. מה מספר השטח מתחת לגרף?" },
+    { from: ZERO, to: (m) => m.events.leave, pace: 80, holds: (m) => [{ at: m.events.touch, label: "פגיעה" }], caption: "התיבה פוגעת בחיישן, והוא מודד כמה חזק היא לוחצת עליו בכל רגע. מה מספר השטח מתחת לגרף?" },
     { to: (m) => m.events.away, pace: 1, holds: (m) => [{ at: m.events.touch, label: "פגיעה" }], caption: "התיבה מגיעה ימינה וחוזרת שמאלה. איזה חץ ארוך יותר: התנע לפני, או המתקף?" },
     { to: (m) => m.events.away, pace: 1, caption: "המתקף שינה את התנע. כמה מהר התיבה חוזרת?" },
-    { to: (m) => m.events.leave, pace: 0.05, caption: "הקיר דוחף את התיבה שמאלה, וחזק יותר ככל שהכוח בגרף גדל. איך תיראה התאוצה?" },
-    { to: (m) => m.events.away, pace: 1, caption: "אותו שינוי במהירות, באותו זמן, אבל עם כוח שלא משתנה. כמה חזק?" },
+    { from: ZERO, to: (m) => m.events.leave, pace: 80, caption: "הקיר דוחף את התיבה שמאלה, וחזק יותר ככל שהכוח בגרף גדל. איך תיראה התאוצה?" },
+    { from: ZERO, to: (m) => m.events.leave, pace: 80, caption: "אותו שינוי במהירות, באותו זמן, אבל עם כוח שלא משתנה. כמה חזק?" },
   ],
   draw: (P, mm, t, part) => {
     const s = mm.state(t).b, u = t - tA;
