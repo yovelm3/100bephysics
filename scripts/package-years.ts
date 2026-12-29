@@ -5,19 +5,18 @@
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import { createRequire } from "node:module";
 import path from "node:path";
+import { buildStyle, esbuild } from "./package-lib";
 
 const root = path.resolve(__dirname, ".."), out = path.join(root, "out/bagrut-2016-2026"), files = path.join(out, "files");
 const YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016];
 const only = process.argv.slice(2).map(Number).filter(Boolean), years = only.length ? only : YEARS;
 const read = (p: string) => fs.readFileSync(path.join(root, p), "utf8");
-/** Resolves a package that another package brings (esbuild, Tailwind's compiler). */
-const need = (name: string) => createRequire(fs.realpathSync(path.join(root, "node_modules/@tailwindcss/turbopack/package.json")))(name);
-
 type Json = { id: string; source: { label: string }; stem: string; figure: { alt?: string } | null; parts: { label: string; intro?: string; question: string; answer: { type: string; choices?: string[] }; solution: unknown[]; finalAnswer?: string | null }[] };
 const all = fs.readdirSync(path.join(root, "content/bagrut"), { recursive: true }).map(String)
   .filter((f) => /bagrut-20(1[6-9]|2[0-6])-q\d+\.json$/.test(f)).map((f) => ({ f, j: JSON.parse(read(`content/bagrut/${f}`)) as Json }));
+
+const PRINT = "@page{size:A4;margin:14mm 12mm}@media print{body{background:#fff;font-size:12px}article{border:0!important;padding:0!important}figure,h2,h3,h4{break-inside:avoid;break-after:auto}h2,h3,h4{break-after:avoid}.sol-tex{overflow:visible!important}div:has(>.sol-tex),li,p{break-inside:avoid}div:has(>div>.sol-tex){overflow:visible!important}figure .max-w-sm{max-width:62mm!important}figure .max-w-xl{max-width:110mm!important}button span[aria-hidden]{display:none!important}}";
 
 const MIME: Record<string, string> = { ".jpg": "image/jpeg", ".png": "image/png", ".glb": "model/gltf-binary", ".fbx": "application/octet-stream" };
 /** The files a year's scenes load, as one script of data URLs (a page opened from a disk may not read files by itself). */
@@ -38,28 +37,17 @@ async function main() {
   fs.mkdirSync(files, { recursive: true }); fs.mkdirSync(path.join(out, "print"), { recursive: true });
 
   // the code: the site's own player and solution components, with only these years' scenes
-  const esbuild = createRequire(fs.realpathSync(path.join(root, "node_modules/tsx/package.json")))("esbuild");
   await esbuild.build({
     entryPoints: [path.join(root, "scripts/package-years/page.tsx")], outfile: path.join(files, "player.js"), bundle: true, minify: true, format: "iife", target: "es2020",
     jsx: "automatic", define: { "process.env.NODE_ENV": '"production"' }, tsconfig: path.join(root, "tsconfig.json"), legalComments: "none", charset: "utf8",
     plugins: [{ name: "scenes", setup(b: { onResolve: (o: object, f: () => object) => void; onLoad: (o: object, f: () => object) => void }) {
-      b.onResolve({ filter: /^virtual:scenes$/ }, () => ({ path: "scenes", namespace: "scenes" }));
+      b.onResolve({ filter: /^virtual:year-scenes$/ }, () => ({ path: "scenes", namespace: "scenes" }));
       b.onLoad({ filter: /.*/, namespace: "scenes" }, () => ({ resolveDir: root, loader: "ts",
         contents: all.map(({ j }, i) => `import { scene as s${i} } from "@/lib/animations3d/scenes/${j.id}";`).join("\n") + `\nexport const SCENES = {${all.map(({ j }, i) => `"${j.id}": s${i}`).join(",")}};` }));
     } }],
   });
 
-  // the style: Tailwind over the same components, the fonts inside the file
-  const { compile } = need("@tailwindcss/node"), { Scanner } = need("@tailwindcss/oxide");
-  const css = await compile(read("src/app/globals.css"), { base: path.join(root, "src/app"), onDependency() {} });
-  const used = new Scanner({ sources: [{ base: path.join(root, "src/components"), pattern: "**/*", negated: false }, { base: path.join(root, "scripts/package-years"), pattern: "**/*", negated: false }] }).scan();
-  const woff = (p: string) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(root, p)).toString("base64")}) format("woff2")`;
-  const katex = read("node_modules/katex/dist/katex.min.css").replace(/src:url\((fonts\/[^)]+\.woff2)\)[^;}]*/g, (_, f) => `src:${woff(`node_modules/katex/dist/${f}`)}`);
-  const face = (f: string, range: string) => `@font-face{font-family:Heebo;font-weight:100 900;src:${woff(`scripts/package-years/${f}`)};unicode-range:${range}}`;
-  fs.writeFileSync(path.join(files, "style.css"), [
-    face("heebo-hebrew-wght-normal.woff2", "U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F"), face("heebo-latin-wght-normal.woff2", "U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2122,U+2212"),
-    ":root{--font-hebrew:Heebo}", katex, css.build(used), "@page{size:A4;margin:14mm 12mm}@media print{body{background:#fff;font-size:12px}article{border:0!important;padding:0!important}figure,h2,h3,h4{break-inside:avoid;break-after:auto}h2,h3,h4{break-after:avoid}.sol-tex{overflow:visible!important}div:has(>.sol-tex),li,p{break-inside:avoid}div:has(>div>.sol-tex){overflow:visible!important}figure .max-w-sm{max-width:62mm!important}figure .max-w-xl{max-width:110mm!important}button span[aria-hidden]{display:none!important}}",
-  ].join("\n"));
+  fs.writeFileSync(path.join(files, "style.css"), `${await buildStyle((f) => `data:font/woff2;base64,${fs.readFileSync(f).toString("base64")}`, ["scripts/package-years"])}\n${PRINT}`);
 
   for (const year of years) {
     const qs = all.filter(({ j }) => j.id.includes(`-${year}-`)).sort((a, b) => Number(a.j.id.split("-q")[1]) - Number(b.j.id.split("-q")[1]));

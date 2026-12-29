@@ -32,7 +32,7 @@ function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: bo
   const tc = Math.min(Math.max(g.x.at ? g.x.at(t) : t * (g.x.tScale ?? 1), x0), g.x.max), y0 = Yv(Math.min(Math.max(0, g.y.min), g.y.max));
   return (
     <figure className="flex flex-col gap-1">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={g.title ?? "הגרף מהשאלה"} style={{ direction: "ltr" }}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-md" role="img" aria-label={g.title ?? "הגרף מהשאלה"} style={{ direction: "ltr" }}>
         {g.band && <rect x={X(g.band.from)} y={top - 4} width={X(g.band.to) - X(g.band.from)} height={H - b - top + 8} fill="var(--d-ask)" opacity="0.16" />}
         <line x1={l} y1={y0} x2={W - r + 4} y2={y0} stroke="var(--d-line)" strokeWidth="1.4" />
         <line x1={yx} y1={H - b + 4} x2={yx} y2={top - 6} stroke="var(--d-line)" strokeWidth="1.4" />
@@ -91,7 +91,7 @@ function PickPanel({ p }: { p: Pick3 }) {
   });
   return (
     <figure className={p.wide ? "flex w-full items-center gap-2" : "flex flex-col items-center gap-1"}>
-      <svg viewBox={`0 0 100 ${H}`} className={p.wide ? "w-full" : "w-full max-w-28"} role="img" aria-label={p.title} style={{ direction: "ltr" }}>
+      <svg viewBox={`0 0 100 ${H}`} className={p.wide ? "w-full max-w-md" : "w-full max-w-28"} role="img" aria-label={p.title} style={{ direction: "ltr" }}>
         {(p.guides ?? []).map(([ax, ay, bx, by], i) => <line key={i} x1={ax} y1={Y(ay)} x2={bx} y2={Y(by)} stroke="var(--d-line)" strokeWidth={p.wide ? 0.6 : 1} strokeDasharray="4 3" />)}
         {(p.dots ?? []).map((d, i) => (
           <g key={i}>

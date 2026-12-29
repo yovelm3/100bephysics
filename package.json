@@ -12,6 +12,7 @@
     "content:check": "tsx scripts/content.ts check",
     "content:sql": "tsx scripts/content.ts sql",
     "export:bmaster": "tsx scripts/content.ts check && tsx scripts/export-bmaster.ts",
+    "package:partner": "tsx scripts/package-partner.ts",
     "package:years": "tsx scripts/package-years.ts",
     "prebuild": "tsx scripts/content.ts check && vitest run src/lib/animations src/lib/answer-check.test.ts src/components"
   },

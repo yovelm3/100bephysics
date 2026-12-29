@@ -7,7 +7,7 @@ import { createRoot } from "react-dom/client";
 import { InlineText, SolutionSteps, type SolutionStep } from "@/components/SolutionSteps";
 import { ZoomFigure } from "@/components/ZoomFigure";
 import { Player3D } from "@/components/animation3d/Player3D";
-import { SCENES } from "virtual:scenes";
+import { SCENES } from "virtual:year-scenes";
 
 type Part = { label: string; intro?: string; question: string; choices?: string[]; steps: SolutionStep[]; final?: string | null };
 type Question = { id: string; n: number; stem: string; svg: string | null; alt: string; parts: Part[] };
