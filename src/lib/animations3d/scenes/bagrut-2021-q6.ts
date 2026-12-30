@@ -22,7 +22,7 @@ export const towerAngle = (t: number, part: number) => Math.PI + (part <= 1 ? 0 
 /** Jacob on the tower, 3200 km above the surface. */
 export const jacobAt = (t: number, part: number): V3 => { const a = towerAngle(t, part); return P(r * Math.cos(a), r * Math.sin(a)); };
 export { r };
-const MARK = 0.45, BALL = 0.4;
+const MARK = 0.8, BALL = 0.7;
 
 const given: Row3[] = [
   { heb: "מגדל גבוה מאוד על קו המשווה. הכוח שהכובד הפעיל על יעקב לפני שטיפס:", tex: "700\\,\\text{N}" },

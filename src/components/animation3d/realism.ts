@@ -662,6 +662,50 @@ export function shuttle(rm: Realism) {
 }
 
 /**
+ * The Apollo spacecraft (2019 q6, Apollo 11), about 2 units long, its nose (the command module's cone) toward +x: a silver
+ * service module with white radiators and four thruster blocks, and the engine bell behind it.
+ */
+export function apollo(rm: Realism) {
+  const g = new THREE.Group();
+  const silver = rm.dress("hull", new THREE.MeshStandardMaterial({ color: 0xe9ecef })), cone = rm.dress("hull", new THREE.MeshStandardMaterial({ color: 0xf2c230 }));
+  const dark = rm.dress("hull", new THREE.MeshStandardMaterial({ color: 0x2b3038 })), bell = rm.dress("galv", new THREE.MeshStandardMaterial({ color: 0x9aa2ab, side: THREE.DoubleSide }));
+  const add = (geo: THREE.BufferGeometry, m: THREE.Material, p: C3) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  const R = 0.36, along = (r1: number, r0: number, l: number, open = false) => new THREE.CylinderGeometry(r1, r0, l, 36, 1, open).rotateZ(-Math.PI / 2);
+  add(along(R, R, 0.95), silver, [-0.12, 0, 0]);
+  add(along(0.07, R, 0.5), cone, [0.61, 0, 0]);
+  add(along(0.05, 0.07, 0.1), dark, [0.9, 0, 0]);
+  for (const x of [-0.585, 0.35]) add(along(R * 1.012, R * 1.012, 0.035), dark, [x, 0, 0]);
+  add(along(0.1, 0.27, 0.38, true), bell, [-0.78, 0, 0]);
+  for (let i = 0; i < 4; i++) {
+    const a = (i + 0.5) * (Math.PI / 2), y = Math.cos(a), z = Math.sin(a);
+    add(new THREE.BoxGeometry(0.16, 0.05, 0.05), dark, [0.1, y * (R + 0.02), z * (R + 0.02)]);
+    add(new THREE.BoxGeometry(0.5, 0.012, 0.2), dark, [-0.25, Math.cos(a + 0.78) * (R + 0.001), Math.sin(a + 0.78) * (R + 0.001)]).rotation.x = a + 0.78;
+  }
+  // the dish antenna on its arm
+  add(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 8).rotateX(Math.PI / 2), dark, [-0.5, 0, R + 0.1]);
+  add(new THREE.SphereGeometry(0.1, 20, 10, 0, 2 * Math.PI, 0, 1.1).rotateZ(Math.PI / 2), silver, [-0.45, 0, R + 0.22]);
+  return g;
+}
+
+/** A burst of light: a white-hot heart in a racing-yellow star with a dark rim, so it reads on any background. */
+export function burstTexture() {
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d")!;
+  const star = (n: number, R: number, r: number, turn: number) => {
+    g.beginPath();
+    for (let i = 0; i < 2 * n; i++) { const a = turn + (i * Math.PI) / n, q = i % 2 ? r : R * (i % 4 ? 0.78 : 1); g.lineTo(128 + q * Math.cos(a), 128 + q * Math.sin(a)); }
+    g.closePath();
+  };
+  g.lineJoin = "round";
+  star(12, 118, 62, 0.13); g.fillStyle = "#ffc21a"; g.fill(); g.lineWidth = 7; g.strokeStyle = "#1c1408"; g.stroke();
+  star(12, 78, 42, 0.26); g.fillStyle = "#fff3b0"; g.fill();
+  const h = g.createRadialGradient(128, 128, 0, 128, 128, 46); h.addColorStop(0, "#ffffff"); h.addColorStop(0.6, "rgba(255,255,255,0.9)"); h.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = h; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/**
  * A rover in a unit box, its wheels toward −x (the planet) and its nose toward −z: seen from above the orbit it shows its
  * side, as it stands on the planet's rim.
  */

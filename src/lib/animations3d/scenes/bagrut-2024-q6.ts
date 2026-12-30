@@ -21,7 +21,7 @@ const P = (x: number, y: number): V3 => [x * k, 0, -y * k];
 /** Ariel at time t: on its circle, counterclockwise from the angle 0.8π, one lap in T_A (as in 2D). */
 export const arielAt = (t: number): V3 => { const a = 0.8 * Math.PI + (2 * Math.PI * t) / TA; return P(rA * Math.cos(a), rA * Math.sin(a)); };
 export { rA, rM };
-const MOON = 1.1;
+const MOON = 1.6;
 
 const given: Row3[] = [
   { heb: "אורנוס: הנתונים בדפי הנוסחאות והנתונים." },
@@ -65,8 +65,8 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "sphere", id: "miranda", at: mi, r: MOON, tone: "body", look: "ball" },
       { kind: "sphere", id: "ariel", at: ar, r: MOON, tone: "body", look: "ball" },
-      part !== 0 && asked("v", mi, [b.vx, 0, -b.vy], 4.5, undefined, "vel"),
-      part === 1 && asked("aR", mi, [-b.x / r, 0, b.y / r], 4.5, undefined, "ask"),
+      part !== 0 && asked("v", mi, [b.vx, 0, -b.vy], 5.5, undefined, "vel"),
+      part === 1 && asked("aR", mi, [-b.x / r, 0, b.y / r], 5.5, undefined, "ask"),
       // ג asks Miranda's period, ד the ratio of the periods: the orbit (or both orbits) in orange, with no number
       (part === 2 || part === 3) && { kind: "ring", id: "orbitMask", center: [0, 0, 0], r: rM * k * 1.004, normal: "y", tone: "ask", dashed: true },
       part === 3 && { kind: "ring", id: "orbitAask", center: [0, 0, 0], r: rA * k * 1.004, normal: "y", tone: "ask", dashed: true },

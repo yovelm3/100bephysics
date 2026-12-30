@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2025-q4";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact } from "./_kit";
+import { impact, ask, asked, compact, exact } from "./_kit";
 
 /**
  * 2025 q4 in 3D (batch 3): three carts on a smooth horizontal lab rail. A (0.1 kg) and B (0.2 kg) ride right together
@@ -87,6 +87,8 @@ export const scene: Scene3D = {
       Math.abs(B.vx) > 1e-6 && asked("vB", [B.x, HGT + 0.05, 0], [Math.sign(B.vx), 0, 0], FIXED, undefined, "vel"),
       Math.abs(C.vx) > 1e-6 && asked("vC", [C.x, HGT + 0.05, 0], [Math.sign(C.vx), 0, 0], FIXED, undefined, "vel"),
     ]));
+    const boom = impact(scene, m, part, "boom", [front, Y, DEPTH / 2], t, m.events["c:hit"], 0.12);
+    if (boom) items.push(boom);
     items.push(ask("ask", BADGE, part === 3 ? "u_C = ?" : "m_C = ?", [0, 0]));
     return items;
   },

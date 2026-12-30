@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { asset } from "./assets";
 import { createActor, type CharacterActor } from "./actor";
 import { SiameseCat } from "./living";
-import { dustSprite, dustTexture, NO_MIRROR, rover, shuttle, type Realism } from "./realism";
+import { apollo, burstTexture, dustSprite, dustTexture, NO_MIRROR, rover, shuttle, type Realism } from "./realism";
 import { floorTexture, net, scenery, TILE_M, type Surface } from "./environment";
 import { helixPoints } from "@/lib/animations3d/math";
 import { vehicleBox, type Item, type Label3, type Tone3, type V3, type VehicleLook } from "@/lib/animations3d/types";
@@ -38,7 +38,7 @@ export const TONE_VARS: Record<Tone3 | "paper", [string, string]> = {
 export const EXTRA_VARS = {
   stamp: ["--d-stamp", "#fbf6e9"],
   stampInk: ["--d-stamp-ink", "#1a1008"],
-  flash: ["--d-flash", "#fff1b8"],
+  flash: ["--d-flash", "#14181f"],
 } as const;
 
 export type Palette = Record<Tone3 | "paper" | keyof typeof EXTRA_VARS, THREE.Color>;
@@ -178,6 +178,7 @@ export class SceneGraph {
   /** The floor planes (left out of their own mirror picture). */
   readonly floors: THREE.Mesh[] = [];
   private dustMap: THREE.Texture | null = null;
+  private burstMap: THREE.Texture | null = null;
   /** The light rim around every arrow outdoors. */
   private rim: THREE.MeshBasicMaterial | null = null;
   /** The dark outline of a small or thin body outdoors. */
@@ -264,7 +265,7 @@ export class SceneGraph {
       if (!n) { 
         n = { kind: it.kind, obj: this.create(it) }; this.nodes.set(it.id, n); this.root.add(n.obj);
         // vectors, measures and construction lines are never mirrored in a polished floor
-        if (this.rm && (it.kind === "arrow" || it.kind === "dim" || it.kind === "ring" || it.kind === "dust" || (it.kind === "line" && (it.dashed || it.faint)))) n.obj.traverse((o) => o.layers.set(NO_MIRROR));
+        if (this.rm && (it.kind === "arrow" || it.kind === "dim" || it.kind === "ring" || it.kind === "dust" || it.kind === "impact" || (it.kind === "line" && (it.dashed || it.faint)))) n.obj.traverse((o) => o.layers.set(NO_MIRROR));
       }
       this.update(n, it);
     }
@@ -272,22 +273,22 @@ export class SceneGraph {
   }
 
   /**
-   * Called every frame: the blinking strings (an asked tension) flash from crimson to a bright white-amber and back, glowing
-   * and swelling, about 1.5 times a second, also while the animation is paused. With reduced motion they stay crimson and
+   * Called every frame: the blinking strings (an asked tension) flash between bright crimson and near-black (owner, 2026-12-30: vivid
+   * colors; the white flash vanished on the light walls), glowing and swelling, about 1.5 times a second, also while the animation is paused. With reduced motion they stay crimson and
    * thick, without blinking.
    */
   /** Something blinks (the picture changes also while nothing moves). */
   get pulses() { return this.pulsing.size > 0; }
   tick(now: number, still = false) {
-    // about 1.5 times a second: crimson ⇄ a bright white-amber flash, with the glow and the thickness
+    // about 1.5 times a second: crimson ⇄ near-black, with the glow and the thickness
     // half the time crimson, half the time the flash, with short soft changes between them (not a slow fade)
     const s = still ? 0 : 0.5 + 0.5 * Math.tanh(3 * Math.sin((now / 1000) * 2 * Math.PI * 1.5));
     for (const m of this.pulsing) {
       const mat = m.material as THREE.MeshStandardMaterial, c = this.palette[m.userData.pulse as Tone3];
       mat.color.copy(c).lerp(this.palette.flash, s);
       mat.emissive.copy(c).lerp(this.palette.flash, s);
-      mat.emissiveIntensity = 0.45 + 0.75 * s;
-      const w = 2.2 + 1.6 * s;
+      mat.emissiveIntensity = 0.75 * (1 - s);
+      const w = 2.6 + 1.2 * s;
       m.scale.x = w; m.scale.z = w;
     }
   }
@@ -295,6 +296,7 @@ export class SceneGraph {
   private drop(id: string) {
     const n = this.nodes.get(id);
     if (!n) return;
+    if (n.kind === "impact") (n.obj as THREE.Sprite).material.dispose();
     if (n.obj instanceof THREE.Mesh && this.pulsing.has(n.obj)) { this.pulsing.delete(n.obj); (n.obj.material as THREE.Material).dispose(); }
     this.root.remove(n.obj);
     const actor = n.obj.userData.actor as CharacterActor | undefined;
@@ -309,7 +311,7 @@ export class SceneGraph {
     for (const m of this.extra.values()) { (m as THREE.MeshStandardMaterial).map?.dispose(); m.dispose(); }
     this.grain?.dispose();
     for (const m of this.stamps.values()) { m.map?.dispose(); m.dispose(); }
-    this.floorMat?.map?.dispose(); this.floorMat?.dispose(); this.dustMap?.dispose(); this.rim?.dispose(); this.edge?.dispose();
+    this.floorMat?.map?.dispose(); this.floorMat?.dispose(); this.dustMap?.dispose(); this.burstMap?.dispose(); this.rim?.dispose(); this.edge?.dispose();
   }
 
   /** Screen obstacles for the labels: the bodies (center and a radius in world units). */
@@ -343,7 +345,13 @@ export class SceneGraph {
       }
       case "sphere": {
         if (it.look === "shuttle" && this.rm) return shuttle(this.rm);
-        if (it.look === "station" || it.look === "shuttle") return this.station();
+        if (it.look === "station" || it.look === "apollo") { const g = it.look === "apollo" && this.rm ? apollo(this.rm) : this.station(); if (it.over) overPlanet(g, it.over); return g; }
+        if (it.look === "shuttle") return this.station();
+        // in space a moon or a planet is rock, not chrome (chrome turns black against the sky); a painted craft is glossy
+        if (it.look === "ball" && !it.opacity && this.rm?.world === "space") {
+          if (it.tone === "paint" || it.tone === "paint2") return new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), this.mat(it.tone, "glossy"));
+          return this.create({ kind: "planet", id: it.id, r: 1, spin: 0, look: it.tone === "b2" ? "mars" : "moon" });
+        }
         // outdoors a ball is painted (racing yellow, a second one racing green) with a dark rim: grey steel melts into the clouds
         if (it.look === "ball" && !it.opacity && this.rm?.world === "outdoor") {
           const b = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), this.mat(it.tone === "b2" ? "paint2" : "paint", "glossy"));
@@ -671,6 +679,12 @@ export class SceneGraph {
         return g;
       }
       case "dust": return new THREE.Group();
+      case "impact": {
+        this.burstMap ??= burstTexture();
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.burstMap, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
+        s.renderOrder = 20;
+        return s;
+      }
       case "roundabout": {
         // flat layers, each lifted above the one under it by a share of the ring's width (as `road` does), so none flickers
         const g = new THREE.Group(), W = it.r1 - it.r0, lift = W * 0.004;
@@ -731,7 +745,7 @@ export class SceneGraph {
     switch (it.kind) {
       case "sphere": {
         o.position.set(...it.at); o.scale.setScalar(it.r); o.userData.r = it.r;
-        if ((it.look === "station" || it.look === "shuttle") && it.dir) {
+        if ((it.look === "station" || it.look === "shuttle" || it.look === "apollo") && it.dir) {
           // modules along the velocity, the truss across it, "up" kept up
           const x = v3(it.dir).setY(0);
           if (x.lengthSq() > 1e-12) {
@@ -797,6 +811,12 @@ export class SceneGraph {
         shaft.scale.set(Math.max(0.6, w), Math.max(L - headH, 1e-6), Math.max(0.6, w));
         head.scale.set(Math.max(0.5, w), headH, Math.max(0.5, w));
         head.position.y = L;
+        break;
+      }
+      case "impact": {
+        // it opens at once at the hit, grows a little and fades: a flash, not a body that moves
+        o.position.set(...it.at); o.scale.setScalar(2 * it.r * (0.8 + 0.5 * it.s));
+        const sm = (o as THREE.Sprite).material; sm.opacity = 1 - it.s ** 2; sm.rotation = 0.25 * it.s;
         break;
       }
       case "dust": {
@@ -1351,8 +1371,8 @@ export class SceneGraph {
     const c = document.createElement("canvas");
     c.width = 64; c.height = 256;
     const x = c.getContext("2d")!;
-    x.fillStyle = "#0b1f4d"; x.fillRect(0, 0, 64, 256);
-    x.strokeStyle = "#5b7bbf"; x.lineWidth = 1;
+    x.fillStyle = "#b9c8ea"; x.fillRect(0, 0, 64, 256); // silver-blue wings: dark ones vanished in the night sky
+    x.strokeStyle = "#54658f"; x.lineWidth = 1;
     for (let i = 0; i <= 64; i += 8) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke(); }
     for (let j = 0; j <= 256; j += 8) { x.beginPath(); x.moveTo(0, j); x.lineTo(64, j); x.stroke(); }
     const cells = new THREE.CanvasTexture(c); cells.colorSpace = THREE.SRGBColorSpace;
@@ -1464,4 +1484,25 @@ export function labelSpecs(items: Item[]): LabelSpec[] {
     else if (it.kind === "pin") out.push({ ...base, anchor: it.at, offsetPx: [0, 16] });
   }
   return out;
+}
+
+/** Draws a craft over the bulge of the planet (radius R, about the origin) unless it is truly behind it (see `over`). */
+function overPlanet(g: THREE.Object3D, R: number) {
+  let first = true;
+  const p = new THREE.Vector3(), eye = new THREE.Vector3(), d = new THREE.Vector3();
+  g.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    o.renderOrder = 5;
+    for (const m of [o.material].flat() as THREE.Material[]) m.transparent = true;
+    if (!first) return;
+    first = false;
+    o.renderOrder = 4; // drawn first of the craft: it opens the way for the rest
+    o.onBeforeRender = (renderer, _scene, camera) => {
+      if (renderer.getRenderTarget()) return;
+      g.getWorldPosition(p); camera.getWorldPosition(eye); d.copy(p).sub(eye);
+      const far = d.length(), along = -eye.dot(d.normalize());
+      const miss = eye.addScaledVector(d, along).length();
+      if (along > far || miss > 0.86 * R) renderer.clearDepth();
+    };
+  });
 }

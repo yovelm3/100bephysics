@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2018-q1";
 import type { Graph3, Item, Label3, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, at2, compact, exact, measure, tex } from "./_kit";
+import { aboveGround, ask, asked, at2, compact, exact, measure, tex } from "./_kit";
 
 /**
  * 2018 q1 in 3D (batch 2): from the top of a 100 m tower three identical balls leave at the same moment: A down at
@@ -11,7 +11,7 @@ import { ask, asked, at2, compact, exact, measure, tex } from "./_kit";
  * across and the student on the roof 6 m tall. The model's point is the ball's lowest point, so the balls leave from the
  * roof's height and land exactly on the ground. The balls' lines are 8 m apart (the 2D model's), beside the tower.
  * Velocity (owner, 2026-12-16): one vector from each ball along its motion, in exact proportion (frictionless, as in
- * parts א–ד; down arrows end at the ball so they never sink into the ground). Text never moves: the arrows have no
+ * parts א–ד). It leaves the ball, also downward (owner, 2026-12-30); near the ground it slides back, its tip on the ground. Text never moves: the arrows have no
  * labels (the legend names them), the balls' names stand still above their lines, and every badge has a fixed place.
  * ה adds a constant air friction that the verified model does not have, so ה is a still picture at the throw: the two
  * friction forces (asked direction, fixed length) and the two starting velocities (data, exact), nothing more.
@@ -48,8 +48,8 @@ export const scene: Scene3D = {
   fx: { place: "city" },
   base,
   k,
-  // 50 m/s → 2.5 units (50 m): arrows in proportion
-  scale: { vel: 0.05 },
+  // 50 m/s → 2 units (40 m): arrows in proportion
+  scale: { vel: 0.04 },
   axis: { dir: [0, -1, 0] },
   fitWindow: (m) => [0, m.events.landB],
   views: {
@@ -74,8 +74,7 @@ export const scene: Scene3D = {
       items.push({ kind: "label", id: `name${L}`, at: P(q.x, H + (part === 6 ? 21 : 9)), label: tex(L, "text"), offsetPx: [0, 0] });
       if (part !== 6 && Math.abs(q.vy) > 1e-6) {
         const side = P(q.x + R_BALL * 1.4, q.y + R_BALL);
-        const from: V3 = q.vy > 0 ? side : [side[0], side[1] - q.vy * scene.scale.vel!, side[2]];
-        items.push(exact(scene, `v${key}`, from, [0, q.vy, 0], "vel", "vel"));
+        items.push(aboveGround(exact(scene, `v${key}`, side, [0, q.vy, 0], "vel", "vel")));
       }
     }
     const BADGE = P(-30, 70);
@@ -91,7 +90,7 @@ export const scene: Scene3D = {
       const sc = { scale: E_SCALE }, F = 14 * k;
       const ca = P(a.x - R_BALL * 1.1, a.y + R_BALL), cb = P(b.x - R_BALL * 1.1, b.y + R_BALL);
       items.push(...compact([
-        exact(sc, "va0", [ca[0] + 2.2 * R_BALL * k, ca[1] + 5 * E_SCALE.vel, 0], [0, -5, 0], "vel", "vel"),
+        exact(sc, "va0", [ca[0] + 2.2 * R_BALL * k, ca[1], 0], [0, -5, 0], "vel", "vel"),
         exact(sc, "vb0", [cb[0] + 2.2 * R_BALL * k, cb[1], 0], [0, 5, 0], "vel", "vel"),
         asked("fa", ca, [0, 1, 0], F),
         asked("fb", [cb[0], cb[1] + F, 0], [0, -1, 0], F),

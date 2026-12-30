@@ -85,8 +85,8 @@ export const scene: Scene3D = {
         { kind: "pulley", id: "pulley", at: PUL, r: RP, angle: -(M.x - 0.1) / RP },
         { kind: "box", id: "M", at: cM, size: [LM, HM, DM], tone: "body", look: "crate", label: { tex: "M", tone: "text", onBody: true } },
         { kind: "box", id: "m1", at: cW, size: [SW, SW, SW], tone: "b2", look: "steel", label: { tex: "m_1", tone: "text", onBody: true } },
-        { kind: "line", id: "str1", pts: [front, [PUL[0], PUL[1] + RP, 0]], tone: "soft", width: 2, pulse: part === 2 },
-        { kind: "line", id: "str2", pts: [[PUL[0] + RP, PUL[1], 0], topW], tone: "soft", width: 2, pulse: part === 2 },
+        { kind: "line", id: "str1", pts: [front, [PUL[0], PUL[1] + RP, 0]], tone: part === 2 ? "force" : "soft", width: 2, pulse: part === 2 },
+        { kind: "line", id: "str2", pts: [[PUL[0] + RP, PUL[1], 0], topW], tone: part === 2 ? "force" : "soft", width: 2, pulse: part === 2 },
         M.vx > 1e-6 && exact(scene, "v", [cM[0], cM[1] + HM / 2 + 0.06, 0], [M.vx, 0, 0], "vel", "vel"),
         // the forces (ב, ג): directions only, fixed lengths (no mass and no tension is given)
         part >= 1 && asked("wM", [cM[0] - 0.03, cM[1], 0], [0, -1, 0], 0.16, undefined, "weight"),
@@ -110,7 +110,7 @@ export const scene: Scene3D = {
         // the body inside, at the lower wall's side, and its string to the upper wall (along the track)
         const b = st["f.b"], cb = add(boxTilted(b.x, b.y), add(mul(u, -0.035), mul(n, -0.02)));
         items.push({ kind: "box", id: "body", at: cb, size: [0.05, 0.045, 0.05], rotZ: al, tone: "b2", look: "steel" });
-        items.push({ kind: "line", id: "inner", pts: [add(cb, mul(u, 0.025)), add(cM, add(mul(u, LM / 2 - 0.006), mul(n, -0.02)))], tone: "soft", width: 2, pulse: true });
+        items.push({ kind: "line", id: "inner", pts: [add(cb, mul(u, 0.025)), add(cM, add(mul(u, LM / 2 - 0.006), mul(n, -0.02)))], tone: "force", width: 2, pulse: true });
         items.push(ask("ask", BADGE, "T = ?", [0, 0]));
       }
       if (part === 3) items.push(ask("ask", BADGE, "\\alpha = ?", [0, 0]));

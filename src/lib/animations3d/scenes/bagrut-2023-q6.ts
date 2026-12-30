@@ -24,7 +24,7 @@ export const planetAt = (which: "c" | "d", t: number): V3 => {
   return P(r * Math.cos(a), r * Math.sin(a));
 };
 export { rb, rc, rd };
-const PL = 0.9;
+const PL = 1.5;
 
 // the question's table (the missing values stay empty: they are the answer of א)
 const TABLE: Row3 = { table: { rows: [
@@ -76,8 +76,8 @@ export const scene: Scene3D = {
       { kind: "sphere", id: "pb", at: pb, r: PL, tone: "body", look: "ball" },
       { kind: "sphere", id: "pc", at: planetAt("c", t), r: PL, tone: "b2", look: "ball" },
       { kind: "sphere", id: "pd", at: planetAt("d", t), r: PL, tone: "b2", look: "ball" },
-      part !== 2 && part !== 4 && part !== 5 && asked("v", pb, [b.vx, 0, -b.vy], 3.6, undefined, "vel"),
-      part === 2 && asked("g", pb, [-b.x / r, 0, b.y / r], 3.6, undefined, "ask"),
+      part !== 2 && part !== 4 && part !== 5 && asked("v", pb, [b.vx, 0, -b.vy], 5, undefined, "vel"),
+      part === 2 && asked("g", pb, [-b.x / r, 0, b.y / r], 5, undefined, "ask"),
       part === 0 && { kind: "ring", id: "orbitCask", center: [0, 0, 0], r: rc * k * 1.004, normal: "y", tone: "ask", dashed: true },
       part === 0 && { kind: "ring", id: "orbitDask", center: [0, 0, 0], r: rd * k * 1.004, normal: "y", tone: "ask", dashed: true },
     ]);

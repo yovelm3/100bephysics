@@ -1,4 +1,5 @@
 import { spec as base } from "../../animations/q/bagrut-2021-q3";
+import type { Model } from "../../animations/engine";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { SKETCH_NOTE, ask, compact, tex, trail, moving } from "./_kit";
 
@@ -19,6 +20,9 @@ const P = (x: number, y: number, z = 0): V3 => [x * k, y * k, z * k];
 /** A ball's center: the model's point is its bottom. */
 export const ballAt = (x: number, y: number): V3 => P(x, y + R);
 const BX = -R - W / 2;
+/** ה stops a moment before the ball meets the ground, 1.6 m above it (owner, 2026-12-30), so the tip of its arrow is seen. */
+const GAP = 1.6;
+const STOP = (m: Model) => { const v = m.state(m.events["a.land"] - 1e-6)["a.b"].vy; return m.events["a.land"] + GAP / v; };
 
 const AX = { x: { label: "t", max: 1 }, y: { label: "v", min: 0, max: 1 } };
 const G = (title: string, pts: [number, number][]): Graph3 => ({ ...AX, lines: [{ pts, tone: "body" }], title });
@@ -77,14 +81,14 @@ export const scene: Scene3D = {
       ]));
     }
     const BADGE = P(30, 46);
-    const land = t >= m.events["a.land"] - 1e-9;
+    const land = t >= STOP(m) - 1e-9;
     if (part === 0) items.push({ kind: "label", id: "ask", at: BADGE, label: { heb: "איזה גרף: המהירות האופקית?", tone: "ask" }, offsetPx: [0, 0] });
     if (part === 1) items.push({ kind: "label", id: "ask", at: BADGE, label: { heb: "איזה גרף: המהירות האנכית?", tone: "ask" }, offsetPx: [0, 0] });
     if (part === 2) items.push(ask("ask", BADGE, "d^2(h) = ?", [0, 0]));
     if (part === 3) items.push(ask("ask", BADGE, "d^2\\ \\text{vs}\\ h", [0, 0]));
     if (part === 4) items.push({ kind: "label", id: "ask", at: BADGE, label: { heb: "קו המגמה?", tone: "ask" }, offsetPx: [0, 0] });
     if (part === 5) items.push(ask("ask", BADGE, "v_0 = ?", [0, 0]));
-    if (part === 6 && land) items.push(ask("ask", P(m.values["a.d"], 0), "\\vec v = ?", [40, -40]));
+    if (part === 6 && land) items.push(ask("ask", P(m.values["a.d"], 0), "\\vec v = ?", [40, -70]));
     return items;
   },
   parts: [
@@ -117,6 +121,8 @@ export const scene: Scene3D = {
       panel: panel(givenT, [{ heb: "בעזרת השיפוע של הישר, המהירות שבה נזרק הכדור:", tex: "v_0 = ?" }]),
     },
     {
+      to: STOP,
+      note: "הציור נעצר רגע לפני הפגיעה בקרקע, כדי שיראו את כל החץ.",
       caption: "ברגע הפגיעה יש למהירות שני רכיבים: האופקי לא השתנה מאז הזריקה, והאנכי גדל כל הזמן. איך מחברים אותם לגודל ולכיוון?",
       panel: panel(givenE, [{ heb: "המהירות של הכדור ברגע הפגיעה בקרקע, גודל וכיוון:", tex: "\\vec v = ?" }], {}, LEG),
     },

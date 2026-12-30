@@ -34,8 +34,12 @@ export type Label3 = { tex: string; tone?: Tone3; onBody?: OnBody } | { heb: str
 export type OnBody = boolean | "only";
 
 export type Item =
+  /**
+   * `over`: a craft in a low orbit about the origin (the planet's radius): drawn over the planet's near bulge, which would
+   * hide it from above, but not when it is really behind the planet.
+   */
   /** A ball (radius in world units). `look`: a steel ball, or a space station drawn about `r` in size, its modules along `dir` (the velocity). */
-  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "football" | "station" | "shuttle"; dir?: V3; opacity?: number }
+  | { kind: "sphere"; id: string; at: V3; r: number; tone: Tone3; label?: Label3; look?: "ball" | "football" | "station" | "shuttle" | "apollo"; dir?: V3; opacity?: number; over?: number }
   /** A box: center, size, rotation about the z axis (the angle of an incline, radians), or about the vertical (`rotY`, a turning arm). */
   | { kind: "box"; id: string; at: V3; size: V3; rotZ?: number; rotY?: number; tone: Tone3; label?: Label3; opacity?: number; look?: "crate" | "building" | "steel" | "wood" | "road" | "asphalt" | "marking" | "shoulder" | "paper" | "water" | "rover" }
   /**
@@ -100,10 +104,10 @@ export type Item =
    * the side view), `height` tall.
    * `pose`: standing, reaching with both hands to `hands` (it crouches when the hands are low), or falling.
    * With `harness` (bungee) `at` is the harness ring at the waist, where the spring is tied, and `lean` turns the body
-   * forward about it. `character` picks the actor (default: a realistic person),
+   * forward about it. `tilt`: turned about z around the feet (radians), as a skier stands square to the slope. `character` picks the actor (default: a realistic person),
    * so a site mascot can later play every role without changing the scenes.
    */
-  | { kind: "actor"; id: string; at: V3; facing: 1 | -1 | "z"; yaw?: number; height: number; pose: ActorPose; hands?: [V3, V3]; harness?: boolean; lean?: number; phase?: number; character?: string; label?: Label3 }
+  | { kind: "actor"; id: string; at: V3; facing: 1 | -1 | "z"; yaw?: number; height: number; pose: ActorPose; hands?: [V3, V3]; harness?: boolean; lean?: number; tilt?: number; phase?: number; character?: string; label?: Label3 }
   /**
    * The body (or part of it) that this part asks about: an orange ring around it, drawn over the picture, never smaller
    * than a finger's width on a phone, so the student sees at once what the question is about (it shows no value).
@@ -133,6 +137,11 @@ export type Item =
    * `r1` with dashed white circles between the lanes (`marks`, their radii), and four roads that lead to it.
    */
   | { kind: "roundabout"; id: string; r0: number; r1: number; marks: number[] }
+  /**
+   * The moment two bodies hit (owner, 2026-12-30): a burst of light at the point of contact, always facing the viewer.
+   * `s` from 0 (the hit) to 1 (gone), `r` its size in world units. It only marks the moment: it never moves a body.
+   */
+  | { kind: "impact"; id: string; at: V3; r: number; s: number }
   /** Puffs of dust off a rough surface: place, radius and opacity of each, computed by the scene from the model's own past. */
   | { kind: "dust"; id: string; puffs: { at: V3; r: number; a: number }[] }
   /**

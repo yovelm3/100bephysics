@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2016-q4";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, heb } from "./_kit";
+import { impact, ask, asked, compact, exact, heb } from "./_kit";
 
 /**
  * 2016 q4 in 3D: a close-up (a macro view) of two small boxes on a smooth level track: m (0.5 kg) at 2 m/s
@@ -103,6 +103,8 @@ export const scene: Scene3D = {
         { kind: "label", id: "before", at: [DIVIDE - 0.0055 * k, top, 0], label: heb("לפני", "text"), offsetPx: [0, 0] },
         { kind: "label", id: "after", at: [DIVIDE + 0.0055 * k, top, 0], label: heb("אחרי", "text"), offsetPx: [0, 0] });
     } else items.push(...compact(pair(a, b, 0, "")));
+    // the burst of the hit, at the face where the two boxes meet (the owner, 2026-12-30)
+    if (part !== 4) { const boom = impact(scene, m, part, "boom", [a.x * k + HALF, Y, W / 2 + 0.0002 * k], t, m.events[swap ? "swap.hit" : "hit"], 0.0016 * k); if (boom) items.push(boom); }
     // ג: the net force on each box, from its middle, only while they touch
     if (part === 2 && b.x * k - HALF < a.x * k + HALF - 1e-9) {
       const z = W / 2 + 0.0002 * k, L = 0.0022 * k;

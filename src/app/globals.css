@@ -135,7 +135,7 @@ header :focus-visible {
      a blinking string (an asked tension) */
   --d-stamp: #fbf6e9;
   --d-stamp-ink: #1a1008;
-  --d-flash: #fff1b8;
+  --d-flash: #14181f;
 }
 [data-theme="dark"] .anim3d,
 .anim3d[data-theme="dark"] {

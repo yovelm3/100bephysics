@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2018-q6";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, tex } from "./_kit";
+import { over, ask, asked, compact, tex } from "./_kit";
 
 /**
  * 2018 q6 in 3D (batch 4): the VENµS satellite around the Earth, seen from above (the plane of the orbit). Earth (NASA
@@ -18,7 +18,8 @@ const k = 1e-6, R = 6.37e6, r1 = R + 7.2e5, r4 = 6.9e6;
 /** Stage two: the model's circle (the speed of the 2D model, so about 410 km up). */
 const r2 = (6.67e-11 * 5.98e24) / 7670.05824686648 ** 2;
 const P = (x: number, y: number): V3 => [x * k, 0, -y * k];
-const SAT = 0.6;
+/** Enlarged (owner, 2026-12-30: a craft in orbit must be seen at once, on a phone too); its middle is the model's point. */
+const SAT = 1.1;
 /** Where the still satellite of stage one stands: on the 720 km circle, at the top left. */
 const ANG = (3 * Math.PI) / 4;
 export const STAGE1: V3 = P(r1 * Math.cos(ANG), r1 * Math.sin(ANG));
@@ -64,15 +65,15 @@ export const scene: Scene3D = {
     if (part === 0) {
       items.push(ring("orbit1", r1),
         { kind: "label", id: "n1", at: P(-r1, 0), label: tex("720\\,\\text{km}", "text"), offsetPx: [-40, 0] },
-        { kind: "sphere", id: "sat1", at: STAGE1, r: SAT, tone: "body", look: "station", dir: tangent(ANG) },
-        asked("a", STAGE1, inward(STAGE1), 1.6, undefined, "acc"),
+        { kind: "sphere", id: "sat1", at: STAGE1, r: SAT, over: 6.37, tone: "body", look: "station", dir: tangent(ANG) },
+        over(asked("a", STAGE1, inward(STAGE1), 2.9, undefined, "acc")),
         ask("ask", BADGE, "g = ?", [0, 0]));
       return items;
     }
     if (part === 5) {
       items.push(ring("orbit4", r4),
         { kind: "label", id: "n4", at: P(-r4, 0), label: tex("6900\\,\\text{km}", "text"), offsetPx: [-44, 0] },
-        { kind: "sphere", id: "sat4", at: D4, r: SAT, tone: "b2", look: "station", dir: tangent(ANG) },
+        { kind: "sphere", id: "sat4", at: D4, r: SAT, over: 6.37, tone: "b2", look: "station", dir: tangent(ANG) },
         ask("ask", BADGE, "\\Delta E = ?", [0, 0]));
       return items;
     }
@@ -82,10 +83,10 @@ export const scene: Scene3D = {
       ring("orbit2", r2),
       { kind: "label", id: "n2", at: P(r2, 0), label: tex("410\\,\\text{km}", "text"), offsetPx: [40, 0] },
       both && ring("orbit1", r1, "soft"),
-      both && { kind: "label", id: "n1", at: P(-r1, 0), label: tex("720\\,\\text{km}", "text"), offsetPx: [-40, 0] },
-      both && { kind: "sphere", id: "sat1", at: STAGE1, r: SAT, tone: "b2", look: "station", dir: tangent(ANG) },
-      { kind: "sphere", id: "sat", at: c, r: SAT, tone: "body", look: "station", dir },
-      part === 1 && asked("v", c, dir, 1.6, undefined, "vel"),
+      both && { kind: "label", id: "n1", at: P(-r1, 0), label: tex("720\\,\\text{km}", "text"), offsetPx: [-34, 46] },
+      both && { kind: "sphere", id: "sat1", at: STAGE1, r: SAT, over: 6.37, tone: "b2", look: "station", dir: tangent(ANG) },
+      { kind: "sphere", id: "sat", at: c, r: SAT, over: 6.37, tone: "body", look: "station", dir },
+      part === 1 && over(asked("v", c, dir, 2.9, undefined, "vel")),
     ]));
     items.push(ask("ask", BADGE, ["", "T,\\ v = ?", "E_p\\;?", "E_k\\;?", "E\\;?"][part], [0, 0]));
     return items;

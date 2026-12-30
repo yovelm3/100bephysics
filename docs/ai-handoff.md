@@ -3,6 +3,12 @@
 Written by Claude Code on 2026-12-13, last updated 2026-12-28. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
 
+## 2026-12-30 (4): the owner's eight remarks, applied everywhere
+- **Done:** falling arrows leave the ball downward and landing parts stop just above the ground (2018 q1, 2019 q1, 2021 q3, 2023 q3); flashing strings crimson/near-black; galaxy, larger craft and rock moons in every space scene; a skier with full gear (2018 q3); larger track and crates (2021 q4, 2021 q5, 2023 q5); a burst at the hit in the collision questions. Rules in `CLAUDE.md` and the skill, tests in `owner-2026-12-30.test.ts`.
+- **Package:** rebuilt from the clean tree and checked; the owner sends the zip himself.
+- **Not checked:** a real phone (only a software renderer here).
+- **Next:** 3D for 2012 and 2011.
+
 ## 2026-12-30 (3): audit of the 64 questions before the partner delivery
 - All 64 scenes checked numerically and by eye for faults like the carousel's. Fixed: floating skater (2018 q3, stale matrix), Earth not turning with its tower (2021 q6), snapping at track corners in six scenes (`cornerPose`), sliding feet (2024 q2), wrong release height (2026 q3 part 4), wall drawn as a house (2026 q5), invisible bullet (2018 q4). New tests: `feet.test.ts`, and two more in `turning.test.ts`.
 - The partner package was rebuilt and passed its check (368 parts, 0 problems). It waits for the owner's remarks on eight doubtful animations (fall arrows, small bodies, true-scale Earth and Moon, the see-through box) before it is sent.

@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2019-q1";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, at2, compact, exact, measure, SKETCH_NOTE, tex, relevantOnly } from "./_kit";
+import { aboveGround, ask, asked, at2, compact, exact, measure, SKETCH_NOTE, tex, relevantOnly } from "./_kit";
 
 /**
  * 2019 q1 in 3D (batch 2): a person on a 40 m roof throws a ball straight up; it lands at the foot of the building.
@@ -77,7 +77,7 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "sphere", id: "ball", at: c, r: R_BALL * k, tone: "body", look: "ball" },
       // the ball's own velocity vector, beside it, in proportion (none at B); not in ב1, which compares the speeds
-      part !== 1 && Math.abs(b.vx) > 1e-6 && exact(scene, "v", b.vx > 0 ? side : lift(side, -b.vx * scene.scale.vel!), [0, b.vx, 0], "vel", "vel"),
+      part !== 1 && Math.abs(b.vx) > 1e-6 && aboveGround(exact(scene, "v", side, [0, b.vx, 0], "vel", "vel")),
       // g is data: the same violet arrow the whole way, its tip at the ball (not in ב2, which asks about the acceleration)
       part !== 2 && exact(scene, "g", lift(right, 10 * scene.scale.acc!), [0, -10, 0], "acc", "acc"),
     ]);

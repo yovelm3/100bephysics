@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2015-q5";
 import type { Item, Panel3, Row3, Scene3D, V3 } from "../types";
-import { asked, compact, exact, tex } from "./_kit";
+import { over, asked, compact, exact, tex } from "./_kit";
 
 /**
  * 2015 q5 in 3D: the space station in a circular orbit 400 km above the equator (M = 5.98·10²⁴ kg, R = 6.37·10⁶ m).
@@ -50,11 +50,11 @@ export const scene: Scene3D = {
     if (t > from + 1e-9) for (let i = 0; i <= 120; i++) { const s = m.state(from + ((t - from) * i) / 120).b; pts.push(P(s.x, s.y)); }
     const toCenter: V3 = [-c[0], 0, -c[2]];
     const items: Item[] = compact([
-      { kind: "sphere", id: "station", at: c, r: 0.42, tone: "body", look: "station", dir: [b.vx, 0, -b.vy] },
+      { kind: "sphere", id: "station", at: c, r: 1.1, over: 6.37, tone: "body", look: "station", dir: [b.vx, 0, -b.vy] },
       pts.length > 1 && { kind: "line", id: "trail", pts, tone: "line", dashed: true },
       exact(scene, "V", c, [b.vx, 0, -b.vy], "vel", "vel", "\\vec V"),
     ]);
-    items.push(asked("a", c, toCenter, 1.1, part === 0 ? "\\vec a = ?" : "\\vec a", part === 0 ? "ask" : "acc"));
+    items.push(over(asked("a", c, toCenter, 2, part === 0 ? "\\vec a = ?" : "\\vec a", part === 0 ? "ask" : "acc")));
     // no orange rings (owner, 2026-12-14): the station is the only body, so what is asked is never in doubt; the
     // side panel says what is asked, and ד marks its point on the equator with "N = ?"
     if (part === 3) {

@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2023-q5";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, tex, cornerPose } from "./_kit";
+import { ask, asked, compact, exact, impact, tex, cornerPose } from "./_kit";
 
 /**
  * 2023 q5 in 3D (batch 7), in a workshop: a smooth incline (a glossy track) onto a rough concrete floor. Three verified
@@ -11,7 +11,7 @@ import { ask, asked, compact, exact, tex, cornerPose } from "./_kit";
  * The model's point of a body on the incline is the middle of its bottom face (the body is drawn on the incline, half its
  * height off it, turned with it); on the floor the body's middle is over the model's x. In ד the model's point is the
  * face where the two bodies meet (A's back face, B's front face), so they touch exactly at the hit.
- * Rule 2: the crates are drawn 12 cm (A) and 17 cm (B, three times the mass), the question gives no sizes.
+ * Rule 2: the crates are drawn 20 cm (A) and 29 cm (B, three times the mass; owner, 2026-12-30: larger), the question gives no sizes.
  * ג asks whether B (heavier) would slide farther: the motion would be the answer, so ג is a still picture of B at the
  * release. Arrows: the velocity on the incline and floor is not asked in א1 to ב (in proportion, growing with the
  * motion); in ד the impulse on B is asked, and the speeds after the hit would give it away, so both velocities have a
@@ -19,7 +19,7 @@ import { ask, asked, compact, exact, tex, cornerPose } from "./_kit";
  * so only ד draws it. Text never moves: no labels on the arrows (the legend names them), names painted on the crates,
  * every badge has a fixed place.
  */
-const k = 1, th = Math.PI / 6, h = 0.6, L = h / Math.sin(th), SA = 0.12, SB = 0.17, xA = 1.5;
+const k = 1, th = Math.PI / 6, h = 0.6, L = h / Math.sin(th), SA = 0.2, SB = 0.29, xA = 1.5;
 const H = 0.4, aa = (25 * Math.PI) / 180, bb = (50 * Math.PI) / 180;
 type S2 = { x: number; y: number };
 /** A body's middle: on an incline at angle `a` (going down to the right) or on the floor after its foot, turning at the foot. */
@@ -72,6 +72,12 @@ const RUN_VIEWS: Scene3D["views"] = {
   persp: { target: [0.25, 0.36, 0], dir: [0.1, 0.06, 1], span: [3.0, 1.0] },
 };
 
+/** ד: close to the hit, level and from the front. */
+const HIT_VIEWS: Scene3D["views"] = {
+  flat: { target: [0.75, 0.3, 0], dir: [0, 0, 1], span: [1.9, 0.9] },
+  persp: { target: [0.75, 0.3, 0], dir: [0.1, 0.06, 1], span: [1.9, 0.9] },
+};
+
 export const scene: Scene3D = {
   id: base.id,
   world: "workshop",
@@ -96,7 +102,7 @@ export const scene: Scene3D = {
       items.push(...compact([
         { kind: "track", id: "slope", pts: SLOPE, width: 0.3, smooth: true, floorY: 0 },
         { kind: "box", id: big ? "B" : "A", at, size: [s, s, s], rotZ: rot, tone: big ? "b2" : "body", look: "crate", label: { tex: big ? "B" : "A", tone: "text", onBody: true } },
-        sp > 1e-6 && exact(scene, "v", [at[0], at[1] + s / 2 + 0.12, 0], [b.vx, b.vy, 0], "vel", "vel"),
+        sp > 1e-6 && exact(scene, "v", [at[0], at[1] + s / 2 + 0.16, 0], [b.vx, b.vy, 0], "vel", "vel"),
         // ב (owner, 2026-12-28): the friction in crimson along the floor, against the motion
         part === 2 && b.y < 1e-6 && b.x > 1e-6 && sp > 1e-6 && asked("f", [at[0] - s / 2, 0.02, s / 2 + 0.02], [-1, 0, 0], 0.25, undefined, "force"),
       ]));
@@ -109,16 +115,19 @@ export const scene: Scene3D = {
       items.push({ kind: "label", id: "nh", at: [START[0] - 0.08, h / 2, 0], label: tex("h", "data"), offsetPx: [-10, 0] });
       items.push({ kind: "line", id: "hLine", pts: [[START[0] - 0.08, 0.005, 0], [START[0] - 0.08, h, 0]], tone: "line", dashed: true });
     } else if (run === "d") {
+      const contact = (x: number): V3 => [x, SA / 2, SA / 2];
       const A = st["d.A"], B = st["d.B"], cA = hitA(A.x), cB = hitB(B.x);
       items.push(...compact([
         { kind: "track", id: "slope", pts: SLOPE, width: 0.3, smooth: true, floorY: 0 },
         { kind: "box", id: "A", at: cA, size: [SA, SA, SA], tone: "body", look: "crate", label: { tex: "A", tone: "text", onBody: true } },
         { kind: "box", id: "B", at: cB, size: [SB, SB, SB], tone: "b2", look: "crate", label: { tex: "B", tone: "text", onBody: true } },
-        A.vx > 1e-6 && asked("vA", [cA[0], SA + 0.1, 0], [1, 0, 0], 0.3, undefined, "vel"),
-        B.vx > 1e-6 && asked("vB", [cB[0], SB + 0.1, 0], [1, 0, 0], 0.3, undefined, "vel"),
-        { kind: "arrow", id: "plus", from: [0.9, 0.42, 0], vec: [0.18, 0, 0], tone: "data", label: tex("+", "data") },
+        A.vx > 1e-6 && asked("vA", [cA[0], SA + 0.08, 0], [1, 0, 0], 0.3, undefined, "vel"),
+        B.vx > 1e-6 && asked("vB", [cB[0], SB + 0.08, 0], [1, 0, 0], 0.3, undefined, "vel"),
+        { kind: "arrow", id: "plus", from: [1.45, 0.62, 0], vec: [0.18, 0, 0], tone: "data", label: tex("+", "data") },
       ]));
-      if (t >= m.events["d.hit"] - 1e-9) items.push(ask("ask", BADGE, "\\vec J_B = ?", [0, 0]));
+      const hit = m.events["d.hit"], boom = impact(scene, m, part, "boom", contact(m.state(hit)["d.A"].x), t, hit, 0.24);
+      if (boom) items.push(boom);
+      if (t >= hit - 1e-9) items.push(ask("ask", [0.7, 0.62, 0], "\\vec J_B = ?", [0, 0]));
     } else {
       const p = st["e.p"], q = st["e.q"], P = onPath(p.x, p.y, SA, aa), Q = onPath(q.x, q.y, SA, bb);
       const vp = Math.hypot(p.vx, p.vy), vq = Math.hypot(q.vx, q.vy);
@@ -159,6 +168,8 @@ export const scene: Scene3D = {
       panel: panel(givenB, [{ heb: "אם B משוחרר מאותו גובה, המרחק שלו על המשטח:", tex: "x_B", then: "גדול מ-x_A, שווה לו או קטן ממנו?" }], []),
     },
     {
+      // only the moments around the hit, slowly: what is asked happens there (the bodies slide on for meters after it)
+      to: (m) => m.events["d.hit"] + 0.11, pace: 30, follow: false, views: HIT_VIEWS,
       caption: "בהתנגשות אלסטית נשמרים גם התנע וגם האנרגיה הקינטית. מצאו את המהירות של B מיד אחרי, ואז את השינוי בתנע שלו.",
       panel: panel(givenD, [{ heb: "המתקף על B בהתנגשות, גודל וכיוון:", tex: "\\vec J_B = ?" }], [LEG.vf]),
     },

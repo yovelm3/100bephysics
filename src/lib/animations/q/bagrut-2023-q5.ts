@@ -31,7 +31,7 @@ export const spec = storySpec({
       { end: "bottom", acc: { b: sl }, dur: () => Math.sqrt((2 * L) / (g * Math.sin(th))), force: () => ({ b: sl }), until: (s) => s.b.y <= 0, jump: flat },
       { end: "stop", acc: { b: [-dec, 0] }, dur: (s) => s.b.vx / dec, force: (s) => ({ b: [s.b.vx > 0 ? -dec : 0, 0] }), until: (s) => s.b.vx <= 0, jump: stop("b") },
     ], record: { x: ["stop", (s) => s.b.x], v: ["bottom", (s) => s.b.vx] } },
-    d: { init: { A: body(0.5, 0), B: body(0.5 - d0, 0, v0, 0) }, phases: [
+    d: { init: { A: body(0.7, 0), B: body(0.7 - d0, 0, v0, 0) }, phases: [
       { end: "hit", acc: { A: [0, 0], B: [-dec, 0] }, dur: () => tIn, force: fr, until: (s) => s.B.x >= s.A.x, jump: (s) => { s.B.vx = uB; s.A.vx = uA; } },
       { end: "Bstop", acc: { A: [-dec, 0], B: [-dec, 0] }, dur: () => uB / dec, force: fr, until: (s) => s.B.vx <= 1e-9, jump: stop("B") },
       { end: "Astop", acc: { A: [-dec, 0], B: [0, 0] }, dur: (s) => s.A.vx / dec, force: fr, until: (s) => s.A.vx <= 1e-9, jump: stop("A") },
@@ -70,7 +70,7 @@ export const spec = storySpec({
       if (B.vx > 1e-6) P.arrowPx(B.x - 0.07, 0.35, B.vx * 12, 0, { tone: "vel", label: "v_B" });
       if (A.vx > 1e-6) P.arrowPx(A.x + 0.05, 0.35, A.vx * 12, 0, { tone: "vel", label: "v_A" });
       P.arrowPx(2.2, 0.8, 30, 0, { tone: "data", label: "+" });
-      if (t >= m.events["d.hit"] - 1e-9) askLabel(P, 0.5, 0.07, "J_B = ?", -20, -60);
+      if (t >= m.events["d.hit"] - 1e-9) askLabel(P, 0.7, 0.07, "J_B = ?", -20, -60);
     } else {
       P.ground(0, -1.3, 2.6);
       P.line(-H / Math.tan(aa) - 0.05, H + 0.05 * Math.tan(aa), 0, 0, { tone: "line", w: 2 });

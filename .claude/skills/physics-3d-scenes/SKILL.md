@@ -281,6 +281,16 @@ Apply these in every batch, not only where they were first decided.
   the prime (M′). Its shadow fades with it. When a question repeats one motion in all its parts, give every part its own
   story (2016 q4), and check the last frames of each part by eye, not only the first.
 
+## Owner rules of 2026-12-30 (every existing and future scene; `owner-2026-12-30.test.ts`)
+
+- **Falling bodies:** the velocity arrow leaves the ball downward; near the ground it slides back (`aboveGround`) so its
+  tip never sinks. A part about the landing stops a little above the ground (`to`), with a note, so the arrow's end shows.
+- **Collisions:** `impact(...)` draws a short burst from the model's hit on, never before it. Bodies big enough to see it:
+  a fixed close view of the hit (`views` + `follow: false`) when the whole track makes them small.
+- **Flashing strings** alternate crimson and near-black, never pale colors.
+- **Space:** a soft galaxy behind, craft and moons enlarged (documented), `over` on a craft and its arrows so the planet's
+  bulge never hides them, rock and never chrome for moons.
+
 ## Owner rules of 2026-12-21 (every existing and future scene)
 
 - **The 3D scene IS the figure.** On the question page a question with a 3D scene never shows the static drawing of the
@@ -288,9 +298,9 @@ Apply these in every batch, not only where they were first decided.
   story in the question text (its setting, gear and people), so it is what sets this site apart.
 - **Lively, brand-feel worlds.** Warm sunlight and a mint-tinted bounce light; the lab has soft mint walls, sunny
   windows, a cream-and-mint tiled floor and oiled-wood benches (`look: "wood"`). Never a flat grey box for furniture.
-- **Story fidelity.** Match the setting and gear exactly: 2018 q3 is a figure skater (girl, light-blue skating dress,
-  white skates with blades: `character: "skater"`) on an ice track (`track` with `look: "ice"`: bright ice between low
-  white boards), not a skier, not a roller coaster, not snow.
+- **Story fidelity.** Match the setting and gear exactly: 2018 q3 is a skier (owner, 2026-12-30, replacing the figure
+  skater) in a light-blue jacket with helmet, goggles, skis and poles (`character: "skater"`, `tilt` along the slope)
+  on an ice track (`track` with `look: "ice"`), in the snow.
 - **No flicker, ever.** A body never shares a plane with a paper-thin, double-sided surface: tracks are solid decks
   (one-sided running surface exactly on the curve, thickness below it), so a crate resting on a slope never flickers.
   Check every new scene for z-fighting, shadow acne, near/far clipping and jitter while orbiting.

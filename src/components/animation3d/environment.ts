@@ -136,6 +136,44 @@ export function starField() {
   return pts;
 }
 
+/**
+ * A soft, fairly bright spiral galaxy far behind a space scene (owner, 2026-12-30: on plain black the planets and the
+ * spacecraft were hard to see). Drawn once in code. Space scenes look straight down, so its middle is under the camera.
+ * It is violet and blue, never as bright as a sunlit body, and it never moves.
+ */
+export function galaxy() {
+  const N = 1024, [c, g] = canvas(N, N), r = rng(41), M = N / 2;
+  g.fillStyle = "#141a3c"; g.fillRect(0, 0, N, N);
+  const blob = (x: number, y: number, R: number, col: string, a: number) => {
+    const q = g.createRadialGradient(x, y, 0, x, y, R);
+    q.addColorStop(0, `rgba(${col},${a})`); q.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = q; g.fillRect(x - R, y - R, 2 * R, 2 * R);
+  };
+  g.globalCompositeOperation = "lighter";
+  // clouds of gas all around, then two arms that wind around a warm heart
+  for (let i = 0; i < 60; i++) blob(r() * N, r() * N, 90 + 170 * r(), r() < 0.5 ? "70,60,150" : "35,85,140", 0.13);
+  const TILT = 0.62;
+  for (let i = 0; i < 1500; i++) {
+    const s = r(), arm = i % 2 ? Math.PI : 0, a = arm + 0.5 + s * 5.2 + (r() - 0.5) * (0.75 - 0.3 * s), d = 26 + 400 * s ** 1.05 + (r() - 0.5) * 46;
+    const x = M + d * Math.cos(a), y = M + d * Math.sin(a) * TILT, cx = M + (x - M) * 0.92 + (y - M) * 0.38, cy = M - (x - M) * 0.38 + (y - M) * 0.92;
+    const pick = r(), col = pick < 0.5 ? "105,130,225" : pick < 0.82 ? "150,105,205" : "215,120,165";
+    blob(cx, cy, 9 + 30 * r(), col, 0.034 * (1.15 - s));
+  }
+  blob(M, M, 190, "150,125,170", 0.2); blob(M, M, 80, "235,200,170", 0.24);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(235,238,255,${0.2 + 0.6 * r() ** 2})`; const q = 0.6 + 1.1 * r() ** 3; g.beginPath(); g.arc(r() * N, r() * N, q, 0, 7); g.fill(); }
+  g.globalCompositeOperation = "source-over";
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  // a sphere around the camera; the picture is spread from straight down (its middle) outward, finest in the middle
+  const geo = new THREE.SphereGeometry(1, 64, 48), p = geo.getAttribute("position"), uv = geo.getAttribute("uv");
+  for (let i = 0; i < p.count; i++) {
+    const down = Math.acos(Math.max(-1, Math.min(1, -p.getY(i)))), a = Math.atan2(p.getZ(i), p.getX(i)), q = 0.5 * Math.min(1, 1.25 * (1 - Math.exp(-down / 0.55)) / 1.2);
+    uv.setXY(i, 0.5 + q * Math.cos(a), 0.5 + q * Math.sin(a));
+  }
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false }));
+  m.renderOrder = -2; m.frustumCulled = false;
+  return m;
+}
+
 /** The background picture (space has a black background and a separate star field). */
 export function background(w: World3) {
   return w === "outdoor" ? sky() : w === "workshop" ? workshop() : w === "lab" ? lab() : null;

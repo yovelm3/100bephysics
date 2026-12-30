@@ -23,7 +23,7 @@ const a = 3.3 * R, e = 3.4 / 6.6, b = a * Math.sqrt(1 - e * e), c = a * e;
 const ELLIPSE: V3[] = Array.from({ length: 121 }, (_, i) => { const E = (2 * Math.PI * i) / 120; return P(-a * (Math.cos(E) - e), b * Math.sin(E)); });
 export const STEP = 0.18;
 const R1 = 2 * R, R2 = 4 * R;
-const SAT = 0.9;
+const SAT = 1.6;
 
 const givenE: Row3[] = [
   { heb: "לוויין נע במסלול אליפטי. P ו-Q הם המוקדים, O המרכז." },
@@ -92,10 +92,10 @@ export const scene: Scene3D = {
         { kind: "label", id: "nR2", at: P(0, -R2), label: tex("R_2", "text"), offsetPx: [0, 16] },
         { kind: "sphere", id: "sat1", at: c1, r: SAT, tone: "body", look: "station", dir: dir(s1) },
         { kind: "sphere", id: "sat2", at: c2, r: SAT, tone: "b2", look: "station", dir: dir(s2) },
-        (part === 1 || part === 2) && asked("v1", c1, dir(s1), 4, undefined, "vel"),
-        (part === 1 || part === 2) && asked("v2", c2, dir(s2), 4, undefined, "vel"),
-        part === 3 && asked("F1", c1, inward(c1), 3.2, undefined, "force"),
-        part === 3 && asked("F2", c2, inward(c2), 3.2, undefined, "force"),
+        (part === 1 || part === 2) && asked("v1", c1, dir(s1), 5.5, undefined, "vel"),
+        (part === 1 || part === 2) && asked("v2", c2, dir(s2), 5.5, undefined, "vel"),
+        part === 3 && asked("F1", c1, inward(c1), 4.4, undefined, "force"),
+        part === 3 && asked("F2", c2, inward(c2), 4.4, undefined, "force"),
       ]));
       const BADGE = P(0, R2 + 1.6 * R);
       items.push(ask("askO", BADGE, ["E_k\\;?", "E\\;?", "F_2 = 2F_1\\;?", "M = ?"][part - 1], [0, 0]));
@@ -106,7 +106,7 @@ export const scene: Scene3D = {
     items.push(...compact([
       { kind: "line", id: "path", pts: [P(R, 0), P(5 * R, 0)], tone: "line", dashed: true },
       { kind: "sphere", id: "body", at: pos, r: SAT, tone: "body", look: "station", dir: [1, 0, 0] },
-      Math.abs(s.vy) > 1e-9 && asked("v", pos, [1, 0, 0], 4, undefined, "vel"),
+      Math.abs(s.vy) > 1e-9 && asked("v", pos, [1, 0, 0], 5.5, undefined, "vel"),
     ]));
     if (part === 5) items.push(ask("askV", P(2.5 * R, 2.2 * R), "v = ?", [0, 0]));
     else items.push(...measure("R", [0, R * k * 1.02, 0], [0, R * k * 1.02, -R * k], "R = ?", [18, 0]));

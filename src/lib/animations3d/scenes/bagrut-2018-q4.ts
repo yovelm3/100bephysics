@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2018-q4";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, asked, compact, tex, moving } from "./_kit";
+import { impact, ask, asked, compact, tex, moving } from "./_kit";
 
 /**
  * 2018 q4 in 3D (batch 2): Robins' ballistic pendulum, in a workshop. A 15 g bullet stops inside a 4.985 kg block that
@@ -73,6 +73,8 @@ export const scene: Scene3D = {
         !stuck && { kind: "box", id: "bullet", at: blockAt(a.x, 0), size: [BULLET, 0.02, 0.02], tone: "paint" },
         !stuck && asked("vb", blockAt(a.x - BULLET / 2 - 0.19, 0.05), [1, 0, 0], 0.18, undefined, "vel"),
       ]));
+      const boom = impact(scene, m, part, "boom", add(c, [-S / 2, 0, S / 2]), t, m.events["hit:hit"], 0.13);
+      if (boom) items.push(boom);
       items.push(ask("askPE", [0.25, YP - 0.15, 0], "\\vec p,\\ E\\;?", [0, 0]));
       return items;
     }

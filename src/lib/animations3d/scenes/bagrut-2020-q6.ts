@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2020-q6";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul, unit } from "../math";
-import { ask, asked, compact, tex } from "./_kit";
+import { over, ask, asked, compact, tex } from "./_kit";
 
 /**
  * 2020 q6 in 3D (batch 9): an imaginary lander, after the flight plan of "Beresheet", seen from above its orbit. The
@@ -15,7 +15,7 @@ import { ask, asked, compact, tex } from "./_kit";
  * their ratio is not hinted). ה: the velocity and the jet of gas, whose direction is the question's data; the push on the
  * lander is what the student has to explain, so it is not drawn. Text never moves.
  */
-const k = 1e-6, RM = 1.74e6, RE = 6.37e6, rS = RM + 2e5, LANDER = 0.17;
+const k = 1e-6, RM = 1.74e6, RE = 6.37e6, rS = RM + 2e5, LANDER = 0.32;
 const P = (x: number, y: number): V3 => [x * k, 0, -y * k];
 /** The Earth's center, drawn 15 000 km from the Moon's (schematic), to the right as in the question's drawing. */
 const EARTH = P(15e6, 0), A = P(0, rS);
@@ -42,8 +42,6 @@ const VIEW = (target: V3, w: number, h = w): Scene3D["views"] => ({
 const NEAR = VIEW([0, 0, 0], 5.6), FAR = VIEW(P(9e6, 0), 26, 15);
 /** ד: a sketch of the way down, from A to the ground, a quarter turn on (not data). */
 const DOWN: V3[] = Array.from({ length: 41 }, (_, i) => { const u = i / 40, a = Math.PI / 2 + (u * Math.PI) / 2, r = rS - (rS - RM) * u * u; return P(r * Math.cos(a), r * Math.sin(a)); });
-/** The Moon's bulge would hide an arrow toward its center: such an arrow is drawn over it. */
-const over = (a: Item): Item => (a.kind === "arrow" ? { ...a, over: true } : a);
 const NOTE_FAR = "המרחק בין כדור הארץ לירח מקוצר בציור, כמו בתרשים של השאלה. הרדיוסים שלהם אמיתיים.";
 
 export const scene: Scene3D = {
@@ -56,7 +54,7 @@ export const scene: Scene3D = {
   views: NEAR,
   setting: () => [{ kind: "planet", id: "moon", r: RM * k, spin: 0, look: "moon" }],
   frame: (m, t, part) => {
-    const lander = (at: V3, dir: V3): Item => ({ kind: "sphere", id: "lander", at, r: part === 0 || part === 2 ? 0.32 : LANDER, tone: "paint", look: "station", dir });
+    const lander = (at: V3, dir: V3): Item => ({ kind: "sphere", id: "lander", at, r: part === 0 || part === 2 ? 0.7 : LANDER, over: RM * k, tone: "paint", look: "station", dir });
     const nameA: Item = { kind: "label", id: "nA", at: A, label: tex("A", "data"), offsetPx: [-18, -16] };
     if (part === 0 || part === 2) {
       const toE = unit(add(EARTH, mul(A, -1)));

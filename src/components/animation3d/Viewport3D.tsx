@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { edgeReach, extentOf, followFit, followPoints, layoutLabels, pickAxisColor, preferredCenter, roomLift, type LabelBox, type Obstacle } from "@/lib/animations3d/math";
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
-import { background, FLOOR, HORIZON, starField } from "./environment";
+import { background, FLOOR, HORIZON, starField, galaxy } from "./environment";
 import { BRICK, ContactShadows, deviceQuality, Governor, NO_MIRROR, Realism, room, type Quality } from "./realism";
 import { drop, funfair, landscape, PLACES, town } from "./ground";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
@@ -128,6 +128,8 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     let bg: THREE.Texture | null = null;
     const stars = env === "space" || env === "planet" ? starField() : null;
     if (stars) world.add(stars);
+    const deep = env === "space" ? galaxy() : null;
+    if (deep) world.add(deep);
     if (env) {
       bg = background(env);
       world.background = bg ?? new THREE.Color(HORIZON[env]);
@@ -162,7 +164,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
         // the light that a plain background does not need: a little less from everywhere, a little more from the sun
         hemi.intensity = 1.05; sun.intensity = 2;
       }
-      if (env === "space") { sun.position.copy(center).add(new THREE.Vector3(span * 0.75, span * 1.1, span * 0.5)); hemi.intensity = 0.6; }
+      if (env === "space") { sun.position.copy(center).add(new THREE.Vector3(span * 0.75, span * 1.1, span * 0.5)); hemi.intensity = 1.05; }
       else { contacts = new ContactShadows(unit * 0.06); world.add(contacts.root); }
       if (quality === "low" && walls) for (const b of walls.beams) b.visible = false;
     }
@@ -364,8 +366,10 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
         const anchor = new THREE.Vector3(...s.anchor), a = toScreen(anchor);
         // a name painted on a vehicle: the HTML label only while the painted plate is too small to read
         const painted = s.plate !== undefined && !a.behind && upPx(anchor, a, s.plate) >= 15;
-        l.el.style.visibility = a.behind || painted ? "hidden" : "visible";
-        if (a.behind || painted) { fixes.delete(s.id); continue; }
+        // a point's name goes with the point: one that is out of the picture sideways takes its name with it (what is asked stays)
+        const gone = a.behind || painted || (s.id.startsWith("n") || s.id.startsWith("pin") ? a.x < -0.01 * w || a.x > 1.01 * w : false);
+        l.el.style.visibility = gone ? "hidden" : "visible";
+        if (gone) { fixes.delete(s.id); continue; }
         const W = l.w * z, H = l.h * z;
         let dir: [number, number] = [0.7, -0.7], gap = 6;
         if (s.dir) { const b = toScreen(anchor.clone().addScaledVector(new THREE.Vector3(...s.dir).normalize(), unit * 2)); dir = [b.x - a.x, b.y - a.y]; if (Math.hypot(...dir) < 1e-3) dir = [0.7, -0.7]; }
@@ -479,6 +483,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
         if (rm.mirror && governor.quality === "high") rm.mirror.render(renderer, world, camera, mirrorY, graph.floors);
       }
       graph.tick(now, reduceMotion);
+      if (deep) { deep.position.copy(camera.position); deep.scale.setScalar(camera.far * 0.95); }
       if (stars) { stars.position.copy(camera.position); stars.scale.setScalar(camera.far * 0.9); }
       renderer.render(world, camera);
       sampleAxis();
@@ -507,6 +512,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       graph.dispose();
       walls?.dispose(); contacts?.dispose(); rm?.dispose(); land?.dispose(); if (decor) drop(decor);
       bg?.dispose();
+      if (deep) { deep.geometry.dispose(); deep.material.map?.dispose(); deep.material.dispose(); }
       if (stars) { stars.geometry.dispose(); (stars.material as THREE.Material).dispose(); }
       renderer.dispose();
       renderer.forceContextLoss(); // a browser keeps only 16 contexts: going over many parts on one page would lose the live one

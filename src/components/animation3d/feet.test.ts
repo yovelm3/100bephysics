@@ -28,7 +28,7 @@ const spot = (a: RocketboxActor) => {
   return p.divideScalar(2).setY(0); // the ankles rise a little when the knees bend: only the place on the floor counts
 };
 const sole = (a: RocketboxActor, it: ActorItem) => {
-  a.update(it);
+  a.update({ ...it, tilt: 0 }); // a skier leans with the track: the soles are measured straight up from it
   a.root.updateMatrixWorld(true);
   let low = Infinity;
   a.root.traverse((o) => { if (/^Bip01_[LR]_(Toe0|Foot)$/.test(o.name)) low = Math.min(low, o.getWorldPosition(new THREE.Vector3()).y); });

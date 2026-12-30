@@ -1,11 +1,11 @@
 import { spec as base } from "../../animations/q/bagrut-2019-q6";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, tex } from "./_kit";
+import { over, ask, asked, compact, tex } from "./_kit";
 
 /**
  * 2019 q6 in 3D: Apollo 11 in its circular parking orbit 190 km above the Earth (M = 5.98·10²⁴ kg, R = 6.37·10⁶ m).
  * Parts א–ג2: the Earth (NASA Blue Marble) and the orbit to the same scale (6.37 : 6.56), seen from above, the
- * spacecraft (drawn far larger than to scale) on the verified 2D model's orbit at every moment; the 2D plane (x, y)
+ * spacecraft (Apollo's own shape, 2.5·10⁶ m long: drawn far larger than to scale, owner, 2026-12-30) on the verified 2D model's orbit at every moment; the 2D plane (x, y)
  * maps to (x, −z), as in 2015 q5. The speed is asked (א, ג1), so its arrow has the exact direction and a fixed length in
  * every part, with no moving label (the legend names it; text never moves, owner 2026-12-16).
  * No force arrow in ב: the part asks whether there is a net force, so an arrow would be the answer.
@@ -85,7 +85,7 @@ export const scene: Scene3D = {
       const items: Item[] = [
         { kind: "planet", id: "moon", r: RM, spin: 0, look: "moon", at: [XM, 0, 0] },
         { kind: "line", id: "centers", pts: [[0, 0, 0], [XM, 0, 0]], tone: "line", dashed: true },
-        { kind: "sphere", id: "ship", at: D, r: 0.8, tone: "body", look: "station", dir: [1, 0, 0] },
+        { kind: "sphere", id: "ship", at: D, r: 1.5, tone: "body", look: "apollo", dir: [1, 0, 0] },
         { kind: "label", id: "nameD", at: D, label: tex("D", "text"), offsetPx: [0, 26] },
         { kind: "label", id: "nameE", at: [0, 0, R * k], label: { heb: "כדור הארץ", tone: "text" }, offsetPx: [0, 18] },
         { kind: "label", id: "nameM", at: [XM, 0, RM], label: { heb: "הירח", tone: "text" }, offsetPx: [0, 18] },
@@ -107,9 +107,9 @@ export const scene: Scene3D = {
     if (t > 1e-9) for (let i = 0; i <= 120; i++) { const s = m.state((t * i) / 120).b; pts.push(P(s.x, s.y)); }
     const items: Item[] = compact([
       { kind: "ring", id: "orbit", center: [0, 0, 0], r: r * k, normal: "y", tone: "line", dashed: true },
-      { kind: "sphere", id: "ship", at: c, r: 0.42, tone: "body", look: "station", dir: [b.vx, 0, -b.vy] },
+      { kind: "sphere", id: "ship", at: c, r: 1.4, over: R * k, tone: "body", look: "apollo", dir: [b.vx, 0, -b.vy] },
       pts.length > 1 && { kind: "line", id: "trail", pts, tone: "line", dashed: true },
-      asked("V", c, [b.vx, 0, -b.vy], 1.6, undefined, part === 0 || part === 2 ? "ask" : "vel"),
+      over(asked("V", c, [b.vx, 0, -b.vy], 3.2, undefined, part === 0 || part === 2 ? "ask" : "vel")),
       { kind: "label", id: "nameH", at: P(0, -r), label: tex("h = 190\\,\\text{km}", "text"), offsetPx: [0, 22] },
     ]);
     const badge = ["V = ?", "\\Sigma \\vec F\\;?", "V(m)\\;?", "E(m)\\;?"][part];

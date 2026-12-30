@@ -70,8 +70,8 @@ function load(look: Look): Promise<THREE.Group> {
 }
 
 const D = Math.PI / 180;
-/** The skate blade's height under the boot, in the model's centimetres. */
-const BLADE = 3.2;
+/** The ski's thickness under the boot, in the model's centimetres. */
+const BLADE = 2.4;
 const X = new THREE.Vector3(1, 0, 0), Z = new THREE.Vector3(0, 0, 1);
 const lerp = (a: number, b: number, s: number) => a + (b - a) * s;
 const smooth = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
@@ -106,7 +106,11 @@ export class RocketboxActor implements CharacterActor {
   /** The person's own frame (height 1, feet on y = 0), moved so the ring sits on the pivot when hanging. */
   private body = new THREE.Group();
   private harness = new THREE.Group();
-  private blades: THREE.Mesh[] = [];
+  /** The skis, the poles, and the helmet with its goggles (2018 q3). */
+  private blades: THREE.Object3D[] = [];
+  private poles: THREE.Object3D[] = [];
+  private helmet: THREE.Group | null = null;
+  private headRest = new THREE.Quaternion();
   private inner: THREE.Group | null = null;
   private readonly look: string;
   private model: THREE.Object3D | null = null;
@@ -138,7 +142,7 @@ export class RocketboxActor implements CharacterActor {
       this.model = m;
       this.body.add(inner);
       this.inner = inner;
-      if (look === "skater") this.buildBlades(inner);
+      if (look === "skater") this.buildGear(inner);
       m.updateMatrixWorld(true);
       this.restFoot = this.lowY(m);
       this.restFeet = this.feet(m);
@@ -181,15 +185,40 @@ export class RocketboxActor implements CharacterActor {
     for (const o of this.harness.children) o.castShadow = true;
     this.harness.visible = false;
   }
-  /** Ice-skating blades (2018 q3): a steel runner under each white boot, on short dark stanchions. */
-  private buildBlades(inner: THREE.Group) {
-    const steel = new THREE.MeshStandardMaterial({ color: 0xd5d9de, roughness: 0.25, metalness: 0.85 });
+  /**
+   * The ski gear of 2018 q3 (owner, 2026-12-30), in the model's own centimetres (x to its side, y up, z forward): two skis
+   * with turned-up tips, a pole in each hand, and a racing-yellow helmet with dark goggles.
+   */
+  private buildGear(inner: THREE.Group) {
+    const mat = (color: number, roughness: number, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+    const yellow = mat(0xf2c230, 0.35), dark = mat(0x1d232b, 0.45), metal = mat(0xc9ced5, 0.3, 0.7), lens = mat(0x23303f, 0.08, 0.3);
+    const part = (geo: THREE.BufferGeometry, m: THREE.Material, to: THREE.Object3D, p: [number, number, number] = [0, 0, 0]) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.castShadow = true; to.add(o); return o; };
     for (let i = 0; i < 2; i++) {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(0.6, BLADE, 27), steel);
-      b.castShadow = true;
-      inner.add(b);
-      this.blades.push(b);
+      const ski = new THREE.Group(), side = new THREE.Shape();
+      // the ski from the side: flat, with a turned-up tip
+      side.moveTo(-72, 0); side.lineTo(78, 0); side.quadraticCurveTo(92, 1, 101, 13); side.lineTo(99, 14.5); side.quadraticCurveTo(90, 4, 77, BLADE); side.lineTo(-72, BLADE);
+      part(new THREE.ExtrudeGeometry(side, { depth: 9, bevelEnabled: false }).translate(0, 0, -4.5).rotateY(-Math.PI / 2), yellow, ski);
+      part(new THREE.BoxGeometry(6, 1.6, 30), dark, ski, [0, BLADE + 0.4, 4]);
+      inner.add(ski); this.blades.push(ski);
+      const pole = new THREE.Group();
+      part(new THREE.CylinderGeometry(0.9, 0.7, 108, 8).translate(0, -54, 0), metal, pole);
+      part(new THREE.CylinderGeometry(1.7, 1.5, 13, 10), dark, pole);
+      part(new THREE.CylinderGeometry(5, 5, 1, 16), dark, pole, [0, -101, 0]);
+      inner.add(pole); this.poles.push(pole);
     }
+    const h = new THREE.Group();
+    part(new THREE.SphereGeometry(12.4, 28, 18, 0, 2 * Math.PI, 0, 1.75), yellow, h, [0, 10, 0.5]).scale.set(0.92, 1.05, 1.1);
+    part(new THREE.CylinderGeometry(10.6, 10.6, 6.4, 24, 1, false, -1.05, 2.1), lens, h, [0, 7.6, 1.6]);
+    part(new THREE.CylinderGeometry(12.2, 12.2, 2.6, 28, 1, true), dark, h, [0, 7.8, 0.3]).scale.set(0.93, 1, 1.08);
+    inner.add(h); this.helmet = h;
+    this.headRest.copy(this.inInner("Bip01_Head").q);
+  }
+  /** A bone's place and turn in the gear's frame. */
+  private inInner(name: string) {
+    const inner = this.inner!, b = this.bones[name];
+    inner.updateWorldMatrix(true, true);
+    const q = inner.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(b.getWorldQuaternion(new THREE.Quaternion()));
+    return { p: inner.worldToLocal(b.getWorldPosition(new THREE.Vector3())), q };
   }
   private placeHarness(m: THREE.Object3D) {
     this.root.updateMatrixWorld(true);
@@ -209,18 +238,19 @@ export class RocketboxActor implements CharacterActor {
     });
     void m;
   }
-  private placeBlades(m: THREE.Object3D) {
-    const inner = this.inner;
-    if (!inner || !this.blades.length) return;
-    inner.updateMatrixWorld(true);
-    const inInner = (n: string) => inner.worldToLocal(this.bones[n].getWorldPosition(new THREE.Vector3()));
+  private placeGear() {
+    if (!this.inner || !this.helmet) return;
     (["L", "R"] as const).forEach((side, i) => {
-      const heel = inInner(`Bip01_${side}_Foot`), toe = inInner(`Bip01_${side}_Toe0`), b = this.blades[i];
-      const mid = heel.clone().lerp(toe, 0.35);
-      b.position.set(mid.x, BLADE / 2, mid.z);
-      b.rotation.set(0, Math.atan2(toe.x - heel.x, toe.z - heel.z), 0);
+      const heel = this.inInner(`Bip01_${side}_Foot`).p, toe = this.inInner(`Bip01_${side}_Toe0`).p;
+      this.blades[i].position.set((heel.x + toe.x) / 2, 0, (heel.z + toe.z) / 2);
+      // the pole trails back from the fist, its tip just over the snow
+      const hand = this.inInner(`Bip01_${side}_Hand`).p, down = Math.min(0.95, Math.max(0.2, (hand.y - 4) / 108));
+      this.poles[i].position.copy(hand);
+      this.poles[i].quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, -down, -Math.sqrt(1 - down * down)));
     });
-    void m;
+    const head = this.inInner("Bip01_Head");
+    this.helmet.position.copy(head.p);
+    this.helmet.quaternion.copy(head.q.multiply(this.headRest.clone().invert()));
   }
 
   /** Turns a bone by `deg` about an axis given in the model's frame. */
@@ -258,7 +288,7 @@ export class RocketboxActor implements CharacterActor {
     this.last = it;
     const yaw = it.yaw !== undefined ? it.yaw : it.facing === 1 ? 0 : it.facing === -1 ? Math.PI : -Math.PI / 2;
     this.root.position.set(...it.at);
-    this.root.rotation.set(0, yaw, 0);
+    this.root.rotation.set(0, yaw, it.tilt ?? 0, "ZYX"); // turned to face its way, then square to the slope
     this.root.scale.setScalar(it.height);
     // hanging from the spring: turn about the harness ring, which is `at` (as the drawn person of the pilot did)
     this.pivot.rotation.set(0, 0, it.harness ? -(it.lean ?? 0) : 0);
@@ -283,8 +313,8 @@ export class RocketboxActor implements CharacterActor {
       // falling on the bungee: arms up and out, legs a little bent, feet still level (so the soles mark the feet)
       Object.assign(P, { armR: -105, armL: -105, swR: -10, swL: -10, thR: -14, caR: 22, ftR: -8, thL: -8, caL: 16, ftL: -8, spine: 4, head: 6 });
     } else if (this.look === "skater" && it.pose === "stand") {
-      // gliding on skates: knees a little bent, a slight forward lean, arms held out to the sides, blades flat on the ice
-      Object.assign(P, { armR: -32, armL: -32, swR: 8, swL: 8, thR: -16, caR: 26, ftR: -10, thL: -16, caL: 26, ftL: -10, spine: 10, head: -6 });
+      // gliding on skis: knees bent, leaning forward from the hips, the hands in front with the poles, the skis flat
+      Object.assign(P, { armR: 34, armL: 34, swR: 38, swL: 38, thR: -44, caR: 66, ftR: -22, thL: -44, caL: 66, ftL: -22, spine: 34, head: 30 });
     }
     if (hands) {
       // low hands: lean forward from the hips and bend the knees, as a person pressing on a crate does
@@ -300,8 +330,9 @@ export class RocketboxActor implements CharacterActor {
     this.turn("Bip01_L_UpperArm", Z, -P.armL);
     this.turn("Bip01_R_UpperArm", X, -P.swR);
     this.turn("Bip01_L_UpperArm", X, -P.swL);
-    this.turn("Bip01_R_Forearm", X, -12);
-    this.turn("Bip01_L_Forearm", X, -12);
+    const bend = this.helmet && it.pose === "stand" ? -48 : -12;
+    this.turn("Bip01_R_Forearm", X, bend);
+    this.turn("Bip01_L_Forearm", X, bend);
     this.turn("Bip01_R_Thigh", X, P.thR);
     this.turn("Bip01_R_Calf", X, P.caR);
     this.turn("Bip01_R_Foot", X, P.ftR);
@@ -315,7 +346,7 @@ export class RocketboxActor implements CharacterActor {
     m.updateMatrixWorld(true);
     // the soles do not slide: when the person leans or bends, the hips move over the feet, not the feet under the hips
     if (it.pose !== "kick" && !it.harness) { const f = this.feet(m); m.position.x = this.restFeet.x - f.x; m.position.z = this.restFeet.z - f.z; m.updateMatrixWorld(true); }
-    this.placeBlades(m);
+    this.placeGear();
     if (it.harness) this.placeHarness(m);
     if (hands) {
       // into the model's frame: x_model = −z, z_model = x (the inner turn), in centimetres, less the lift above

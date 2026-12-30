@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2025-q6";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, tex } from "./_kit";
+import { over, ask, asked, compact, exact, tex } from "./_kit";
 
 /**
  * 2025 q6 in 3D (batch 4): Explorer 1 around the Earth, seen from above (the plane of the orbit). Two verified stories
@@ -18,7 +18,8 @@ const k = 1e-6, R = 6.37e6, rA = R + 2.515e6, rP = R + 0.354e6;
 const gm = 6.67e-11 * 5.97e24;
 const r1 = Math.cbrt((gm * 6000 ** 2) / (4 * Math.PI ** 2)), r2 = r1 + 1e6;
 const P = (x: number, y: number): V3 => [x * k, 0, -y * k];
-const SAT = 0.6;
+/** Enlarged (owner, 2026-12-30: a craft in orbit must be seen at once, on a phone too); its middle is the model's point. */
+const SAT = 1.1;
 const a = (rA + rP) / 2, e = (rA - rP) / (rA + rP), b = a * Math.sqrt(1 - e * e);
 const ELLIPSE: V3[] = Array.from({ length: 121 }, (_, i) => { const E = (2 * Math.PI * i) / 120; return P(a * (Math.cos(E) - e), b * Math.sin(E)); });
 export const A_PT: V3 = P(-rA, 0), B_PT: V3 = P(rP, 0);
@@ -62,12 +63,12 @@ export const scene: Scene3D = {
       items.push(...compact([
         { kind: "line", id: "ellipse", pts: ELLIPSE, tone: "line", dashed: true },
         { kind: "sphere", id: "ptA", at: A_PT, r: 0.12, tone: "data" },
-        { kind: "label", id: "nA", at: A_PT, label: tex("A", "data"), offsetPx: [-18, 0] },
+        { kind: "label", id: "nA", at: A_PT, label: tex("A", "data"), offsetPx: [-20, -34] },
         { kind: "sphere", id: "ptB", at: B_PT, r: 0.12, tone: "data" },
-        { kind: "label", id: "nB", at: B_PT, label: tex("B", "data"), offsetPx: [18, 0] },
-        { kind: "sphere", id: "sat", at: c, r: SAT, tone: "body", look: "station", dir },
-        asked("v", c, dir, 1.6, undefined, "vel"),
-        part === 1 && asked("F", c, inward, 1.6, undefined, "force"),
+        { kind: "label", id: "nB", at: B_PT, label: tex("B", "data"), offsetPx: [20, 34] },
+        { kind: "sphere", id: "sat", at: c, r: SAT, over: 6.37, tone: "body", look: "station", dir },
+        over(asked("v", c, dir, 2.9, undefined, "vel")),
+        part === 1 && over(asked("F", c, inward, 2.9, undefined, "force")),
       ]));
       items.push(ask("ask", P(0, 1.3 * b), part === 0 ? "v_A\\;?\\;v_B" : "W_{A\\to B}\\;?", [0, 0]));
       return items;
@@ -77,7 +78,7 @@ export const scene: Scene3D = {
       { kind: "ring", id: "orbit1", center: [0, 0, 0], r: r1 * k, normal: "y", tone: "line", dashed: true },
       part >= 3 && { kind: "ring", id: "orbit2", center: [0, 0, 0], r: r2 * k, normal: "y", tone: "soft", dashed: true },
       part >= 3 && { kind: "label", id: "n2", at: P(r2, 0), label: tex("+1{,}000\\,\\text{km}", "text"), offsetPx: [58, 0] },
-      { kind: "sphere", id: "sat", at: c, r: SAT, tone: "b2", look: "station", dir: [s.vx, 0, -s.vy] },
+      { kind: "sphere", id: "sat", at: c, r: SAT, over: 6.37, tone: "b2", look: "station", dir: [s.vx, 0, -s.vy] },
       exact(scene, "v", c, [s.vx, 0, -s.vy], "vel", "vel"),
     ]));
     items.push(ask("ask", P(0, 1.25 * r2), ["r = ?", "W = ?", "T\\;?"][part - 2], [0, 0]));

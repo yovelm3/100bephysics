@@ -1,6 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2023-q3";
+import type { Model } from "../../animations/engine";
 import type { Item, Legend3, Panel3, Pick3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, measure, trail } from "./_kit";
+import { aboveGround, ask, asked, compact, exact, measure, trail } from "./_kit";
 
 /**
  * 2023 q3 in 3D (batch 7), outdoors over a level field: a toy drone flies level 6 m above the ground at 3 m/s and drops
@@ -48,6 +49,10 @@ const L = {
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[], extra: Partial<Panel3> = {}): Panel3 => ({ given: gv, asked: q, legend, ...extra });
 
 /** The whole flight and the three falls, level and from the front (also the still ד, where only the drone is drawn). */
+const GAP = 0.35;
+/** ב and ה stop a moment before the hit, the ball 35 cm above the ground, so its arrow's tip is seen (owner, 2026-12-30). */
+const near = (m: Model, key: string, ev: string) => m.events[ev] + GAP / m.state(m.events[ev] - 1e-6)[key].vy;
+const HIT_NOTE = "הציור נעצר רגע לפני הפגיעה בקרקע, כדי שיראו את כל החץ.";
 const VIEWS: Scene3D["views"] = {
   flat: { target: [3.4, 3.3, 0], dir: [0, 0, 1], span: [8.5, 7.4] },
   persp: { target: [3.4, 3.3, 0], dir: [0.12, 0.08, 1], span: [8.5, 7.4] },
@@ -83,9 +88,9 @@ export const scene: Scene3D = {
     if (part === 4) { const tr = trail("path", m, "c.b", 0, t, (x, y) => ballAt(x, y)); if (tr) items.push(tr); }
     const BADGE: V3 = [6.2, 6.9, 0];
     if (part === 0) items.push(ask("ask", BADGE, "t = ?", [0, 0]));
-    if (part === 1 && t >= m.events["a.h1"] - 1e-9) {
+    if (part === 1 && t >= near(m, "a.b1", "a.h1") - 1e-9) {
       const b = st["a.b1"], hit = m.state(m.events["a.h1"] - 1e-6)["a.b1"];
-      items.push(asked("vb", ballAt(b.x, 0), [hit.vx, hit.vy, 0], 1.1, undefined, "vel"));
+      items.push(aboveGround(asked("vb", ballAt(b.x, b.y), [hit.vx, hit.vy, 0], 1.1, undefined, "vel")));
       items.push(ask("ask", BADGE, "\\vec v = ?", [0, 0]));
     }
     if (part === 2 && t >= m.events["a.h2"] - 1e-9) {
@@ -94,9 +99,9 @@ export const scene: Scene3D = {
     }
     if (part === 2) items.push(ask("ask", BADGE, "\\Delta x = ?", [0, 0]));
     if (part === 3) items.push({ kind: "label", id: "ask", at: BADGE, label: { heb: "איזה איור?", tone: "ask" }, offsetPx: [0, 0] });
-    if (part === 4 && t >= m.events["c.hit"] - 1e-9) {
+    if (part === 4 && t >= near(m, "c.b", "c.hit") - 1e-9) {
       const b = st["c.b"], hit = m.state(m.events["c.hit"] - 1e-6)["c.b"];
-      items.push(asked("vb", ballAt(b.x, 0), [hit.vx, hit.vy, 0], 1.1, undefined, "vel"));
+      items.push(aboveGround(asked("vb", ballAt(b.x, b.y), [hit.vx, hit.vy, 0], 1.1, undefined, "vel")));
     }
     if (part === 4) items.push({ kind: "label", id: "ask", at: BADGE, label: { heb: "מי צודק: יוסף או דנה?", tone: "ask" }, offsetPx: [0, 0] });
     return items;
@@ -107,6 +112,7 @@ export const scene: Scene3D = {
       panel: panel(given, [{ heb: "הזמן מהשחרור של כדור עד הפגיעה שלו בקרקע:", tex: "t = ?" }], [L.d]),
     },
     {
+      to: (m) => near(m, "a.b1", "a.h1"), note: HIT_NOTE,
       caption: "ברגע הפגיעה למהירות יש שני רכיבים: האופקי לא השתנה מאז השחרור, והאנכי גדל כל הזמן. איך מחברים שני רכיבים ניצבים לגודל ולכיוון?",
       panel: panel(given, [{ heb: "המהירות של הכדור ברגע הפגיעה, גודל וכיוון:", tex: "\\vec v = ?" }], [L.d, L.b]),
     },
@@ -121,6 +127,7 @@ export const scene: Scene3D = {
       panel: panel(given, [{ heb: "איזה מהאיורים 1 עד 4 מתאר הכי טוב את הרחפן והכדורים אחרי שחרור הכדור השלישי?" }], [L.d], { picks: PICKS }),
     },
     {
+      to: (m) => near(m, "c.b", "c.hit"), note: HIT_NOTE,
       caption: "בשני המקרים הכדור מתחיל באותו גובה ובאותו גודל מהירות, רק בכיוון אחר. מה האנרגיה הקינטית שלו ברגע השחרור, ומה קורה לאנרגיה בדרך למטה?",
       panel: panel(givenE, [{ heb: "מי צודק לגבי גודל מהירות הפגיעה, יוסף או דנה?" }], [L.d, L.b]),
     },

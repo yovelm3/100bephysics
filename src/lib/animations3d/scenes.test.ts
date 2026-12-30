@@ -1804,7 +1804,7 @@ describe("3D batch 7: priority 1, 2024, 2023 and 2022 (2026-12-27)", () => {
     }
     // 2023 q5 ה: both bodies on their inclines, at the model's points
     { const sc = await load("bagrut-2023-q5"), m = sc.base.formula(); for (const t of [0, 0.2, 0.4]) { const s = m.state(t), f = sc.frame(m, t, 5);
-      const P = q5.onPath(s["e.p"].x, s["e.p"].y, 0.12, (25 * Math.PI) / 180).at, Q = q5.onPath(s["e.q"].x, s["e.q"].y, 0.12, (50 * Math.PI) / 180).at;
+      const P = q5.onPath(s["e.p"].x, s["e.p"].y, 0.2, (25 * Math.PI) / 180).at, Q = q5.onPath(s["e.q"].x, s["e.q"].y, 0.2, (50 * Math.PI) / 180).at;
       P.forEach((v, j) => close(at(f, "A1")![j], v, 1e-9)); Q.forEach((v, j) => close(at(f, "A2")![j], v, 1e-9)); } }
     // 2023 q6: planet b follows the model on its orbit
     { const sc = await load("bagrut-2023-q6"), m = sc.base.formula(); for (const t of [0, 3e4, 9e4]) { const b = m.state(t).b, got = at(sc.frame(m, t, 0), "pb")!; close(got[0], b.x * 1e-8, 1e-9); close(got[2], -b.y * 1e-8, 1e-9); } }

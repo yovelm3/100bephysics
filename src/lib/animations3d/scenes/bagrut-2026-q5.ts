@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2026-q5";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { asked, ask, compact, exact, tex } from "./_kit";
+import { impact, asked, ask, compact, exact, tex } from "./_kit";
 
 /**
  * 2026 q5 in 3D (batch 3): a body M on a smooth floor, tied by a string of length L to the wall, seen from above as in
@@ -76,6 +76,8 @@ export const scene: Scene3D = {
       if (!inside) items.push({ kind: "box", id: "bullet", at: F(a.x, 0, SIZE / 2), size: [BULLET, 0.012, 0.012], tone: "b2", look: "steel" });
       if (t < m.events["c:stick"] - 1e-9) items.push(exact(scene, "v", F(a.x + BULLET / 2, 0, SIZE + 0.04), [a.vx, 0, 0], "vel", "vel"));
       else items.push(asked("u", F(b.x, 0, SIZE + 0.04), [1, 0, 0], 0.26, undefined, "vel"));
+      const boom = impact(scene, m, part, "boom", F(b.x - SIZE / 2, 0, SIZE + 0.01), t, m.events["c:hit"], 0.17);
+      if (boom) items.push(boom);
       items.push(part === 0 ? ask("askE", F(0.6, 0.45, 0.3), "E\\;?", [0, 0]) : ask("askU", F(0.6, 0.45, 0.3), "u = ?", [0, 0]));
       return items;
     }

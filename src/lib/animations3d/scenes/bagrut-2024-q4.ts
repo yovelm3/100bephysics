@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2024-q4";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, heb } from "./_kit";
+import { impact, ask, asked, compact, exact, heb } from "./_kit";
 
 /**
  * 2024 q4 in 3D (batch 5): two boxes on a smooth lab track move toward each other, A from the left at 3 m/s and B from
@@ -69,6 +69,8 @@ export const scene: Scene3D = {
       Math.abs(b.vx) > 1e-6 && exact(scene, "vB", [B[0], W + 0.008, 0], [b.vx, 0, 0], "vel", "vel"),
       (part === 2 || part === 3) && touching && asked("F", [A[0], Y, W / 2 + 0.002], [-1, 0, 0], 0.03),
     ]);
+    const boom = impact(scene, m, part, "boom", [tip, Y, W / 2], t, m.events.touch, 0.024);
+    if (boom) items.push(boom);
     const BADGE: V3 = [0.01, 0.075, 0];
     if (part === 0) items.push({ kind: "label", id: "ask", at: BADGE, label: heb("איזה גרף של B?", "ask"), offsetPx: [0, 0] });
     if (part === 1) items.push(ask("ask", BADGE, "m_B = ?", [0, 0]));

@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2020-q4";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import type { Model } from "../../animations/engine";
-import { ask, asked, compact, SKETCH_NOTE } from "./_kit";
+import { impact, ask, asked, compact, SKETCH_NOTE } from "./_kit";
 
 /**
  * 2020 q4 in 3D (batch 9), in a lab: a box slides without friction into a force sensor on a wall and comes back. The
@@ -69,6 +69,8 @@ export const scene: Scene3D = {
       !contact && Math.abs(b.vx) > 1e-9 && asked("v", [b.x - S / 2, S + 0.03, 0], [b.vx, 0, 0], 0.11, undefined, "vel"),
       part === 4 && contact && asked("F", [b.x, S + 0.03, 0], [-1, 0, 0], 0.11),
     ]);
+    const boom = impact(scene, m, part, "boom", [pad, Y, S / 2], t, m.events.touch, 0.07);
+    if (boom) items.push(boom);
     const BADGE: V3 = [-0.16, 0.25, 0];
     if (part === 0) items.push({ kind: "label", id: "ask", at: BADGE, label: { heb: "מה מבטא השטח?", tone: "ask" }, offsetPx: [0, 0] });
     else items.push(ask("ask", BADGE, ["", "\\vec p\\;?\\;\\vec J", "v' = ?", "a(t)\\;?", "F = ?"][part], [0, 0]));

@@ -21,7 +21,7 @@ const P = (x: number, y: number): V3 => [x * k, 0, -y * k];
 /** Lander 1 at time t: on its circle, counterclockwise from the angle 0.8 (as in 2D). */
 export const lander1At = (t: number): V3 => { const a = 0.8 + (2 * Math.PI * t) / T1; return P(r1 * Math.cos(a), r1 * Math.sin(a)); };
 export { r1, r2 };
-const LANDER = 0.09;
+const LANDER = 0.13;
 /** א: the Earth's center, drawn 20 000 km from the Moon's (schematic), and the rocket on the line between them. */
 const EARTH_X = -20e6, ROCKET_X = -5.6e6;
 

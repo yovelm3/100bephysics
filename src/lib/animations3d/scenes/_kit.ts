@@ -52,6 +52,30 @@ export function moving(sc: Scene3D, m: Model, part: number, keys: string[], id: 
   return { kind: "arrow", id, from: [from[0] - back[0], from[1] - back[1], from[2] - back[2]], vec, tone, fixed: true, grows: true, label: o.label ? tex(o.label, tone) : undefined };
 }
 
+/**
+ * An arrow that starts at the body and never sinks into the ground: near the ground it slides back along itself, so its
+ * tip stays on the ground and is always seen (owner, 2026-12-30: a falling ball's arrow leaves the ball, downward).
+ */
+export function aboveGround(it: Item, floor = 0): Item {
+  if (it.kind !== "arrow" || it.vec[1] >= 0) return it;
+  const under = floor - (it.from[1] + it.vec[1]);
+  if (under <= 0) return it;
+  const b = Math.min(1, under / -it.vec[1]);
+  return { ...it, from: [it.from[0] - it.vec[0] * b, it.from[1] - it.vec[1] * b, it.from[2] - it.vec[2] * b] };
+}
+
+/**
+ * The burst of light of a hit at `at`, from the model's own moment `hit`, for about `secs` real seconds (the part's
+ * pace), so it is seen however short the hit is. Nothing before the hit, and nothing when it has faded.
+ */
+export function impact(sc: Scene3D, m: Model, part: number, id: string, at: V3, t: number, hit: number, r: number, secs = 1): Item | null {
+  const s = ((t - hit) * playPace(sc, m, part)) / secs;
+  return s < -1e-6 || s > 1 ? null : { kind: "impact", id, at, r, s: Math.max(0, s) };
+}
+
+/** An arrow that a planet's bulge would hide from above: drawn over it. */
+export const over = (a: Item): Item => (a.kind === "arrow" ? { ...a, over: true } : a);
+
 /** What a part asks, in orange, next to a point (offset in screen pixels). */
 export const ask = (id: string, at: V3, s: string, offsetPx: [number, number] = [18, -18]): Item => ({ kind: "label", id, at, label: tex(s, "ask"), offsetPx });
 

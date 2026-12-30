@@ -1,6 +1,6 @@
 import { TRACK, spec as base } from "../../animations/q/bagrut-2021-q5";
-import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, tex, cornerPose } from "./_kit";
+import type { Graph3, Item, Legend3, Panel3, Part3, Row3, Scene3D, V3 } from "../types";
+import { impact, ask, asked, compact, tex, cornerPose } from "./_kit";
 
 /**
  * 2021 q5 in 3D (batch 8), in a lab: a smooth track ABCD on the floor (AB level, BC a short rise, CD level and higher).
@@ -49,6 +49,12 @@ const givenE: Row3[] = [...givenB, { heb: "אחר כך קרונית 2 עולה �
 const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v_1,\\ \\vec v_2", heb: "המהירויות של הקרוניות (האורך לא מראה את הגודל)" }];
 const panel = (gv: Row3[], q: Row3[], graphs: Graph3[] = [FG]): Panel3 => ({ given: gv, asked: q, legend: LEG, graphs });
 
+/** א to ד are about the hit alone, so their fixed picture holds the stretch around it, not the whole track (owner, 2026-12-30: bodies large enough to see). */
+const HIT_PART: Pick<Part3, "follow" | "views"> = { follow: false, views: {
+  flat: { target: [0.65, 0.2, 0], dir: [0, 0, 1], span: [1.75, 0.75] },
+  persp: { target: [0.65, 0.2, 0], dir: [0.1, 0.08, 1], span: [1.75, 0.75] },
+} };
+
 export const scene: Scene3D = {
   id: base.id,
   world: "lab",
@@ -79,7 +85,9 @@ export const scene: Scene3D = {
       Math.abs(s.c1.vx) > 1e-6 && asked("v1", [c1.at[0], 0.16, 0], [Math.sign(s.c1.vx), 0, 0], 0.22, undefined, "vel"),
       v2 > 1e-6 && asked("v2", [c2.at[0], c2.at[1] + 0.18, 0], [s.c2.vx / v2, s.c2.vy / v2, 0], 0.22, undefined, "vel"),
     ]);
-    const BADGE: V3 = [0.85, 0.42, 0], HIT: V3 = [0.5, 0.12, 0];
+    const BADGE: V3 = [part < 4 ? 0.65 : 0.85, 0.42, 0], HIT: V3 = [0.5, 0.12, 0];
+    const boom = impact(scene, m, part, "boom", [0.5, 0.035, 0.08], t, m.events.hit, 0.11);
+    if (boom) items.push(boom);
     if (part === 0) { if (hit) items.push(ask("ask", HIT, "J = ?", [0, -40])); }
     if (part === 1) items.push(ask("ask", BADGE, "m_2 = ?", [0, 0]));
     if (part === 2) items.push(ask("ask", BADGE, "v_1 = ?", [0, 0]));
@@ -89,18 +97,22 @@ export const scene: Scene3D = {
   },
   parts: [
     {
+      ...HIT_PART,
       caption: "השטח מתחת לגרף כוח-זמן הוא מכפלה של כוח בזמן. איזה גודל פיזיקלי שווה למכפלה הזאת, ומה הוא משנה?",
       panel: panel(given, [{ heb: "איזה גודל פיזיקלי מייצג השטח בין העקומה בתרשים 2 לבין ציר הזמן?" }]),
     },
     {
+      ...HIT_PART,
       caption: "המתקף שקרונית 2 קיבלה שווה לשינוי בתנע שלה. היא התחילה במנוחה, ואתם יודעים את המהירות שלה אחרי.",
       panel: panel(givenB, [{ heb: "המסה של קרונית 2:", tex: "m_2 = ?" }]),
     },
     {
+      ...HIT_PART,
       caption: "בהתנגשות אלסטית נשמרים שני דברים. כתבו משוואה לכל אחד מהם, עם המהירויות לפני ואחרי של שתי הקרוניות.",
       panel: panel(givenB, [{ heb: "שתי משוואות לחישוב המהירות של קרונית 1 לפני ההתנגשות, עם הערכים (בלי לפתור):", tex: "v_1 = ?" }]),
     },
     {
+      ...HIT_PART,
       caption: "באותו רגע שקרונית 1 דוחפת את קרונית 2, גם קרונית 2 דוחפת את קרונית 1. איזה חוק של ניוטון קובע את הגודל והכיוון?",
       panel: panel(givenB, [{ heb: "העתיקו את תרשים 2, והוסיפו עקומה של הכוח שקרונית 2 מפעילה על קרונית 1." }]),
     },

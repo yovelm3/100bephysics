@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2022-q5";
 import type { Item, Legend3, Panel3, Pick3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, tex, moving } from "./_kit";
+import { impact, ask, asked, compact, tex, moving } from "./_kit";
 
 /**
  * 2022 q5 in 3D (batch 8), in a hall: a student of rhythmic gymnastics throws a 400 g ball straight up from 1 m; it
@@ -83,6 +83,9 @@ export const scene: Scene3D = {
       C && { kind: "sphere", id: "ball2", at: C, r: R, tone: "paint2", look: "ball" },
       part !== 5 && Math.abs(b.vy) > 1e-6 && (part === 1 ? asked("v", [XB + 0.3, B[1], 0], [0, Math.sign(b.vy), 0], 0.45, undefined, "vel") : moving(scene, m, part, [two ? "e.b" : "a.b"], "v", [XB + 0.3, B[1], 0], [0, b.vy, 0], 0.45, { floor: 0 })),
     ]);
+    // the two balls meet: ball 1's top, ball 2's bottom
+    const boom = two ? impact(scene, m, part, "boom", [XB, B[1] + R, R], tt, TOE, 0.3) : null;
+    if (boom) items.push(boom);
     const BADGE: V3 = [0.25, 4.4, 0];
     const ground = t >= m.events["a.ground"] - 1e-9;
     if (part === 0 && ground) items.push(ask("ask", [XB, 0.05, 0], "v = ?", [50, -20]));
