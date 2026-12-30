@@ -130,9 +130,38 @@
               "+"
             ]
           ]
+        },
+        {
+          "explain": "בדיקה במספרים: משתמשים בנתונים של סעיף ב, ומחשבים את האנרגיה בכל נקודה."
+        },
+        {
+          "what": "בנקודה A",
+          "why": "רק אנרגיית גובה",
+          "tex": "E_A = 1.5 \\cdot 10 \\cdot 3 = 45\\,\\text{J}",
+          "eq": "U_G = mgh"
+        },
+        {
+          "what": "בנקודה B",
+          "why": "כל האנרגיה קינטית",
+          "tex": "E_{k,B} = 45\\,\\text{J}"
+        },
+        {
+          "what": "בנקודה C",
+          "why": "אנרגיית הגובה, והשאר קינטית",
+          "tex": "U_G = 1.5 \\cdot 10 \\cdot 1 = 15\\,\\text{J},\\qquad E_k = 45 - 15 = 30\\,\\text{J}"
+        },
+        {
+          "what": "בנקודה D",
+          "why": "החיכוך לקח ארבעה ג'אול וחצי",
+          "tex": "U_G = 15\\,\\text{J},\\qquad E_k = 30 - 4.5 = 25.5\\,\\text{J}"
+        },
+        {
+          "what": "בנקודה F",
+          "why": "הקינטית עברה לקפיץ",
+          "tex": "U_G = 15\\,\\text{J},\\qquad U_{sp} = 25.5\\,\\text{J}"
         }
       ],
-      "finalAnswer": "ראו את הטבלה המלאה בפתרון",
+      "finalAnswer": "ראו את הטבלה המלאה בפתרון (בנתוני סעיף ב: $45\\,\\text{J}$ ב-A וב-B, $30 + 15$ ב-C, $25.5 + 15$ ב-D וב-F)",
       "keyAnswer": "טבלה",
       "rubric": [
         "אנרגיה קינטית אפס רק בנקודות שבהן הגוף עומד: A ו-F",
@@ -153,13 +182,41 @@
       ],
       "solution": [
         {
+          "explain": "הדרך מ-$A$ עד $C$ חלקה. לכן האנרגיה המכנית נשמרת, והירידה בגובה הופכת למהירות."
+        },
+        {
           "what": "שימור אנרגיה",
-          "why": "גובה אפס במישור MN. האנרגיה המכנית נשמרת: הקטע הראשון חלק, והכוח הנורמלי לא עושה עבודה. הגוף יורד מגובה שלושה מטרים לגובה מטר אחד. המסה מצטמצמת",
-          "tex": "m \\cdot 10 \\cdot 3 = \\tfrac{1}{2}m\\,V_C^2 + m \\cdot 10 \\cdot 1 \\;\\Rightarrow\\; V_C = \\sqrt{40} \\approx 6.32\\,\\text{m/s}",
+          "why": "גובה אפס במישור MN. האנרגיה המכנית נשמרת: הקטע הראשון חלק, והכוח הנורמלי לא עושה עבודה. הגוף יוצא ממנוחה",
+          "tex": "mgH = \\tfrac{1}{2}m\\,V_C^2 + mgh",
           "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
+        },
+        {
+          "what": "מחלקים במסה",
+          "why": "המסה מופיעה בכל האיברים ומצטמצמת",
+          "tex": "gH = \\tfrac{1}{2}V_C^2 + gh"
+        },
+        {
+          "what": "מציבים",
+          "why": "יורדים מגובה שלושה מטרים לגובה מטר אחד",
+          "tex": "10 \\cdot 3 = \\tfrac{1}{2}V_C^2 + 10 \\cdot 1"
+        },
+        {
+          "what": "מעבירים אגפים",
+          "why": "עשר עובר לאגף השמאלי עם סימן הפוך",
+          "tex": "\\tfrac{1}{2}V_C^2 = 30 - 10 = 20"
+        },
+        {
+          "what": "מכפילים בשתיים",
+          "why": "ריבוע המהירות נשאר לבד",
+          "tex": "V_C^2 = 40\\,\\text{m}^2/\\text{s}^2"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "גודל המהירות חיובי",
+          "tex": "V_C = \\sqrt{40} \\approx 6.325\\,\\text{m/s}"
         }
       ],
-      "finalAnswer": "$\\approx 6.32\\,\\text{m/s}$",
+      "finalAnswer": "$\\approx 6.325\\,\\text{m/s}$",
       "keyAnswer": "vC≈6.32 m/s",
       "intro": "נתון: $CD = 1\\,\\text{m}$, $DF = 0.1\\,\\text{m}$, $m = 1.5\\,\\text{kg}$, $H = 3\\,\\text{m}$, $h = 1\\,\\text{m}$, $\\mu_k = 0.3$."
     },
@@ -176,29 +233,64 @@
       ],
       "solution": [
         {
+          "explain": "בקטע $CD$ החיכוך פועל נגד התנועה ומקטין את האנרגיה הקינטית. מחשבים את העבודה שלו, ומחסירים אותה."
+        },
+        {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הגוף בקטע המחוספס: חיכוך קינטי נגד התנועה, הכוח הנורמלי כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי הוא כיוון התנועה\">\n<defs>\n<pattern id=\"f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<line x1=\"210\" y1=\"150\" x2=\"161.5\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"143.5\" y=\"156\" text-anchor=\"middle\">fₖ</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"56\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"44\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n</svg>\n",
           "caption": "תרשים הכוחות על הגוף בקטע המחוספס"
         },
         {
-          "what": "מציבים את החיכוך",
-          "why": "החוק הראשון של ניוטון בציר האנכי: הקטע אופקי ואין תאוצה אנכית, ולכן הכוח הנורמלי שווה לכובד",
-          "tex": "f_k = \\mu N = 0.3 \\cdot 1.5 \\cdot 10 = 4.5\\,\\text{N}",
+          "what": "משוואת כוחות בציר האנכי",
+          "why": "החוק הראשון של ניוטון: הקטע אופקי ואין תאוצה אנכית, ולכן הכוח הנורמלי שווה לכובד",
+          "tex": "N = mg = 1.5 \\cdot 10 = 15\\,\\text{N}",
+          "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "כוח החיכוך",
+          "why": "מקדם החיכוך כפול הכוח הנורמלי",
+          "tex": "f_k = 0.3 \\cdot 15 = 4.5\\,\\text{N}",
           "eq": "f_k = \\mu_k N"
         },
         {
           "what": "העבודה של החיכוך",
-          "why": "החיכוך נגד התנועה לאורך כל הקטע",
-          "tex": "W_f = f_k\\cos 180^\\circ \\cdot 1 = -4.5\\,\\text{J}",
+          "why": "החיכוך נגד התנועה לאורך כל הקטע, מטר אחד",
+          "tex": "W_f = 4.5 \\cdot \\cos 180^\\circ \\cdot 1 = -4.5\\,\\text{J}",
           "eq": "W = F\\cos\\theta\\,\\Delta s"
         },
         {
+          "what": "האנרגיה הקינטית בנקודה C",
+          "why": "ריבוע המהירות שם הוא ארבעים, מסעיף ב1",
+          "tex": "E_{k,C} = \\tfrac{1}{2} \\cdot 1.5 \\cdot 40 = 30\\,\\text{J}",
+          "eq": "E_k = \\tfrac{1}{2}mv^2"
+        },
+        {
           "what": "משפט העבודה והאנרגיה",
-          "why": "החיכוך הוא כוח לא משמר, ובקטע הזה רק הוא עושה עבודה. הכובד והנורמלי ניצבים לתנועה",
-          "tex": "-4.5 = \\tfrac{1}{2} \\cdot 1.5\\,V_D^2 - \\tfrac{1}{2} \\cdot 1.5 \\cdot 40 \\;\\Rightarrow\\; V_D^2 = 34 \\;\\Rightarrow\\; V_D \\approx 5.83\\,\\text{m/s}",
+          "why": "בקטע הזה רק החיכוך עושה עבודה. הכובד והנורמלי ניצבים לתנועה",
+          "tex": "-4.5 = E_{k,D} - 30",
           "eq": "W_{\\text{tot}} = \\Delta E_k"
+        },
+        {
+          "what": "מעבירים אגפים",
+          "why": "שלושים עובר לאגף השמאלי עם סימן הפוך",
+          "tex": "E_{k,D} = 30 - 4.5 = 25.5\\,\\text{J}"
+        },
+        {
+          "what": "כותבים בעזרת המהירות",
+          "why": "חצי המסה כפול ריבוע המהירות",
+          "tex": "\\tfrac{1}{2} \\cdot 1.5\\,V_D^2 = 25.5"
+        },
+        {
+          "what": "מחלקים בחצי המסה",
+          "why": "ריבוע המהירות נשאר לבד",
+          "tex": "V_D^2 = \\frac{25.5}{0.75} = 34\\,\\text{m}^2/\\text{s}^2"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "גודל המהירות חיובי",
+          "tex": "V_D = \\sqrt{34} \\approx 5.831\\,\\text{m/s}"
         }
       ],
-      "finalAnswer": "$\\approx 5.83\\,\\text{m/s}$",
+      "finalAnswer": "$\\approx 5.831\\,\\text{m/s}$",
       "keyAnswer": "vD≈5.83 m/s"
     },
     {
@@ -214,18 +306,31 @@
       ],
       "solution": [
         {
+          "explain": "מתחת לקפיץ המשטח חלק. לכן כל האנרגיה הקינטית שהייתה לגוף ב-$D$ נאגרת בקפיץ עד שהגוף נעצר."
+        },
+        {
           "what": "שימור אנרגיה מהנקודה D לנקודה F",
-          "why": "האנרגיה המכנית נשמרת: המשטח שמתחת לקפיץ חלק, והקפיץ הוא כוח משמר. כל האנרגיה הקינטית נאגרת בקפיץ, שמתכווץ עשרה סנטימטרים",
-          "tex": "\\tfrac{1}{2} \\cdot 1.5 \\cdot 34 = \\tfrac{1}{2}K \\cdot 0.1^2",
+          "why": "האנרגיה המכנית נשמרת: המשטח שמתחת לקפיץ חלק, והקפיץ הוא כוח משמר. כל האנרגיה הקינטית נאגרת בקפיץ",
+          "tex": "E_{k,D} = \\tfrac{1}{2}K(\\Delta\\ell)^2",
           "eq": "U_{sp} = \\tfrac{1}{2}K(\\Delta\\ell)^2"
+        },
+        {
+          "what": "מציבים",
+          "why": "האנרגיה הקינטית מסעיף ב2, והקפיץ מתכווץ עשירית מטר",
+          "tex": "25.5 = \\tfrac{1}{2}K \\cdot 0.1^2"
         },
         {
           "explain": "ידע כללי: בכיווץ המרבי של קפיץ המהירות של הגוף שווה לאפס. זה הרגע שבו הגוף מפסיק להתקדם ומתחיל לחזור, ולכן כל האנרגיה הקינטית כבר נאגרה בקפיץ."
         },
         {
-          "what": "פותרים",
-          "why": "מבודדים את קבוע הקפיץ",
-          "tex": "K = \\frac{25.5 \\cdot 2}{0.01} = 5100\\,\\text{N/m}"
+          "what": "מעלים בריבוע ומכפילים בחצי",
+          "why": "המקדם של קבוע הקפיץ",
+          "tex": "25.5 = 0.005\\,K"
+        },
+        {
+          "what": "מחלקים במקדם",
+          "why": "קבוע הקפיץ נשאר לבד",
+          "tex": "K = \\frac{25.5}{0.005} = 5100\\,\\text{N/m}"
         }
       ],
       "finalAnswer": "$5100\\,\\text{N/m}$",
@@ -244,21 +349,34 @@
       ],
       "solution": [
         {
+          "explain": "הקפיץ מחזיר לגוף את כל האנרגיה, אבל בדרך חזרה הגוף עובר שוב בקטע המחוספס. עוקבים אחרי האנרגיה מתחנה לתחנה."
+        },
+        {
           "what": "האנרגיה בנקודה D בחזרה",
-          "why": "הקפיץ מחזיר את כל האנרגיה שנאגרה בו",
-          "tex": "E_k = \\tfrac{1}{2} \\cdot 1.5 \\cdot 34 = 25.5\\,\\text{J}"
+          "why": "הקפיץ מחזיר את כל האנרגיה שנאגרה בו, כמו בסעיף ב2",
+          "tex": "E_{k,D} = 25.5\\,\\text{J}"
         },
         {
           "what": "אחרי הקטע המחוספס",
-          "why": "החיכוך הוא כוח לא משמר: העבודה שלו שווה לשינוי באנרגיה המכנית, והוא שוב לוקח את אותה אנרגיה",
-          "tex": "25.5 - 4.5 = 21\\,\\text{J}",
+          "why": "החיכוך שוב עושה אותה עבודה שלילית, כי הכוח והדרך לא השתנו",
+          "tex": "E_{k,C} = 25.5 - 4.5 = 21\\,\\text{J}",
           "eq": "W_{\\text{nc}} = \\Delta E"
         },
         {
-          "what": "הגובה",
-          "why": "גובה אפס במישור MN. הקטע העקום חלק, ולכן שם האנרגיה המכנית שוב נשמרת. מגובה הקטע המחוספס הגוף עולה עוד, עד שכל האנרגיה הקינטית הופכת לאנרגיית גובה",
-          "tex": "21 = 1.5 \\cdot 10 \\cdot \\Delta h \\;\\Rightarrow\\; \\Delta h = 1.4\\,\\text{m},\\qquad 1 + 1.4 = 2.4\\,\\text{m}",
+          "what": "שימור אנרגיה בקטע החלק",
+          "why": "מגובה הקטע המחוספס הגוף עולה עוד, עד שכל האנרגיה הקינטית הופכת לאנרגיית גובה",
+          "tex": "21 = 1.5 \\cdot 10 \\cdot \\Delta h",
           "eq": "U_G = mgh"
+        },
+        {
+          "what": "מחלקים בחמש עשרה",
+          "why": "זה הגובה מעל הקטע המחוספס",
+          "tex": "\\Delta h = \\frac{21}{15} = 1.4\\,\\text{m}"
+        },
+        {
+          "what": "הגובה מעל MN",
+          "why": "מוסיפים את הגובה של הקטע המחוספס, מטר אחד",
+          "tex": "1 + 1.4 = 2.4\\,\\text{m}"
         }
       ],
       "finalAnswer": "$2.4\\,\\text{m}$ מעל $MN$",
@@ -281,12 +399,29 @@
       ],
       "solution": [
         {
+          "explain": "הגובה תלוי באנרגיה שיש לגוף כשהוא עוזב את הקפיץ. בודקים אם קפיץ קשה יותר משנה את האנרגיה הזו."
+        },
+        {
           "what": "הקפיץ לא מאבד אנרגיה",
           "why": "הקפיץ הקשה יותר מתכווץ פחות, אבל הוא אוגר ומחזיר את אותה אנרגיה. החיכוך בקטע המחוספס לא השתנה",
           "tex": "U_{sp} = \\tfrac{1}{2}m\\,V_D^2"
+        },
+        {
+          "explain": "בדיקה במספרים: לוקחים לדוגמה קפיץ קשה פי שניים, $10200\\,\\text{N/m}$."
+        },
+        {
+          "what": "הכיווץ",
+          "why": "הקפיץ עוצר את הגוף אחרי דרך קצרה יותר",
+          "tex": "\\Delta\\ell = \\sqrt{\\frac{2 \\cdot 25.5}{10200}} \\approx 0.071\\,\\text{m}",
+          "eq": "U_{sp} = \\tfrac{1}{2}K(\\Delta\\ell)^2"
+        },
+        {
+          "what": "האנרגיה שהוא מחזיר",
+          "why": "אותה אנרגיה כמו קודם, ולכן אותו גובה",
+          "tex": "E_k = 25.5\\,\\text{J} \\;\\Rightarrow\\; 1 + \\frac{25.5 - 4.5}{15} = 2.4\\,\\text{m}"
         }
       ],
-      "finalAnswer": "שווה",
+      "finalAnswer": "שווה (שוב $2.4\\,\\text{m}$)",
       "keyAnswer": "שווה לו",
       "intro": "מחליפים את הקפיץ בקפיץ אחר באותו אורך, שקבוע הקפיץ שלו גדול יותר, ושוב משחררים את הגוף ממנוחה מהנקודה $A$.",
       "rubric": [
