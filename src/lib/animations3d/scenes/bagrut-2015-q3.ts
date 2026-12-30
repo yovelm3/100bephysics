@@ -65,7 +65,7 @@ export const scene: Scene3D = {
     const items: Item[] = [
       { kind: "label", id: "display", at: [0.32, FL + SC, 0.32] as V3, label: tex(`${show(reading(t))}\\,\\text{kg}`, "data"), offsetPx: [36, 0] },
     ];
-    const BADGE: V3 = [0, H + 0.12, 0];
+    const BADGE: V3 = [0, H - 0.22, 0];
     const Q: [string, boolean][] = [["איזה כוח מראים המאזניים?", true], ["מנוחה, מהירות קבועה או משתנה?", true], ["a_B,\\ a_D = ?", false], ["עלתה או ירדה?", true], ["|v|(t)", false]];
     const [q, hebrew] = Q[part];
     items.push(hebrew ? { kind: "label", id: "ask", at: BADGE, label: heb(q, "ask"), offsetPx: [0, 0] } : ask("ask", BADGE, q, [0, 0]));

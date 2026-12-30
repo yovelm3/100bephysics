@@ -276,6 +276,8 @@ export type Graph3 = {
  * - `views`: another camera for this part (e.g. a small experiment beside the main scene).
  */
 export type Part3 = {
+  /** Another world for this part alone (2013 q5: the orbit parts are in space): without the scene's setting and axis. */
+  world?: World3;
   holds?: (m: Model) => Hold[];
   /**
    * Other scales for this part's arrows in proportion (still exact: length = scale × size). E.g. a part about equal

@@ -6,14 +6,14 @@ import { ask, asked, compact, exact, heb } from "./_kit";
  * 2013 q4 in 3D (batch 6): a tennis ball moving up at 5 m/s is hit horizontally by a racket, on a court. Every place is
  * the verified model's (`base.formula()`): the ball rises, the hit (drawn as an instant, at t = 0.3 s of the model)
  * gives it the impulse of the question's force graph (about 2 N·s on 0.06 kg), and it flies on under gravity.
- * Rule 2 (documented enlargement): the ball is drawn 30 cm across (about four times life size) so it shows on a phone;
+ * Rule 2 (documented enlargement): the ball is drawn 60 cm across (about nine times life size), the player 2.3 m tall and the racket larger too, so they show on a phone;
  * its middle is the model's point. The racket stands at the place of the hit, its strings facing the ball.
  * Arrows: the speed after the hit is asked (ג), so the velocity has a fixed length in every part. ד1 to ד3 (a ball that
  * hits the floor at 12 m/s and comes back up at 12 m/s) are outside the model: a still picture of the question's data
  * only, the ball before and after the bounce, with the two given velocities in proportion (equal lengths). Text never
  * moves: the arrows carry no labels (the legend names them), and every badge stands still.
  */
-const k = 1, BALL = 0.15;
+const k = 1, BALL = 0.3, MAN = 2.3;
 const P = (x: number, y: number, z = 0): V3 => [x * k, y * k, z * k];
 const M0 = base.formula(), HIT = M0.state(M0.events.hit).b;
 /** The ball's middle: the model's point. */
@@ -40,16 +40,19 @@ const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec V", heb: "המהירות של
 const LEG_D: Legend3[] = [{ tone: "vel", tex: "\\vec V_1,\\ \\vec V_2", heb: "המהירות לפני הפגיעה ברצפה ואחריה" }];
 const panel = (gv: Row3[], q: Row3[], legend = LEG): Panel3 => ({ given: gv, asked: q, legend, graph: GRAPH });
 const BOUNCE = 0.3;
+/** The racket at the place of the hit: its strings just touch the ball. */
+const RACKET = P(HIT.x - BALL - 0.03, HIT.y);
 
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
-  fx: {},
+  fx: { place: "stadium" },
   base,
   k,
   // ד: 12 m/s → 1.2 units
   scale: { vel: 0.1 },
   axis: { dir: [1, 0, 0] },
+  unframed: ["post0", "post1"],
   // the numbers printed on the axes of the question's force graph
   allowNumbers: ["1", "2", "3", "4", "5", "200", "400", "600", "800", "1000", "1200"],
   views: {
@@ -57,32 +60,36 @@ export const scene: Scene3D = {
     persp: { target: P(5, 3.4), dir: [0.12, 0.08, 1], span: [12, 7] },
   },
   setting: () => [
-    { kind: "ground", id: "court", y: 0, center: [5, -1], size: [30, 16], rough: false },
+    { kind: "ground", id: "court", y: 0, center: [5, -1], size: [70, 40], rough: true, look: "pitch" },
+    // the net, in the middle of the court
+    ...[-3.2, 3.2].map((z, i): Item => ({ kind: "box", id: `post${i}`, at: P(8, 0.6, z), size: [0.08, 1.2, 0.08], tone: "soft", look: "steel" })),
+    { kind: "net", id: "net", corners: [P(8, 0.1, -3.2), P(8, 0.1, 3.2), P(8, 1.1, 3.2), P(8, 1.1, -3.2)], cell: 0.16 },
   ],
   frame: (m, t, part) => {
     if (part >= 3) {
       // ד: the question's bounce only (outside the model): the ball just before and just after it meets the floor
       const before = P(4.4, BALL + 0.05), after = P(5.6, BALL + 0.05);
-      const BADGE = P(5, 3.4);
+      const BADGE = P(5, 1.55);
       return [
         { kind: "sphere", id: "before", at: before, r: BALL, tone: "body", look: "ball", opacity: 0.45 },
         { kind: "sphere", id: "after", at: after, r: BALL, tone: "body", look: "ball" },
         // the tip just above the ball (top at 0.35): at 1.5 the head ended inside the ball and the downward direction was hidden (QA 2026-12-26)
-        exact(scene, "V1", P(4.4, 1.6), [0, -12, 0], "vel", "vel"),
-        exact(scene, "V2", P(5.6, 0.4), [0, 12, 0], "vel", "vel"),
-        { kind: "label", id: "nB", at: before, label: heb("לפני", "data"), offsetPx: [-34, 0] },
-        { kind: "label", id: "nA", at: after, label: heb("אחרי", "data"), offsetPx: [34, 0] },
+        exact(scene, "V1", P(4.4, 2 * BALL + 1.35), [0, -12, 0], "vel", "vel"),
+        exact(scene, "V2", P(5.6, 2 * BALL + 0.12), [0, 12, 0], "vel", "vel"),
+        { kind: "label", id: "nB", at: before, label: heb("לפני", "data"), offsetPx: [0, 52] },
+        { kind: "label", id: "nA", at: after, label: heb("אחרי", "data"), offsetPx: [0, 52] },
         { kind: "label", id: "ask", at: BADGE, label: heb(`היגד ${part - 2}: נכון או לא נכון?`, "ask"), offsetPx: [0, 0] },
       ];
     }
     const b = m.state(t).b, c = ballAt(b.x, b.y), after = t >= m.events.hit - 1e-9;
     const items: Item[] = compact([
-      { kind: "sphere", id: "ball", at: c, r: BALL, tone: "body", look: "ball" },
+      { kind: "sphere", id: "ball", at: c, r: BALL, tone: "paint", look: "ball" },
       // the racket at the place of the hit: its frame faces the ball, its handle goes down and back
-      { kind: "ring", id: "racket", center: P(HIT.x - 0.38, HIT.y), r: 0.17, normal: "x", tone: "text" },
-      { kind: "box", id: "strings", at: P(HIT.x - 0.38, HIT.y), size: [0.01, 0.3, 0.3], tone: "soft", opacity: 0.35 },
-      { kind: "box", id: "handle", at: P(HIT.x - 0.43, HIT.y - 0.36), size: [0.04, 0.4, 0.04], rotZ: 0.25, tone: "text", look: "steel" },
-      Math.hypot(b.vx, b.vy) > 1e-6 && asked("v", c, [b.vx, b.vy, 0], 0.9, undefined, "vel"),
+      { kind: "ring", id: "racket", center: RACKET, r: 0.36, normal: "x", tone: "text" },
+      { kind: "box", id: "strings", at: RACKET, size: [0.02, 0.62, 0.62], tone: "soft", opacity: 0.35 },
+      { kind: "box", id: "handle", at: P(RACKET[0] - 0.07, HIT.y - 0.62), size: [0.06, 0.56, 0.06], rotZ: -0.22, tone: "text", look: "steel" },
+      { kind: "actor", id: "player", at: P(RACKET[0] - 0.62, 0, 0), facing: 1, height: MAN * k, pose: "reach", hands: [P(RACKET[0] - 0.13, HIT.y - 0.84, -0.03), P(RACKET[0] - 0.11, HIT.y - 0.74, 0.03)], character: "thrower" },
+      Math.hypot(b.vx, b.vy) > 1e-6 && asked("v", c, [b.vx, b.vy, 0], 1.5, undefined, "vel"),
     ]);
     const BADGE = P(6, 6.2);
     const Q: [string, boolean][] = [

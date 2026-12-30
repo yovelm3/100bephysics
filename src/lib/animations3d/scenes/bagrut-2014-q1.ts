@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2014-q1";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, compact, exact, heb, measure } from "./_kit";
+import { aboveGround, ask, compact, exact, heb, measure } from "./_kit";
 
 /**
  * 2014 q1 in 3D (batch 6): a skydiver jumps from a plane at t = 0, falls, opens the parachute at 20 s and lands at 55 s.
@@ -37,7 +37,7 @@ const given: Row3[] = [
   { heb: "על הצנחן פועלים כוח הכובד וכוח התנגדות האוויר." },
 ];
 const givenF: Row3[] = [...given, { heb: "מסת הצנחן:", tex: "m = 80\\,\\text{kg}" }];
-const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec V", heb: "המהירות של הצנחן, לידו" }];
+const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec V", heb: "המהירות של הצנחן, מתחת לרגליים" }];
 const panel = (gv: Row3[], q: Row3[]): Panel3 => ({ given: gv, asked: q, legend: LEG, graph: GRAPH });
 
 export const scene: Scene3D = {
@@ -59,7 +59,7 @@ export const scene: Scene3D = {
     persp: { target: P(0, H / 2), dir: [0.12, 0.06, 1], span: [4, H * k * 1.1] },
   },
   setting: () => [
-    { kind: "ground", id: "ground", y: 0, center: [0, -2], size: [40, 30], rough: true },
+    { kind: "ground", id: "ground", y: 0, center: [0, -2], size: [1200, 1200], rough: true },
     // the landing spot: a pin on the field under the jump
     { kind: "pin", id: "spot", at: P(0, 0, 40), h: 25 * k, tone: "data" },
   ],
@@ -68,7 +68,7 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "actor", id: "jumper", at: feet, facing: 1, height: JUMPER * k, pose: open > 0 ? "reach" : "fall", hands: open > 0 ? [P(-13, b.x + 1.1 * JUMPER), P(13, b.x + 1.1 * JUMPER)] : undefined, character: "jumper" },
       open > 0 && { kind: "canopy", id: "canopy", at: P(0, b.x + JUMPER * 0.82), r: CANOPY * k, open },
-      v > 1e-3 && exact(scene, "v", P(60, b.x + JUMPER / 2), [0, -v, 0], "vel", "vel"),
+      v > 1e-3 && aboveGround(exact(scene, "v", P(0, b.x), [0, -v, 0], "vel", "vel"), 0.02),
     ]);
     // ג: the fall from the jump to the opening of the parachute, at 20 s (its length is what the part asks about)
     if (part === 2 && t >= 20 - 1e-9) items.push(...measure("h", P(-90, H), P(-90, m.state(20).b.x), "h = ?", [-34, 0]));

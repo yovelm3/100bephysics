@@ -9,7 +9,7 @@ const moments = (a: number, b: number, n = 60) => Array.from({ length: n + 1 }, 
 
 describe("the owner's remarks of 2026-12-30", () => {
   it("a falling body's velocity arrow is on the body and points down, and never goes under the ground", async () => {
-    for (const id of ["2012-q1", "2018-q1", "2019-q1", "2021-q3", "2023-q3"]) {
+    for (const id of ["2012-q1", "2013-q2", "2018-q1", "2019-q1", "2021-q3", "2023-q3"]) {
       const { sc, m } = await load(id);
       let seen = 0;
       for (let p = 0; p < sc.base.parts.length; p++) {

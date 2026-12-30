@@ -85,7 +85,8 @@ export const scene: Scene3D = {
     const onIce = part === 1, c = s["go.c"], at = onIce ? iceAt(c.x) : dryAt(c.x), z = onIce ? ZI : ZD;
     const top = vehicleBox("sportscar", CAR)[1];
     items.push(...compact([
-      onIce && ICE,
+      // the low boards of the long icy lane would hide a car of real size: here the ice is a flat sheet
+      onIce && { kind: "box", id: "iceSheet", at: P(5, 0, ZI), size: [24 * k, 2 * ICE_TOP, ICE_W * k], tone: "soft", look: "paper" },
       { kind: "vehicle", id: "car", at, len: CAR * k, look: "sportscar", tone: "paint", facing: 1 },
       c.vx > 1e-6 && exact(scene, "v", P(c.x, top + 1.2, z), [c.vx, 0, 0], "vel", "vel"),
       part === 4 && exact(scene, "F", P(c.x + CAR * 0.3, 0.5, z), [1200, 0, 0], "force", "force"),

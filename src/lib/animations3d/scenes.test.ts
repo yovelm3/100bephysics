@@ -630,7 +630,7 @@ const BATCH8 = ["bagrut-2022-q4", "bagrut-2022-q5", "bagrut-2022-q6", "bagrut-20
 const BATCH9 = ["bagrut-2020-q2", "bagrut-2020-q3", "bagrut-2020-q4", "bagrut-2020-q5", "bagrut-2020-q6"];
 const BATCH10 = ["bagrut-2012-q1", "bagrut-2012-q2", "bagrut-2012-q3", "bagrut-2012-q4", "bagrut-2012-q5", "bagrut-2011-q2", "bagrut-2011-q3", "bagrut-2011-q4", "bagrut-2011-q5",
   "bagrut-2010-q1", "bagrut-2010-q2", "bagrut-2010-q3", "bagrut-2010-q4", "bagrut-2010-q5"];
-const STILL_TEXT = ["bagrut-2015-q1", "bagrut-2002-q1", ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8, ...BATCH9, ...BATCH10];
+const STILL_TEXT = ["bagrut-2011-q1", "bagrut-2015-q5", "bagrut-2015-q1", "bagrut-2002-q1", ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8, ...BATCH9, ...BATCH10];
 const BATCH1 = ["bagrut-2015-q1", "bagrut-2002-q1", "bagrut-2008-q1", "bagrut-2011-q1", "bagrut-2016-q1",
   "bagrut-1980w-q2", "bagrut-1984c-q2", "bagrut-1981-q1", "bagrut-1984-q1", "bagrut-1988-q1"];
 type At = { at: V3 };
@@ -914,6 +914,8 @@ describe("3D engine upgrade and batch 1 polish (owner, 2026-12-15)", () => {
       for (const p of allParts(sc)) {
         const [a, b] = window(sc, m, p), first = new Map<string, number[]>();
         for (const t of samples(a, b, 61)) for (const s of labelSpecs(sc.frame(m, t, p))) {
+          // 2011 q1: the dots, their names and the distances between them are printed on the tape that the cart pulls
+          if (id === "bagrut-2011-q1" && /^(dot\d|mMN|mNP)/.test(s.id)) continue;
           const f = first.get(s.id);
           if (!f) first.set(s.id, s.anchor);
           else expect(Math.hypot(...s.anchor.map((v, j) => v - f[j])), `${id} part ${p}: ${s.id} moves at t = ${t}`).toBeLessThan(1e-9);
@@ -1718,6 +1720,14 @@ describe("3D batch 6: priority 1, 2015, 2014 and 2013 (2026-12-25)", () => {
     for (const [id, ps] of STILL) { const sc = await load(id); for (const p of ps) expect(sc.parts![p].still, `${id} ${p}`).toBeTypeOf("number"); }
     // 2013 q5 ד1 to ה: the orbit is the question's schematic drawing, with no vector on it (every one is asked)
     { const sc = await load("bagrut-2013-q5"), m = sc.base.formula(); for (const p of [4, 5, 6, 7]) expect(arrows(sc.frame(m, 0, p)).filter((x) => x.per || x.fixed).map((x) => x.id), `${p}`).toEqual([]); }
+  });
+
+  it("2013 q5: the orbit parts are in space, without the pad, the grass or the launch's direction", async () => {
+    const { sceneOf } = await import("./math"), sc = await load("bagrut-2013-q5"), m = sc.base.formula();
+    for (const p of allParts(sc)) {
+      const s = sceneOf(sc, p), space = p >= 4;
+      expect(s.world, `${p}`).toBe(space ? "space" : "outdoor"); expect(s.setting(m).length === 0).toBe(space); expect(!s.axis).toBe(space);
+    }
   });
 
   it("every part opens on a fixed picture, with no follow camera", async () => {

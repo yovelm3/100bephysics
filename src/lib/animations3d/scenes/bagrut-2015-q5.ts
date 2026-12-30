@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2015-q5";
-import type { Item, Panel3, Row3, Scene3D, V3 } from "../types";
-import { over, asked, compact, exact, tex } from "./_kit";
+import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
+import { ask, over, asked, compact, exact, tex } from "./_kit";
 
 /**
  * 2015 q5 in 3D: the space station in a circular orbit 400 km above the equator (M = 5.98·10²⁴ kg, R = 6.37·10⁶ m).
@@ -8,6 +8,7 @@ import { over, asked, compact, exact, tex } from "./_kit";
  * the 2D model's plane (x, y) maps to (x, −z), so seen from above the north pole the station moves counterclockwise.
  * Earth is not turning in the picture: part ד says to neglect it. The station is drawn far larger than to scale.
  * The question's data is in the side panel; the picture keeps Earth, the orbit, the station and its two arrows.
+ * Text never moves (owner, 2026-12-16): the arrows are named in the legend, and the badge stands still.
  * The station's acceleration is asked (א): exact direction (to the center), fixed length, in every part.
  */
 const k = 1e-6, R = 6.37e6, r = 6.77e6;
@@ -19,7 +20,8 @@ const given: Row3[] = [
   { heb: "גובה המסלול מעל פני כדור הארץ:", tex: "400\\,\\text{km}" },
   { heb: "מסלול מעגלי מעל קו המשווה, והכוח היחיד הוא הכבידה." },
 ];
-const panel = (asked: Row3[], extra: Row3[] = []): Panel3 => ({ given: [...given, ...extra], asked });
+const V: Legend3 = { tone: "vel", tex: "\\vec V", heb: "המהירות של התחנה" }, A: Legend3 = { tone: "acc", tex: "\\vec a", heb: "התאוצה, אל מרכז כדור הארץ (האורך לא מראה את הגודל)" };
+const panel = (asked: Row3[], extra: Row3[] = [], legend: Legend3[] = [V, A]): Panel3 => ({ given: [...given, ...extra], asked, legend });
 
 export const scene: Scene3D = {
   id: base.id,
@@ -52,9 +54,10 @@ export const scene: Scene3D = {
     const items: Item[] = compact([
       { kind: "sphere", id: "station", at: c, r: 1.1, over: 6.37, tone: "body", look: "station", dir: [b.vx, 0, -b.vy] },
       pts.length > 1 && { kind: "line", id: "trail", pts, tone: "line", dashed: true },
-      exact(scene, "V", c, [b.vx, 0, -b.vy], "vel", "vel", "\\vec V"),
+      exact(scene, "V", c, [b.vx, 0, -b.vy], "vel", "vel"),
     ]);
-    items.push(over(asked("a", c, toCenter, 2, part === 0 ? "\\vec a = ?" : "\\vec a", part === 0 ? "ask" : "acc")));
+    items.push(over(asked("a", c, toCenter, 2, undefined, part === 0 ? "ask" : "acc")));
+    if (part === 0) items.push(ask("ask", P(0, r * 1.22), "a = ?", [0, 0]));
     // no orange rings (owner, 2026-12-14): the station is the only body, so what is asked is never in doubt; the
     // side panel says what is asked, and ד marks its point on the equator with "N = ?"
     if (part === 3) {
@@ -67,7 +70,7 @@ export const scene: Scene3D = {
   parts: [
     {
       caption: "התחנה מקיפה את כדור הארץ במעגל, תמיד באותו גובה מעל קו המשווה. הכיוון שלה משתנה כל הזמן, כלומר היא לא נעה בקו ישר. מה התאוצה שלה?",
-      panel: panel([{ heb: "התאוצה של התחנה במסלול:", tex: "a = ?" }]),
+      panel: panel([{ heb: "התאוצה של התחנה במסלול:", tex: "a = ?" }], [], [V, { ...A, tone: "ask" }]),
     },
     {
       caption: "עקבו אחרי חץ המהירות לאורך הסיבוב: מה קורה לאורך שלו, ומה קורה לכיוון שלו? בדקו כל אחד מארבעת ההיגדים מול מה שאתם רואים.",

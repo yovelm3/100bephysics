@@ -55,7 +55,7 @@ export const scene: Scene3D = {
     const BADGE = P(0, r * 1.14);
     if (part === 4) items.push({ kind: "label", id: "ask", at: BADGE, label: heb("איזה היגד לא נכון?", "ask"), offsetPx: [0, 0] });
     else items.push(ask("ask", BADGE, ["T = ?", "h = ?", "a = ?", "h_2 = ?"][part], [0, 0]));
-    if (two) items.push({ kind: "label", id: "n1", at: P(-r, 0), label: heb("עמוס 1", "data"), offsetPx: [30, 0] }, { kind: "label", id: "n2", at: P(-r2, 0), label: heb("הלוויין האחר", "data"), offsetPx: [40, 0] });
+    if (two) items.push({ kind: "label", id: "n1", at: P(0, -r), label: heb("עמוס 1", "data"), offsetPx: [0, 14] }, { kind: "label", id: "n2", at: P(0, -r2), label: heb("הלוויין האחר", "data"), offsetPx: [0, 14] });
     else items.push({ kind: "label", id: "nE", at: P(0, -R * 1.3), label: tex("A", "data"), offsetPx: [0, 14] });
     return items;
   },

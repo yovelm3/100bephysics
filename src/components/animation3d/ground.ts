@@ -76,7 +76,7 @@ export function landscape({ file, turn, haze, soft = 0 }: Land, ready: () => voi
       void main(){ vec3 d = normalize(vD); float az = atan(d.x, -d.z) / 6.2831853, el = degrees(asin(d.y)) * ${WIDE}.0 - 1.6;
         vec3 c = texture2D(map, vec2(az * ${WIDE}.0 + turn, clamp((el - ${LOW}.0) / ${HIGH - LOW}.0, 0.002, 0.998))).rgb;
         // where the photo meets the scene's own ground, both fade into the same far color
-        vec3 hz = pow(far, vec3(1.0 / 2.2)); c = mix(c, hz, 0.9 * (1.0 - smoothstep(-2.2, 1.2, el)));
+        vec3 hz = pow(far, vec3(1.0 / 2.2)); c = mix(c, hz, mix(1.0, 0.9, smoothstep(-5.8, -3.0, el)) * (1.0 - smoothstep(-2.2, 1.2, el)));
         c = mix(c, vec3(0.86, 0.91, 0.95), soft * smoothstep(-2.2, 1.2, el));
         gl_FragColor = vec4(mix(vec3(0.75, 0.84, 0.92), c, on), 1.0); }`,
   });

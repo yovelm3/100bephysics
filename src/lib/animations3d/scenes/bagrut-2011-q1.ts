@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2011-q1";
 import { add, mul } from "../math";
-import type { Item, Panel3, Row3, Scene3D, V3 } from "../types";
+import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { ask, heb, asked, compact, measure, tex, moving } from "./_kit";
 
 /**
@@ -11,6 +11,8 @@ import { ask, heb, asked, compact, measure, tex, moving } from "./_kit";
  * tape, so at any moment the dot printed at time tₖ is x(t) − x(tₖ) below the timer along the incline. That is why the
  * first dot, M, is the one nearest the cart, and the spaces between the dots are exactly the question's.
  * Real sizes (a 20 cm lab cart); the incline's angle is not given, so it is drawn gently (12°) and nothing depends on it.
+ * Text on the arrows and the badges never moves (owner, 2026-12-16): the arrows are named in the legend; only the names of
+ * the dots go with the tape they are printed on.
  * Arrows: the speed (ג) and the acceleration (ד) are asked: exact direction, fixed length, orange in their part.
  */
 const k = 40;
@@ -45,7 +47,9 @@ const given: Row3[] = [
   { heb: "העגלה משוחררת ממנוחה על מישור משופע." },
   { heb: "המקומות של הנקודות (מ-M עד N) בתרשים שבשאלה." },
 ];
-const panel = (a: Row3[]): Panel3 => ({ given, asked: a });
+const V: Legend3 = { tone: "vel", tex: "\\vec v", heb: "המהירות של העגלה" }, VA: Legend3 = { ...V, tone: "ask" };
+const A: Legend3 = { tone: "ask", tex: "\\vec a", heb: "התאוצה (האורך לא מראה את הגודל)" };
+const panel = (a: Row3[], legend: Legend3[] = [V]): Panel3 => ({ given, asked: a, legend });
 
 export const scene: Scene3D = {
   id: base.id,
@@ -69,13 +73,13 @@ export const scene: Scene3D = {
     const x = (tt: number) => m.state(tt).b.x;
     const xs = x(t), back = GAP + xs;
     const items = compact([
-      { kind: "vehicle", id: "cart", at: onSlope(back + CART / 2), len: CART * k, look: "cart", tone: "b2", facing: -1, tilt: THETA },
+      { kind: "vehicle", id: "cart", at: onSlope(back + CART / 2), len: CART * k, look: "cart", tone: "paint", facing: -1, tilt: THETA },
       // the tape: from the cart's back, under the timer, up to its roll
       // drawn as an upright strip seen from the front (a flat tape lying on the plank would be edge-on to the camera)
       { kind: "box", id: "tape", at: onSlope((back - TAIL) / 2, TAPE_H), size: [(back + TAIL) * k, 0.014 * k, 0.004 * k], rotZ: THETA, tone: "soft", look: "paper" },
       // the asked speed (ג) and acceleration (ד): along the incline, fixed length
-      part === 0 ? asked("v", onSlope(back + CART / 2, 0.11), U, 0.12 * k, "\\vec v", "vel") : moving(scene, m, part, ["b"], "v", onSlope(back + CART / 2, 0.11), mul(U, Math.hypot(m.state(t).b.vx, m.state(t).b.vy)), 0.12 * k, { label: "\\vec v", tone: part === 2 ? "ask" : "vel" }),
-      part === 3 && asked("a", onSlope(back + CART / 2, 0.17), U, 0.09 * k, "\\vec a", "ask"),
+      part === 0 ? asked("v", onSlope(back + CART / 2, 0.11), U, 0.12 * k, undefined, "vel") : moving(scene, m, part, ["b"], "v", onSlope(back + CART / 2, 0.11), mul(U, Math.hypot(m.state(t).b.vx, m.state(t).b.vy)), 0.12 * k, { tone: part === 2 ? "ask" : "vel" }),
+      part === 3 && asked("a", onSlope(back + CART / 2, 0.17), U, 0.09 * k),
     ]);
     // the dots printed so far, each where the tape has carried it
     for (let i = 0; ; i++) {
@@ -89,8 +93,8 @@ export const scene: Scene3D = {
     const pt = (tk: number, h: number) => onSlope(dotAt(x, tk, t), h);
     if (part === 0 && t >= 0.06 - 1e-9) items.push({ kind: "label", id: "askKind", at: onSlope(0.05, 0.06), label: heb("קצובה או מואצת?", "ask"), offsetPx: [0, -16] });
     if (part === 1 && t >= 0.14 - 1e-9) items.push(...measure("mMN", pt(0, 0.04), pt(0.14, 0.04), "\\bar v = ?", [0, -16]));
-    if (part === 2 && t >= 0.1 - 1e-9) items.push(ask("askVA", pt(0.1, 0), "v_A = ?", [0, 40]));
-    if (part === 3) items.push(ask("askA", onSlope(back + CART / 2, 0.24), "a = ?", [0, -18]));
+    if (part === 2 && t >= 0.1 - 1e-9) items.push(ask("askVA", onSlope(0.12, 0.24), "v_A = ?", [0, 0]));
+    if (part === 3) items.push(ask("askA", onSlope(0.12, 0.24), "a = ?", [0, 0]));
     if (part === 4 && t >= 0.16 - 1e-9) items.push(...measure("mNP", pt(0.14, 0.075), pt(0.16, 0.075), "d = ?", [0, -16]));
     return items;
   },
@@ -108,12 +112,12 @@ export const scene: Scene3D = {
     },
     {
       caption: "מהירות רגעית ב-A אי אפשר למדוד ישירות מנקודה אחת. אבל הנקודה שלפני A והנקודה שאחריה קרובות מאוד אליה, והקטע ביניהן עוזר.",
-      panel: panel([{ heb: "המהירות הרגעית בנקודה A:", tex: "v_A = ?" }]),
+      panel: panel([{ heb: "המהירות הרגעית בנקודה A:", tex: "v_A = ?" }], [VA]),
     },
     {
       to: () => 0.16,
       caption: "בכל פרק זמן הרווח בין הנקודות גדל באותה כמות. זה סימן לתאוצה קבועה. כמה היא?",
-      panel: panel([{ heb: "תאוצת העגלה, בהנחה שהיא קבועה:", tex: "a = ?" }]),
+      panel: panel([{ heb: "תאוצת העגלה, בהנחה שהיא קבועה:", tex: "a = ?" }], [V, A]),
     },
     {
       caption: "הסרט שבתרשים נגמר ב-N, אבל העגלה ממשיכה, ורשם הזמן מדפיס עוד נקודה, P. כמה רחוקה תהיה P מ-N? חפשו את החוקיות ברווחים.",

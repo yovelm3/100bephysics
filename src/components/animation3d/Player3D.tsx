@@ -3,6 +3,7 @@
 import katex from "katex";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { extentOf, startPlayback, stepPlayback, windowHolds, type Playback } from "@/lib/animations3d/math";
+import { sceneOf } from "@/lib/animations3d/math";
 import { fitPoints, isVector, liveCursor, partCamera, partHolds, partViews, partWindow, playPace, shownLegend } from "@/lib/animations3d/scenes/_kit";
 import type { Graph3, Item, Legend3, Pick3, Row3, Scene3D } from "@/lib/animations3d/types";
 import { TONE_VARS } from "./primitives";
@@ -180,7 +181,7 @@ function Caption({ text, stress }: { text: string; stress?: string }) {
 export function Player3D({ scene, part, solved = false, onSolution }: { scene: Scene3D; part: number; solved?: boolean; onSolution?: () => void }) {
   // remounted for each part by its parent (key), so the clock always starts at the part's own beginning
   const model = useMemo(() => scene.base.formula(), [scene]);
-  const p = Math.min(Math.max(part, 0), scene.base.parts.length - 1);
+  const p = Math.min(Math.max(part, 0), scene.base.parts.length - 1), shown = useMemo(() => sceneOf(scene, p), [scene, p]);
   const P = scene.base.parts[p], P3 = scene.parts?.[p];
   const still = P3?.still !== undefined;
   const [start, end] = useMemo(() => partWindow(scene, model, p), [scene, model, p]);
@@ -280,7 +281,7 @@ export function Player3D({ scene, part, solved = false, onSolution }: { scene: S
       {controls}
       <div className="flex flex-col gap-2 lg:flex-row">
         <div className={`relative w-full overflow-hidden rounded-xl border border-line bg-surface lg:flex-1 lg:self-start ${tables.length ? "aspect-[1/1] sm:aspect-[16/10]" : "aspect-[4/5] sm:aspect-[4/3]"}`}>
-          <Viewport3D scene={scene} views={views} items={items} view={view} label={caption} follow={follow} fit={fit} axis={scene.axis?.dir ?? null} />
+          <Viewport3D scene={shown} views={views} items={items} view={view} label={caption} follow={follow} fit={fit} axis={shown.axis?.dir ?? null} />
           {hold && (
             <p dir="rtl" className="a3-hold pointer-events-none absolute inset-x-0 top-3 mx-auto w-fit max-w-[90%] rounded-lg px-3 py-1 text-center text-sm font-bold">
               {hold.label}

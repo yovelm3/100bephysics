@@ -21,7 +21,7 @@ export const rD = rP * Math.cbrt((TD / TP) ** 2);
 const P = (x: number, y: number): V3 => [x * k, 0, -y * k];
 /** Deimos at time t: on its circle, counterclockwise from the +x axis, one lap in TD. */
 export const deimosAt = (t: number): V3 => { const a = (2 * Math.PI * t) / TD; return P(rD * Math.cos(a), rD * Math.sin(a)); };
-const MOON = 0.7;
+const MOON = 1.35;
 
 const given: Row3[] = [
   { heb: "זמן המחזור של פובוס סביב מאדים:", tex: "T_P = 0.3189" , then: "יממות" },
@@ -44,8 +44,8 @@ export const scene: Scene3D = {
   fx: {},
   base,
   k,
-  // Phobos's 2.1 km/s → 2.5 units
-  scale: { vel: 0.0012 },
+  // Phobos's 2.1 km/s → 4 units
+  scale: { vel: 0.0019 },
   views: {
     flat: { target: [0, 0, 0], dir: [0, 1, 0.002], span: [2.3 * rD * k, 2.3 * rD * k] },
     persp: { target: [0, 0, 0], dir: [0, 1, 0.3], span: [2.3 * rD * k, 2.3 * rD * k] },

@@ -16,7 +16,7 @@ import { ask, asked, compact, exact, heb, tex } from "./_kit";
  * asked: in proportion, growing (`growing`).
  * ד1 to ה are about the satellite's orbit, an ellipse that the question draws "not to scale" and that is outside the
  * verified model: still pictures of the question's own diagram (Earth near A, the points A to E, the motion clockwise),
- * placed in the sky high above the pad, with its own fixed front view. No vector is drawn there: every one is asked.
+ * drawn in space (`Part3.world`), with its own fixed front view. No vector is drawn there: every one is asked.
  * Text never moves: the arrows carry no labels (the legend names them), and every badge and name stands still.
  */
 const k = 0.01, SMALL = 60, BIG = 1500, F = 1.16e7, M = 7.3e5, g = 10;
@@ -25,7 +25,7 @@ const P = (x: number, y: number, z = 0): V3 => [x * k, y * k, z * k];
 export const rocketAt = (y: number): V3 => P(0, y);
 const len = (part: number) => (part <= 1 ? SMALL : BIG);
 
-/** The question's orbit diagram (not to scale), in the sky far above the pad: an ellipse, Earth near A, A to E. */
+/** The question's orbit diagram (not to scale), in space: an ellipse, Earth near A, A to E. */
 const OC: [number, number] = [0, 30000], AX = 8000, BY = 5000, FOC = Math.sqrt(AX * AX - BY * BY);
 const onOrbit = (u: number): V3 => P(OC[0] + AX * Math.cos(u), OC[1] + BY * Math.sin(u));
 const ORBIT_PTS: Record<string, number> = { A: 0, B: -Math.PI / 2, C: Math.PI, D: (3 * Math.PI) / 4, E: Math.PI / 2 };
@@ -37,8 +37,8 @@ const ORBIT: Item[] = [
     { kind: "label", id: `n${n}`, at: onOrbit(u), label: tex(n, "data"), offsetPx: [Math.cos(u) * 22, -Math.sin(u) * 22] },
   ]),
   // the satellite, between C and D, and which way it goes (clockwise, as the question says)
-  { kind: "sphere", id: "satellite", at: onOrbit((7 * Math.PI) / 8), r: 600 * k, tone: "body", look: "station" },
-  { kind: "arrow", id: "dirArrow", from: P(OC[0] - 1800, OC[1] + BY + 900), vec: P(3600, 0), tone: "text", label: heb("כיוון התנועה", "data") },
+  { kind: "sphere", id: "satellite", at: onOrbit((7 * Math.PI) / 8), r: 900 * k, tone: "body", look: "station" },
+  { kind: "arrow", id: "plusDir", from: P(OC[0] - 1800, OC[1] + BY + 900), vec: P(3600, 0), tone: "paint", label: heb("כיוון התנועה", "data") },
 ];
 // the ellipse sits a little to the right, so the positive-direction badge in the corner stays clear of C
 const ORBIT_VIEW = { target: P(OC[0] - 1800, OC[1]), dir: [0, 0, 1] as V3, span: [3.1 * AX * k, 3 * BY * k] as [number, number] };
@@ -61,7 +61,7 @@ const LEG_B: Legend3[] = [
   { tone: "ask", tex: "\\vec a", heb: "התאוצה (האורך לא מראה את הגודל)" },
 ];
 const panel = (gv: Row3[], q: Row3[], legend = LEG): Panel3 => ({ given: gv, asked: q, legend });
-const NOTE = "התרשים של המסלול לא בקנה מידה, כמו בשאלה. הוא מצויר בשמיים רק כדי שיהיה לידכם.";
+const NOTE = "התרשים של המסלול לא בקנה מידה, כמו בשאלה.";
 
 export const scene: Scene3D = {
   id: base.id,
@@ -122,6 +122,7 @@ export const scene: Scene3D = {
     },
     {
       still: 0,
+      world: "space",
       views: { flat: ORBIT_VIEW, persp: ORBIT_VIEW },
       caption: "וקטור המהירות תמיד משיק למסלול, ובכיוון התנועה. הלוויין נע בכיוון השעון. לאן הוא פונה ב-B וב-D?",
       note: NOTE,
@@ -129,6 +130,7 @@ export const scene: Scene3D = {
     },
     {
       still: 0,
+      world: "space",
       views: { flat: ORBIT_VIEW, persp: ORBIT_VIEW },
       caption: "הכוח היחיד על הלוויין הוא הכבידה של כדור הארץ. לאן היא מושכת אותו, ולאן מכוונת התאוצה?",
       note: NOTE,
@@ -136,6 +138,7 @@ export const scene: Scene3D = {
     },
     {
       still: 0,
+      world: "space",
       views: { flat: ORBIT_VIEW, persp: ORBIT_VIEW },
       caption: "הכוח השקול הוא כוח הכבידה, והוא תמיד מכוון אל מרכז כדור הארץ, בכל נקודה במסלול.",
       note: NOTE,
@@ -143,6 +146,7 @@ export const scene: Scene3D = {
     },
     {
       still: 0,
+      world: "space",
       views: { flat: ORBIT_VIEW, persp: ORBIT_VIEW },
       caption: "כשהלוויין מתקרב לכדור הארץ הוא יורד בגובה, והאנרגיה הפוטנציאלית שלו הופכת לקינטית. איזו נקודה קרובה יותר?",
       note: NOTE,

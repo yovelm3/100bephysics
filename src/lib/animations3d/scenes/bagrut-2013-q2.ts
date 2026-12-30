@@ -13,6 +13,7 @@ import { SKETCH_NOTE, ask, compact, exact, heb, moving } from "./_kit";
  * Arrows: the steady speed is asked (ד), so the velocity has a fixed length in every part. The forces are drawn in
  * proportion (mg = 100 N, f = kV² from the model) where the question gives them, from where they act: the weight from
  * the ball's middle, the air's push from its top. ג asks the student to draw the force diagram: no force arrows there.
+ * The velocity starts at the ball and points down (ג); beside the forces it stands next to the ball, so both are seen.
  * Text never moves: the arrows carry no labels (the legend names them), and every badge stands still.
  */
 const k = 1, BALL = 2, kk = 0.25, mass = 10, g = 10;
@@ -60,7 +61,7 @@ export const scene: Scene3D = {
     const forces = part !== 2;
     const items: Item[] = compact([
       { kind: "sphere", id: "ball", at: c, r: BALL, tone: "body", look: "ball" },
-      V > 1e-3 && moving(scene, m, part, ["b"], "v", P(6, c[1]), [0, -V, 0], 12, { floor: 0 }),
+      V > 1e-3 && moving(scene, m, part, ["b"], "v", forces ? P(6, c[1]) : P(0, b.y), [0, -V, 0], 12, { floor: 0 }),
       forces && exact(scene, "mg", c, [0, -mass * g, 0], "force", "weight"),
       forces && kk * V * V > 1 && exact(scene, "f", P(0, c[1] + BALL), [0, kk * V * V, 0], "force", "force"),
     ]);

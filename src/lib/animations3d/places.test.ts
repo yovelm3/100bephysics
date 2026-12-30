@@ -7,7 +7,7 @@ import { SCENES3D } from "./scenes";
 /** Owner, 2026-12-30: the background tells the question's own story (an amusement park behind the ride, and so on). */
 const STORY: Record<string, Place3> = {
   "bagrut-2019-q3": "fair", "bagrut-2024-q3": "fair",
-  "bagrut-2017-q1": "stadium", "bagrut-2025-q1": "stadium",
+  "bagrut-2017-q1": "stadium", "bagrut-2025-q1": "stadium", "bagrut-2013-q4": "stadium",
   "bagrut-2018-q3": "snow", "bagrut-2014-q4": "snow",
   "bagrut-2018-q1": "city", "bagrut-2019-q1": "city", "bagrut-2021-q3": "city", "bagrut-2020-q3": "city", "bagrut-2009-q1": "city", "bagrut-2013-q2": "city",
 };

@@ -259,6 +259,11 @@ Apply these in every batch, not only where they were first decided.
   race itself. A contact of a few milliseconds plays in slow motion around the contact, with the marker on the force
   graph (2020 q4). An apparatus wall or stand is `steel`, never `look: "building"` (it gets house windows). A graph with
   a negative horizontal half uses `x.min`. Vehicles on a curve: `yaw` from the model's velocity, `travel` for the wheels.
+- **Batch 10 rules (2026-12-30).** A long rail that only carries small bodies is `unframed`, so the bodies fill the fixed
+  picture; places the part is about are held with pins (a line or a label is never held by the fit). A part that
+  happens somewhere else (a satellite's orbit after the launch, 2013 q5) sets `Part3.world`: `sceneOf` then drops the
+  scene's setting, place and axis. Low boards of an ice track hide a body of real size: use a flat sheet (2014 q2 ב).
+  Print on a moving tape (2011 q1) is the only text that travels, because it is part of the body.
 - **A graph whose x is not the time** (a force against the distance, 2019 q4): the side graph's cursor uses
   `x.at(t)` from the verified model, never the time.
 - **Batch 3 rules (2026-12-22).** A motion in a horizontal plane that the question draws from above (2026 q5) sets

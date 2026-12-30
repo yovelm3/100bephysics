@@ -1,5 +1,5 @@
 import type { Hold } from "../animations/engine";
-import { vehicleBox, type Item, type V3 } from "./types";
+import { vehicleBox, type Item, type Scene3D, type V3 } from "./types";
 
 /** Small vector helpers (no three.js, so tests run in node). */
 export const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -299,4 +299,10 @@ export function pickAxisColor(bg: [number, number, number], min = 2.5): string {
   const best = (list: string[]) => list.reduce((p, c) => (contrast(rgbOf(c), bg) > contrast(rgbOf(p), bg) ? c : p));
   const pick = best(colored);
   return contrast(rgbOf(pick), bg) >= min ? pick : best(AXIS_CANDIDATES.filter(far));
+}
+
+/** The scene as one part shows it: a part with a world of its own leaves the scene's setting, place and axis behind. */
+export function sceneOf(sc: Scene3D, part: number): Scene3D {
+  const world = sc.parts?.[part]?.world;
+  return world ? { ...sc, world, fx: sc.fx && {}, setting: () => [], axis: undefined } : sc;
 }
