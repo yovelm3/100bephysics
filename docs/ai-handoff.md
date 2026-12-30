@@ -1,7 +1,13 @@
 # Handoff for Gemini: 3D animations pilot, "100 בפיזיקה"
 
-Written by Claude Code on 2026-12-13, last updated 2026-12-28. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
+Written by Claude Code on 2026-12-13, last updated 2026-12-30. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
+
+## 2026-12-30 (5): mechanics 2010-2015 finished; mechanics stops here
+- **Done:** 3D scenes for 2012 q1-q5, 2011 q2-q5, 2010 q1-q5 (batch 10); 2010-2012 re-solved independently (`scripts/verify/independent-2010-2012.py`, 61 compared, 0 differ); older scenes raised to the same level (2011 q1, 2013 q2/q4/q5, 2014 q1/q2/q5, 2015 q3/q5). New: `Part3.world` + `sceneOf` (a part in another world), `disc`, `cone`, `look: "sun"`, `astronaut`, `Graph3.points`.
+- **Package:** `npm run package:partner -- 2010 2015` -> `out/bagrut-mechanics-2010-2015.zip` (29 questions, 161 parts, checked: 0 problems). The 2016-2026 zip was not touched.
+- **Decided:** 2006-2009 are not in work. Next is grade-12 electricity, from files the owner will upload.
+- **Open:** 2014 q3 is missing from the repository. Not tested on a real phone; dark mode was viewed on six of the scenes only.
 
 ## 2026-12-30 (4): the owner's eight remarks, applied everywhere
 - **Done:** falling arrows leave the ball downward and landing parts stop just above the ground (2018 q1, 2019 q1, 2021 q3, 2023 q3); flashing strings crimson/near-black; galaxy, larger craft and rock moons in every space scene; a skier with full gear (2018 q3); larger track and crates (2021 q4, 2021 q5, 2023 q5); a burst at the hit in the collision questions. Rules in `CLAUDE.md` and the skill, tests in `owner-2026-12-30.test.ts`.
