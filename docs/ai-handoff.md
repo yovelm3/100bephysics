@@ -1034,3 +1034,9 @@ The owner approved the 2016 look ("approve, apply to the rest"); see `docs/decis
 - Checks: 1731 tests, production build, partner package 368/368 parts. Screenshots on desktop and phone; dark mode on five questions. `e2e:3d` was not run over the whole library; the partner check opened every 2016-2026 part.
 - The partner zip and the showcase page were rebuilt. The owner sends the zip himself.
 - Open: 2013 q5 orbit parts need a space world; 2014 q3 is missing. Next: 3D for 2012 q1-5 and 2011 q2-5.
+
+### Turning directions (2026-12-30, second round)
+
+- Owner's note: in 2019 q3 the person turned against the drum. The renderer turned the drum by the opposite sign; fixed, and the drum's floor now turns too.
+- An audit of every scene found one more: the pulley in 2022 q2 (parts א to ג) turned against its string; fixed.
+- New `src/components/animation3d/turning.test.ts` measures drums, pulleys, arms and vehicles on the drawn objects. 1734 tests pass; partner package 368/368.
