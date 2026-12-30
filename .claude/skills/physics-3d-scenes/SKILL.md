@@ -75,6 +75,11 @@ and the owner treats that as a bug, not a style choice.
    moves with its string, an arm or a vehicle turns with its orbit. Seen from above, a turn by `+θ` about y takes +x toward
    −z. `src/components/animation3d/turning.test.ts` measures it on the drawn objects of every scene.
 
+8. **Feet, corners, planets (owner's audit, 2026-12-30).** A person's feet stay on the floor and never slide
+   (`feet.test.ts`). A body passing a corner of its track turns bit by bit with `cornerPose` (`_kit.ts`), never in one
+   picture. A planet turns with what stands on it (2021 q6). "In another case" in the question means another start in the
+   scene too (2026 q3 ד1 is released from H1, not from A).
+
 ## Pillar 2 – Mechanical clarity and lightweight apparatus ("anatomy" mindset)
 
 **Why:** a student who sees how the rope wraps the pulley, how the tape is pulled through the ticker-timer, or where

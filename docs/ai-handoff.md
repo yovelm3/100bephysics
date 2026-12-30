@@ -2,6 +2,12 @@
 
 Written by Claude Code on 2026-12-13, last updated 2026-12-28. It covers the work so far on branch `claude/3d-animations-pilot` in `yovelm3/100bephysics`: what was done, what works, and what is not done or not working yet.
 
+
+## 2026-12-30 (3): audit of the 64 questions before the partner delivery
+- All 64 scenes checked numerically and by eye for faults like the carousel's. Fixed: floating skater (2018 q3, stale matrix), Earth not turning with its tower (2021 q6), snapping at track corners in six scenes (`cornerPose`), sliding feet (2024 q2), wrong release height (2026 q3 part 4), wall drawn as a house (2026 q5), invisible bullet (2018 q4). New tests: `feet.test.ts`, and two more in `turning.test.ts`.
+- The partner package was rebuilt and passed its check (368 parts, 0 problems). It waits for the owner's remarks on eight doubtful animations (fall arrows, small bodies, true-scale Earth and Moon, the see-through box) before it is sent.
+- Next: apply his remarks to every similar question, rebuild, deliver. Then 3D for 2012 and 2011.
+
 ## 2026-12-29 (2): independent re-solve of 2020–2026 and the offline 2016–2026 folder
 - **Done:** all 42 questions of 2020–2026 solved from the text alone, then compared (`scripts/verify/independent-2020-2026.py`): 200 auto-checked parts, 192 equal, 8 settled one by one (reasons in the script), no wrong answer. The 44 open parts were read as text and formulas; the drawings inside those solutions were not opened one by one. `batch-15` in `docs/changelog-data.json`. `scripts/verify/arithmetic.py` recomputes every numeric line of the solutions.
 - **Fixed:** 2021 q6 b accepts 304 N and 310 N (2 %); rounded numbers in lines of 2022 q5, 2023 q3, 2023 q4; the 3D viewport now releases its WebGL context on unmount (a page kept 16 dead contexts).
