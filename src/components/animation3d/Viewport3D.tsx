@@ -8,7 +8,7 @@ import { edgeReach, extentOf, followFit, followPoints, layoutLabels, pickAxisCol
 import type { Item, Scene3D, V3, View3 } from "@/lib/animations3d/types";
 import { background, FLOOR, HORIZON, starField } from "./environment";
 import { BRICK, ContactShadows, deviceQuality, Governor, NO_MIRROR, Realism, room, type Quality } from "./realism";
-import { landscape, SKY, triedLand } from "./ground";
+import { drop, funfair, landscape, PLACES, town } from "./ground";
 import { labelSpecs, readPalette, SceneGraph, TONE_VARS, type LabelSpec } from "./primitives";
 
 export type ViewMode = { mode: "flat" | "persp"; nonce: number };
@@ -140,13 +140,16 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
     const graph = new SceneGraph(palette, unit, surface ? { surface, k: scene.k } : null, rm);
     world.add(graph.root);
     const setting = scene.setting(scene.base.formula());
-    let land: ReturnType<typeof landscape> | null = null;
+    let land: ReturnType<typeof landscape> | null = null, decor: THREE.Group | null = null;
     let walls: ReturnType<typeof room> | null = null, contacts: ContactShadows | null = null;
     if (rm) {
       camera.layers.enable(NO_MIRROR);
       if (env === "outdoor") {
-        const t = triedLand(), sky = t ? ([t.file, t.turn, t.haze] as const) : SKY;
-        land = landscape(...sky, () => rm.ready()); world.add(land.mesh); (world.fog as THREE.Fog).color.set(sky[2]);
+        const p = PLACES[rm.fx.place ?? "hills"];
+        land = landscape(p, () => rm.ready()); world.add(land.mesh); (world.fog as THREE.Fog).color.set(p.haze);
+        if (rm.fx.place === "fair") { decor = funfair(center, setting.find((i) => i.kind === "ground")?.y ?? 0, span); world.add(decor); }
+        const ring = setting.find((i) => i.kind === "roundabout");
+        if (rm.fx.place === "city" && ring) { decor = town(ring.r1, 0); world.add(decor); }
       }
       if (rm.fx.room) {
         const ground = setting.find((i) => i.kind === "ground"), blur = rm.fx.room === "blur", low = ground ? ground.y : 0;
@@ -502,7 +505,7 @@ export function Viewport3D({ scene, views, items, view, label, follow = null, fi
       ro.disconnect(); io.disconnect(); mo.disconnect();
       controls.dispose();
       graph.dispose();
-      walls?.dispose(); contacts?.dispose(); rm?.dispose(); land?.dispose();
+      walls?.dispose(); contacts?.dispose(); rm?.dispose(); land?.dispose(); if (decor) drop(decor);
       bg?.dispose();
       if (stars) { stars.geometry.dispose(); (stars.material as THREE.Material).dispose(); }
       renderer.dispose();

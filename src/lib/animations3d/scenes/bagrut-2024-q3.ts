@@ -51,7 +51,7 @@ const panel = (gv: Row3[], q: Row3[], legend = LEG_F, more?: Partial<Panel3>): P
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
-  fx: {},
+  fx: { place: "fair" },
   base,
   k,
   // 20 N → 1.2 m: the weight in proportion
@@ -74,7 +74,7 @@ export const scene: Scene3D = {
     const down: V3 = [A[0] - C[0], A[1] - C[1], A[2] - C[2]];
     const items: Item[] = compact([
       // the arm: a steel bar from the axis to A, turning with the body (on its radius)
-      { kind: "box", id: "arm", at: [A[0] / 2, H, A[2] / 2], size: [ARM, 0.09, 0.09], rotY: Math.atan2(b.y, b.x), tone: "soft", look: "steel" },
+      { kind: "box", id: "arm", at: [A[0] / 2, H, A[2] / 2], size: [ARM, 0.14, 0.14], rotY: Math.atan2(b.y, b.x), tone: "soft", look: "steel" },
       { kind: "line", id: "string", pts: [A, C], tone: "soft", width: 2 },
       { kind: "sphere", id: "ball", at: C, r: BALL, tone: "body", look: "ball" },
       asked("v", [C[0], C[1] + BALL + 0.12, C[2]], [b.vx, 0, -b.vy], 1.5, undefined, "vel"),

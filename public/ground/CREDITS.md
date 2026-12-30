@@ -14,3 +14,7 @@ The landscape behind the ground (a panorama cut to the horizon and the sky above
 | File | Asset |
 |---|---|
 | `sky.jpg` | golden_gate_hills |
+| `stadium.jpg` | stadium_01 |
+| `snow.jpg` | snowy_field |
+| `city.jpg` | green_point_park |
+| `park.jpg` | delta_2 |

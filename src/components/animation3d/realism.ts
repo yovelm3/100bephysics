@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import type { Fx3, Item, World3 } from "@/lib/animations3d/types";
-import { photoGround, triedLand } from "./ground";
+import { photoGround } from "./ground";
 import { furnish, livingWall, oakFloor } from "./living";
 
 /**
@@ -267,7 +267,7 @@ export class Realism {
       }
       // the grounds that do not shine: their own drawing stays, and the light shows their grain
       case "concrete": this.ground(m, 2.7); m.normalMap = this.tex("slab", () => normalMap(fbm(n, 6, 6, 5, 83), n, n, 3)); bump(0.5); m.roughness = 0.9; break;
-      case "grass": this.made.push(...photoGround(m, this.k, !!triedLand()?.snow, () => this.ready())); break;
+      case "grass": this.made.push(...photoGround(m, this.k, this.fx.place === "snow", () => this.ready())); break;
       case "rock": this.ground(m, 2.1); m.normalMap = this.tex("regolith", () => normalMap(fbm(n, 5, 5, 6, 89), n, n, 5)); bump(1); m.roughness = 1; break;
       case "road": m.normalMap = this.tex("grit", () => normalMap(fbm(n, 48, 48, 3, 57), n, n, 7)); bump(0.35); break;
       case "ice": m.roughness = 0.1; this.studio(m, 0.45); break;

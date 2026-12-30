@@ -178,6 +178,11 @@ export class SceneGraph {
   /** The floor planes (left out of their own mirror picture). */
   readonly floors: THREE.Mesh[] = [];
   private dustMap: THREE.Texture | null = null;
+  /** The light rim around every arrow outdoors. */
+  private rim: THREE.MeshBasicMaterial | null = null;
+  /** The dark outline of a small or thin body outdoors. */
+  private edge: THREE.MeshBasicMaterial | null = null;
+  private outline() { return (this.edge ??= new THREE.MeshBasicMaterial({ color: "#0d1f18", side: THREE.BackSide, fog: false })); }
 
   /** A ground plane whose texture repeats every tile of the surface (in meters). */
   private floorPlane(w: number, d: number) {
@@ -304,7 +309,7 @@ export class SceneGraph {
     for (const m of this.extra.values()) { (m as THREE.MeshStandardMaterial).map?.dispose(); m.dispose(); }
     this.grain?.dispose();
     for (const m of this.stamps.values()) { m.map?.dispose(); m.dispose(); }
-    this.floorMat?.map?.dispose(); this.floorMat?.dispose(); this.dustMap?.dispose();
+    this.floorMat?.map?.dispose(); this.floorMat?.dispose(); this.dustMap?.dispose(); this.rim?.dispose(); this.edge?.dispose();
   }
 
   /** Screen obstacles for the labels: the bodies (center and a radius in world units). */
@@ -339,6 +344,12 @@ export class SceneGraph {
       case "sphere": {
         if (it.look === "shuttle" && this.rm) return shuttle(this.rm);
         if (it.look === "station" || it.look === "shuttle") return this.station();
+        // outdoors a ball is painted (racing yellow, a second one racing green) with a dark rim: grey steel melts into the clouds
+        if (it.look === "ball" && !it.opacity && this.rm?.world === "outdoor") {
+          const b = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), this.mat(it.tone === "b2" ? "paint2" : "paint", "glossy"));
+          b.add(new THREE.Mesh(new THREE.SphereGeometry(1.09, 32, 20), this.outline())); b.castShadow = true;
+          return b;
+        }
         const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), it.opacity ? this.ghost(it.opacity) : it.look === "ball" ? this.steel(it.tone) : it.look === "football" ? this.football() : this.mat(it.tone));
         m.castShadow = true;
         return m;
@@ -350,6 +361,11 @@ export class SceneGraph {
         if (this.rm && (it.look === "steel" || it.look === "road" || it.look === "asphalt")) grain(geo, it.size, u * (it.look === "steel" ? 30 : 12));
         const m = new THREE.Mesh(geo, it.look === "crate" ? (it.opacity === undefined ? this.crate(it.tone) : faded(this.crate(it.tone))) : it.look === "building" ? this.building() : it.look === "steel" || it.look === "rover" ? this.metal("galv") : it.look === "wood" ? this.wood() : it.look === "water" ? this.fixedMat("water", 0x3f86a3, 0.2, 0.1) : it.look === "road" || it.look === "asphalt" || it.look === "marking" || it.look === "shoulder" || it.look === "paper" ? this.surface(it.look) : it.opacity ? this.mat(it.tone, "ghost") : this.mat(it.tone));
         m.castShadow = true; m.receiveShadow = true;
+        // a long thin body (a javelin) gets a dark outline, so it never melts into the stands behind it
+        if (this.rm?.world === "outdoor" && !it.opacity && (it.tone === "paint" || it.tone === "paint2") && it.size[0] > 5 * it.size[1]) {
+          const o = new THREE.Mesh(new THREE.BoxGeometry(1 + (0.6 * it.size[1]) / it.size[0], 1.6, 1.6), this.outline());
+          m.add(o);
+        }
         return m;
       }
       case "spring": {
@@ -383,6 +399,16 @@ export class SceneGraph {
         } else shaft = new THREE.Mesh(new THREE.CylinderGeometry(u * 0.32, u * 0.32, 1, 12).translate(0, 0.5, 0), mat);
         const head = new THREE.Mesh(new THREE.ConeGeometry(u * 0.95, 1, 18).translate(0, -0.5, 0), mat);
         if (it.over) { head.renderOrder = 5; shaft.traverse((o) => { o.renderOrder = 5; }); }
+        // outdoors a thin light rim keeps every arrow bright and clear on the photo behind it (owner, 2026-12-30)
+        if (this.rm?.world === "outdoor") {
+          const rim = (this.rim ??= new THREE.MeshBasicMaterial({ color: "#ffffff", side: THREE.BackSide, fog: false, toneMapped: false }));
+          const parts = shaft instanceof THREE.Mesh ? [shaft] : [...shaft.children] as THREE.Mesh[];
+          for (const p of parts) {
+            const b = new THREE.Box3().setFromBufferAttribute(p.geometry.getAttribute("position") as THREE.BufferAttribute), r = u * 0.54;
+            p.add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, b.max.y - b.min.y, 12).translate(0, (b.min.y + b.max.y) / 2, 0), rim));
+          }
+          head.add(new THREE.Mesh(new THREE.ConeGeometry(u * 1.28, 1.22, 18).translate(0, -0.49, 0), rim));
+        }
         shaft.name = "shaft"; head.name = "head";
         g.add(shaft, head);
         return g;

@@ -48,7 +48,7 @@ const box6 = (id: string, depth: number, half: number): Item[] => [
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
-  fx: {},
+  fx: { place: "stadium" },
   base,
   k,
   // 11.5 m/s → 2.3 m

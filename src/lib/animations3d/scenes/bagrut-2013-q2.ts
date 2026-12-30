@@ -39,7 +39,7 @@ const panel = (gv: Row3[], q: Row3[], legend = LEG_F, more?: Partial<Panel3>): P
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
-  fx: {},
+  fx: { place: "city" },
   base,
   k,
   // 100 N → 14 m (beside a 100 m tower)

@@ -27,7 +27,7 @@ const yStarRow: Row3 = { heb: "ציר", tex: "y^*", then: "צמוד לכדור B
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
-  fx: {},
+  fx: { place: "city" },
   base,
   k,
   // 1 m/s → 0.016 units (55 m/s ≈ 14 m); 1 m/s² → 0.03 units (g ≈ 5 m): arrows in proportion

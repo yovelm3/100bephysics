@@ -48,7 +48,7 @@ const MANY = [false, false, true, true, true, true, false];
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
-  fx: {},
+  fx: { place: "city" },
   base,
   k,
   scale: {},

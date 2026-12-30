@@ -43,7 +43,7 @@ const panel = (a: Row3[], legend: Legend3[], extra: Row3[] = []): Panel3 => ({ g
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
-  fx: {},
+  fx: { place: "fair" },
   base,
   k,
   // 900 N → 1.5 m; 7.8 m/s → 1.56 m: in proportion

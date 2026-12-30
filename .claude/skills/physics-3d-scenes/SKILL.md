@@ -110,6 +110,11 @@ trusting what they see.
    blending (fog or a gradient to the sky). Floors, walls and sky never share a color or material with bodies,
    pulleys, tracks or springs. Worlds: `outdoor`, `workshop`, `lab`, `space`, `planet`. Track points (`M`, `N`, `P` …)
    get clear, high-contrast 3D pins or markers, not floating text alone.
+   **The background tells the question's own story (owner, 2026-12-30).** Outdoors with `fx`: a real sunny panorama
+   chosen from the question's text (`fx.place`: `stadium`, `snow`, `city`, `fair`; none: the green hills he loved), plus
+   built decor where it helps (`funfair` behind the rides, `town` around the roundabout). Decor stands still, behind the
+   bodies, never in an arrow's color. Arrows have a light rim outdoors; a thin body gets a dark outline; a ball is painted (yellow, the second green) with a dark rim, never grey steel. Add the scene to
+   `STORY` in `places.test.ts`. Photos: Poly Haven CC0, credited in `public/ground/CREDITS.md`, under 400 kB.
 3. **Text never moves while a part plays (strict, non-negotiable, owner 2026-12-16, 2015 q1).** No label, badge,
    reading or name may drift, jump or shift while the bodies move. Only the 3D bodies, their arrows and painted
    plates move. Concretely:

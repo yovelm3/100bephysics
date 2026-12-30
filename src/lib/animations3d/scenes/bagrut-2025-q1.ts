@@ -48,7 +48,7 @@ const SHOWS: ("a" | "b")[][] = [["a"], ["a"], ["a"], ["b"], ["a", "b"]];
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
-  fx: {},
+  fx: { place: "stadium" },
   base,
   k,
   scale: { vel: 0.25 },

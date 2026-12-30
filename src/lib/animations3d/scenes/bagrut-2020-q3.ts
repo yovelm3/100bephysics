@@ -44,7 +44,7 @@ const AFTER: Graph3 = { ...AXES, lines: [{ pts: [[0, 0], [36, 288]], tone: "data
 export const scene: Scene3D = {
   id: base.id,
   world: "outdoor",
-  fx: {},
+  fx: { place: "city" },
   base,
   k,
   // 16 m/s → 1.12: in proportion

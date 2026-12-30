@@ -302,7 +302,12 @@ export type World3 = "outdoor" | "workshop" | "lab" | "space" | "planet";
  * The realistic look (pilot on Bagrut 2016, 2026-12-28; `src/components/animation3d/realism.ts`). Only surfaces, light
  * and surroundings: never a place, a speed, an arrow or a label. Weaker devices drop the costly parts by themselves.
  */
+/** The place an outdoor case happens in; without one: green hills under a cloudy sky. */
+export type Place3 = "stadium" | "snow" | "city" | "fair";
+
 export type Fx3 = {
+  /** Outdoors: the background tells the question's own story (owner, 2026-12-30). */
+  place?: Place3;
   /** A real room around a lab scene: `true`, `"blur"` for a close-up (the wall out of focus), or `"living"` for a living room (2016 q1). */
   room?: true | "blur" | "living";
   /** Faint light in the air from the windows, behind every body. */
