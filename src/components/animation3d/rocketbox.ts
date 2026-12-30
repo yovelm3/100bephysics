@@ -113,6 +113,7 @@ export class RocketboxActor implements CharacterActor {
   private bones: Record<string, THREE.Bone> = {};
   private rest = new Map<THREE.Bone, THREE.Quaternion>();
   private restFoot = 0;
+  private restFeet = new THREE.Vector3();
   private scale = 1;
   private last: ActorItem | null = null;
   private alive = true;
@@ -140,6 +141,7 @@ export class RocketboxActor implements CharacterActor {
       if (look === "skater") this.buildBlades(inner);
       m.updateMatrixWorld(true);
       this.restFoot = this.lowY(m);
+      this.restFeet = this.feet(m);
       if (this.last) this.update(this.last);
       ready?.();
       (src.userData.pictures as Promise<unknown>).then(() => ready?.());
@@ -156,6 +158,8 @@ export class RocketboxActor implements CharacterActor {
     }
     return low;
   }
+  /** The middle of the two feet, in the model's own frame. */
+  private feet(m: THREE.Object3D) { return this.at("Bip01_L_Foot", m).add(this.at("Bip01_R_Foot", m)).divideScalar(2); }
   private supportY(m: THREE.Object3D, both: boolean) {
     const inv = new THREE.Matrix4().copy(m.matrixWorld).invert(), p = new THREE.Vector3();
     let low = Infinity;
@@ -263,6 +267,9 @@ export class RocketboxActor implements CharacterActor {
     this.harness.visible = !!it.harness;
     const m = this.model;
     if (!m) return;
+    // the bones are measured in world space below: the person must already stand at this moment's place, or the feet are
+    // set by the last frame's height (a skater going down a track then floats above it, 2018 q3)
+    this.root.updateWorldMatrix(true, true);
     for (const [b, q] of this.rest) b.quaternion.copy(q);
     // the hands' targets in the person's own frame (height 1, facing +x, right toward +z), the left hand first
     let hands: THREE.Vector3[] | null = null;
@@ -302,10 +309,12 @@ export class RocketboxActor implements CharacterActor {
     this.turn("Bip01_L_Calf", X, P.caL);
     this.turn("Bip01_L_Foot", X, P.ftL);
     // keep the standing foot (both feet, unless kicking) on the ground: bent knees lower the body
-    m.position.y = 0;
+    m.position.set(0, 0, 0);
     m.updateMatrixWorld(true);
     m.position.y = this.restFoot - this.supportY(m, it.pose !== "kick") + (this.blades.length ? BLADE : 0);
     m.updateMatrixWorld(true);
+    // the soles do not slide: when the person leans or bends, the hips move over the feet, not the feet under the hips
+    if (it.pose !== "kick" && !it.harness) { const f = this.feet(m); m.position.x = this.restFeet.x - f.x; m.position.z = this.restFeet.z - f.z; m.updateMatrixWorld(true); }
     this.placeBlades(m);
     if (it.harness) this.placeHarness(m);
     if (hands) {

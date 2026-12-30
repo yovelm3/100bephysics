@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2023-q5";
 import type { Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, tex } from "./_kit";
+import { ask, asked, compact, exact, tex, cornerPose } from "./_kit";
 
 /**
  * 2023 q5 in 3D (batch 7), in a workshop: a smooth incline (a glossy track) onto a rough concrete floor. Three verified
@@ -22,10 +22,12 @@ import { ask, asked, compact, exact, tex } from "./_kit";
 const k = 1, th = Math.PI / 6, h = 0.6, L = h / Math.sin(th), SA = 0.12, SB = 0.17, xA = 1.5;
 const H = 0.4, aa = (25 * Math.PI) / 180, bb = (50 * Math.PI) / 180;
 type S2 = { x: number; y: number };
-/** A body's middle: on an incline at angle `a` (going down to the right), half its size off it; on the floor, half its size above it. */
-export const onPath = (x: number, y: number, s: number, a: number): { at: V3; rot: number } =>
-  y > 1e-9 ? { at: [x + (s / 2) * Math.sin(a), y + (s / 2) * Math.cos(a), 0], rot: -a } : { at: [x, s / 2, 0], rot: 0 };
-export const aAt = (b: S2, s = SA) => onPath(b.x, b.y, s, th);
+/** A body's middle: on an incline at angle `a` (going down to the right) or on the floor after its foot, turning at the foot. */
+export const onPath = (x: number, y: number, s: number, a: number, foot = x + y / Math.tan(a)): { at: V3; rot: number } => {
+  const p = cornerPose([foot, 0, 0], y > 1e-9 ? -y / Math.sin(a) : x - foot, s, -a, 0);
+  return { at: p.center, rot: p.tilt };
+};
+export const aAt = (b: S2, s = SA) => onPath(b.x, b.y, s, th, 0);
 /** ד: the model's points are the meeting faces. */
 export const hitA = (x: number): V3 => [x + SA / 2, SA / 2, 0];
 export const hitB = (x: number): V3 => [x - SB / 2, SB / 2, 0];

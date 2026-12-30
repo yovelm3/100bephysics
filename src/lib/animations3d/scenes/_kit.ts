@@ -224,3 +224,26 @@ export function relevantOnly<S extends { frame: (m: Model, t: number, part: numb
   };
   return scene;
 }
+
+/**
+ * A box (or a cart) passing a corner of its track, from the direction `a0` to `a1` (angles, radians), its middle at
+ * distance `d` past the corner `C`. It turns over the corner bit by bit, as a real body does, and never snaps to the new
+ * angle in one picture (owner, 2026-12-30). In a dip its two bottom edges rest on the two sides; over an edge its bottom
+ * face rests on the corner. Returns the middle of the bottom face, the tilt, and the body's middle `size / 2` above it.
+ */
+export function cornerPose(C: V3, d: number, size: number, a0: number, a1: number): { foot: V3; tilt: number; center: V3; n: V3 } {
+  const h = size / 2, on = (s: number, a: number): V3 => [C[0] + s * Math.cos(a), C[1] + s * Math.sin(a), C[2]];
+  let tilt = d < 0 ? a0 : a1, foot = on(d, tilt);
+  if (Math.abs(d) < h) {
+    if (a1 > a0) {
+      const p = on(d - h, a0), q = on(d + h, a1);
+      tilt = Math.atan2(q[1] - p[1], q[0] - p[0]);
+      foot = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, C[2]];
+    } else {
+      tilt = a0 + ((a1 - a0) * (d + h)) / size;
+      foot = on(d, tilt);
+    }
+  }
+  const n: V3 = [-Math.sin(tilt), Math.cos(tilt), 0];
+  return { foot, tilt, center: [foot[0] + n[0] * h, foot[1] + n[1] * h, C[2]], n };
+}

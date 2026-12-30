@@ -45,6 +45,34 @@ describe("what turns, turns the right way", () => {
     expect(seen).toBeGreaterThan(0);
   });
 
+  it("the Earth turns with the tower that stands on it (2021 q6)", () => {
+    const s = SCENES["bagrut-2021-q6"], m = s.base.formula();
+    for (const p of [2, 3, 4]) {
+      const [t0, t1] = partWindow(s, m, p), pick = (t: number, id: string) => s.frame(m, t, p).filter((i) => i.id === id);
+      const tower = (t: number) => azimuth(axisOf(pick(t, "tower"))), earth = (t: number) => { const e = pick(t, "earth")[0]; return e.kind === "planet" ? e.spin : NaN; };
+      const t = t0 + (t1 - t0) * 0.6, turned = wrap(tower(t) - tower(t0));
+      expect(Math.abs(turned)).toBeGreaterThan(0.01);
+      expect(wrap(earth(t) - earth(t0))).toBeCloseTo(turned, 6);
+    }
+  });
+
+  it("a body passing a corner of its track turns bit by bit, and never snaps", () => {
+    for (const id of ids) {
+      const s = SCENES[id], m = s.base.formula();
+      if (Number(id.slice(7, 11)) < 2016) continue;
+      s.base.parts.forEach((_, p) => {
+        const [t0, t1] = partWindow(s, m, p), N = 800, last = new Map<string, number>();
+        for (let n = 0; n <= N; n++) for (const i of s.frame(m, t0 + ((t1 - t0) * n) / N, p)) {
+          const a = i.kind === "box" ? i.rotZ ?? 0 : i.kind === "vehicle" ? i.tilt ?? 0 : null;
+          if (a === null) continue;
+          const was = last.get(i.id);
+          if (was !== undefined) expect(Math.abs(wrap(a - was)), `${id} part ${p} ${i.id} at ${n / N}`).toBeLessThan(0.3);
+          last.set(i.id, a);
+        }
+      });
+    }
+  }, 60000);
+
   it("a box or a vehicle that turns about the vertical turns with the motion around the center", () => {
     const seen = new Set<string>();
     for (const id of ids) moments(id, (a, b, where) => {

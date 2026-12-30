@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2019-q4";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
 import { add, mul } from "../math";
-import { ask, compact, exact, measure } from "./_kit";
+import { ask, compact, exact, measure, cornerPose } from "./_kit";
 
 /**
  * 2019 q4 in 3D (batch 2), in a lab: a 2 kg box sent from A at 5 m/s up a smooth slope (drawn straight, 30°) to B,
@@ -19,10 +19,11 @@ const Ls = h / Math.sin(th), Bx = Ls * Math.cos(th), Dx = Bx + 4;
 export const S = 0.45;
 const MODEL = base.formula();
 const u = (x: number): V3 => (x < Ls ? [Math.cos(th), Math.sin(th), 0] : [1, 0, 0]);
-const nrm = (x: number): V3 => (x < Ls ? [-Math.sin(th), Math.cos(th), 0] : [0, 1, 0]);
 /** The model's point on the track (the middle of the box's bottom face), at distance x from A. */
 export const onTrack = (x: number): V3 => (x <= Ls ? [x * Math.cos(th), x * Math.sin(th), 0] : [Bx + (x - Ls), h, 0]);
-export const boxCenter = (x: number): V3 => add(onTrack(x), mul(nrm(x), S / 2));
+/** The box, tipping over the edge at B. */
+const pose = (x: number) => cornerPose([Bx, h, 0], x - Ls, S, th, 0);
+export const boxCenter = (x: number): V3 => pose(x).center;
 /** The wind's force (N) at distance x from A: none on the slope, 2·(x − B) on BD (the question's graph). */
 export const wind = (x: number) => (x > Ls ? 2 * (x - Ls) : 0);
 
@@ -73,11 +74,11 @@ export const scene: Scene3D = {
     pin("pinA", 0, "A"), pin("pinB", Ls, "B"), pin("pinD", Ls + 4, "D"),
   ],
   frame: (mm, t, part) => {
-    const b = mm.state(t).b, x = b.x, c = boxCenter(x), uu = u(x), n = nrm(x), F = wind(x);
+    const b = mm.state(t).b, x = b.x, { center: c, n, tilt } = pose(x), uu = u(x), F = wind(x);
     const items: Item[] = compact([
       // the fan at D, its blades turning while it blows
       { kind: "fan", id: "fan", at: [Dx + 0.45, h + 0.62, 0], r: 0.48, facing: -1, spin: t * 9, standY: h },
-      { kind: "box", id: "box", at: c, size: [S, S, S], rotZ: x < Ls ? th : 0, tone: "body", look: "crate" },
+      { kind: "box", id: "box", at: c, size: [S, S, S], rotZ: tilt, tone: "body", look: "crate" },
       // the box's own velocity, along the track, just above it, in proportion
       Math.abs(b.vx) > 1e-6 && exact(scene, "v", add(c, mul(n, S / 2 + 0.25)), mul(uu, b.vx), "vel", "vel"),
       // the wind pushes on the face toward the fan: the arrow's tip on that face, pointing away from the fan

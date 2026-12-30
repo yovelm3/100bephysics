@@ -1,6 +1,6 @@
 import { TRACK, spec as base } from "../../animations/q/bagrut-2021-q5";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, tex } from "./_kit";
+import { ask, asked, compact, tex, cornerPose } from "./_kit";
 
 /**
  * 2021 q5 in 3D (batch 8), in a lab: a smooth track ABCD on the floor (AB level, BC a short rise, CD level and higher).
@@ -18,14 +18,17 @@ import { ask, asked, compact, tex } from "./_kit";
 const k = 1, { xB, hC, th } = TRACK, Ls = hC / Math.sin(th), xC = xB + Ls * Math.cos(th), L1 = 0.16, L2 = 0.2, END = 2.3, X0 = -0.6;
 /** A point on the track at arc length s from x = 0 (B at s = xB), with the track's angle there. */
 export const onTrack = (s: number): { at: V3; tilt: number } =>
-  s <= xB ? { at: [s, 0, 0], tilt: 0 }
-  : s <= xB + Ls ? { at: [xB + (s - xB) * Math.cos(th), (s - xB) * Math.sin(th), 0], tilt: th }
-  : { at: [xC + (s - xB - Ls), hC, 0], tilt: 0 };
+  pose(s, 0);
+/** The same for a cart of length `len`: it tips bit by bit as it passes B and C. */
+const pose = (s: number, len: number): { at: V3; tilt: number } => {
+  const p = s < xB + Ls / 2 ? cornerPose([xB, 0, 0], s - xB, len, 0, th) : cornerPose([xC, hC, 0], s - xB - Ls, len, th, 0);
+  return { at: p.foot, tilt: p.tilt };
+};
 /** The arc length of a model point (x, y) on the track. */
 const arc = (x: number, y: number) => (x <= xB ? x : x < xC - 1e-9 && y < hC - 1e-9 ? xB + (x - xB) / Math.cos(th) : xB + Ls + (x - xC));
 /** Cart 1's middle (half a cart behind its front face) and cart 2's middle (half a cart ahead of its back face). */
-export const cart1At = (x: number) => onTrack(x - L1 / 2);
-export const cart2At = (x: number, y: number) => onTrack(arc(x, y) + L2 / 2);
+export const cart1At = (x: number) => pose(x - L1 / 2, L1);
+export const cart2At = (x: number, y: number) => pose(arc(x, y) + L2 / 2, L2);
 
 const AX = { x: { label: "t\\,(\\text{ms})", max: 1.15, ticks: [1] }, y: { label: "F\\,(10^{4}\\,\\text{N})", min: 0, max: 1.2, ticks: [1] } };
 const FG: Graph3 = { ...AX, lines: [{ pts: [[0, 0], [0.5, 1], [1, 0]], tone: "body" }], title: "תרשים 2: הכוח של קרונית 1 על קרונית 2" };

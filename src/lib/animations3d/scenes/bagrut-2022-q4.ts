@@ -1,6 +1,6 @@
 import { spec as base } from "../../animations/q/bagrut-2022-q4";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { SKETCH_NOTE, ask, compact, exact, tex, asked } from "./_kit";
+import { SKETCH_NOTE, ask, compact, exact, tex, asked, cornerPose } from "./_kit";
 
 /**
  * 2022 q4 in 3D (batch 8), in a lab: a track ABCD on the floor, a wall at D. The verified story (`base.formula()`): the
@@ -19,8 +19,10 @@ const k = 1, th = (40 * Math.PI) / 180, h0 = 1.4914, l = 0.25, xD = 0.85, S = 0.
 const L0 = h0 / Math.sin(th), XA = -L0 * Math.cos(th);
 type S2 = { x: number; y: number };
 /** The body's middle: on the slope half its size off it, turned with it; on the level part half its size above it. */
-export const bodyAt = (b: S2): { at: V3; rot: number } =>
-  b.x < -1e-9 ? { at: [b.x + (S / 2) * Math.sin(th), b.y + (S / 2) * Math.cos(th), 0], rot: -th } : { at: [b.x, S / 2, 0], rot: 0 };
+export const bodyAt = (b: S2): { at: V3; rot: number } => {
+  const p = cornerPose([0, 0, 0], b.x < 0 ? b.x / Math.cos(th) : b.x, S, -th, 0);
+  return { at: p.center, rot: p.tilt };
+};
 const TD = base.formula().events["a.D"];
 
 const TABLE: Row3 = { table: { rows: [

@@ -60,7 +60,7 @@ export const scene: Scene3D = {
   setting: () => [
     { kind: "ground", id: "floor", y: 0, center: [0.3, -0.4], size: [5, 4], rough: false },
     // the wall, along the line through the tie point
-    { kind: "box", id: "wall", at: [0.3, 0.15, -L - 0.04], size: [2.6, 0.3, 0.08], tone: "soft", look: "building" },
+    { kind: "box", id: "wall", at: [0.3, 0.15, -L - 0.04], size: [2.6, 0.3, 0.08], tone: "soft", look: "steel" },
     { kind: "sphere", id: "tie", at: [TIE[0], 0.08, TIE[2] + 0.01], r: 0.02, tone: "line" },
   ],
   frame: (m, t, part) => {

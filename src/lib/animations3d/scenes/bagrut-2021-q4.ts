@@ -1,7 +1,7 @@
 import { spec as base } from "../../animations/q/bagrut-2021-q4";
 import type { Model } from "../../animations/engine";
 import type { Graph3, Item, Legend3, Panel3, Row3, Scene3D, V3 } from "../types";
-import { ask, asked, compact, exact, tex, moving } from "./_kit";
+import { ask, asked, compact, exact, tex, moving, cornerPose } from "./_kit";
 
 /**
  * 2021 q4 in 3D (batch 8), in a workshop: a smooth incline AB (a glossy track at 30°, A 2 m up) and the rough concrete
@@ -19,8 +19,10 @@ import { ask, asked, compact, exact, tex, moving } from "./_kit";
 const k = 1, th = Math.PI / 6, h = 2, L = h / Math.sin(th), S = 0.2, m0 = 0.5, g = 10, XC = 5.4;
 type S2 = { x: number; y: number };
 /** The body's middle: on the incline half its size off it, turned with it; on the floor half its size above it. */
-export const bodyAt = (b: S2): { at: V3; rot: number } =>
-  b.x < -1e-9 ? { at: [b.x + (S / 2) * Math.sin(th), b.y + (S / 2) * Math.cos(th), 0], rot: -th } : { at: [b.x, S / 2, 0], rot: 0 };
+export const bodyAt = (b: S2): { at: V3; rot: number } => {
+  const p = cornerPose([0, 0, 0], b.x < 0 ? b.x / Math.cos(th) : b.x, S, -th, 0);
+  return { at: p.center, rot: p.tilt };
+};
 const XA = -L * Math.cos(th);
 
 let M: Model | undefined;
@@ -77,7 +79,7 @@ export const scene: Scene3D = {
     const onSlope = b.x < -1e-9;
     const items: Item[] = compact([
       { kind: "box", id: "body", at, size: [S, S, S], rotZ: rot, tone: "body", look: "crate", label: { tex: "m", tone: "text", onBody: true } },
-      part !== 0 && sp > 1e-6 && moving(scene, m, part, ["b"], "v", [at[0] + nrm[0] * 0.25 * (onSlope ? 1 : 0), at[1] + (onSlope ? nrm[1] * 0.25 : S / 2 + 0.12), 0], [b.vx, b.vy, 0], 0.4),
+      part !== 0 && sp > 1e-6 && moving(scene, m, part, ["b"], "v", [at[0] - Math.sin(rot) * 0.25, at[1] + Math.cos(rot) * 0.25, 0], [b.vx, b.vy, 0], 0.4),
       // ה, ו: the friction in crimson along BC, against the motion, from the body's rear lower edge
       (part === 4 || part === 5) && !onSlope && b.x < XC - 1e-6 && sp > 1e-6 && asked("f", [at[0] - S / 2, 0.04, S / 2 + 0.02], [-1, 0, 0], 0.4, undefined, "force"),
       (part === 0 || part === 2) && pulling && asked("F", [at[0] + up[0] * S / 2, at[1] + up[1] * S / 2, 0], up, 0.5, undefined, "force"),

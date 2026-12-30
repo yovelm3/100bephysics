@@ -62,11 +62,13 @@ export const scene: Scene3D = {
   scale: {},
   views: NEAR,
   allowNumbers: ["700", "3200"],
-  setting: () => [{ kind: "planet", id: "earth", r: RE * k, spin: 0 }],
+  setting: () => [],
   frame: (m, t, part) => {
     const a = towerAngle(t, part), u: V3 = [Math.cos(a), 0, -Math.sin(a)], len = TOP - RE;
     const J = jacobAt(t, part), inward: V3 = [-u[0], 0, -u[2]], along: V3 = [-Math.sin(a), 0, -Math.cos(a)];
     const items: Item[] = compact([
+      // the Earth turns with the tower that stands on it (owner, 2026-12-30: like the carousel's floor)
+      { kind: "planet", id: "earth", r: RE * k, spin: a - Math.PI },
       { kind: "box", id: "tower", at: P(((RE + TOP) / 2) * Math.cos(a), ((RE + TOP) / 2) * Math.sin(a)), size: [len * k, 0.25, 0.25], rotY: a, tone: "line", look: "steel" },
       { kind: "box", id: "jacob", at: J, size: [MARK, MARK, MARK], rotY: a, tone: "paint" },
       part === 1 && asked("w", J, inward, 3.4, undefined, "weight"),

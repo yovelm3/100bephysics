@@ -70,7 +70,7 @@ export const scene: Scene3D = {
       items.push(...compact([
         { kind: "box", id: "block", at: c, size: [S, S, S], tone: "b2", look: "crate", label: { tex: "m_2", tone: "text", onBody: true } },
         { kind: "line", id: "string", pts: [PIV, add(c, [0, S / 2, 0])], tone: "soft", width: 2 },
-        !stuck && { kind: "box", id: "bullet", at: blockAt(a.x, 0), size: [BULLET, 0.014, 0.014], tone: "body", look: "steel" },
+        !stuck && { kind: "box", id: "bullet", at: blockAt(a.x, 0), size: [BULLET, 0.02, 0.02], tone: "paint" },
         !stuck && asked("vb", blockAt(a.x - BULLET / 2 - 0.19, 0.05), [1, 0, 0], 0.18, undefined, "vel"),
       ]));
       items.push(ask("askPE", [0.25, YP - 0.15, 0], "\\vec p,\\ E\\;?", [0, 0]));
