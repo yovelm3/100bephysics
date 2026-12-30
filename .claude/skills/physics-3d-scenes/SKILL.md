@@ -71,6 +71,10 @@ and the owner treats that as a bug, not a style choice.
    see-through "both options" copies for a "will it happen?" part). Show **what** to look at, never **which formula**
    to use. Every part gets a different, honest, teen-friendly caption (tested for duplicates).
 
+7. **What turns, turns the model's way (owner, 2026-12-30, 2019 q3).** A drum turns with the person in it, a pulley's rim
+   moves with its string, an arm or a vehicle turns with its orbit. Seen from above, a turn by `+θ` about y takes +x toward
+   −z. `src/components/animation3d/turning.test.ts` measures it on the drawn objects of every scene.
+
 ## Pillar 2 – Mechanical clarity and lightweight apparatus ("anatomy" mindset)
 
 **Why:** a student who sees how the rope wraps the pulley, how the tape is pulled through the ticker-timer, or where

@@ -82,7 +82,7 @@ export const scene: Scene3D = {
       const front: V3 = [cM[0] + LM / 2, PUL[1] + RP, 0], topW: V3 = [cW[0], cW[1] + SW / 2, 0];
       items.push(...compact([
         { kind: "track", id: "level", pts: LEVEL, width: 0.16, smooth: true, floorY: 0 },
-        { kind: "pulley", id: "pulley", at: PUL, r: RP, angle: (M.x - 0.1) / RP },
+        { kind: "pulley", id: "pulley", at: PUL, r: RP, angle: -(M.x - 0.1) / RP },
         { kind: "box", id: "M", at: cM, size: [LM, HM, DM], tone: "body", look: "crate", label: { tex: "M", tone: "text", onBody: true } },
         { kind: "box", id: "m1", at: cW, size: [SW, SW, SW], tone: "b2", look: "steel", label: { tex: "m_1", tone: "text", onBody: true } },
         { kind: "line", id: "str1", pts: [front, [PUL[0], PUL[1] + RP, 0]], tone: "soft", width: 2, pulse: part === 2 },
