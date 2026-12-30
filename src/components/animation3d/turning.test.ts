@@ -37,9 +37,9 @@ describe("what turns, turns the right way", () => {
     for (const id of ids) moments(id, (a, b, where) => {
       const d0 = a.find((i) => i.kind === "drum"), d1 = b.find((i) => i.kind === "drum"), p0 = a.find((i) => i.kind === "actor"), p1 = b.find((i) => i.kind === "actor");
       if (d0?.kind !== "drum" || d1?.kind !== "drum" || p0?.kind !== "actor" || p1?.kind !== "actor") return;
-      const person = wrap(azimuth(p1.at) - azimuth(p0.at)), drum = wrap(azimuth(axisOf([d1], "turn")) - azimuth(axisOf([d0], "turn")));
+      const person = wrap(azimuth(p1.at) - azimuth(p0.at));
       expect(Math.abs(person), where).toBeGreaterThan(1e-4);
-      expect(drum, where).toBeCloseTo(person, 6);
+      for (const part of ["turn", "floor"]) expect(wrap(azimuth(axisOf([d1], part)) - azimuth(axisOf([d0], part))), `${where} ${part}`).toBeCloseTo(person, 6);
       seen++;
     });
     expect(seen).toBeGreaterThan(0);

@@ -828,7 +828,8 @@ export class SceneGraph {
       case "track": case "roundabout": break;
       case "drum": {
         o.position.set(...it.at); o.scale.set(it.r, it.h, it.r);
-        o.getObjectByName("turn")!.rotation.y = it.angle; // like the person: counterclockwise from above
+        // the wall and the floor turn together, like the person: counterclockwise from above
+        for (const part of ["turn", "floor"]) o.getObjectByName(part)!.rotation.y = it.angle;
         o.getObjectByName("floor")!.position.y = -(it.floorDrop ?? 0) / it.h;
         break;
       }
