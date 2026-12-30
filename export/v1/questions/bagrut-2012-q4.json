@@ -49,13 +49,24 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "את המתקף שקרונית 1 הפעילה על קרונית 2",
+      "finalAnswer": "את המתקף שקרונית 1 הפעילה על קרונית 2 (כאן $5\\,\\text{N}\\cdot\\text{s}$)",
       "solution": [
+        {
+          "explain": "מחלקים את הגרף לפסים צרים. השטח של כל פס הוא כוח כפול זמן, ובודקים איזה גודל פיזיקלי זה."
+        },
         {
           "what": "שטח מתחת לגרף כוח-זמן",
           "why": "בכל פרק זמן קצר השטח הוא כוח כפול זמן, וזה המתקף. השטח כולו הוא המתקף בכל ההתנגשות",
           "tex": "J = F\\,\\Delta t",
           "eq": "\\vec J_{\\text{tot}} = \\Delta\\vec p"
+        },
+        {
+          "explain": "בדיקה במספרים: השטח בתרשים ב הוא משולש, שבסיסו אלפית שנייה וגובהו $10^4\\,\\text{N}$."
+        },
+        {
+          "what": "שטח המשולש",
+          "why": "חצי בסיס כפול גובה. היחידות הן של מתקף",
+          "tex": "J = \\tfrac{1}{2} \\cdot 10^{-3} \\cdot 10^{4} = 5\\,\\text{N}\\cdot\\text{s}"
         }
       ],
       "rubric": null,
@@ -80,6 +91,9 @@
       "finalAnswer": "$4\\,\\text{kg}$",
       "solution": [
         {
+          "explain": "קרונית 2 התחילה ממנוחה, והמתקף מהגרף הוא כל מה שהיא קיבלה. לכן הוא שווה לתנע שלה אחרי ההתנגשות."
+        },
+        {
           "explain": "כיוון חיובי: ימינה, כיוון התנועה."
         },
         {
@@ -90,8 +104,18 @@
         {
           "what": "שינוי התנע של קרונית 2",
           "why": "משפט המתקף והתנע: המתקף שווה לשינוי התנע. הקרונית התחילה ממנוחה",
-          "tex": "5 = m_2 \\cdot 1.25 - 0 \\;\\Rightarrow\\; m_2 = 4\\,\\text{kg}",
+          "tex": "J = m_2 U_2 - 0",
           "eq": "\\vec J_{\\text{tot}} = \\Delta\\vec p"
+        },
+        {
+          "what": "מציבים",
+          "why": "המתקף מהגרף והמהירות הנתונה",
+          "tex": "5 = m_2 \\cdot 1.25"
+        },
+        {
+          "what": "מחלקים במהירות",
+          "why": "המסה נשארת לבד",
+          "tex": "m_2 = \\frac{5}{1.25} = 4\\,\\text{kg}"
         }
       ],
       "rubric": null,
@@ -115,15 +139,30 @@
         },
         {
           "what": "שימור תנע",
-          "why": "שימור תנע: המסילה חלקה, והכוח החיצוני האופקי השקול אפס. קרונית 2 עמדה לפני ההתנגשות",
-          "tex": "2\\,V_1 + 0 = 2\\,U_1 + 4 \\cdot 1.25",
+          "why": "המסילה חלקה, והכוח החיצוני האופקי השקול אפס. קרונית 2 עמדה לפני ההתנגשות",
+          "tex": "m_1 V_1 + 0 = m_1 U_1 + m_2 U_2",
           "eq": "m_A\\vec v_A + m_B\\vec v_B = m_A\\vec u_A + m_B\\vec u_B"
+        },
+        {
+          "what": "מציבים",
+          "why": "המסות, והמהירות של קרונית 2 אחרי ההתנגשות",
+          "tex": "2\\,V_1 = 2\\,U_1 + 4 \\cdot 1.25"
+        },
+        {
+          "what": "מכפילים",
+          "why": "זו המשוואה הראשונה",
+          "tex": "2\\,V_1 = 2\\,U_1 + 5"
         },
         {
           "what": "התנגשות אלסטית",
           "why": "מהירות ההתקרבות שווה למהירות ההתרחקות. אפשר גם לכתוב שימור אנרגיה קינטית",
-          "tex": "V_1 - 0 = -(U_1 - 1.25)",
+          "tex": "V_1 - 0 = -(U_1 - U_2)",
           "eq": "v_A - v_B = -(u_A - u_B)"
+        },
+        {
+          "what": "מציבים ופותחים סוגריים",
+          "why": "זו המשוואה השנייה",
+          "tex": "V_1 = -U_1 + 1.25"
         }
       ],
       "rubric": [
@@ -145,8 +184,11 @@
       "answer": {
         "type": "open"
       },
-      "finalAnswer": "אותו משולש, מתחת לציר הזמן, עד מינוס עשר בחזקת ארבע ניוטון",
+      "finalAnswer": "אותו משולש, מתחת לציר הזמן, עד מינוס עשר בחזקת ארבע ניוטון (השיא: $-10^4\\,\\text{N}$, והשטח: $-5\\,\\text{N}\\cdot\\text{s}$)",
       "solution": [
+        {
+          "explain": "הקרוניות דוחפות זו את זו באותו רגע. הכוח על קרונית 1 הוא בן הזוג של הכוח שבתרשים."
+        },
         {
           "what": "החוק השלישי של ניוטון",
           "why": "בכל רגע הכוח של קרונית 2 על קרונית 1 שווה בגודלו לכוח של קרונית 1 על קרונית 2, ובכיוון הפוך",
@@ -156,6 +198,19 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"גרף הכוח כפונקציה של הזמן: הכוח של קרונית 1 על קרונית 2 הוא משולש מעל הציר עד עשר בחזקת ארבע ניוטון, והכוח של קרונית 2 על קרונית 1 הוא אותו משולש מתחת לציר\">\n<defs>\n<pattern id=\"bagrut-2012-q4-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2012-q4-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2012-q4-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2012-q4-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2012-q4-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2012-q4-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"70\" y1=\"95\" x2=\"388\" y2=\"95\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2012-q4-2-f-axis)\"/>\n<line x1=\"70\" y1=\"156\" x2=\"70\" y2=\"22\" stroke=\"var(--d-line)\" stroke-width=\"1.8\" marker-end=\"url(#bagrut-2012-q4-2-f-axis)\"/>\n<line x1=\"185.4\" y1=\"91\" x2=\"185.4\" y2=\"99\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"185.4\" y=\"113\" text-anchor=\"middle\">0.5</text>\n<line x1=\"300.8\" y1=\"91\" x2=\"300.8\" y2=\"99\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"300.8\" y=\"113\" text-anchor=\"middle\">1</text>\n<line x1=\"66\" y1=\"49.2\" x2=\"74\" y2=\"49.2\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"53.2\" text-anchor=\"end\">10⁴</text>\n<line x1=\"66\" y1=\"140.8\" x2=\"74\" y2=\"140.8\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<text class=\"dim\" x=\"62\" y=\"144.8\" text-anchor=\"end\">−10⁴</text>\n<text class=\"label\" x=\"386\" y=\"85\" text-anchor=\"end\">t (ms)</text>\n<text class=\"label\" x=\"80\" y=\"34\" text-anchor=\"start\">F (N)</text>\n<polyline points=\"70,95 185.4,49.2 300.8,95\" fill=\"none\" stroke=\"var(--d-body)\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<polyline points=\"70,95 185.4,140.8 300.8,95\" fill=\"none\" stroke=\"var(--d-ask)\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-dasharray=\"6 4\"/>\n<text class=\"label\" x=\"213.1\" y=\"51.5\" text-anchor=\"start\">F₁₂</text>\n<text class=\"label\" x=\"213.1\" y=\"148.5\" text-anchor=\"start\" style=\"fill:var(--d-ask)\">F₂₁</text>\n</svg>",
           "caption": "הגרף עם שתי העקומות"
+        },
+        {
+          "explain": "בדיקה במספרים: קוראים את הערך המרבי מתרשים ב."
+        },
+        {
+          "what": "הכוח המרבי על קרונית 1",
+          "why": "אותו גודל, סימן הפוך",
+          "tex": "F_{2,1} = -10^{4}\\,\\text{N}"
+        },
+        {
+          "what": "המתקף על קרונית 1",
+          "why": "אותו שטח, מתחת לציר",
+          "tex": "J_1 = -\\tfrac{1}{2} \\cdot 10^{-3} \\cdot 10^{4} = -5\\,\\text{N}\\cdot\\text{s}"
         }
       ],
       "rubric": [
@@ -183,7 +238,7 @@
         ],
         "correct": 0
       },
-      "finalAnswer": "גרף 1",
+      "finalAnswer": "גרף 1 (בדוגמה: מ-$1.25\\,\\text{m/s}$ יורדים ל-$0.75\\,\\text{m/s}$)",
       "solution": [
         {
           "explain": "כיוון חיובי: כיוון התנועה של קרונית 2."
@@ -203,6 +258,19 @@
           "why": "שוב קטע אופקי וחלק, ולכן המהירות קבועה, אבל נמוכה יותר כי הקרונית גבוהה יותר",
           "tex": "\\tfrac{1}{2}mV_{CD}^2 = \\tfrac{1}{2}m \\cdot 1.25^2 - mgh",
           "eq": "E_k = \\tfrac{1}{2}mv^2,\\quad U_G = mgh"
+        },
+        {
+          "explain": "בדיקה במספרים: הגובה לא נתון. לוקחים לדוגמה עלייה של $0.05\\,\\text{m}$."
+        },
+        {
+          "what": "ריבוע המהירות למעלה",
+          "why": "משימור אנרגיה, אחרי שהמסה הצטמצמה",
+          "tex": "V_{CD}^2 = 1.25^2 - 2 \\cdot 10 \\cdot 0.05 = 0.5625\\,\\text{m}^2/\\text{s}^2"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "המהירות קטנה יותר, אבל לא אפס",
+          "tex": "V_{CD} = \\sqrt{0.5625} = 0.75\\,\\text{m/s}"
         }
       ],
       "rubric": [

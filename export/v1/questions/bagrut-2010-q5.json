@@ -41,8 +41,11 @@
       "answer": {
         "type": "open"
       },
-      "finalAnswer": "אותו רדיוס ואותה מסה במרכז, ולכן אותה מהירות",
+      "finalAnswer": "אותו רדיוס ואותה מסה במרכז, ולכן אותה מהירות (לשניהם $\\approx 2.975\\times10^{4}\\,\\text{m/s}$)",
       "solution": [
+        {
+          "explain": "הכבידה של השמש היא שמחזיקה כל גוף במסלול סביבה. כותבים משוואת כוחות, ובודקים אם המסה של הגוף שנע משפיעה על המהירות."
+        },
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על החללית: רק כוח הכבידה, אל מרכז המסלול. הכיוון החיובי בציר הרדיאלי תמיד לכיוון מרכז המעגל\">\n<defs>\n<pattern id=\"bagrut-2010-q5-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2010-q5-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2010-q5-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2010-q5-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2010-q5-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2010-q5-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<circle cx=\"210\" cy=\"150\" r=\"16\" fill=\"var(--d-body)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2010-q5-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">F<tspan dy=\"5\" font-size=\"13\">G</tspan></text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"66\" y1=\"222\" x2=\"66\" y2=\"262\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2010-q5-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"78\" y=\"268\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">המרכז מתחת</text>\n</svg>",
           "caption": "תרשים הכוחות על החללית"
@@ -55,8 +58,26 @@
         },
         {
           "what": "מחלקים את משוואת הכוחות במסה",
-          "why": "המסה של הגוף שנע מצטמצמת, ולכן המהירות תלויה רק במסת השמש וברדיוס, כמו לכדור הארץ",
-          "tex": "\\frac{GM_S}{r^2} = \\frac{V^2}{r} \\;\\Rightarrow\\; V = \\sqrt{\\frac{GM_S}{r}}"
+          "why": "המסה של הגוף שנע מצטמצמת",
+          "tex": "\\frac{GM_S}{r^2} = \\frac{V^2}{r}"
+        },
+        {
+          "what": "מכפילים ברדיוס",
+          "why": "ריבוע המהירות נשאר לבד",
+          "tex": "V^2 = \\frac{GM_S}{r}"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "המהירות תלויה רק במסת השמש וברדיוס, והם זהים לחללית ולכדור הארץ",
+          "tex": "V = \\sqrt{\\frac{GM_S}{r}}"
+        },
+        {
+          "explain": "בדיקה במספרים: משתמשים בנתוני השאלה."
+        },
+        {
+          "what": "המהירות במסלול הזה",
+          "why": "מסת השמש ורדיוס המסלול. המסה של החללית לא מופיעה",
+          "tex": "V = \\sqrt{\\frac{6.67 \\times 10^{-11} \\cdot 1.99 \\times 10^{30}}{1.5 \\times 10^{11}}} \\approx 2.975\\times10^{4}\\,\\text{m/s}"
         }
       ],
       "rubric": [
@@ -81,18 +102,31 @@
         "unit": "m/s",
         "tolerancePct": 2
       },
-      "finalAnswer": "$V \\approx 2.98 \\times 10^4\\,\\text{m/s}$",
+      "finalAnswer": "$V \\approx 2.989\\times10^{4}\\,\\text{m/s}$",
       "solution": [
         {
+          "explain": "לחללית אותו מסלול ואותה מהירות כמו לכדור הארץ. לכן היא משלימה הקפה בשנה, ואפשר לחלק את ההיקף בזמן הזה."
+        },
+        {
+          "what": "זמן המחזור",
+          "why": "כמו של כדור הארץ, שנה. ממירים לשניות",
+          "tex": "T = 365 \\cdot 24 \\cdot 3600 = 3.154\\times10^{7}\\,\\text{s}"
+        },
+        {
           "what": "היקף חלקי זמן מחזור",
-          "why": "זמן המחזור כמו של כדור הארץ, שנה. ממירים לשניות",
-          "tex": "V = \\frac{2\\pi r}{T} = \\frac{2\\pi \\cdot 1.5 \\times 10^{11}}{365 \\cdot 86400} \\approx 2.99 \\times 10^4\\,\\text{m/s}",
+          "why": "בשנה אחת החללית עוברת את כל היקף המסלול",
+          "tex": "V = \\frac{2\\pi r}{T}",
           "eq": "v = \\frac{2\\pi r}{T}"
         },
         {
+          "what": "מציבים",
+          "why": "רדיוס המסלול וזמן המחזור",
+          "tex": "V = \\frac{2\\pi \\cdot 1.5 \\times 10^{11}}{3.154\\times10^{7}} \\approx 2.989\\times10^{4}\\,\\text{m/s}"
+        },
+        {
           "what": "בדיקה בדרך אחרת",
-          "why": "מהביטוי מהסעיף הקודם",
-          "tex": "V = \\sqrt{\\frac{6.67 \\times 10^{-11} \\cdot 1.99 \\times 10^{30}}{1.5 \\times 10^{11}}} \\approx 2.97 \\times 10^4\\,\\text{m/s}",
+          "why": "מהביטוי מסעיף א1. ההבדל הקטן נובע מהעיגול של נתוני השאלה",
+          "tex": "V = \\sqrt{\\frac{6.67 \\times 10^{-11} \\cdot 1.99 \\times 10^{30}}{1.5 \\times 10^{11}}} \\approx 2.975\\times10^{4}\\,\\text{m/s}",
           "check": true
         }
       ],
@@ -115,18 +149,36 @@
         "unit": "year",
         "tolerancePct": 1
       },
-      "finalAnswer": "$\\approx 552$ שנים",
+      "finalAnswer": "$\\approx 552.516$ שנים",
       "solution": [
         {
+          "explain": "אריס וכדור הארץ מקיפים את אותה שמש. לכן אפשר להשוות ביניהם בחוק השלישי של קפלר, בלי להשתמש במסת השמש."
+        },
+        {
           "what": "קפלר ביחס לכדור הארץ",
-          "why": "שני הגופים נעים סביב השמש, ולכן היחס שלהם זהה",
+          "why": "שני הגופים נעים סביב השמש, ולכן היחס שלהם זהה. האות E למטה מסמנת את אריס",
           "tex": "\\frac{T_E^2}{r_E^3} = \\frac{T^2}{r^3}",
           "eq": "\\frac{r^3}{T^2} = \\frac{GM}{4\\pi^2}"
         },
         {
+          "what": "מכפילים ברדיוס של אריס בשלישית",
+          "why": "ריבוע זמן המחזור של אריס נשאר לבד",
+          "tex": "T_E^2 = T^2 \\cdot \\frac{r_E^3}{r^3}"
+        },
+        {
+          "what": "מוציאים שורש",
+          "why": "שורש של חזקה שלישית הוא חזקה של אחת וחצי",
+          "tex": "T_E = T\\left(\\frac{r_E}{r}\\right)^{3/2}"
+        },
+        {
+          "what": "ממירים את המרחק למטרים",
+          "why": "קילומטר הוא אלף מטרים",
+          "tex": "r_E = 1.01 \\times 10^{10}\\,\\text{km} = 1.01 \\times 10^{13}\\,\\text{m}"
+        },
+        {
           "what": "מציבים",
-          "why": "ממירים קילומטרים למטרים. זמן המחזור של כדור הארץ שנה אחת",
-          "tex": "T = 1 \\cdot \\left(\\frac{1.01 \\times 10^{13}}{1.5 \\times 10^{11}}\\right)^{3/2} \\approx 552\\ \\text{y}"
+          "why": "זמן המחזור של כדור הארץ שנה אחת",
+          "tex": "T_E = 1 \\cdot \\left(\\frac{1.01 \\times 10^{13}}{1.5 \\times 10^{11}}\\right)^{3/2} \\approx 552.516\\ \\text{y}"
         }
       ],
       "rubric": null,
@@ -147,18 +199,36 @@
         "unit": "J",
         "tolerancePct": 2
       },
-      "finalAnswer": "$E_0 \\approx 3.54 \\times 10^{11}\\,\\text{J}$",
+      "finalAnswer": "$E_0 \\approx 3.540\\times10^{11}\\,\\text{J}$",
       "solution": [
+        {
+          "explain": "החללית כלואה בכבידה של השמש, ולכן האנרגיה הכוללת שלה שלילית. כדי לברוח היא צריכה להגיע לאנרגיה כוללת אפס, וההפרש הוא מה שמוסיפים."
+        },
         {
           "what": "האנרגיה הכוללת במסלול מעגלי",
           "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). במסלול מעגלי האנרגיה הקינטית היא חצי מגודל האנרגיה הפוטנציאלית",
-          "tex": "E = \\frac{GM_S m}{2r} - \\frac{GM_S m}{r} = -\\frac{GM_S m}{2r}",
-          "eq": "E_k = \\frac{GMm}{2r},\\qquad E = -\\frac{GMm}{2r}"
+          "tex": "E = \\frac{GM_S m}{2r} - \\frac{GM_S m}{r}",
+          "eq": "E_k = \\frac{GMm}{2r},\\qquad U = -\\frac{GMm}{r}"
+        },
+        {
+          "what": "מחסירים",
+          "why": "חצי פחות אחד שלם הוא מינוס חצי",
+          "tex": "E = -\\frac{GM_S m}{2r}"
         },
         {
           "what": "כדי לעזוב: אנרגיה כוללת אפס",
-          "why": "אחרי שהמנועים כבים האנרגיה המכנית נשמרת: הכבידה היא כוח משמר, והיא הכוח היחיד שעושה עבודה. באנרגיה המזערית החללית מגיעה לאינסוף בלי מהירות, כלומר באנרגיה כוללת אפס",
-          "tex": "E_0 = 0 - E = \\frac{GM_S m}{2r} = \\frac{6.67 \\times 10^{-11} \\cdot 1.99 \\times 10^{30} \\cdot 800}{2 \\cdot 1.5 \\times 10^{11}} \\approx 3.54 \\times 10^{11}\\,\\text{J}"
+          "why": "אחרי שהמנועים כבים האנרגיה המכנית נשמרת. באנרגיה המזערית החללית מגיעה לאינסוף בלי מהירות, כלומר באנרגיה כוללת אפס",
+          "tex": "E + E_0 = 0"
+        },
+        {
+          "what": "מעבירים אגפים",
+          "why": "מינוס של מינוס הוא פלוס",
+          "tex": "E_0 = -E = \\frac{GM_S m}{2r}"
+        },
+        {
+          "what": "מציבים",
+          "why": "מסת השמש, מסת החללית ורדיוס המסלול",
+          "tex": "E_0 = \\frac{6.67 \\times 10^{-11} \\cdot 1.99 \\times 10^{30} \\cdot 800}{2 \\cdot 1.5 \\times 10^{11}} \\approx 3.540\\times10^{11}\\,\\text{J}"
         }
       ],
       "rubric": null,
@@ -181,8 +251,11 @@
         ],
         "correct": 1
       },
-      "finalAnswer": "קטנה מ-$E_0$",
+      "finalAnswer": "קטנה מ-$E_0$ ($\\approx 3.434\\times10^{11}\\,\\text{J}$ לעומת $\\approx 3.540\\times10^{11}\\,\\text{J}$)",
       "solution": [
+        {
+          "explain": "משווים בין שני יעדים: אריס, שנמצא במרחק סופי מהשמש, ומקום רחוק עד אינסוף. בודקים איפה האנרגיה הפוטנציאלית גבוהה יותר."
+        },
         {
           "what": "אריס עוד בשדה של השמש",
           "why": "האנרגיה הפוטנציאלית של הכבידה אפס באינסוף (מישור הייחוס). האנרגיה הפוטנציאלית שם עדיין שלילית, כלומר קטנה מאשר באינסוף",
@@ -192,6 +265,20 @@
           "what": "משווים",
           "why": "כדי להגיע לאריס צריך פחות אנרגיה מאשר כדי להגיע לאינסוף",
           "tex": "\\Delta E < E_0"
+        },
+        {
+          "explain": "בדיקה במספרים: (בבחינה לא צריך לחשב) נניח שהחללית מגיעה לאריס כמעט בלי מהירות. מסת החללית $800\\,\\text{kg}$."
+        },
+        {
+          "what": "האנרגיה הפוטנציאלית באריס",
+          "why": "המרחק של אריס מהשמש, במטרים",
+          "tex": "U = -\\frac{6.67 \\times 10^{-11} \\cdot 1.99 \\times 10^{30} \\cdot 800}{1.01 \\times 10^{13}} \\approx -1.051\\times10^{10}\\,\\text{J}",
+          "eq": "U = -\\frac{GMm}{r}"
+        },
+        {
+          "what": "האנרגיה שמוסיפים",
+          "why": "האנרגיה באריס פחות האנרגיה במסלול, שמצאנו בסעיף ג",
+          "tex": "\\Delta E \\approx -1.051\\times10^{10} + 3.540\\times10^{11} \\approx 3.434\\times10^{11}\\,\\text{J}"
         }
       ],
       "rubric": [

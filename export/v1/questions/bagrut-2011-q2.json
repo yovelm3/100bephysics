@@ -42,8 +42,11 @@
       "answer": {
         "type": "open"
       },
-      "finalAnswer": "כוח הכובד, הכוח הנורמלי, כוח הקפיץ וחיכוך סטטי",
+      "finalAnswer": "כוח הכובד, הכוח הנורמלי, כוח הקפיץ וחיכוך סטטי (בדוגמה: $2\\,\\text{N}$ מול $2\\,\\text{N}$, ו-$0.24\\,\\text{N}$ מול $0.24\\,\\text{N}$)",
       "solution": [
+        {
+          "explain": "הקופסה לא זזה למרות שמושכים אותה. לכן חייב להיות כוח שמאזן את המשיכה של הקפיץ."
+        },
         {
           "explain": "כיוון חיובי: כיוון המשיכה של הקפיץ (בחרנו)."
         },
@@ -55,6 +58,19 @@
         {
           "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 0 480 300\" direction=\"ltr\" role=\"img\" aria-label=\"תרשים כוחות על הקופסה: כוח הקפיץ בכיוון המשיכה, חיכוך סטטי שווה לו בכיוון ההפוך, הכוח הנורמלי כלפי מעלה וכוח הכובד כלפי מטה. הכיוון החיובי הוא כיוון המשיכה\">\n<defs>\n<pattern id=\"bagrut-2011-q2-2-f-hatch\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"var(--d-hatch)\" stroke-width=\"2\"/></pattern>\n<marker id=\"bagrut-2011-q2-2-f-dim\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-dim)\" stroke-width=\"1.5\"/></marker>\n<marker id=\"bagrut-2011-q2-2-f-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--d-label)\"/></marker>\n<marker id=\"bagrut-2011-q2-2-f-ask\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"12\" markerHeight=\"12\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-ask)\"/></marker>\n<marker id=\"bagrut-2011-q2-2-f-force\" viewBox=\"0 0 12 12\" refX=\"10\" refY=\"6\" markerWidth=\"13\" markerHeight=\"13\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0,0.5 L12,6 L0,11.5 L3,6 z\" fill=\"var(--d-force, var(--d-label))\"/></marker>\n<marker id=\"bagrut-2011-q2-2-f-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,1 L9,5 L0,9\" fill=\"none\" stroke=\"var(--d-line)\" stroke-width=\"1.5\"/></marker>\n</defs>\n<line x1=\"60\" y1=\"172\" x2=\"360\" y2=\"172\" stroke=\"var(--d-line)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<line x1=\"70\" y1=\"172\" x2=\"63\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"90\" y1=\"172\" x2=\"83\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"110\" y1=\"172\" x2=\"103\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"130\" y1=\"172\" x2=\"123\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"150\" y1=\"172\" x2=\"143\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"170\" y1=\"172\" x2=\"163\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"190\" y1=\"172\" x2=\"183\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"210\" y1=\"172\" x2=\"203\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"230\" y1=\"172\" x2=\"223\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"250\" y1=\"172\" x2=\"243\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"270\" y1=\"172\" x2=\"263\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"290\" y1=\"172\" x2=\"283\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"310\" y1=\"172\" x2=\"303\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"330\" y1=\"172\" x2=\"323\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<line x1=\"350\" y1=\"172\" x2=\"343\" y2=\"181\" stroke=\"var(--d-hatch)\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n<polygon points=\"182,131 238,131 238,169 182,169\" fill=\"var(--d-body)\" stroke=\"var(--d-line)\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<text class=\"label\" x=\"178.9\" y=\"124.9\" text-anchor=\"middle\">M</text>\n<line x1=\"210\" y1=\"150\" x2=\"290\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2011-q2-2-f-force)\"/>\n<text class=\"force\" x=\"308\" y=\"156\" text-anchor=\"middle\">KΔℓ</text>\n<line x1=\"210\" y1=\"150\" x2=\"130\" y2=\"150\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2011-q2-2-f-force)\"/>\n<text class=\"force\" x=\"112\" y=\"156\" text-anchor=\"middle\">fₛ</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"56\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2011-q2-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"44\" text-anchor=\"middle\">N</text>\n<line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"244\" stroke=\"var(--d-force, var(--d-label))\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#bagrut-2011-q2-2-f-force)\"/>\n<text class=\"force\" x=\"210\" y=\"268\" text-anchor=\"middle\">Mg</text>\n<circle cx=\"210\" cy=\"150\" r=\"3.2\" fill=\"var(--d-label)\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"46\" y1=\"242\" x2=\"86\" y2=\"242\" stroke=\"var(--d-dim)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#bagrut-2011-q2-2-f-arr)\" stroke-linecap=\"round\"/>\n<text class=\"label\" x=\"98\" y=\"236\" text-anchor=\"middle\">+</text>\n<text class=\"heb\" x=\"68\" y=\"288\" text-anchor=\"middle\" direction=\"rtl\">כיוון חיובי</text>\n<text class=\"heb\" x=\"408\" y=\"290\" text-anchor=\"start\" direction=\"rtl\">במנוחה</text>\n</svg>",
           "caption": "תרשים הכוחות על הקופסה"
+        },
+        {
+          "explain": "בדיקה במספרים: לוקחים את הנתונים של סעיפים ד עד ו: קופסה ריקה של $0.2\\,\\text{kg}$, קפיץ של $12\\,\\text{N/m}$ והתארכות של $0.02\\,\\text{m}$."
+        },
+        {
+          "what": "הכוחות האנכיים",
+          "why": "הכוח הנורמלי מאזן את הכובד",
+          "tex": "N = Mg = 0.2 \\cdot 10 = 2\\,\\text{N}"
+        },
+        {
+          "what": "הכוחות האופקיים",
+          "why": "החיכוך הסטטי מאזן את כוח הקפיץ",
+          "tex": "f_s = K\\Delta\\ell = 12 \\cdot 0.02 = 0.24\\,\\text{N}"
         }
       ],
       "rubric": null,
@@ -77,12 +93,15 @@
       "finalAnswer": "$0.02\\,\\text{m}$: התוספת להתארכות על כל גליל",
       "solution": [
         {
+          "explain": "שיפוע הוא השינוי בציר האנכי חלקי השינוי בציר האופקי. כאן: כמה הקפיץ מתארך עוד, על כל גליל שמוסיפים."
+        },
+        {
           "explain": "כיוון חיובי: כיוון המשיכה של הקפיץ (בחרנו)."
         },
         {
           "what": "השיפוע של הקו",
-          "why": "לוקחים שתי נקודות רחוקות על הקו",
-          "tex": "\\frac{0.17 - 0.07}{6 - 1} = 0.02\\,\\text{m}"
+          "why": "לוקחים שתי נקודות רחוקות על הקו: גליל אחד ושישה גלילים",
+          "tex": "\\frac{0.17 - 0.07}{6 - 1} = \\frac{0.1}{5} = 0.02\\,\\text{m}"
         },
         {
           "what": "המשמעות",
@@ -109,8 +128,11 @@
       "answer": {
         "type": "open"
       },
-      "finalAnswer": "מ-$K\\Delta\\ell = \\mu(M + nm)g$",
+      "finalAnswer": "מ-$K\\Delta\\ell = \\mu(M + nm)g$ (בדיקה: לשישה גלילים $0.17\\,\\text{m}$, כמו בגרף)",
       "solution": [
+        {
+          "explain": "על סף תנועה הקופסה עדיין במנוחה, והחיכוך הסטטי הגיע לערך המרבי שלו. כותבים משוואת כוחות בכל ציר ומבודדים את ההתארכות."
+        },
         {
           "explain": "כיוון חיובי: כיוון המשיכה של הקפיץ (בחרנו)."
         },
@@ -136,15 +158,43 @@
           "tex": "f_s = \\mu N \\;\\Rightarrow\\; K\\Delta\\ell - \\mu N = 0"
         },
         {
-          "what": "מציבים את הכוח הנורמלי",
+          "what": "מבודדים את הכוח הנורמלי",
           "why": "מהמשוואה בציר האנכי",
+          "tex": "N = (M + nm)\\,g"
+        },
+        {
+          "what": "מציבים אותו במשוואה השנייה",
+          "why": "החיכוך עובר לאגף הימני",
           "tex": "K\\Delta\\ell = \\mu (M + nm)\\,g",
           "eq": "F_{sp} = K\\Delta\\ell"
         },
         {
-          "what": "מבודדים את ההתארכות",
-          "why": "מחלקים בקבוע הקפיץ ופותחים סוגריים",
+          "what": "פותחים סוגריים",
+          "why": "איבר של הגלילים ואיבר של הקופסה",
+          "tex": "K\\Delta\\ell = \\mu m g\\,n + \\mu M g"
+        },
+        {
+          "what": "מחלקים בקבוע הקפיץ",
+          "why": "ההתארכות נשארת לבד, וזה הקשר שביקשו",
           "tex": "\\Delta\\ell = \\frac{\\mu m g}{K}\\,n + \\frac{\\mu M g}{K}"
+        },
+        {
+          "explain": "בדיקה במספרים: בודקים נקודה אחת מהגרף, שישה גלילים, עם התוצאות של סעיפים ד ו-ה."
+        },
+        {
+          "what": "האיבר של הגלילים",
+          "why": "השיפוע כפול מספר הגלילים",
+          "tex": "\\frac{0.3 \\cdot 0.08 \\cdot 10}{12} \\cdot 6 = 0.12\\,\\text{m}"
+        },
+        {
+          "what": "האיבר של הקופסה",
+          "why": "החלק שלא תלוי בגלילים",
+          "tex": "\\frac{0.3 \\cdot 0.2 \\cdot 10}{12} = 0.05\\,\\text{m}"
+        },
+        {
+          "what": "ההתארכות",
+          "why": "מחברים. זה הערך שרואים בגרף",
+          "tex": "\\Delta\\ell = 0.12 + 0.05 = 0.17\\,\\text{m}"
         }
       ],
       "rubric": null,
@@ -168,6 +218,9 @@
       "finalAnswer": "$\\mu = 0.3$",
       "solution": [
         {
+          "explain": "הביטוי מסעיף ג הוא קו ישר. מה שמכפיל את $n$ הוא השיפוע, ואת הערך שלו כבר מצאנו בסעיף ב."
+        },
+        {
           "explain": "כיוון חיובי: כיוון המשיכה של הקפיץ (בחרנו)."
         },
         {
@@ -177,8 +230,18 @@
         },
         {
           "what": "מבודדים את מקדם החיכוך",
-          "why": "ממירים את מסת הגליל לקילוגרם",
-          "tex": "\\mu = \\frac{0.02 \\cdot 12}{0.08 \\cdot 10} = 0.3"
+          "why": "מכפילים בקבוע הקפיץ ומחלקים במשקל של גליל",
+          "tex": "\\mu = \\frac{0.02\\,K}{mg}"
+        },
+        {
+          "what": "ממירים את מסת הגליל",
+          "why": "שמונים גרם לקילוגרם",
+          "tex": "m = 80\\,\\text{g} = 0.08\\,\\text{kg}"
+        },
+        {
+          "what": "מציבים",
+          "why": "היחידות מצטמצמות, ולמקדם אין יחידות",
+          "tex": "\\mu = \\frac{0.02 \\cdot 12}{0.08 \\cdot 10} = \\frac{0.24}{0.8} = 0.3"
         }
       ],
       "rubric": null,
@@ -202,6 +265,9 @@
       "finalAnswer": "$0.2\\,\\text{kg}$",
       "solution": [
         {
+          "explain": "בקופסה ריקה אין גלילים. לכן מסתכלים על הנקודה שבה הקו חותך את הציר האנכי, ומשווים לאיבר החופשי בביטוי."
+        },
+        {
           "explain": "כיוון חיובי: כיוון המשיכה של הקפיץ (בחרנו)."
         },
         {
@@ -211,8 +277,13 @@
         },
         {
           "what": "מבודדים את המסה",
-          "why": "מציבים את מקדם החיכוך מסעיף ד",
-          "tex": "M = \\frac{0.05 \\cdot 12}{0.3 \\cdot 10} = 0.2\\,\\text{kg}"
+          "why": "מכפילים בקבוע הקפיץ ומחלקים במקדם החיכוך ובתאוצת הכובד",
+          "tex": "M = \\frac{0.05\\,K}{\\mu g}"
+        },
+        {
+          "what": "מציבים",
+          "why": "מקדם החיכוך מסעיף ד",
+          "tex": "M = \\frac{0.05 \\cdot 12}{0.3 \\cdot 10} = \\frac{0.6}{3} = 0.2\\,\\text{kg}"
         }
       ],
       "rubric": null,
@@ -236,6 +307,9 @@
       "finalAnswer": "$0.24\\,\\text{N}$",
       "solution": [
         {
+          "explain": "לפני שמשתמשים בנוסחה של החיכוך המרבי, בודקים אם הקופסה בכלל על סף תנועה. אם לא, החיכוך רק מאזן את הקפיץ."
+        },
+        {
           "explain": "כיוון חיובי: כיוון המשיכה של הקפיץ (בחרנו)."
         },
         {
@@ -249,9 +323,19 @@
         },
         {
           "what": "משוואת כוחות בכיוון המשיכה",
-          "why": "החוק הראשון של ניוטון: אין תאוצה, ולכן סכום הכוחות אפס. הקופסה במנוחה, ולכן החיכוך שווה לכוח הקפיץ",
-          "tex": "K\\Delta\\ell - f_s = 0 \\;\\Rightarrow\\; f_s = 12 \\cdot 0.02 = 0.24\\,\\text{N}",
+          "why": "החוק הראשון של ניוטון: הקופסה במנוחה, אין תאוצה, ולכן סכום הכוחות אפס",
+          "tex": "K\\Delta\\ell - f_s = 0",
           "eq": "\\Sigma\\vec F = m\\vec a"
+        },
+        {
+          "what": "מעבירים אגפים",
+          "why": "החיכוך שווה לכוח הקפיץ",
+          "tex": "f_s = K\\Delta\\ell"
+        },
+        {
+          "what": "מציבים",
+          "why": "קבוע הקפיץ וההתארכות",
+          "tex": "f_s = 12 \\cdot 0.02 = 0.24\\,\\text{N}"
         }
       ],
       "rubric": null,
