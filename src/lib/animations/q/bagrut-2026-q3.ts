@@ -33,7 +33,6 @@ const one = trackMotion({
   parts: [
     { to: (m) => m.events.end, pace: 2, caption: "הגוף משתחרר ממנוחה בנקודה A, עובר בלולאה ויוצא ב-E במהירות 4 m/s. מאיזה גובה שוחרר?", ask: (P) => askLabel(P, -1.18, 0.55, "H = ?", -24, 0) },
     { to: (m) => m.events.C, pace: 4, caption: "בנקודה C, בחלק העליון של הלולאה: לאן מכוונת התאוצה של הגוף?", holds: (m) => [{ at: m.events.C, label: "C" }], ask: (P, m, t) => { if (t >= m.events.C - 1e-9) { const b = m.state(t).b; askLabel(P, b.x, b.y, "a ?", 18, -14); } } },
-    { to: (m) => m.events.D, pace: 4, caption: "בראש הלולאה, בנקודה D: אילו כוחות פועלים על הגוף?", holds: (m) => [{ at: m.events.D, label: "D" }], ask: (P, m, t) => { if (t >= m.events.D - 1e-9) askLabel(P, 0, 2 * r, "?", 0, -24); } },
   ],
   extra: (P) => trackDraw(P, H),
 });
@@ -42,7 +41,10 @@ const two = trackMotion({
   id: "bagrut-2026-q3", path: low, points: { D: 300 + 300 },
   answers: { "v@D": [Math.sqrt(g * r), 2e-3] },
   view: { x0: -1.3, x1: 1.2, y0: -0.1, y1: 1.25 },
-  parts: [{ to: (m) => m.events.end, pace: 3, caption: "משחררים מגובה נמוך יותר. מה הגובה הקטן ביותר שבו הגוף עוד לא מתנתק בראש הלולאה?", ask: (P) => askLabel(P, -0.43, H1 / 2, "H₁ = ?", -24, 0) }],
+  parts: [
+    // ד1: "in another case" the body is released from H₁ < H, not from A
+    { to: (m) => m.events.D, pace: 4, caption: "בראש הלולאה, בנקודה D: אילו כוחות פועלים על הגוף?", holds: (m) => [{ at: m.events.D, label: "D" }], ask: (P, m, t) => { if (t >= m.events.D - 1e-9) askLabel(P, 0, 2 * r, "?", 0, -24); } },
+    { to: (m) => m.events.end, pace: 3, caption: "משחררים מגובה נמוך יותר. מה הגובה הקטן ביותר שבו הגוף עוד לא מתנתק בראש הלולאה?", ask: (P) => askLabel(P, -0.43, H1 / 2, "H₁ = ?", -24, 0) }],
   extra: (P) => trackDraw(P, H1),
 });
 const fly = storySpec({
@@ -77,6 +79,6 @@ const fly = storySpec({
 });
 export const spec = joinSpecs(
   "bagrut-2026-q3",
-  [{ key: "t", spec: one, parts: [0, 1, 2] }, { key: "l", spec: two, parts: [0] }, { key: "f", spec: fly, parts: [0, 1] }],
-  [["t", 0], ["t", 1], ["f", 0], ["t", 2], ["l", 0], ["f", 1]],
+  [{ key: "t", spec: one, parts: [0, 1] }, { key: "l", spec: two, parts: [0, 1] }, { key: "f", spec: fly, parts: [0, 1] }],
+  [["t", 0], ["t", 1], ["f", 0], ["l", 0], ["l", 1], ["f", 1]],
 );

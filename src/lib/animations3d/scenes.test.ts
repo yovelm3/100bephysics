@@ -1205,7 +1205,7 @@ describe("3D batch 3: priority 1, 2026 and 2025 (2026-12-22)", () => {
     const q1 = await import("./scenes/bagrut-2026-q1"), q2 = await import("./scenes/bagrut-2026-q2"), q3 = await import("./scenes/bagrut-2026-q3");
     const q4 = await import("./scenes/bagrut-2026-q4"), q5 = await import("./scenes/bagrut-2026-q5");
     const r1 = await import("./scenes/bagrut-2025-q1"), r2 = await import("./scenes/bagrut-2025-q2"), r3 = await import("./scenes/bagrut-2025-q3"), r4 = await import("./scenes/bagrut-2025-q4");
-    const RUN3 = ["t", "t", "f", "t", "l", "f"], RUN4 = ["e1", "e2", "e2", "e3", "e4"], SHOWS = [["a"], ["a"], ["a"], ["b"], ["a", "b"]];
+    const RUN3 = ["t", "t", "f", "l", "l", "f"], RUN4 = ["e1", "e2", "e2", "e3", "e4"], SHOWS = [["a"], ["a"], ["a"], ["b"], ["a", "b"]];
     type SB = { x: number; y: number; vx: number; vy: number; s?: number };
     const WHERE: Record<string, (m: Model, t: number, p: number) => [string, V3][]> = {
       "bagrut-2026-q1": (m, t) => [["ball", [0, m.state(t).b.y + q1.R_BALL, 0]]],

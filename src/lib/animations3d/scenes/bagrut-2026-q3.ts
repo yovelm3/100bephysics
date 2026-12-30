@@ -7,7 +7,7 @@ import { ask, asked, compact, measure, tex, moving } from "./_kit";
  * 2026 q3 in 3D (batch 3): a smooth toy track in a lab: from A down to B, around a vertical loop (r = 10 cm, center O,
  * C on the upper right, D at the top), then up to the end E (h = 30 cm), where the body leaves at 4 m/s, 37° above the
  * horizontal, and flies to the floor. Three verified stories (`base.formula()`, joined on one clock as in 2D): "t" the
- * whole track from A (א, ב, ד1), "l" the release from the least height H₁ (ד2), "f" the flight after E (ג, ה).
+ * whole track from A (א, ב), "l" the release from the lower height H₁ (ד1, ד2), "f" the flight after E (ג, ה).
  * The track is the 2D model's own curve (the question does not give the shape of the descent or of the exit, only the
  * heights); its loop drifts sideways by a few centimeters, entry behind and exit in front, as on a real loop track, so
  * the two ends never lie on top of each other. The drift is across the picture (z) and changes no height or distance.
@@ -64,7 +64,7 @@ const PICKS: Pick3[] = [-90, -135, -110, 170].map((deg, i) => ({
 const LEG: Legend3[] = [{ tone: "vel", tex: "\\vec v", heb: "המהירות של הגוף (מתארך כשהגוף מאיץ ומתקצר כשהוא מאט)" }];
 const panel = (gv: Row3[], q: Row3[], legend: Legend3[] = LEG): Panel3 => ({ given: gv, asked: q, legend });
 /** Which story each part plays: the whole track, the low release, or the flight after E. */
-const RUN = ["t", "t", "f", "t", "l", "f"] as const;
+const RUN = ["t", "t", "f", "l", "l", "f"] as const;
 
 export const scene: Scene3D = {
   id: base.id,
