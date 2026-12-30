@@ -1,7 +1,8 @@
 /**
- * The partner's (B-Master) one package of the mechanics Bagrut exams 2016–2026: questions, solutions and drawings in the
- * exchange format v1 (a subset of export/v1), and the standalone 3D player. Writes out/<NAME>/ and out/<NAME>.zip.
- *   npm run package:partner     (after npm run export:bmaster; nothing is sent anywhere)
+ * The partner's (B-Master) package of the mechanics Bagrut exams of a stretch of years: questions, solutions and drawings
+ * in the exchange format v1 (a subset of export/v1), and the standalone 3D player. Writes out/<NAME>/ and out/<NAME>.zip.
+ *   npm run package:partner -- 2010 2015     (after npm run export:bmaster; nothing is sent anywhere)
+ * The first package (2016 2026) is already with the partner: each finished stage is a new package of its own.
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -10,7 +11,9 @@ import path from "node:path";
 import { buildStyle, esbuild } from "./package-lib";
 
 /** Lower-case letters, digits and hyphens only: safe in a web address, on every server and in every file system. */
-const NAME = "bagrut-mechanics-2016-2026", FROM = 2016, TO = 2026;
+const [FROM, TO] = process.argv.slice(2).map(Number);
+if (!(FROM >= 1980 && TO >= FROM)) { console.error("which years? npm run package:partner -- 2010 2015"); process.exit(1); }
+const NAME = `bagrut-mechanics-${FROM}-${TO}`;
 const root = path.resolve(__dirname, ".."), src = path.join(root, "export/v1"), out = path.join(root, "out", NAME), player = path.join(out, "player");
 const sha = (f: string) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const list = (d: string) => fs.readdirSync(d, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(d, path.join(e.parentPath, e.name)).split(path.sep).join("/")).sort();
@@ -59,12 +62,15 @@ async function main() {
 
   // the people, the room and the Earth that these questions use
   const text = questions.map((q) => fs.readFileSync(path.join(root, `src/lib/animations3d/scenes/${q.id}.ts`), "utf8")).join("\n");
-  const dirs = fs.readdirSync(path.join(root, "public/characters"), { withFileTypes: true }).filter((d) => d.isDirectory() && (d.name === "siamese" || new RegExp(`["']${d.name}["']`).test(text))).map((d) => `characters/${d.name}`);
-  for (const d of [...dirs, "rooms", "textures", "ground"]) fs.cpSync(path.join(root, "public", d), path.join(player, d), { recursive: true });
+  const dirs = fs.readdirSync(path.join(root, "public/characters"), { withFileTypes: true }).filter((d) => d.isDirectory() && ((d.name === "siamese" && "bagrut-2016-q1" in labels) || new RegExp(`["']${d.name}["']`).test(text))).map((d) => `characters/${d.name}`);
+  for (const d of [...dirs, ...("bagrut-2016-q1" in labels ? ["rooms"] : []), "textures", "ground"]) fs.cpSync(path.join(root, "public", d), path.join(player, d), { recursive: true });
   fs.copyFileSync(path.join(root, "public/characters/CREDITS.md"), path.join(player, "CREDITS.md"));
   fs.copyFileSync(path.join(root, "scripts/package-years/HEEBO-LICENSE.txt"), path.join(player, "fonts/HEEBO-LICENSE.txt"));
 
-  for (const f of ["demo.html", "demo.js", "README.md"]) fs.copyFileSync(path.join(root, "scripts/package-partner", f), path.join(out, f));
+  for (const f of ["demo.html", "demo.js"]) fs.copyFileSync(path.join(root, "scripts/package-partner", f), path.join(out, f));
+  const fill: Record<string, string> = { NAME, FROM: String(FROM), TO: String(TO), QUESTIONS: String(questions.length), PARTS: String(questions.flatMap((q) => q.parts).length), EXAMPLE: questions[0].id,
+    CAT: labels["bagrut-2016-q1"] ? "שורת הקרדיט מתחת לחתול ב-2016 שאלה 1 היא תנאי של הרישיון, ואסור להסתיר אותה. " : "" };
+  fs.writeFileSync(path.join(out, "README.md"), fs.readFileSync(path.join(root, "scripts/package-partner/README.md"), "utf8").replace(/\{\{(\w+)\}\}/g, (_, k: string) => { if (!(k in fill)) throw new Error(`README: ${k}`); return fill[k]; }));
   fs.copyFileSync(path.join(root, "docs/exchange-format-v1.md"), path.join(out, "exchange-format-v1.md"));
 
   const files = list(out), odd = files.filter((f) => !/^[A-Za-z0-9._/-]+$/.test(f));

@@ -628,7 +628,9 @@ const BATCH8 = ["bagrut-2022-q4", "bagrut-2022-q5", "bagrut-2022-q6", "bagrut-20
   "bagrut-2021-q4", "bagrut-2021-q5", "bagrut-2021-q6", "bagrut-2020-q1"];
 /** Batch 9 (2026-12-29): 2020 q2–q6. */
 const BATCH9 = ["bagrut-2020-q2", "bagrut-2020-q3", "bagrut-2020-q4", "bagrut-2020-q5", "bagrut-2020-q6"];
-const STILL_TEXT = ["bagrut-2015-q1", "bagrut-2002-q1", ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8, ...BATCH9];
+const BATCH10 = ["bagrut-2012-q1", "bagrut-2012-q2", "bagrut-2012-q3", "bagrut-2012-q4", "bagrut-2012-q5", "bagrut-2011-q2", "bagrut-2011-q3", "bagrut-2011-q4", "bagrut-2011-q5",
+  "bagrut-2010-q1", "bagrut-2010-q2", "bagrut-2010-q3", "bagrut-2010-q4", "bagrut-2010-q5"];
+const STILL_TEXT = ["bagrut-2015-q1", "bagrut-2002-q1", ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8, ...BATCH9, ...BATCH10];
 const BATCH1 = ["bagrut-2015-q1", "bagrut-2002-q1", "bagrut-2008-q1", "bagrut-2011-q1", "bagrut-2016-q1",
   "bagrut-1980w-q2", "bagrut-1984c-q2", "bagrut-1981-q1", "bagrut-1984-q1", "bagrut-1988-q1"];
 type At = { at: V3 };
@@ -2185,5 +2187,103 @@ describe("characters (owner, 2026-12-24, after approving 2017 q1): the older sce
         expect(credits, c).toContain(c);
       }
     }
+  });
+});
+
+describe("3D batch 10: 2012, 2011 q2–q5 and 2010 (2026-12-30)", () => {
+  it("every question has a registered scene on its verified 2D model, with the same parts", async () => {
+    for (const id of BATCH10) {
+      const sc = await load(id);
+      expect(sc.parts?.length, id).toBe(sc.base.parts.length);
+      expect(sc.parts!.some((q) => q.follow), id).toBe(false);
+    }
+  });
+
+  it("every moving body is exactly where the verified model puts it, in every part, at every moment", async () => {
+    const a1 = await import("./scenes/bagrut-2012-q1"), a2 = await import("./scenes/bagrut-2012-q2"), a3 = await import("./scenes/bagrut-2012-q3"), a4 = await import("./scenes/bagrut-2012-q4"), a5 = await import("./scenes/bagrut-2012-q5");
+    const b2 = await import("./scenes/bagrut-2011-q2"), b3 = await import("./scenes/bagrut-2011-q3"), b4 = await import("./scenes/bagrut-2011-q4");
+    const c1 = await import("./scenes/bagrut-2010-q1"), c2 = await import("./scenes/bagrut-2010-q2"), c3 = await import("./scenes/bagrut-2010-q3"), c4 = await import("./scenes/bagrut-2010-q4"), c5 = await import("./scenes/bagrut-2010-q5");
+    const WHERE: Record<string, (m: Model, t: number, p: number) => [string, V3][]> = {
+      "bagrut-2012-q1": (m, t) => [["ball", a1.ballAt(m.state(t).b.x)]],
+      "bagrut-2012-q2": (m, t, p) => [["crate", a2.crateAt(m.state(t)[p ? "up.b" : "slide.b"].x)]],
+      "bagrut-2012-q3": (m, t, p) => { const k = p === 4 ? "h5" : "h10", b = m.state(Math.min(t, m.events[`${k}.land`]))[`${k}.b`]; return [["ball", a3.ballAt(b.x, b.y)]]; },
+      "bagrut-2012-q4": (m, t) => [["cart1", a4.cartAt(m.state(t).a.x)], ["cart2", a4.cartAt(m.state(t).b.x + 0.03)]],
+      "bagrut-2012-q5": (m, t, p) => { if (p === 2) return []; const b = m.state(t)["turn:b"]; return [["coin", a5.coinAt(b.x, b.y)]]; },
+      "bagrut-2011-q2": (m, t, p) => (p === 0 || p === 5 ? [0] : [1, 2, 3]).map((n, i) => { const dl = m.state(Math.min(t, m.events[`n${n}.slip`]))[`n${n}.h`].x, e = b2.pullAt(p === 0 || p === 5 ? -0.05 : b2.laneX[i], dl); return [`handle${n}`, [e[0] + 0.03, e[1], 0]] as [string, V3]; }),
+      "bagrut-2011-q3": (m, t) => [["A", b3.boxAt(m.state(t).A.x)], ["B", b3.boxAt(m.state(t).B.x)]],
+      "bagrut-2011-q4": (m, t, p) => [["crate", b4.pose(p === 1 ? 0.3 : 1.1, m.state(t)[p === 1 ? "low.b" : "h11.b"].x).center]],
+      "bagrut-2011-q5": (m, t) => { const b = m.state(t).b; return [["sat", [b.x * 1e-6, 0, -b.y * 1e-6]]]; },
+      "bagrut-2010-q1": (m, t, p) => { const n = c1.RUN[p], s = m.state(t), q = c1.basketAt(s[`k${n}.b`].y); return [["cart", c1.cartAt(s[`k${n}.c`].x)], ["basket", [q[0], q[1] + 0.005, 0]]]; },
+      "bagrut-2010-q2": (m, t) => [["bead", c2.beadAt(m.state(t).b.x, m.state(t).b.y)]],
+      "bagrut-2010-q3": (m, t, p) => { const s = m.state(t), q = c3.RUN[p]; return [["m1", [s[`${q}:a`].x * 10, NaN, 0]], ["m2", [s[`${q}:b`].x * 10, NaN, 0]]]; },
+      "bagrut-2010-q4": (m, t) => [["block", c4.blockAt(m.state(t).b.x, m.state(t).b.y).at]],
+      "bagrut-2010-q5": (m, t) => { const b = m.state(t).b; return [["craft", [b.x * 1e-10, 0, -b.y * 1e-10]], ["earth", c5.earthAt(t)]]; },
+    };
+    expect(Object.keys(WHERE).sort()).toEqual([...BATCH10].sort());
+    for (const [id, where] of Object.entries(WHERE)) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of allParts(sc)) {
+        const [a, b] = window(sc, m, p);
+        for (const t of samples(a, b, 25)) for (const [body, want] of where(m, t, p)) {
+          const got = at(sc.frame(m, t, p), body);
+          expect(got, `${id} part ${p}: ${body}`).toBeDefined();
+          want.forEach((v, j) => { if (!Number.isNaN(v)) close(got![j], v, 1e-9); });
+        }
+      }
+    }
+  });
+
+  it("the stops, hits and places are the question's numbers", async () => {
+    const ev = async (id: string) => (await load(id)).base.formula();
+    // 2012 q3: one table height for every launch, a landing further away from a higher launch; the balls of ה touch in the air
+    { const m = await ev("bagrut-2012-q3"), { T_MEET } = await import("./scenes/bagrut-2012-q3"); close(m.state(0)["h5.b"].y, m.state(0)["h10.b"].y, 1e-12);
+      const b = m.state(T_MEET)["h5.b"]; close(b.x, 1.4, 1e-9); expect(b.y).toBeGreaterThan(0.1); expect(T_MEET).toBeLessThan(m.events["h5.land"]); }
+    // 2012 q4: the graph's 1 ms, and the speed after the hit
+    { const m = await ev("bagrut-2012-q4"), { graphMs } = await import("./scenes/bagrut-2012-q4"); close(graphMs(m.events.hit), 0, 1e-9); close(graphMs(m.events.sep), 1, 1e-9); close(m.state(m.events.sep + 0.1).b.vx, 1.25, 1e-6); }
+    // 2012 q5: 90 turns a minute, and the "slow rise" reaches the same frequency when the coin slips
+    { const m = await ev("bagrut-2012-q5"), { angleUp } = await import("./scenes/bagrut-2012-q5"), s0 = m.state(0)["turn:b"], w = Math.hypot(s0.vx, s0.vy) / Math.hypot(s0.x, s0.y); close(w, 3 * Math.PI, 1e-9);
+      const T = m.events["up:slip"], e = 1e-5; close((angleUp(T) - angleUp(T - e)) / e, w, 1e-2); }
+    // 2011 q3: 0.6 m/s to the wall and back
+    { const m = await ev("bagrut-2011-q3"); close(m.state(m.events.wall - 0.01).A.vx, -0.6, 1e-9); close(m.state(m.events.wall + 0.01).A.vx, 0.6, 1e-9); close(m.state(m.events.stick + 0.05).B.vx, 0, 1e-9); }
+    // 2010 q4: the spring is pressed 0.1 m; the block never cuts into the track it lies on, and touches the spring from D
+    { const m = await ev("bagrut-2010-q4"), sc = await load("bagrut-2010-q4"), track = (sc.setting(m).find((i) => i.id === "ABC") as Extract<Item, { kind: "track" }>).pts; close(m.state(m.events.F).b.x, 1.1, 1e-6);
+      for (const t of samples(0, m.events.F, 120)) {
+        const b = byId(sc.frame(m, t, 0), "block") as Extract<Item, { kind: "box" }>, c = Math.cos(b.rotZ ?? 0), s = Math.sin(b.rotZ ?? 0);
+        for (const [x, y] of track) { const dx = x - b.at[0], dy = y - b.at[1], u = dx * c + dy * s, v = -dx * s + dy * c; if (Math.abs(u) < 0.09 && Math.abs(v) < 0.6) expect(v, `t ${t}`).toBeLessThan(-0.09 + 2e-3); }
+        const cap = byId(sc.frame(m, t, 0), "cap") as Extract<Item, { kind: "box" }>; expect(cap.at[0] - 0.008 - (b.at[0] + 0.09)).toBeGreaterThan(-1e-9);
+      } }
+    // 2010 q1: the string keeps its length: the basket goes down as far as the cart goes
+    { const m = await ev("bagrut-2010-q1"); for (const t of [0.1, 0.3]) for (let k = 0; k < 6; k++) close(m.state(t)[`k${k}.c`].x, -m.state(t)[`k${k}.b`].y, 1e-9); }
+    // 2011 q5 and 2010 q5: A stays under the satellite; the Earth and the spacecraft keep their distance
+    { const m = await ev("bagrut-2011-q5"), sc = await load("bagrut-2011-q5"); for (const t of samples(0, m.events.lap1, 12)) { const f = sc.frame(m, t, 0), A = at(f, "ptA")!, S = at(f, "sat")!; close(A[0] * S[2] - A[2] * S[0], 0, 1e-6); expect(A[0] * S[0] + A[2] * S[2]).toBeGreaterThan(0); } }
+    { const m = await ev("bagrut-2010-q5"), sc = await load("bagrut-2010-q5"), d = (t: number) => { const f = sc.frame(m, t, 0), E = at(f, "earth")!, C = at(f, "craft")!; return Math.hypot(E[0] - C[0], E[2] - C[2]); }; for (const t of samples(0, 3e7, 8)) close(d(t), d(0), 1e-6); }
+  });
+
+  it("the carts, pucks and boxes never pass into each other", async () => {
+    const m4 = await load("bagrut-2012-q4"), M = m4.base.formula();
+    for (const t of samples(0, M.events.end, 400)) { const f = m4.frame(M, t, 0), c1 = at(f, "cart1")!, plate = at(f, "plate")!, spring = byId(f, "bumper") as Extract<Item, { kind: "spring" }>; expect(plate[0] - c1[0] - 0.2).toBeGreaterThan(-1e-9); expect(spring.to[0] - spring.from[0]).toBeGreaterThan(0); }
+    const q3 = await load("bagrut-2010-q3"), m = q3.base.formula();
+    for (const p of [2, 3, 4]) { const [a, b] = window(q3, m, p); for (const t of samples(a, b, 300)) { const f = q3.frame(m, t, p), x = byId(f, "m1") as Extract<Item, { kind: "disc" }>, y = byId(f, "m2") as Extract<Item, { kind: "disc" }>; expect(y.at[0] - x.at[0]).toBeGreaterThan(x.r + y.r - 1e-9); } }
+  });
+
+  it("the arrows never answer: no force where a diagram or the forces are asked, asked sizes at a fixed length", async () => {
+    const NONE: [string, number[]][] = [["bagrut-2012-q1", [0, 1, 2, 3, 4]], ["bagrut-2012-q2", [0, 1, 2, 4]], ["bagrut-2012-q3", [0, 1, 2, 3, 4]], ["bagrut-2012-q4", [1, 2, 3, 4]], ["bagrut-2012-q5", [0, 1, 3]], ["bagrut-2011-q2", [0, 1, 2]],
+      ["bagrut-2011-q3", [0, 1, 2, 3, 4, 5, 6, 7]], ["bagrut-2011-q4", [0, 1, 2, 3, 4]], ["bagrut-2010-q1", [0, 1, 2, 3, 5]], ["bagrut-2010-q2", [0, 1, 3, 5]], ["bagrut-2010-q3", [0, 1, 2, 3, 4, 5]], ["bagrut-2010-q4", [0, 1]]];
+    for (const [id, ps] of NONE) {
+      const sc = await load(id), m = sc.base.formula();
+      for (const p of ps) { const [a, b] = window(sc, m, p); for (const t of samples(a, b, 20)) expect(arrows(sc.frame(m, t, p)).filter((x) => ["force", "weight", "contact", "acc", "ask"].includes(x.tone)).map((x) => x.id), `${id} ${p}`).toEqual([]); }
+    }
+    const FIXED: [string, string[]][] = [["bagrut-2012-q3", ["V00"]], ["bagrut-2012-q4", ["v1", "v2"]], ["bagrut-2012-q5", ["v", "f"]], ["bagrut-2011-q3", ["vB", "vC"]], ["bagrut-2011-q5", ["v", "a"]], ["bagrut-2010-q2", ["v", "w", "N"]], ["bagrut-2010-q3", ["v1", "v2"]], ["bagrut-2010-q5", ["v", "vE"]]];
+    for (const [id, list] of FIXED) {
+      const sc = await load(id), m = sc.base.formula(), seen = new Map<string, Set<string>>();
+      for (const p of allParts(sc)) { const [a, b] = window(sc, m, p); for (const t of samples(a, b, 15)) for (const x of arrows(sc.frame(m, t, p))) if (list.includes(x.id)) { expect(x.fixed && x.per === undefined, `${id} ${x.id}`).toBe(true); seen.set(x.id, (seen.get(x.id) ?? new Set()).add(Math.hypot(...x.vec).toFixed(6))); } }
+      for (const [key, ls] of seen) expect(ls.size, `${id} ${key}`).toBe(1);
+      expect(seen.size, id).toBe(list.length);
+    }
+    // the parts that ask what happens next end before it happens
+    for (const [id, p, e] of [["bagrut-2011-q3", 2, "wall"], ["bagrut-2011-q3", 7, "stick"], ["bagrut-2010-q3", 0, "s:hit"], ["bagrut-2010-q3", 1, "s:hit"], ["bagrut-2010-q4", 5, "F"]] as const) { const sc = await load(id), m = sc.base.formula(); expect(window(sc, m, p)[1], `${id} ${p}`).toBeLessThanOrEqual(m.events[e] + 1e-9); }
+    // 2012 q2 ד2: a still picture of the moment F stops; friction always against the motion (2011 q4, 2010 q4 on the way back)
+    { const sc = await load("bagrut-2012-q2"); close(sc.parts![4].still!, sc.base.formula().events["up.Foff"], 1e-9); }
+    { const sc = await load("bagrut-2010-q4"), m = sc.base.formula(); let back = 0; for (const p of [2, 4]) { const [a, b] = window(sc, m, p); for (const t of samples(a, b, 80)) { const f = arrows(sc.frame(m, t, p)).find((x) => x.id === "f"); if (!f) continue; const v = m.state(t).b.vx; expect(f.vec[0] * v).toBeLessThan(0); if (v < 0) back++; } } expect(back).toBeGreaterThan(0); }
   });
 });

@@ -10,9 +10,9 @@ import { askLabel } from "../kits";
  * (K = 5100 N/m). Build 2: step by step with the tangential part of gravity, friction and the spring's force.
  */
 const g = 10, m = 1.5, mu = 0.3, L = 1, k = 5100, H = 3, hC = 1;
-const Ax = -2.6, Bx = -1.0;
+export const Ax = -2.6, Bx = -1.0;
 // the smooth track, as in the drawing: from A it falls to B on MN (y = 0), then rises to C (horizontal there)
-const trackY = (x: number) => (x <= Bx ? H * (1 - Math.sin((Math.PI / 2) * ((x - Ax) / (Bx - Ax)))) : hC * 0.5 * (1 - Math.cos(Math.PI * ((x - Bx) / (0 - Bx)))));
+export const trackY = (x: number) => (x <= Bx ? H * (1 - Math.sin((Math.PI / 2) * ((x - Ax) / (Bx - Ax)))) : hC * 0.5 * (1 - Math.cos(Math.PI * ((x - Bx) / (0 - Bx)))));
 const N = 1200;
 const pts: [number, number][] = Array.from({ length: N + 1 }, (_, i) => { const x = Ax + ((0 - Ax) * i) / N; return [x, trackY(x)] as [number, number]; });
 const Ls: number[] = [0];

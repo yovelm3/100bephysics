@@ -53,6 +53,7 @@ function GraphPanel({ g, t, cursor = true }: { g: Graph3; t: number; cursor?: bo
         {g.lines.map((ln, i) => ln.dots
           ? ln.pts.map(([x, y], j) => <circle key={`${i}-${j}`} className="a3-dot" style={{ animationDelay: `${0.15 * j}s` }} cx={X(x)} cy={Yv(y)} r="3.4" fill={col(ln.tone)} />)
           : <polyline key={i} pathLength={1000} points={ln.pts.map(([x, y]) => `${X(x)},${Yv(y)}`).join(" ")} fill="none" stroke={col(ln.tone)} strokeWidth={ln.faint ? 1.6 : 2.4} opacity={ln.faint ? 0.35 : 1} strokeLinejoin="round" />)}
+        {(g.points ?? []).map((q, i) => <text key={`p${i}`} x={X(q.at[0]) + (q.dx ?? 0)} y={Yv(q.at[1]) + (q.dy ?? 0)} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--d-label)">{q.name}</text>)}
         {cursor && g.lines.filter((ln) => ln.mark).map((ln, i) => <circle key={`m${i}`} cx={X(tc)} cy={Yv(yAt(ln.pts, tc))} r="5" fill={col(ln.tone)} stroke="var(--d-paper)" strokeWidth="1.6" />)}
         {cursor && <line x1={X(tc)} y1={top - 4} x2={X(tc)} y2={H - b + 4} stroke="var(--d-runner)" strokeWidth="1.2" strokeDasharray="3 3" />}
         <foreignObject x={yx + 4} y={0} width={W - yx} height={18}><div style={{ fontSize: 10, color: "var(--d-label)" }} dangerouslySetInnerHTML={{ __html: tex(g.y.label) }} /></foreignObject>

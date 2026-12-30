@@ -9,7 +9,7 @@ const moments = (a: number, b: number, n = 60) => Array.from({ length: n + 1 }, 
 
 describe("the owner's remarks of 2026-12-30", () => {
   it("a falling body's velocity arrow is on the body and points down, and never goes under the ground", async () => {
-    for (const id of ["2018-q1", "2019-q1", "2021-q3", "2023-q3"]) {
+    for (const id of ["2012-q1", "2018-q1", "2019-q1", "2021-q3", "2023-q3"]) {
       const { sc, m } = await load(id);
       let seen = 0;
       for (let p = 0; p < sc.base.parts.length; p++) {
@@ -42,6 +42,7 @@ describe("the owner's remarks of 2026-12-30", () => {
   it("every collision shows a burst from the model's hit on, and never before it", async () => {
     const HITS: [string, number, string][] = [
       ["2016-q4", 1, ""], ["2018-q4", 0, "hit:hit"], ["2020-q4", 1, ""], ["2021-q5", 0, "hit"], ["2023-q5", 4, "d.hit"], ["2024-q4", 1, ""], ["2025-q4", 3, "c:hit"], ["2026-q5", 0, "c:hit"],
+      ["2012-q4", 0, "hit"], ["2011-q3", 3, "wall"], ["2011-q3", 6, "stick"], ["2010-q3", 2, "s:hit"], ["2010-q3", 4, "e:hit"],
     ];
     for (const [id, p, ev] of HITS) {
       const { sc, m } = await load(id), [a, b] = partWindow(sc, m, p);

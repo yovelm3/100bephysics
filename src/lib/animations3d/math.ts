@@ -187,6 +187,8 @@ export function followPoints(items: Item[]): V3[] {
     }
     // a rotor's wall and a fan: their outline (they turn in place, so they are framed like structures)
     else if (it.kind === "drum") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1] - (it.floorDrop ?? 0), it.at[2]], [it.at[0] + s * it.r, it.at[1] + it.h, it.at[2]]);
+    else if (it.kind === "disc") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r, it.at[1], it.at[2]], [it.at[0] + s * it.r, it.at[1] - it.h, it.at[2]], [it.at[0], it.at[1], it.at[2] + s * it.r]);
+    else if (it.kind === "cone") for (const s of [-1, 1]) out.push(it.at, [it.at[0] + s * it.r, it.at[1] + it.h, it.at[2]]);
     else if (it.kind === "fan") for (const s of [-1, 1]) out.push([it.at[0] + s * it.r * 0.6, it.at[1] + s * it.r * 1.2, it.at[2]], [it.at[0], it.standY, it.at[2]]);
     else if (it.kind === "canopy") for (const sx of [-1, 1]) out.push([it.at[0] + sx * it.r, it.at[1] + 2.9 * it.r, it.at[2]], [it.at[0], it.at[1], it.at[2]]);
     else if (it.kind === "actor") out.push([it.at[0], it.at[1] - it.height, it.at[2]], [it.at[0], it.at[1] + it.height, it.at[2]]);

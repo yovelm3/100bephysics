@@ -35,6 +35,8 @@ export const ACTORS: Record<string, (ready?: () => void) => CharacterActor> = {
   watcher: (ready) => new RocketboxActor("watcher", ready),
   /** Yitzhak on the bungee (2005 q5): a man in a grey hoodie and sneakers, with a webbing harness and a steel ring. */
   jumper: (ready) => new RocketboxActor("jumper", ready),
+  /** Alice and Coral on their planet (2012 q1): white space suits with a gold visor and a pack, drawn in code. */
+  astronaut: () => new HumanActor("astronaut"),
 };
 export const createActor = (character?: string, ready?: () => void): CharacterActor => (ACTORS[character ?? "human"] ?? ACTORS.human)(ready);
 
@@ -107,6 +109,9 @@ const COLORS = { skin: 0xc68d6a, shirt: 0x7a3b4f, jeans: 0x56708d, shoe: 0xeef0f
 /** The skater's outfit: a light-blue dress (never the cobalt of a velocity arrow), tights, white boots, steel blades. */
 const SKATER = { ...COLORS, skin: 0xe2b394, shirt: 0xa9d8f2, jeans: 0xe9c3a6, shoe: 0xfbfbfd, sole: 0xd5dbe2, hair: 0x5a3a24, lips: 0xb8606a };
 
+/** A space suit: white cloth, grey joints and boots; the face is behind a gold visor. */
+const SUIT = { ...COLORS, skin: 0xeef1f4, shirt: 0xeef1f4, jeans: 0xe4e8ec, shoe: 0xb9c0c8, sole: 0x6b7480, strap: 0x6b7480 };
+
 class HumanActor implements CharacterActor {
   readonly root = new THREE.Group();
   private pivot = new THREE.Group();
@@ -116,8 +121,8 @@ class HumanActor implements CharacterActor {
   private parts: Record<string, THREE.Object3D> = {};
   private harness = new THREE.Group();
 
-  constructor(private readonly style: "casual" | "skater" = "casual") {
-    const palette = style === "skater" ? SKATER : COLORS;
+  constructor(private readonly style: "casual" | "skater" | "astronaut" = "casual") {
+    const palette = style === "skater" ? SKATER : style === "astronaut" ? SUIT : COLORS;
     this.mats = Object.fromEntries(Object.entries(palette).map(([k, c]) => [k, new THREE.MeshStandardMaterial({
       color: c, roughness: k === "steel" ? 0.3 : k === "hair" ? 0.55 : k === "skin" ? 0.62 : 0.88, metalness: k === "steel" ? 0.85 : 0,
     })])) as HumanActor["mats"];
@@ -208,6 +213,18 @@ class HumanActor implements CharacterActor {
     if (this.style === "skater") {
       const bun = this.mesh("bun", this.geo(new THREE.SphereGeometry(0.03, 16, 12)), "hair", head);
       bun.position.set(-0.055, 0.05, 0);
+    }
+    if (this.style === "astronaut") {
+      // thick sleeves and legs, a round helmet with a gold visor (the face is hidden), a pack on the back
+      for (const [n, o] of Object.entries(this.parts)) if (/^(thigh|shin|sleeve|upper|fore)[LR]$/.test(n)) { o.scale.x = 1.55; o.scale.z = 1.55; } else if (/^(knee|elbow|shoulder|hand)[LR]$/.test(n)) o.scale.setScalar(1.5);
+      shirt.scale.set(1.05, 1.02, 1.45); hips.scale.set(1.05, 1, 1.4); belt.scale.set(1.08, 1, 1.42);
+      for (const o of head.children) o.visible = false;
+      const helmet = this.mesh("helmet", this.geo(new THREE.SphereGeometry(0.098, 32, 22)), "shirt", head);
+      helmet.position.set(-0.004, 0.012, 0);
+      const visor = new THREE.Mesh(this.geo(new THREE.SphereGeometry(0.088, 28, 18)), new THREE.MeshStandardMaterial({ color: 0xc98a1b, roughness: 0.18, metalness: 0.35 }));
+      visor.scale.set(0.9, 0.72, 0.88); visor.position.set(0.03, 0.014, 0); head.add(visor);
+      const pack = this.mesh("pack", this.geo(new THREE.BoxGeometry(0.1, 0.26, 0.2)), "jeans", shirt);
+      pack.scale.set(0.95, 0.98, 0.72); pack.position.set(-0.115, 0.185, 0);
     }
     // a bungee harness: a waist belt, two leg loops and a steel ring in front of the waist (where the spring is tied)
     this.body.add(this.harness);

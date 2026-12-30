@@ -84,7 +84,7 @@ export type Item =
    * A planet; the equator is in the xz plane. `look`: the real Earth (default) or the grey, cratered Moon; `at`: its
    * center (default the origin).
    */
-  | { kind: "planet"; id: string; r: number; spin: number; look?: "earth" | "moon" | "mars" | "uranus" | "star"; at?: V3 }
+  | { kind: "planet"; id: string; r: number; spin: number; look?: "earth" | "moon" | "mars" | "uranus" | "star" | "sun"; at?: V3 }
   /**
    * An amusement-park rotor (2019 q3): an upright open cylinder of radius `r` and height `h`, standing on its axle;
    * `at` is the middle of its floor level. The wall is see-through (the person inside is seen from any side), with steel
@@ -92,6 +92,15 @@ export type Item =
    * been lowered under the wall (0: the floor is in place).
    */
   | { kind: "drum"; id: string; at: V3; r: number; h: number; angle: number; floorDrop?: number }
+  /**
+   * A round flat body lying level (2012 q5, 2010 q3, 2011 q2): `at` is the middle of its top face, `r` its radius, `h` its
+   * thickness, turned by `angle` about the vertical (radians, counterclockwise from above). `turntable`: a dark disk with
+   * a white mark (so its turning shows) on a steel axle; `coin`; `puck`: a painted disk with a dark rim, in `tone`;
+   * `weight`: a steel cylinder.
+   */
+  | { kind: "disc"; id: string; at: V3; r: number; h: number; look: "turntable" | "coin" | "puck" | "weight"; angle?: number; tone?: Tone3 }
+  /** A smooth see-through cone standing on its tip (2010 q2): `at` is the tip, `r` the radius of its open top, `h` its height. */
+  | { kind: "cone"; id: string; at: V3; r: number; h: number }
   /**
    * An electric fan on a stand (2019 q4): `at` is the middle of the rotor (the blades' hub), `r` the blades' radius;
    * the wind blows toward `facing` (−1: to −x). `spin`: the blades' angle (radians), so they turn while it blows.
@@ -246,6 +255,8 @@ export type Graph3 = {
   /** `dots`: the points alone (measurements), not joined by a line. */
   /** `mark`: a point rides on this line at the current moment; `faint`: the line is there, but this part is not about it. */
   lines: { pts: [number, number][]; tone: Tone3; name?: string; dots?: boolean; mark?: boolean; faint?: boolean }[];
+  /** Points or curves that the question names with a letter (2012 q5: A, B, D): plain letters only, `dx`, `dy` in pixels. */
+  points?: { at: [number, number]; name: string; dx?: number; dy?: number }[];
   /** A stretch of x that this part is about (e.g. the time of a contact), softly shaded. */
   band?: { from: number; to: number; name: string };
   /** `false`: no line at the current moment (the picture shows two moments at once). */

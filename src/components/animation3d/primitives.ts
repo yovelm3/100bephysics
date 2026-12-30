@@ -598,19 +598,20 @@ export class SceneGraph {
           g.add(new THREE.Mesh(new THREE.SphereGeometry(it.r, 64, 40), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, metalness: 0 })));
           return g;
         }
-        if (it.look === "star") {
+        if (it.look === "star" || it.look === "sun") {
+          const sun = it.look === "sun";
           // a red dwarf star (2023 q6, Trappist-1): a glowing orange-red ball that lights itself, with a soft corona
           const c = document.createElement("canvas"); c.width = 256; c.height = 128;
           const x = c.getContext("2d")!;
-          x.fillStyle = "#ff7a2e"; x.fillRect(0, 0, 256, 128);
+          x.fillStyle = sun ? "#ffd34a" : "#ff7a2e"; x.fillRect(0, 0, 256, 128);
           let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-          for (let i = 0; i < 220; i++) { x.fillStyle = rnd() < 0.5 ? "rgba(255,190,90,0.35)" : "rgba(190,50,20,0.3)"; x.beginPath(); x.arc(rnd() * 256, rnd() * 128, 1 + rnd() * 5, 0, 7); x.fill(); }
+          for (let i = 0; i < 220; i++) { x.fillStyle = sun ? (rnd() < 0.5 ? "rgba(255,246,190,0.4)" : "rgba(245,160,30,0.25)") : rnd() < 0.5 ? "rgba(255,190,90,0.35)" : "rgba(190,50,20,0.3)"; x.beginPath(); x.arc(rnd() * 256, rnd() * 128, 1 + rnd() * 5, 0, 7); x.fill(); }
           const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
           g.add(new THREE.Mesh(new THREE.SphereGeometry(it.r, 64, 40), new THREE.MeshBasicMaterial({ map: t })));
           const glow = new THREE.Mesh(new THREE.SphereGeometry(it.r * 1.25, 48, 32), new THREE.ShaderMaterial({
             transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
             vertexShader: "#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec3 vN; varying vec3 vV; void main(){ vec4 p = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p;\n#include <logdepthbuf_vertex>\n}",
-            fragmentShader: "#include <logdepthbuf_pars_fragment>\nvarying vec3 vN; varying vec3 vV; void main(){\n#include <logdepthbuf_fragment>\nfloat f = pow(clamp(1.0 + dot(vN, vV), 0.0, 1.0), 2.0); gl_FragColor = vec4(1.0, 0.45, 0.15, 1.0) * f * 1.2; }",
+            fragmentShader: "#include <logdepthbuf_pars_fragment>\nvarying vec3 vN; varying vec3 vV; void main(){\n#include <logdepthbuf_fragment>\nfloat f = pow(clamp(1.0 + dot(vN, vV), 0.0, 1.0), 2.0); gl_FragColor = vec4(1.0, 0.45, 0.15, 1.0) * f * 1.2; }".replace("0.45, 0.15", sun ? "0.78, 0.3" : "0.45, 0.15"),
           }));
           g.add(glow);
           return g;
@@ -656,6 +657,34 @@ export class SceneGraph {
         const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 16).translate(0, 0.3, 0), this.metal("chrome"));
         axle.name = "axle";
         g.add(turn, floor, axle);
+        return g;
+      }
+      case "disc": {
+        // radius 1 and thickness 1 (scaled), its top face at y = 0
+        const g = new THREE.Group(), side = (r: number, h: number, m: THREE.Material, y = 0) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 72).translate(0, y - h / 2, 0), m); c.castShadow = c.receiveShadow = true; g.add(c); return c; };
+        if (it.look === "turntable") {
+          side(1, 1, this.fixedMat("turntable", 0x39424c, 0.55, 0.1));
+          for (const r of [0.35, 0.68, 0.97]) { const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.006, r + 0.006, 96).rotateX(-Math.PI / 2), this.fixedMat("tableRing", 0x8b98a5, 0.6, 0)); ring.position.y = 0.12; g.add(ring); }
+          for (let i = 0; i < 4; i++) { const bar = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.03).rotateX(-Math.PI / 2).translate(0.83, 0, 0), this.fixedMat("tableMark", 0xf3f4f6, 0.6, 0)), arm = new THREE.Group(); bar.position.y = 0.16; arm.add(bar); arm.rotation.y = (i * Math.PI) / 2; g.add(arm); }
+        } else if (it.look === "coin") {
+          side(1, 1, this.fixedMat("coin", 0xe8c14a, 0.35, 0.35));
+          const rim = new THREE.Mesh(new THREE.RingGeometry(0.8, 0.88, 48).rotateX(-Math.PI / 2), this.fixedMat("coinRim", 0x9a7418, 0.5, 0.2)); rim.position.y = 0.06; g.add(rim);
+        } else if (it.look === "puck") {
+          side(1, 0.72, this.mat(it.tone ?? "paint", "glossy"), -0.14);
+          side(0.9, 1, this.mat(it.tone ?? "paint", "glossy"));
+          side(1.012, 0.2, this.fixedMat("puckRim", 0x23282e, 0.7, 0), -0.4);
+        } else side(1, 1, this.metal("chrome"));
+        return g;
+      }
+      case "cone": {
+        // radius 1 and height 1 (scaled), its tip at the origin: clear glass with a steel rim, a few faint lines down its side
+        const g = new THREE.Group();
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1, 0.004, 1, 72, 1, true).translate(0, 0.5, 0),
+          new THREE.MeshStandardMaterial({ color: 0x8fb8cf, roughness: 0.25, metalness: 0.05, transparent: true, opacity: 0.26, side: THREE.DoubleSide, depthWrite: false })));
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.022, 10, 96).rotateX(Math.PI / 2), this.metal("anodized")); rim.position.y = 1; g.add(rim);
+        const pts: number[] = []; for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; pts.push(0, 0, 0, Math.cos(a), 1, Math.sin(a)); }
+        const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+        g.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x3f6275, transparent: true, opacity: 0.4 })));
         return g;
       }
       case "fan": {
@@ -853,6 +882,8 @@ export class SceneGraph {
         o.getObjectByName("floor")!.position.y = -(it.floorDrop ?? 0) / it.h;
         break;
       }
+      case "disc": o.position.set(...it.at); o.scale.set(it.r, it.h, it.r); o.rotation.y = it.angle ?? 0; break;
+      case "cone": o.position.set(...it.at); o.scale.set(it.r, it.h, it.r); break;
       case "fan": {
         o.position.set(...it.at); o.scale.setScalar(it.r);
         o.getObjectByName("head")!.rotation.y = it.facing === -1 ? Math.PI : 0;
